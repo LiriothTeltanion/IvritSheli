@@ -2,13 +2,13 @@
 # Purpose: Pin the dependency set used by the Ivrit Sheli 2.13.0 candidate in cloud and local modes.
 # Author: Kevin "Lirioth" Cusnir
 # Date: 2026-07-15 | TZ: Asia/Jerusalem
-fastapi==0.162.0
+fastapi==0.162.5
 uvicorn[standard]==0.54.0
-pydantic==2.14.2
+pydantic==2.14.4
 requests==2.34.2
 python-multipart==0.0.32
-psycopg[binary]==3.3.6
-SQLAlchemy==2.0.55
+psycopg[binary]==3.3.9
+SQLAlchemy==2.0.58
 alembic==1.20.1
 # Audio duration validation uses PyAV even when the optional Faster Whisper
 # worker is disabled, so it remains part of the standard runtime.
@@ -21,4 +21,4 @@ PyJWT==2.15.1
 # FSRS spaced-repetition scheduler (py-fsrs, MIT, Open Spaced Repetition). Pure Python;
 # its only runtime dependency is typing-extensions. The optional torch optimizer extra
 # is deliberately not installed. Used only when REVIEW_SCHEDULER=fsrs.
-fsrs==6.3.2
+fsrs==6.3.3
