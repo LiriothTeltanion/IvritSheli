@@ -7,6 +7,10 @@
   without rewriting any row; SM-2 cards are converted lazily on their next FSRS review, and switching back
   needs no data change. A synthetic 20-card test compares how both policies space identical answers.
 
+- Refreshed `SHA256SUMS.txt` from the Git index: 9 digests had drifted after later dependency and
+  documentation changes, and 11 tracked art-direction files were not listed. `scripts/verify_package.py`
+  now passes without `--allow-stale-manifest`.
+
 ## 2.13.0 — Living Painted Scenes — 2026-11-03
 
 ### GitHub source release — 2026-11-03
