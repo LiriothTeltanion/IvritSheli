@@ -26,6 +26,24 @@ describe('I18nProvider', () => {
     window.history.replaceState({}, '', '/');
   });
 
+  it.each([
+    ['es', 'Ivrit Sheli · Hebreo cotidiano', 'Aprende hebreo'],
+    ['en', 'Ivrit Sheli · Everyday Hebrew', 'Learn Hebrew'],
+    ['he', 'העברית שלי · עברית ליום־יום', 'לומדים עברית'],
+  ])('matches page metadata to the visit language %s', (locale, title, description) => {
+    const meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.append(meta);
+    try {
+      window.history.replaceState({}, '', '/?lang=' + locale);
+      render(<I18nProvider><LocaleHarness /></I18nProvider>);
+      expect(document.title).toBe(title);
+      expect(meta.content.startsWith(description)).toBe(true);
+    } finally {
+      meta.remove();
+    }
+  });
+
   it('honors a per-visit language override without replacing the saved preference', () => {
     localStorage.setItem('ivrit-sheli-locale', 'es');
     window.history.replaceState({}, '', '/?lang=he');

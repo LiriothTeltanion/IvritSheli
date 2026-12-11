@@ -1,5 +1,7 @@
 // Reviewed ES interface copy for Ivrit Sheli.
 export const esMessages = {
+    pageTitle: 'Ivrit Sheli · Hebreo cotidiano',
+    pageDescription: 'Aprende hebreo con palabras ilustradas, ejercicios de escucha y conversaciones cortas.',
     appName: 'Ivrit Sheli',
     appTagline: 'Hebreo construido desde tu vida real',
     today: 'Hoy',
