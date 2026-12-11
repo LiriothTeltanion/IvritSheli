@@ -159,8 +159,8 @@
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--border, #82918b);
   border-radius: 999px;
-  background: var(--card, #fbf7ee);
-  color: var(--text, #203f3b);
+  background: var(--surface-solid);
+  color: var(--text);
   font: inherit;
   font-size: 0.82rem;
   font-weight: 650;
