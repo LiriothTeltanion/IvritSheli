@@ -542,6 +542,7 @@ export const heMessages = {
     privacyPolicy: 'מדיניות פרטיות',
     termsOfUse: 'תנאי שימוש',
     creatorLinks: 'נוצר על ידי Kevin Cusnir',
+    creatorPortfolio: 'תיק עבודות',
     firstSteps: 'צעדים ראשונים',
     doLater: 'אעשה זאת אחר כך',
     setupProgress: 'שלב {current} מתוך {total}',
