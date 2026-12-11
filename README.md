@@ -6,7 +6,9 @@
 > Details: [Visual Bible](docs/VISUAL_BIBLE.md) · [Living Scenes pilot](docs/LIVING_SCENES_PILOT.md).
 
 <div align="center">
-  <img src="assets/brand/wordmark-nocturne.svg" alt="Ivrit Sheli wordmark" width="680" />
+  <img src="./assets/readme/circuit-cover.webp" width="640" alt="A circuit illustration for the Hebrew learning studio"><br>
+  <strong>Ivrit Sheli · Hebrew practice in 240 living scenes, with English and Spanish support.</strong><br>
+  <sub>Concept artwork generated for this project.</sub>
 
   <h1>Ivrit Sheli 2.13.0 — Living Hebrew for every day</h1>
   <p><strong>A trilingual, local-first PWA for learning the Hebrew people meet in everyday life.</strong></p>
@@ -210,3 +212,17 @@ For deep technical dives, deployment runbooks, or local installation, please ref
 Built with ❤️ by **Kevin Cusnir / [Lirioth Teltanion](https://github.com/LiriothTeltanion)**.
 Built with AI-assisted tooling; I reviewed, tested and can explain every change.
 Released under the [MIT License](LICENSE).
+
+<details>
+<summary>Previous project artwork</summary>
+
+<img src="assets/brand/wordmark-nocturne.svg" alt="Ivrit Sheli wordmark" width="680" />
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/readme/kc-lt-signature-v3b-on-dark.svg">
+    <img src="./assets/readme/kc-lt-signature-v3b-on-light.svg" width="160" alt="Kevin Cusnir / Lirioth Teltanion signature">
+  </picture>
+</p>
