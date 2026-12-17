@@ -19,6 +19,23 @@ describe('AuthGate beginner preview', () => {
     window.history.replaceState({}, '', '/?lang=en');
   });
 
+  it.each([
+    ['en', 'Portfolio', '/en/'],
+    ['es', 'Portfolio', '/'],
+    ['he', 'תיק עבודות', '/he/'],
+  ])('opens the creator portfolio in %s', (locale, label, path) => {
+    window.history.replaceState({}, '', `/?lang=${locale}`);
+    render(
+      <I18nProvider>
+        <AuthGate busy={false} error="" providers={['google']} onDemo={vi.fn()} onRetry={vi.fn()} />
+      </I18nProvider>,
+    );
+    const link = screen.getByRole('link', { name: label });
+    expect(link).toHaveAttribute('href', `https://kevin-cv-online-20260710.kevincusnir.chatgpt.site${path}`);
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   /* Renamed 2026-08-24. The old name -- "teaches three useful words before
      presenting account, local, or demo choices" -- was contradicted by lines
      below it, which find the Google link and the demo button while the lesson

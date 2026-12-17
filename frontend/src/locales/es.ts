@@ -542,6 +542,7 @@ export const esMessages = {
     privacyPolicy: 'Política de privacidad',
     termsOfUse: 'Términos de uso',
     creatorLinks: 'Creado por Kevin Cusnir',
+    creatorPortfolio: 'Portfolio',
     firstSteps: 'Primeros pasos',
     doLater: 'Hacerlo más tarde',
     setupProgress: 'Paso {current} de {total}',
