@@ -544,6 +544,7 @@ export const enMessages = {
     privacyPolicy: 'Privacy policy',
     termsOfUse: 'Terms of use',
     creatorLinks: 'Created by Kevin Cusnir',
+    creatorPortfolio: 'Portfolio',
     firstSteps: 'First steps',
     doLater: 'Do this later',
     setupProgress: 'Setup step {current} of {total}',
