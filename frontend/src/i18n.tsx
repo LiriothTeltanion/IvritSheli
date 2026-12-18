@@ -56,6 +56,9 @@ export function I18nProvider({ children }: { children: ReactNode }): React.JSX.E
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.title = messages[locale].pageTitle;
+    document.querySelector<HTMLMetaElement>('meta[name="description"]')
+      ?.setAttribute('content', messages[locale].pageDescription);
     document.documentElement.dir = locale === 'he' ? 'rtl' : 'ltr';
   }, [locale]);
 

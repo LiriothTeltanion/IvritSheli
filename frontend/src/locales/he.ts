@@ -1,5 +1,7 @@
 // Reviewed HE interface copy for Ivrit Sheli.
 export const heMessages = {
+    pageTitle: 'העברית שלי · עברית ליום־יום',
+    pageDescription: 'לומדים עברית בעזרת מילים מאוירות, תרגילי האזנה ושיחות קצרות.',
     appName: 'העברית שלי',
     appTagline: 'עברית שנבנית מהחיים האמיתיים שלך',
     today: 'היום',
