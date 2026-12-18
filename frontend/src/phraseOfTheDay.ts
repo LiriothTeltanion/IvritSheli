@@ -121,7 +121,7 @@ export function phraseForDate(
     Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) / 86_400_000,
   );
   const index = ((dayNumber % phrases.length) + phrases.length) % phrases.length;
-  return phrases[index];
+  return phrases[index] ?? null;
 }
 
 export function serializeCachedPhrase(phrase: PhraseOfTheDay): string {
