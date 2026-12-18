@@ -39,6 +39,8 @@ describe('phrase of the day', () => {
 
   it('offline cache round-trips and rejects corrupt data', () => {
     const phrase = CURATED_PHRASES[0];
+    expect(phrase).toBeDefined();
+    if (!phrase) return;
     expect(parseCachedPhrase(serializeCachedPhrase(phrase))?.id).toBe(phrase.id);
     expect(parseCachedPhrase('not json')).toBeNull();
     expect(parseCachedPhrase('{"id":"missing"}')).toBeNull();
