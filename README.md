@@ -6,9 +6,10 @@
 > Details: [Visual Bible](docs/VISUAL_BIBLE.md) · [Living Scenes pilot](docs/LIVING_SCENES_PILOT.md).
 
 <div align="center">
-  <img src="./assets/readme/circuit-cover.webp" width="640" alt="A circuit illustration for the Hebrew learning studio"><br>
-  <strong>Ivrit Sheli · Hebrew practice in 240 living scenes, with English and Spanish support.</strong><br>
-  <sub>Concept artwork generated for this project.</sub>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/brand/wordmark-nocturne.svg">
+    <img src="assets/brand/wordmark-nocturne-animated.svg" alt="Ivrit Sheli wordmark — Hebrew square-script letterforms under a cyan stroke, beside the Hebrew word sheli in coral handwriting" width="680" />
+  </picture>
 
   <h1>Ivrit Sheli 2.13.0 — Living Hebrew for every day</h1>
   <p><strong>A trilingual, local-first PWA for learning the Hebrew people meet in everyday life.</strong></p>
@@ -231,12 +232,6 @@ Built with ❤️ by **Kevin Cusnir / [Lirioth Teltanion](https://github.com/Lir
 Built with AI-assisted tooling; I reviewed, tested and can explain every change.
 Released under the [MIT License](LICENSE).
 
-<details>
-<summary>Previous project artwork</summary>
-
-<img src="assets/brand/wordmark-nocturne.svg" alt="Ivrit Sheli wordmark" width="680" />
-
-</details>
 
 <p align="center">
   <picture>
