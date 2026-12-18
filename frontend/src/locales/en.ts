@@ -1,5 +1,7 @@
 // Reviewed EN interface copy for Ivrit Sheli.
 export const enMessages = {
+    pageTitle: 'Ivrit Sheli · Everyday Hebrew',
+    pageDescription: 'Learn Hebrew with illustrated words, listening exercises and short conversations.',
     appName: 'Ivrit Sheli',
     appTagline: 'Hebrew built from your real life',
     today: 'Today',
@@ -300,7 +302,7 @@ export const enMessages = {
     continueAsLearner: 'Continue as {name}',
     rtlNative: 'Native RTL',
     creatorPortfolio: 'Portfolio',
-  builtBy: 'Built by Kevin “Lirioth” Cusnir',
+    builtBy: 'Built by Kevin “Lirioth” Cusnir',
     planDescription: 'Your Hebrew plan has been rebuilt from due reviews, confidence, recurring mistakes, and the situations that matter most.',
     adaptive: 'Adaptive',
     speaking: 'Speaking',
@@ -543,6 +545,7 @@ export const enMessages = {
     privacyPolicy: 'Privacy policy',
     termsOfUse: 'Terms of use',
     creatorLinks: 'Created by Kevin Cusnir',
+    creatorPortfolio: 'Portfolio',
     firstSteps: 'First steps',
     doLater: 'Do this later',
     setupProgress: 'Setup step {current} of {total}',

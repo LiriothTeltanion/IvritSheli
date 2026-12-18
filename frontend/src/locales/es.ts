@@ -1,5 +1,7 @@
 // Reviewed ES interface copy for Ivrit Sheli.
 export const esMessages = {
+    pageTitle: 'Ivrit Sheli · Hebreo cotidiano',
+    pageDescription: 'Aprende hebreo con palabras ilustradas, ejercicios de escucha y conversaciones cortas.',
     appName: 'Ivrit Sheli',
     appTagline: 'Hebreo construido desde tu vida real',
     today: 'Hoy',
@@ -300,7 +302,7 @@ export const esMessages = {
     continueAsLearner: 'Continuar como {name}',
     rtlNative: 'RTL nativo',
     creatorPortfolio: 'Portafolio',
-  builtBy: 'Creado por Kevin “Lirioth” Cusnir',
+    builtBy: 'Creado por Kevin “Lirioth” Cusnir',
     planDescription: 'Tu plan de hebreo se ha reconstruido con los repasos pendientes, la confianza, los errores recurrentes y las situaciones que más importan.',
     adaptive: 'Adaptativo',
     speaking: 'Expresión oral',
@@ -543,6 +545,7 @@ export const esMessages = {
     privacyPolicy: 'Política de privacidad',
     termsOfUse: 'Términos de uso',
     creatorLinks: 'Creado por Kevin Cusnir',
+    creatorPortfolio: 'Portfolio',
     firstSteps: 'Primeros pasos',
     doLater: 'Hacerlo más tarde',
     setupProgress: 'Paso {current} de {total}',

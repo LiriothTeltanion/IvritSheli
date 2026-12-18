@@ -42,6 +42,11 @@ interface AuthGateProps {
 
 const creatorLinks = {
   portfolio: 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/',
+  portfolio: {
+    en: 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/en/',
+    es: 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/',
+    he: 'https://kevin-cv-online-20260710.kevincusnir.chatgpt.site/he/',
+  },
   github: 'https://github.com/LiriothTeltanion',
   linkedin: 'https://www.linkedin.com/in/kevin-cusnir-883173b4/',
   localSetup: 'https://github.com/LiriothTeltanion/IvritSheli#easiest-windows-start-',
@@ -841,6 +846,7 @@ export function AuthGate({
         <nav className="creator-links" aria-label={t('creatorLinks')}>
           <span>{t('builtBy')}</span>
           <a href={creatorLinks.portfolio}>{t('creatorPortfolio')}</a>
+          <a href={creatorLinks.portfolio[locale]} target="_blank" rel="noopener noreferrer">{t('creatorPortfolio')}</a>
           <a href={creatorLinks.github} target="_blank" rel="noreferrer"><Icon name="github" size={17} /> GitHub</a>
           <a href={creatorLinks.linkedin} target="_blank" rel="noreferrer">in LinkedIn</a>
         </nav>

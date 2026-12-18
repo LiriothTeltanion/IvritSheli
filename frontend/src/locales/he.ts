@@ -1,5 +1,7 @@
 // Reviewed HE interface copy for Ivrit Sheli.
 export const heMessages = {
+    pageTitle: 'העברית שלי · עברית ליום־יום',
+    pageDescription: 'לומדים עברית בעזרת מילים מאוירות, תרגילי האזנה ושיחות קצרות.',
     appName: 'העברית שלי',
     appTagline: 'עברית שנבנית מהחיים האמיתיים שלך',
     today: 'היום',
@@ -300,7 +302,7 @@ export const heMessages = {
     continueAsLearner: 'להמשיך בתור {name}',
     rtlNative: 'תמיכה טבעית ב-RTL',
     creatorPortfolio: 'תיק עבודות',
-  builtBy: 'נבנה על ידי קווין ״ליריוט״ קוסניר',
+    builtBy: 'נבנה על ידי קווין ״ליריוט״ קוסניר',
     planDescription: 'תוכנית העברית שלך נבנתה מחדש לפי החזרות להיום, רמת הביטחון, טעויות חוזרות והמצבים החשובים לך באמת.',
     adaptive: 'מותאם אישית',
     speaking: 'דיבור',
@@ -543,6 +545,7 @@ export const heMessages = {
     privacyPolicy: 'מדיניות פרטיות',
     termsOfUse: 'תנאי שימוש',
     creatorLinks: 'נוצר על ידי Kevin Cusnir',
+    creatorPortfolio: 'תיק עבודות',
     firstSteps: 'צעדים ראשונים',
     doLater: 'אעשה זאת אחר כך',
     setupProgress: 'שלב {current} מתוך {total}',
