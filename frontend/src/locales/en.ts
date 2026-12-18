@@ -1,5 +1,7 @@
 // Reviewed EN interface copy for Ivrit Sheli.
 export const enMessages = {
+    pageTitle: 'Ivrit Sheli · Everyday Hebrew',
+    pageDescription: 'Learn Hebrew with illustrated words, listening exercises and short conversations.',
     appName: 'Ivrit Sheli',
     appTagline: 'Hebrew built from your real life',
     today: 'Today',
