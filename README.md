@@ -206,7 +206,9 @@ Ivrit Sheli is designed as a local-first offline-capable PWA with a resilient cl
 - **Backend:** FastAPI, Python 3.12, SQLModel (Pydantic), strict OAuth2 stateless sessions.
 - **Database:** SQLite (local offline mode) & PostgreSQL 17 (Cloud sync).
 - **Infra:** Docker, Render (Live Web Service), Supabase (PostgreSQL with IPv4 Session Pooler).
-- **Testing:** 1000+ automated tests across Playwright, Vitest, and Pytest.
+- **Testing:** 1,530 automated tests in the v2.13.0 release gate (434 Pytest backend + 1,096 Vitest frontend,
+  recorded in [`TEST_REPORT.md`](TEST_REPORT.md)), plus Playwright browser journeys with axe accessibility checks.
+  CI runs them on every change: on `main` on 2026-12-11 that was 445 + 1,099 = 1,544, after the FSRS scheduler tests.
 
 
 ## 📚 Documentation
