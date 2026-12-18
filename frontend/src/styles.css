@@ -5484,3 +5484,15 @@ body,
   color: var(--text-muted);
   display: block;
 }
+
+/* Give author links a predictable contrast against the painted sign-in background. */
+.auth-gate .auth-footer .creator-links {
+  padding: .3rem .65rem;
+  border-radius: .4rem;
+  background: #edf5f1;
+  color: #233e3d;
+}
+.auth-gate .auth-footer .creator-links a { color: #115449; text-underline-offset: .2em; }
+.auth-gate .auth-footer .creator-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:root[data-theme="dark"] .auth-gate .auth-footer .creator-links { background: #15232b; color: #d5e7e3; }
+:root[data-theme="dark"] .auth-gate .auth-footer .creator-links a { color: #8ae8d0; }
