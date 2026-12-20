@@ -34,20 +34,31 @@
 
 > **The Living Hebrew Journey** — explore a beautifully crafted, evidence-based learning environment with 240 exact semantic scenes that adapts to your language, your pacing, and your daily life in Israel. Privacy is built-in; your progress stays local by default until you decide to back it up.
 
-## 🎬 Watch it
+## 🎬 Try your first Hebrew word
 
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=PENDING_CUT2"><img src="assets/readme/video/2.13.0/thumbnail-how-it-is-built.webp" width="720" alt="Video: Ivrit Sheli by Kevin Cusnir, a trilingual Hebrew app, what it is and how it is built. A painted Jerusalem alley where two people wave hello, beside the Hebrew word shalom." /></a>
+  <a href="https://ivrit-sheli.onrender.com/?lang=en">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/video/2.13.0/thumbnail-how-it-is-built.webp" />
+      <img src="assets/readme/video/2.13.0/ivrit-sheli-2.13.0-teaser.gif" width="720" alt="Open Ivrit Sheli. Two people wave hello beside the word shalom. The Today screen switches from English to Spanish, then mirrors for Hebrew." />
+    </picture>
+  </a>
 </p>
+
 <p align="center">
-  <a href="https://www.youtube.com/watch?v=PENDING_CUT2"><strong>What it is and how it is built</strong></a> (2:02, English, Spanish subtitles) ·
-  <a href="https://www.youtube.com/watch?v=PENDING_CUT1_ES"><strong>Cómo se usa</strong></a> (1:09, español) ·
-  <a href="https://www.youtube.com/watch?v=PENDING_CUT1_EN"><strong>How to use it</strong></a> (1:09, English)
+  <a href="https://ivrit-sheli.onrender.com/?lang=en"><strong>Try the demo</strong></a> ·
+  <a href="https://ivrit-sheli.onrender.com/?lang=es" lang="es"><strong>Probar en español</strong></a> ·
+  <a href="https://ivrit-sheli.onrender.com/?lang=he" lang="he" dir="rtl"><strong>להתנסות בעברית</strong></a>
 </p>
-<p align="center">
-  <img src="assets/readme/video/2.13.0/ivrit-sheli-2.13.0-teaser.gif" width="720" alt="Fourteen-second non-looping teaser: a painted scene of two people waving hello wakes up beside the Hebrew word shalom, then the Today screen switches from English to Spanish to Hebrew, which mirrors right to left." />
-</p>
-<p align="center"><em>Captured from the live 2.13.0 demo on 2026-11-03. Scripts, subtitles and YouTube texts: <a href="docs/video/2.13.0/VIDEO_SCRIPT_2.13.0.md">docs/video/2.13.0</a>.</em></p>
+
+Watch the greeting, listen to **שָׁלוֹם** (*shalom*), then choose its meaning.
+You can try three words before signing in. Switch to Hebrew to see the layout change direction.
+
+[How the first lesson works](frontend/src/components/PreAccountLesson.tsx) ·
+[What the tests check](frontend/src/components/PreAccountLesson.test.tsx) ·
+[English and Spanish walkthroughs](docs/video/2.13.0/VIDEO_SCRIPT_2.13.0.md)
+
+*The 14-second preview was recorded on November 3, 2026 using the 2.13.0 demo.*
 
 ## 🎨 2.13.0 — Living, painted scenes
 
