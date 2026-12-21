@@ -24,6 +24,21 @@ const KEYS = [
   'food.milk',
   'weather.sun',
 ] as const;
+const SECOND_VOLUME = [
+  'nature.dog',
+  'nature.desert',
+  'food.egg',
+  'nature.stream',
+  'home.key',
+  'nature.mountain',
+  'nature.tree',
+  'weather.wind',
+  'food.cheese',
+  'nature.forest',
+  'weather.cloud',
+  'nature.field',
+] as const;
+
 type Word = {
   word: string;
   romanization: string;
@@ -35,6 +50,8 @@ type Word = {
 const copy = {
   en: {
     heading: '14 words in motion',
+    next: '12 more words · Nature and daily life',
+    previous: 'Back to the first 14 words',
     tip: 'Scroll to watch each scene. Tap it or press Enter for a different movement.',
     language: 'Language',
     dark: 'Dark theme',
@@ -47,6 +64,8 @@ const copy = {
   },
   es: {
     heading: '14 palabras en movimiento',
+    next: '12 palabras más · Naturaleza y vida diaria',
+    previous: 'Volver a las primeras 14 palabras',
     tip: 'Desliza para ver cómo entra cada escena. Tócala o pulsa Intro para ver otro gesto.',
     language: 'Idioma',
     dark: 'Tema oscuro',
@@ -59,6 +78,8 @@ const copy = {
   },
   he: {
     heading: '14 מילים בתנועה',
+    next: 'עוד 12 מילים · טבע וחיי היומיום',
+    previous: 'חזרה ל־14 המילים הראשונות',
     tip: 'בגלילה כל איור מתעורר לחיים. נגיעה באיור או לחיצה על מקש אנטר מפעילה תנועה אחרת.',
     language: 'שפה',
     dark: 'מצב כהה',
@@ -71,11 +92,11 @@ const copy = {
   },
 };
 
-function readWords(data: unknown): Word[] {
+function readWords(data: unknown, second: boolean): Word[] {
   if (!data || typeof data !== 'object' || !('entries' in data) || !Array.isArray(data.entries))
     throw Error('Missing sample words');
   const entries: unknown[] = data.entries;
-  return KEYS.map((key) => {
+  return (second ? SECOND_VOLUME : KEYS).map((key) => {
     const word = entries.find((entry): entry is Word => {
       if (!entry || typeof entry !== 'object') return false;
       const item = entry as Partial<Word>;
@@ -101,6 +122,8 @@ function readWords(data: unknown): Word[] {
 export default function IllustratedCollection() {
   const { locale } = useI18n();
   const text = copy[locale];
+  // Keep direct links to the original lesson stable, including on language changes.
+  const second = new URLSearchParams(window.location.search).get('volume') === '2';
   const still = usePrefersReducedMotion();
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
@@ -124,14 +147,14 @@ export default function IllustratedCollection() {
     void fetch('/content/starter-dictionary-v2.8.json', { signal: controller.signal, credentials: 'omit' })
       .then(async (response) => {
         if (!response.ok) throw Error('Unable to load sample words');
-        const words = readWords(await response.json());
+        const words = readWords(await response.json(), second);
         if (!controller.signal.aborted) setWords(words);
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true);
       });
     return () => controller.abort();
-  }, [attempt]);
+  }, [attempt, second]);
 
   return (
     <main className="word-collection" lang={locale} dir={locale === 'he' ? 'rtl' : 'ltr'}>
@@ -153,7 +176,7 @@ export default function IllustratedCollection() {
             <a
               key={lang}
               aria-current={lang === locale ? 'page' : undefined}
-              href={`/?collection=illustrated&lang=${lang}`}
+              href={`/?collection=illustrated&lang=${lang}${second ? '&volume=2' : ''}`}
               hrefLang={lang}
               lang={lang}
               aria-label={{ es: 'Español', he: 'עברית', en: 'English' }[lang]}
@@ -183,7 +206,12 @@ export default function IllustratedCollection() {
           </svg>
         </button>
       </header>
-      <h1>{text.heading}</h1>
+      <div className="collection-chapter">
+        <h1>{second ? text.heading.replace('14', String(SECOND_VOLUME.length)) : text.heading}</h1>
+        <a href={`/?collection=illustrated&lang=${locale}${second ? '' : '&volume=2'}`}>
+          {second ? text.previous : text.next}
+        </a>
+      </div>
       <p>{still ? SCENE_PLAYBACK_COPY[locale].still : text.tip}</p>
       {error ? (
         <div role="alert">

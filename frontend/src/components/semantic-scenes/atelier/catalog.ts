@@ -1,5 +1,8 @@
 import type { A0VisualKey } from '../../../visuals/a0VisualRecipes';
 import type { SemanticHintStage } from '../../SemanticWordIllustration';
+import { Dog, Key, Egg, Cheese } from './companions';
+import { Desert, Mountain, Stream, FieldView as Meadow, Forest, Tree, Wind, Cloud } from './landscapes';
+import './journeys.css';
 import { Coffee } from './coffee';
 import { Cat } from './cat';
 import { Tea, Milk, Apple } from './stillLife';
@@ -27,6 +30,18 @@ const illustrations = {
   'weather.summer': Summer,
   'weather.sun': Sun,
   'places.sea': Sea,
+  'nature.dog': Dog,
+  'nature.desert': Desert,
+  'food.egg': Egg,
+  'nature.stream': Stream,
+  'home.key': Key,
+  'nature.mountain': Mountain,
+  'nature.tree': Tree,
+  'weather.wind': Wind,
+  'food.cheese': Cheese,
+  'nature.forest': Forest,
+  'weather.cloud': Cloud,
+  'nature.field': Meadow,
 } satisfies Partial<Record<A0VisualKey, (props: IllustrationProps) => React.JSX.Element>>;
 
 export function pickIllustration(key: string) {

@@ -63,3 +63,21 @@ test.describe('Uncached catalog request', () => {
     await expect(page.locator('svg[data-atelier]')).toHaveCount(14);
   });
 });
+
+test('the second volume keeps its gestures and language without replacing the first', async ({ page }) => {
+  await page.goto(collection + 'es');
+  await page.locator('.collection-chapter a').click();
+  await expect(page.locator('svg[data-atelier]')).toHaveCount(12);
+  const dog = page.locator('[data-visual-id="nature.dog"]');
+  await expect(dog).toBeVisible();
+  await page.locator('.atelier-trigger').first().press('Space');
+  await expect(dog.locator('.atelier-pup-tail')).toHaveCSS('animation-name', 'atelierPupTailPlay');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('.word-collection nav a[lang="he"]').click();
+  await expect(page.locator('.word-collection')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('svg[data-atelier]')).toHaveCount(12);
+  await expect(page.locator('.atelier-trigger')).toHaveCount(0);
+  await expect(dog).toBeVisible();
+  await page.locator('.collection-chapter a').click();
+  await expect(page.locator('svg[data-atelier]')).toHaveCount(14);
+});

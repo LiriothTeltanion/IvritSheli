@@ -16,8 +16,8 @@ afterEach(() => {
 });
 
 describe('Illustrated vocabulary', () => {
-  it('enhances fourteen reviewed meanings and leaves the other players alone', () => {
-    expect(keys).toHaveLength(14);
+  it('enhances twenty-six reviewed meanings and leaves the other players alone', () => {
+    expect(keys).toHaveLength(26);
     expect(pickIllustration('food.water')).toBeUndefined();
     expect(pickIllustration('toString')).toBeUndefined();
   });
