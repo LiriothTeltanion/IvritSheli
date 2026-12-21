@@ -1,0 +1,65 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const collection = '/?collection=illustrated&lang=';
+test('a public word has a finite scroll gesture and a distinct keyboard gesture', async ({ page }) => {
+  await page.goto(collection + 'es');
+  const scene = page.locator('[data-visual-id="weather.sun"]');
+  await expect(page.locator('.word-collection button.atelier-trigger')).toHaveCount(14);
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-exploring', '');
+  await expect(scene.locator('.atelier-rays')).toHaveCSS('animation-name', 'atelierTurn');
+  const button = page
+    .locator('button.atelier-trigger')
+    .filter({ has: page.locator('[data-visual-id="weather.sun"]') });
+  await button.press('Enter');
+  await expect(scene).toHaveAttribute('data-activated', '');
+  await expect(scene.locator('.atelier-rays')).toHaveCSS('animation-name', 'atelierSpin');
+  await button.press('Space');
+  await expect(scene).not.toHaveAttribute('data-activated', '', { timeout: 3000 });
+  await expect
+    .poll(() => scene.evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 6000 })
+    .toBe(0);
+});
+
+test('read-only samples handle reduced motion, Hebrew, examples and both palettes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(collection + 'he');
+  await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('svg[data-atelier]')).toHaveCount(14);
+  await expect(page.locator('.atelier-trigger')).toHaveCount(0);
+  await page.locator('summary').first().click();
+  await expect(page.locator('details p').first()).toBeVisible();
+  for (let i = 0; i < 2; i++) {
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth - innerWidth))
+      .toBeLessThanOrEqual(1);
+    expect(
+      await page.locator('.word-collection').evaluate((el) => el.getAnimations({ subtree: true }).length),
+    ).toBe(0);
+    if (test.info().project.name === 'desktop-1440') {
+      const scan = await new AxeBuilder({ page })
+        .include('.word-collection')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+        .analyze();
+      expect(scan.violations).toEqual([]);
+    }
+    await page.locator('.collection-theme').click();
+  }
+});
+
+test.describe('Uncached catalog request', () => {
+  // An installed worker serves the bundled dictionary from its public cache.
+  // Bypass that cache in this test alone so the 503 reaches the recovery UI.
+  test.use({ serviceWorkers: 'block' });
+
+  test('a missing public dictionary can be retried without an account', async ({ page }) => {
+    const path = '**/content/starter-dictionary-v2.8.json';
+    await page.route(path, (route) => route.fulfill({ status: 503, body: 'Unavailable' }));
+    await page.goto(collection + 'en');
+    await expect(page.getByRole('alert')).toContainText('could not be loaded');
+    await page.unroute(path);
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect(page.locator('svg[data-atelier]')).toHaveCount(14);
+  });
+});

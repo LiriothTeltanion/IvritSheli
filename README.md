@@ -60,6 +60,33 @@ You can try three words before signing in. Switch to Hebrew to see the layout ch
 
 *The 14-second preview was recorded on November 3, 2026 using the 2.13.0 demo.*
 
+## 🪶 14 words in motion
+
+[Open the illustrated collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en) ·
+[Ver en español](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=es) ·
+[לצפייה בעברית](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=he)
+
+Scroll to **ציפור** (*tsipor*, bird). A hoopoe hops onto a branch. Tap the bird, click it or focus it
+and press Enter or Space to see its wing lift and crest flick. Open **Example** to read the word in a sentence.
+All 14 words come from the public starter dictionary. You can explore them without signing in.
+
+<p align="center">
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=en">
+    <img src="assets/readme/showcase/illustrated-collection-en.webp" width="76%" alt="English desktop gallery in dark mode. A hoopoe, bicycle, umbrella, flowers, sea and train are paired with Hebrew lettering and pronunciation." />
+  </a>
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=he">
+    <img src="assets/readme/showcase/illustrated-collection-he.webp" width="21%" alt="Hebrew phone layout in light mode. The language controls, hoopoe card and example disclosure run right to left." />
+  </a>
+</p>
+
+*Local browser captures from December 21, 2026. The images link to staging, which is deployed separately.*
+
+The [SVG illustrations](frontend/src/components/semantic-scenes/atelier) share the dictionary’s original
+three hint stages and day and night paintings. Each uses a short entrance and a separate gesture for direct
+interaction. With reduced motion, every image stays still and the examples remain available.
+The [browser checks](frontend/e2e/illustrated-collection.spec.ts) cover the keyboard, Hebrew layout,
+both themes and recovery when the dictionary request fails.
+
 ## 🎨 2.13.0 — Living, painted scenes
 
 <p align="center">

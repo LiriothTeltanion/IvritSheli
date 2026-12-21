@@ -35,10 +35,13 @@ import {
   SemanticSceneFrame as SceneFrame,
   SemanticSceneVignette as SceneVignette,
   semanticRampVariables,
-  type SpatialSceneFamily,
 } from './semantic-scenes/SemanticScenePrimitives';
+import { spatialFamilyFor } from '../visuals/sceneSetting';
+import { pickIllustration } from './semantic-scenes/atelier/catalog';
+import './semantic-scenes/atelier/detail.css';
 import './semantic-word-illustration.css';
 import './living-scene-pilot.css';
+import './semantic-scenes/atelier/motion.css';
 
 export type SemanticIllustrationSize = 'thumbnail' | 'card' | 'hero';
 export type SemanticHintStage = 0 | 1 | 2;
@@ -66,54 +69,6 @@ type SemanticMotionCue =
   | 'quantity-time';
 
 type SemanticMotionDirection = 'left' | 'right' | 'neutral';
-
-function settingIncludes(setting: string, fragments: readonly string[]): boolean {
-  return fragments.some((fragment) => setting.includes(fragment));
-}
-
-function spatialFamilyFor(
-  setting: string,
-  template: ReturnType<typeof getA0VisualRecipe>['template'],
-): SpatialSceneFamily {
-  if (settingIncludes(setting, [
-    'relationship-diagram', 'identity-diagram', 'decision', 'scale', 'chart',
-    'forecast', 'planner', 'calendar', 'clock', 'stopwatch', 'season-wheel', 'screen',
-  ]) || template === 'quantity-time' || template === 'comparison-state') return 'diagram';
-
-  if (settingIncludes(setting, [
-    'bus', 'rail', 'train', 'station', 'cycle', 'vehicle', 'taxi', 'ambulance-bay',
-    'junction', 'short-path', 'street-grid', 'route',
-  ])) return 'transit';
-
-  if (settingIncludes(setting, [
-    'sea', 'beach', 'desert', 'negev', 'garden', 'park', 'hill', 'field', 'forest',
-    'mountain', 'galilee', 'carmel', 'horizon', 'promenade', 'nature', 'village-edge',
-  ])) return 'landscape';
-
-  if (settingIncludes(setting, [
-    'counter', 'service', 'clinic', 'office', 'teller', 'municipal', 'border', 'checkout',
-    'consulting', 'waiting-hall', 'help-desk', 'switchboard', 'supermarket', 'shop',
-  ])) return 'service';
-
-  if (settingIncludes(setting, [
-    'street', 'neighborhood', 'neighbourhood', 'lane', 'city', 'entrance', 'house-front',
-    'doorway', 'building', 'colonnade', 'crossing',
-  ])) return 'street';
-
-  if (settingIncludes(setting, [
-    'room', 'home', 'kitchen', 'bed', 'interior', 'lobby', 'restaurant', 'cafe',
-    'school', 'balcony', 'door', 'shelter', 'aisle', 'shelves',
-  ])) return 'interior';
-
-  if (settingIncludes(setting, [
-    'table', 'desk', 'hand', 'sheet', 'folder', 'card', 'bowl', 'tray', 'glass',
-    'payslip', 'statement', 'clipboard', 'board', 'phone', 'belongings',
-  ]) || template === 'object-focus') return 'tabletop';
-
-  if (template === 'place' || template === 'direction') return 'street';
-  if (template === 'person-action' || template === 'exchange') return 'interior';
-  return 'diagram';
-}
 
 function motionCueFor(visualKey: A0VisualKey, template: ReturnType<typeof getA0VisualRecipe>['template']): SemanticMotionCue {
   if (visualKey === 'communication.ask') return 'ask';
@@ -151,6 +106,8 @@ function ReviewedScene({
    * that do not model a material yet keep their current signature instead of all
    * twenty having to declare a prop they ignore.
    */
+  const Illustration = pickIllustration(visualKey);
+  if (Illustration) return <Illustration sceneId={sceneId} hintStage={hintStage} />;
   const props = { visualKey, hintStage, sceneId };
   const scene = FamilyRelationshipScene(props)
     ?? CoreGreetingTimeScene(props)
@@ -182,26 +139,7 @@ export function hasSemanticWordIllustration(key: string): boolean {
   return isA0SemanticVisualKey(key);
 }
 
-/** Scenes drawn on purpose as a map, arrows or a notice card: there the schema is what teaches, so they carry no
- *  painting. A test keeps this list honest against the scenes that actually render one. */
-export const SCHEMATIC_SCENE_KEYS: ReadonlySet<string> = new Set([
-  'autonomy.where_can',
-  'communication.notify',
-  'housing.address',
-  'places.israel',
-  'register.advisable',
-  'register.important',
-  'transport.left',
-  'transport.right',
-]);
-
-/** Whether a scene is a painted place, the kind that can lead a page such as Today's hero card. Diagrams and the
- *  schematic scenes above teach well but read as a chart at that size (Kevin, 2026-11-02). */
-export function isPaintedLeadScene(key: string): boolean {
-  if (!isA0SemanticVisualKey(key) || SCHEMATIC_SCENE_KEYS.has(key)) return false;
-  const recipe = getA0VisualRecipe(key);
-  return spatialFamilyFor(recipe.setting, recipe.template) !== 'diagram';
-}
+export { isPaintedLeadScene, SCHEMATIC_SCENE_KEYS } from '../visuals/sceneSetting';
 
 /** Longer than the slowest press-triggered animation (820 ms), so none is cut off. */
 const EXPLORE_MS = 1200;
@@ -228,6 +166,25 @@ function SemanticSceneCanvas({
    * every rule it triggers sits inside prefers-reduced-motion: no-preference, so reduced motion stays still.
    */
   const [exploring, setExploring] = useState(false);
+  // A deliberate click, tap or keyboard activation is a different gesture
+  // from passively entering the viewport. Keep its timer independent of
+  // the original visibility observer so rapid repeats restart cleanly.
+  const [activated, setActivated] = useState<string | null>(null);
+  const restart = useRef<number | undefined>(undefined);
+  const finish = useRef<number | undefined>(undefined);
+  const activate = (): void => {
+    window.clearTimeout(restart.current);
+    window.clearTimeout(finish.current);
+    setActivated(null);
+    restart.current = window.setTimeout(() => {
+      setActivated(visual.key);
+      finish.current = window.setTimeout(() => setActivated(null), 1600);
+    }, 20);
+  };
+  useEffect(() => () => {
+    window.clearTimeout(restart.current);
+    window.clearTimeout(finish.current);
+  }, []);
   useEffect(() => {
     if (!exploring) return undefined;
     const timer = window.setTimeout(() => setExploring(false), EXPLORE_MS);
@@ -260,7 +217,7 @@ function SemanticSceneCanvas({
       observer.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
     };
-  }, [size, reducedMotion]);
+  }, [size, reducedMotion, visual.key, decorative]);
   const explore = (): void => {
     onExplore?.();
     // Drop the attribute for about a frame so a second press restarts the motion instead of being ignored.
@@ -283,9 +240,13 @@ function SemanticSceneCanvas({
    */
   const ramped = spatialFamily !== 'diagram' && size !== 'thumbnail';
 
-  return (
+  const layered = Boolean(pickIllustration(visual.key));
+  const interactive = layered && !decorative && size !== 'thumbnail' && !reducedMotion;
+  const artwork = (
     <svg
       ref={svgRef}
+      data-atelier={layered ? '' : undefined}
+      data-activated={interactive && activated === visual.key ? '' : undefined}
       className={`semantic-art semantic-art--${size} ${className}`.trim()}
       style={semanticRampVariables(titleId, ramped)}
       viewBox="0 0 240 180"
@@ -310,7 +271,7 @@ function SemanticSceneCanvas({
       onPointerEnter={(event) => {
         if (event.pointerType === 'mouse') onExplore?.();
       }}
-      onPointerDown={explore}
+      onPointerDown={interactive || reducedMotion ? undefined : explore}
       focusable="false"
     >
       {!decorative && <title id={titleId}>{title}</title>}
@@ -332,6 +293,19 @@ function SemanticSceneCanvas({
         </>
       )}
     </svg>
+  );
+  if (!interactive) return artwork;
+  // A button gives touch, mouse, Enter and Space the same activation. Keeping
+  // it outside thumbnails avoids nesting controls inside dictionary buttons.
+  return (
+    <button
+      type="button"
+      className="atelier-trigger"
+      aria-label={SCENE_PLAYBACK_COPY[locale].play + ' · ' + title}
+      onClick={activate}
+    >
+      {artwork}
+    </button>
   );
 }
 
