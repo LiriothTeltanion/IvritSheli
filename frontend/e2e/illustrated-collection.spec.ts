@@ -81,3 +81,25 @@ test('the second volume keeps its gestures and language without replacing the fi
   await page.locator('.collection-chapter a').click();
   await expect(page.locator('svg[data-atelier]')).toHaveCount(14);
 });
+
+test('the home lesson defers its artwork until selected and preserves Hebrew', async ({ page }) => {
+  const parts: string[] = [];
+  page.on('request', (request) => {
+    if (/\/household-[\w-]+\.js/.test(request.url())) parts.push(request.url());
+  });
+  await page.goto(collection + 'es');
+  await expect(page.locator('[data-atelier]')).toHaveCount(14);
+  expect(parts).toHaveLength(0);
+  await page.locator('.collection-shelf a').click();
+  await expect(page.locator('[data-household]')).toHaveCount(12);
+  expect(parts.length).toBeGreaterThan(0);
+  await page.locator('.atelier-trigger').first().press('Enter');
+  await expect(page.locator('.atelier-listener')).toHaveCSS('animation-name', 'atelierListenerPlay');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.locator('nav a[lang="he"]').click();
+  await expect(page.locator('.word-collection')).toHaveAttribute('dir', 'rtl');
+  await expect(page.locator('[data-household]')).toHaveCount(12);
+  await expect(page.locator('.atelier-trigger')).toHaveCount(0);
+  await page.locator('summary').first().click();
+  await expect(page.locator('details p').first()).toBeVisible();
+});

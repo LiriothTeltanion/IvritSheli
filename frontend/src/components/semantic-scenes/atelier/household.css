@@ -1,0 +1,668 @@
+/* Enter on scroll. Replay only on activation. Every animation ends by
+   1.48 seconds and static views retain the same final illustration. */
+.semantic-art[data-atelier] .atelier-beats {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .semantic-art[data-atelier][data-visual-id] .atelier-listener {
+    transform-origin: 50% 82%;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-listener {
+    animation: atelierListenerEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierListenerEnter {
+    0% {
+      transform: translateY(15px) rotate(-8deg);
+    }
+    65% {
+      transform: translateY(-4px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-listener {
+    animation: atelierListenerPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierListenerPlay {
+    25%,
+    68% {
+      transform: rotate(8deg);
+    }
+    46%,
+    86% {
+      transform: rotate(-6deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-listen-eye {
+    animation: atelierListenEyeEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierListenEyeEnter {
+    42%,
+    57% {
+      transform: scaleY(0.09);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-listen-eye {
+    animation: atelierListenEyePlay 1.48s ease-in-out;
+  }
+  @keyframes atelierListenEyePlay {
+    21%,
+    73% {
+      transform: scaleY(0.06);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-head-waves {
+    animation: atelierHeadWavesEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierHeadWavesEnter {
+    0% {
+      transform: scale(0.65);
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-head-waves {
+    animation: atelierHeadWavesPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierHeadWavesPlay {
+    30%,
+    70% {
+      transform: scale(1.13);
+    }
+    48% {
+      opacity: 0.1;
+      transform: scale(0.91);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-city-birds {
+    animation: atelierCityBirdsEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierCityBirdsEnter {
+    0% {
+      transform: translate(-21px, 7px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-city-birds {
+    animation: atelierCityBirdsPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierCityBirdsPlay {
+    52% {
+      transform: translate(34px, -11px) scale(0.64);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-linen {
+    transform-origin: top left;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-linen {
+    animation: atelierLinenEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierLinenEnter {
+    0% {
+      transform: scaleX(1.39);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-linen {
+    animation: atelierLinenPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierLinenPlay {
+    42% {
+      transform: skewX(9deg);
+    }
+    68% {
+      transform: skewX(-5deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-sunpatch {
+    transform-origin: top right;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-sunpatch {
+    animation: atelierSunpatchEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSunpatchEnter {
+    0% {
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-sunpatch {
+    animation: atelierSunpatchPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierSunpatchPlay {
+    50% {
+      opacity: 0.57;
+      transform: rotate(-18deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-sprout {
+    transform-origin: bottom center;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-sprout {
+    animation: atelierSproutEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSproutEnter {
+    46% {
+      transform: rotate(-9deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-sprout {
+    animation: atelierSproutPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierSproutPlay {
+    33%,
+    69% {
+      transform: rotate(15deg);
+    }
+    50% {
+      transform: rotate(-9deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-pita {
+    transform-origin: bottom center;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-pita {
+    animation: atelierPitaEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierPitaEnter {
+    0% {
+      transform: translateY(-18px) rotate(-13deg);
+    }
+    50% {
+      transform: translateY(3px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-pita {
+    animation: atelierPitaPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierPitaPlay {
+    45% {
+      transform: translate(6px, -15px) rotate(-15deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-salad {
+    animation: atelierSaladEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSaladEnter {
+    0% {
+      transform: rotate(18deg) scale(0.61);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-parsley {
+    animation: atelierParsleyPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierParsleyPlay {
+    45% {
+      transform: translateY(-16px) rotate(27deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-equalizer {
+    transform-origin: bottom center;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-equalizer {
+    animation: atelierEqualizerEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierEqualizerEnter {
+    0% {
+      transform: scaleY(0.08);
+    }
+    68% {
+      transform: scaleY(1.1);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-equalizer {
+    animation: atelierEqualizerPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierEqualizerPlay {
+    25%,
+    65% {
+      transform: scaleY(0.32);
+    }
+    43%,
+    88% {
+      transform: scaleY(1.13);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-playline {
+    animation: atelierPlaylineEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierPlaylineEnter {
+    0% {
+      transform: translateX(-18px);
+    }
+    66% {
+      transform: translateX(85px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-piano {
+    animation: atelierPianoEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierPianoEnter {
+    0% {
+      transform: translateY(15px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-piano {
+    animation: atelierPianoPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierPianoPlay {
+    33%,
+    75% {
+      transform: translateY(3px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-cones {
+    animation: atelierConesPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierConesPlay {
+    32%,
+    67% {
+      transform: scale(1.24);
+    }
+    49% {
+      transform: scale(0.8);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-beats {
+    animation: atelierBeatsPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierBeatsPlay {
+    0% {
+      opacity: 0;
+      transform: translateY(21px);
+    }
+    36%,
+    62% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-22px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-envelope {
+    animation: atelierEnvelopeEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierEnvelopeEnter {
+    0% {
+      transform: translateY(16px) scale(0.5);
+    }
+    75% {
+      transform: translateY(-3px) scale(1.08);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-letter {
+    animation: atelierLetterPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierLetterPlay {
+    43%,
+    63% {
+      transform: translateY(-17px) rotate(5deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-received {
+    animation: atelierReceivedEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierReceivedEnter {
+    0%,
+    36% {
+      transform: scale(0);
+    }
+    73% {
+      transform: scale(1.24);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-received {
+    animation: atelierReceivedPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierReceivedPlay {
+    57% {
+      transform: scale(1.28) rotate(18deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-handset {
+    animation: atelierHandsetEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierHandsetEnter {
+    0% {
+      transform: translateY(44px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-handset {
+    animation: atelierHandsetPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierHandsetPlay {
+    20%,
+    60% {
+      transform: rotate(4deg);
+    }
+    39%,
+    81% {
+      transform: rotate(-4deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-text-left {
+    animation: atelierTextLeftEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierTextLeftEnter {
+    0%,
+    14% {
+      transform: scale(0.2) translateX(-45px);
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-text-left {
+    animation: atelierTextLeftPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierTextLeftPlay {
+    30% {
+      transform: translateY(-12px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-text-right {
+    animation: atelierTextRightEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierTextRightEnter {
+    0%,
+    54% {
+      transform: scale(0.3) translateX(32px);
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-text-right {
+    animation: atelierTextRightPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierTextRightPlay {
+    58% {
+      transform: translate(7px, -10px) scale(1.1);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-ping {
+    animation: atelierPingPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierPingPlay {
+    24%,
+    63% {
+      transform: rotate(-18deg) scale(1.28);
+    }
+    42%,
+    77% {
+      transform: rotate(16deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-seat {
+    transform-origin: center bottom;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-seat {
+    animation: atelierSeatEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSeatEnter {
+    0% {
+      transform: translate(-21px, 3px) rotate(-8deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-seat {
+    animation: atelierSeatPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierSeatPlay {
+    32% {
+      transform: rotate(-5deg);
+    }
+    71% {
+      transform: rotate(3deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-cushion {
+    transform-origin: center bottom;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-cushion {
+    animation: atelierCushionEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierCushionEnter {
+    0% {
+      transform: translate(-17px, -30px) rotate(-8deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-cushion {
+    animation: atelierCushionPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierCushionPlay {
+    23%,
+    66% {
+      transform: translateY(-19px) rotate(9deg);
+    }
+    44%,
+    82% {
+      transform: scaleY(0.81);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-fridge-panel {
+    transform-origin: left center;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-fridge-panel {
+    animation: atelierFridgePanelEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierFridgePanelEnter {
+    0% {
+      transform: scaleX(-1.47);
+    }
+    70% {
+      transform: scaleX(1.08);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-fridge-panel {
+    animation: atelierFridgePanelPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierFridgePanelPlay {
+    41%,
+    54% {
+      transform: scaleX(-0.96);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-bottles {
+    animation: atelierBottlesPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierBottlesPlay {
+    40% {
+      transform: translate(-4px, -8px) rotate(-7deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-fridge-light {
+    animation: atelierFridgeLightEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierFridgeLightEnter {
+    0%,
+    45% {
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-fridge-light {
+    animation: atelierFridgeLightPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierFridgeLightPlay {
+    40% {
+      opacity: 0.13;
+    }
+    75% {
+      transform: scale(1.46);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-pillows {
+    animation: atelierPillowsEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierPillowsEnter {
+    0% {
+      transform: translateY(-24px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-pillows {
+    animation: atelierPillowsPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierPillowsPlay {
+    30%,
+    71% {
+      transform: translateY(-10px) rotate(4deg);
+    }
+    52% {
+      transform: scaleY(0.73);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-quilt {
+    transform-origin: right bottom;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-quilt {
+    animation: atelierQuiltEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierQuiltEnter {
+    0% {
+      transform: scaleX(0.37);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-quilt {
+    animation: atelierQuiltPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierQuiltPlay {
+    48% {
+      transform: scaleY(1.21) rotate(-4deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-bed-moon {
+    animation: atelierBedMoonEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierBedMoonEnter {
+    0% {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-bed-moon {
+    animation: atelierBedMoonPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierBedMoonPlay {
+    48% {
+      transform: translate(-12px, -6px) rotate(-21deg) scale(1.21);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-spray-line {
+    animation: atelierSprayLineEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSprayLineEnter {
+    0% {
+      stroke-dashoffset: 80;
+      opacity: 0.2;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-spray-line {
+    animation: atelierSprayLinePlay 1.48s ease-in-out;
+  }
+  @keyframes atelierSprayLinePlay {
+    0% {
+      stroke-dashoffset: 200;
+    }
+    45% {
+      stroke-width: 4.6;
+    }
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-faucet {
+    animation: atelierFaucetPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierFaucetPlay {
+    52% {
+      transform: rotate(156deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-bubbles {
+    animation: atelierBubblesPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierBubblesPlay {
+    38% {
+      transform: translate(6px, -25px) scale(1.09);
+    }
+    69% {
+      opacity: 0;
+      transform: translate(-8px, -44px);
+    }
+    86% {
+      opacity: 0;
+      transform: none;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-saucer {
+    animation: atelierSaucerEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierSaucerEnter {
+    0% {
+      transform: translate(-19px, -24px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-saucer {
+    animation: atelierSaucerPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierSaucerPlay {
+    46% {
+      transform: translateY(-16px) rotate(-6deg);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-table-steam {
+    transform-origin: center bottom;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-table-steam {
+    animation: atelierTableSteamEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierTableSteamEnter {
+    0% {
+      opacity: 0;
+      transform: scaleY(0.08);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-table-steam {
+    animation: atelierTableSteamPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierTableSteamPlay {
+    42% {
+      transform: translateY(-12px) rotate(17deg);
+      opacity: 0;
+    }
+    68% {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id] .atelier-door-leaf {
+    transform-origin: right center;
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-door-leaf {
+    animation: atelierDoorLeafEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierDoorLeafEnter {
+    0% {
+      transform: scaleX(1.64);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-door-leaf {
+    animation: atelierDoorLeafPlay 1.48s ease-in-out;
+  }
+  @keyframes atelierDoorLeafPlay {
+    42%,
+    60% {
+      transform: scaleX(0.23);
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-exploring]:not([data-activated]) .atelier-welcome {
+    animation: atelierWelcomeEnter 1.14s ease-in-out;
+  }
+  @keyframes atelierWelcomeEnter {
+    0% {
+      opacity: 0;
+    }
+  }
+  .semantic-art[data-atelier][data-visual-id][data-activated] .atelier-welcome {
+    animation: atelierWelcomePlay 1.48s ease-in-out;
+  }
+  @keyframes atelierWelcomePlay {
+    47% {
+      transform: scaleX(1.25);
+      opacity: 1;
+    }
+  }
+}

@@ -95,6 +95,26 @@ switch languages. Both collections respect reduced motion and support keyboard a
   </a>
 </p>
 
+### At home and at work · 12 words
+
+The [third lesson](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en&volume=3)
+opens with **להקשיב** (*lehakshiv*, to listen). Watch the student lean in with headphones on, then tap the
+portrait to see it nod. In **משרד** (*misrad*, office), a keyboard and two speakers turn the desk
+into a music workspace. Activate a scene with a tap, a click, Enter or Space. With reduced motion the cards stay still.
+
+The twelve new scenes load together when you first encounter one of these words.
+The existing vocabulary artwork remains visible while you wait. Direct links to the first
+two lessons keep their original selection.
+
+<p align="center">
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=en&amp;volume=3">
+    <img src="assets/readme/showcase/illustrated-home-en.webp" width="76%" alt="The English desktop lesson with headphones, a window, lunch, a music desk, a chair and a refrigerator." />
+  </a>
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=he&amp;volume=3">
+    <img src="assets/readme/showcase/illustrated-home-he.webp" width="21%" alt="The same lesson on a small screen in Hebrew with right-to-left navigation and a light theme." />
+  </a>
+</p>
+
 *Local browser captures from December 21, 2026. The images link to staging, which is deployed separately.*
 
 The [SVG illustrations](frontend/src/components/semantic-scenes/atelier) share the dictionary’s original

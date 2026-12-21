@@ -1,7 +1,7 @@
 // Module: semantic word illustration
 // Purpose: Render detailed, exact-meaning A0 scenes from the shared visual recipe catalog.
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useId, useRef, useState } from 'react';
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
 import { isLivingSceneKey, SCENE_PLAYBACK_COPY } from '../visuals/livingScenePilot';
 import { LivingScenePilot } from './semantic-scenes/LivingScenePilot';
@@ -37,6 +37,7 @@ import {
   semanticRampVariables,
 } from './semantic-scenes/SemanticScenePrimitives';
 import { spatialFamilyFor } from '../visuals/sceneSetting';
+import { isHouseholdKey } from './semantic-scenes/atelier/householdKeys';
 import { pickIllustration } from './semantic-scenes/atelier/catalog';
 import './semantic-scenes/atelier/detail.css';
 import './semantic-word-illustration.css';
@@ -87,6 +88,16 @@ function motionDirectionFor(visualKey: A0VisualKey): SemanticMotionDirection {
   return 'neutral';
 }
 
+// The third lesson is fetched on its first matching word. Keep the original
+// synchronous illustration visible while loading, or if a cached app is offline.
+const HouseholdScene = lazy(async () => {
+  try {
+    return await import('./semantic-scenes/atelier/household');
+  } catch {
+    return { default: ({ fallback }: { fallback: React.JSX.Element }) => fallback };
+  }
+});
+
 function ReviewedScene({
   visualKey,
   hintStage,
@@ -108,6 +119,20 @@ function ReviewedScene({
    */
   const Illustration = pickIllustration(visualKey);
   if (Illustration) return <Illustration sceneId={sceneId} hintStage={hintStage} />;
+  const original = <OriginalScene visualKey={visualKey} hintStage={hintStage} sceneId={sceneId} />;
+  if (!isHouseholdKey(visualKey)) return original;
+  return (
+    <Suspense fallback={original}>
+      <HouseholdScene visualKey={visualKey} hintStage={hintStage} sceneId={sceneId} fallback={original} />
+    </Suspense>
+  );
+}
+
+function OriginalScene({visualKey, hintStage, sceneId}: {
+  visualKey: A0VisualKey;
+  hintStage: SemanticHintStage;
+  sceneId: string;
+}) {
   const props = { visualKey, hintStage, sceneId };
   const scene = FamilyRelationshipScene(props)
     ?? CoreGreetingTimeScene(props)
@@ -240,7 +265,7 @@ function SemanticSceneCanvas({
    */
   const ramped = spatialFamily !== 'diagram' && size !== 'thumbnail';
 
-  const layered = Boolean(pickIllustration(visual.key));
+  const layered = isHouseholdKey(visual.key) || Boolean(pickIllustration(visual.key));
   const interactive = layered && !decorative && size !== 'thumbnail' && !reducedMotion;
   const artwork = (
     <svg

@@ -1,6 +1,7 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SemanticWordIllustration } from './SemanticWordIllustration';
+import { HOUSEHOLD_KEYS } from './semantic-scenes/atelier/householdKeys';
 import { pickIllustration } from './semantic-scenes/atelier/catalog';
 import { A0_SEMANTIC_VISUAL_KEYS } from '../visuals/a0VisualRecipes';
 
@@ -45,6 +46,28 @@ describe('Illustrated vocabulary', () => {
       for (const [, id] of img.innerHTML.matchAll(/url\(#([^)]+)\)/g)) {
         expect(local.has(id!)).toBe(true);
       }
+    });
+  });
+
+  it.each(HOUSEHOLD_KEYS)('loads all three scoped hint stages for %s', async (key) => {
+    const { container } = render(
+      <>
+        {([0, 1, 2] as const).map((stage) => (
+          <SemanticWordIllustration key={stage} visual={visual(key)} locale="he" hintStage={stage} />
+        ))}
+      </>,
+    );
+    await waitFor(() => expect(container.querySelectorAll('[data-household]')).toHaveLength(3));
+    const ids = Array.from(container.querySelectorAll('[id]'), (node) => node.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    screen.getAllByRole('img', { name: 'איור' }).forEach((image, index) => {
+      expect(image).toHaveAttribute('data-atelier');
+      const layers = Array.from(image.querySelectorAll('[data-visual-layer]'), (el) =>
+        el.getAttribute('data-visual-layer'),
+      );
+      expect([...new Set(layers)]).toEqual(['context', 'meaning', 'anchor'].slice(0, index + 1));
+      const local = new Set(Array.from(image.querySelectorAll('[id]'), (el) => el.id));
+      for (const [, id] of image.innerHTML.matchAll(/url\(#([^)]+)\)/g)) expect(local.has(id!)).toBe(true);
     });
   });
 

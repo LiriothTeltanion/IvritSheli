@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Added a third illustrated collection on 2026-12-21 with twelve home, listening, food and work words.
+  These scenes and their animation rules load on demand. The original illustrations remain available
+  while the new artwork loads or when its separate file is unreachable.
+
 - Added twelve illustrated dictionary entries for nature and daily life on 2026-12-21.
   The second lesson uses the existing Hebrew examples, two themes and three hint stages.
   Its motion responds separately to scrolling and direct activation, and stays still with reduced motion.

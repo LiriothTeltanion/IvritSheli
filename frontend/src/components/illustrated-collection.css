@@ -218,3 +218,19 @@
   padding-block: 12px;
   overflow-wrap: anywhere;
 }
+
+.word-collection .collection-shelf {
+  margin-block: -18px 14px;
+}
+.word-collection .collection-shelf a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-radius: 24px;
+  border: 1px solid var(--wc-outline);
+  color: var(--wc-accent);
+  background: var(--wc-glass);
+  padding: 5px 16px;
+  font-weight: 700;
+  text-underline-offset: .22em;
+}
