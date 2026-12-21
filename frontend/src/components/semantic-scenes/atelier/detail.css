@@ -1,0 +1,13 @@
+/* Decorative specks are intentionally absent at thumbnail size and higher contrast. */
+.semantic-art--thumbnail .atelier-art-fine {
+  display: none;
+}
+@media (prefers-contrast: more), (prefers-reduced-transparency: reduce) {
+  .atelier-art-fine {
+    display: none;
+  }
+}
+
+.semantic-art[data-atelier] {
+  overflow: hidden;
+}

@@ -1,0 +1,658 @@
+/* The existing 50% observer gives each scene 1.2 s to enter, then 3.6 s
+   to settle. A deliberate activation gets a separate, repeatable gesture. */
+button.atelier-trigger,
+button.atelier-trigger:is(:hover, :focus-visible, :active) {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  box-shadow: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  transform: none;
+}
+button.atelier-trigger > svg {
+  margin-inline: auto;
+}
+button.atelier-trigger:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.semantic-art[data-atelier] .semantic-art__steam {
+  stroke: none;
+}
+.semantic-art[data-atelier]
+  :is(
+    .atelier-ring,
+    .atelier-splash,
+    .atelier-song,
+    .atelier-headlamp,
+    .atelier-speed,
+    .atelier-ripple,
+    .atelier-spray,
+    .atelier-flare,
+    .atelier-foam,
+    .atelier-juice
+  ) {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Anchors such as an eye or a wheel must stay registered with the figure. */
+  .semantic-art[data-atelier][data-visual-id][data-motion-profile] [data-visual-layer='anchor'] {
+    animation: none;
+  }
+  .semantic-art[data-atelier] :where(g, path, ellipse, circle, use)[class*='atelier-'] {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .semantic-art[data-atelier]
+    :is(
+      .atelier-tail,
+      .atelier-crest,
+      .atelier-bouquet,
+      .atelier-aroma,
+      .atelier-foliage,
+      .atelier-leaf,
+      .atelier-speed
+    ) {
+    transform-origin: bottom left;
+  }
+  .semantic-art[data-atelier] :is(.atelier-tag, .atelier-wing, .atelier-flightTail) {
+    transform-origin: top left;
+  }
+  .semantic-art[data-atelier] .atelier-aroma {
+    transform-origin: bottom center;
+  }
+  .semantic-art[data-atelier] .atelier-bouquet {
+    transform-origin: bottom center;
+  }
+  .semantic-art[data-atelier] .atelier-apple {
+    transform-box: view-box;
+    transform-origin: 118px 92px;
+  }
+  .semantic-art[data-atelier] .atelier-tail {
+    transform-origin: 8% 92%;
+  }
+  .semantic-art[data-atelier] .atelier-crest {
+    transform-origin: 38% 93%;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-field {
+    animation: atelierDepth 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-aroma {
+    animation: atelierWisp 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) :is(.atelier-gaze, .atelier-birdEye) {
+    animation: atelierBlink 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated])
+    :is(.atelier-tail, .atelier-foliage, .atelier-tag) {
+    animation: atelierWave 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) :is(.atelier-milkWave, .atelier-bow) {
+    animation: atelierSway 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-shine {
+    animation: atelierShimmer 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-apple {
+    animation: atelierTilt 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-train {
+    animation: atelierArrive 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) :is(.atelier-spokes, .atelier-crank) {
+    animation: atelierSpin 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-lane {
+    animation: atelierCycle 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-bird {
+    animation: atelierHop 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated])
+    :is(.atelier-crest, .atelier-flightTail, .atelier-bouquet) {
+    animation: atelierNod 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-drizzle {
+    animation: atelierFall 1.12s linear;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-squall {
+    animation: atelierFall 0.56s linear 2;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-parasol {
+    animation: atelierOpen 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-rays {
+    animation: atelierTurn 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-orb {
+    animation: atelierRise 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-tide {
+    animation: atelierTide 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-sail {
+    animation: atelierGlide 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-slice {
+    animation: atelierDrop 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-exploring]:not([data-activated]) .atelier-backSlice {
+    animation: atelierArc 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) .atelier-motes {
+    animation: atelierFloat 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) .atelier-aroma {
+    animation: atelierWisp 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated])
+    :is(.atelier-tail, .atelier-leaf, .atelier-crest, .atelier-foliage, .atelier-tag) {
+    animation: atelierSway 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) :is(.atelier-tide, .atelier-sail) {
+    animation: atelierTide 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) .atelier-rays {
+    animation: atelierTurn 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) .atelier-drizzle {
+    animation: atelierFall 1.18s linear 3;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) .atelier-squall {
+    animation: atelierFall 1.76s linear 2;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) :is(.atelier-parasol, .atelier-bouquet) {
+    animation: atelierSway 3.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake]:not([data-activated]) :is(.atelier-shine, .atelier-lamps) {
+    animation: atelierShimmer 3.45s ease-in-out;
+  }
+  /* Intentional touches use independent parts, force and timing. */
+  .semantic-art[data-atelier][data-activated] :is(.atelier-ring, .atelier-ripple) {
+    animation: atelierRing 0.74s ease-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-aroma {
+    animation: atelierPlume 1.46s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-leaves {
+    animation: atelierWave 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-tag {
+    animation: atelierSwing 1.4s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-citrus {
+    animation: atelierSkip 1.3s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-tail {
+    animation: atelierWag 1.55s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-gaze {
+    animation: atelierBlink 0.68s ease-in-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] :is(.atelier-splash, .atelier-juice) {
+    animation: atelierSplash 1.4s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-milkWave {
+    animation: atelierSlosh 1.42s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-apple {
+    animation: atelierRoll 1.43s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-shine {
+    animation: atelierShimmer 0.72s ease-in-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-leaf {
+    animation: atelierFlick 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-wing {
+    animation: atelierWing 0.7s ease-in-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-crest {
+    animation: atelierFlick 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-flightTail {
+    animation: atelierNod 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-song {
+    animation: atelierEcho 0.68s ease-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-bell {
+    animation: atelierSwing 0.65s ease-in-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] :is(.atelier-headlamp, .atelier-lamps) {
+    animation: atelierGlow 1.4s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-train {
+    animation: atelierDash 1.48s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-speed {
+    animation: atelierRush 0.67s ease-out 2;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-bow {
+    animation: atelierWave 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-bloom {
+    animation: atelierBloom 1.1s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-1 {
+    animation-delay: 63ms;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-2 {
+    animation-delay: 126ms;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-3 {
+    animation-delay: 189ms;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-4 {
+    animation-delay: 252ms;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-5 {
+    animation-delay: 315ms;
+  }
+  .semantic-art[data-atelier][data-activated] .bloom-6 {
+    animation-delay: 378ms;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-parasol {
+    animation: atelierSpinBack 1.38s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] :is(.atelier-spray, .atelier-foam) {
+    animation: atelierBurst 1.18s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-bead {
+    animation: atelierRun 1.49s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-glass {
+    animation: atelierShimmer 1.25s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-squall {
+    animation: atelierFall 0.48s linear 3;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-rays {
+    animation: atelierSpin 1.48s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-flare {
+    animation: atelierBurst 1.35s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-orb {
+    animation: atelierBloom 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-gulls {
+    animation: atelierLift 1.48s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-tide {
+    animation: atelierCrest 1.47s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-sail {
+    animation: atelierRock 1.45s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-slice {
+    animation: atelierSkip 1.14s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-activated] .atelier-backSlice {
+    animation: atelierToss 1.28s ease-in-out;
+  }
+  @keyframes atelierDepth {
+    from {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes atelierWisp {
+    45% {
+      transform: translate(-4px, -6px) skewX(-9deg) scaleY(1.13);
+      opacity: 0.63;
+    }
+  }
+  @keyframes atelierBlink {
+    20%,
+    66% {
+      transform: scaleY(1);
+    }
+    42% {
+      transform: scaleY(0.08);
+    }
+  }
+  @keyframes atelierWave {
+    35% {
+      transform: rotate(-13deg);
+    }
+    70% {
+      transform: rotate(7deg);
+    }
+  }
+  @keyframes atelierSway {
+    47% {
+      transform: rotate(-5deg);
+    }
+  }
+  @keyframes atelierShimmer {
+    46% {
+      opacity: 0.29;
+    }
+    78% {
+      opacity: 1;
+    }
+  }
+  @keyframes atelierTilt {
+    from {
+      transform: translate(-8px, -7px) rotate(-16deg);
+    }
+    58% {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes atelierArrive {
+    from {
+      transform: translateX(-17px);
+      opacity: 0.52;
+    }
+    65% {
+      transform: translateX(3px);
+    }
+  }
+  @keyframes atelierSpin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes atelierCycle {
+    to {
+      stroke-dashoffset: 82;
+    }
+  }
+  @keyframes atelierHop {
+    from {
+      transform: translate(12px, -6px);
+    }
+    48% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes atelierNod {
+    50% {
+      transform: rotate(-9deg);
+    }
+  }
+  @keyframes atelierFall {
+    from {
+      opacity: 0;
+    }
+    18%,
+    80% {
+      opacity: 1;
+    }
+    to {
+      transform: translate(-15px, 50px);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierOpen {
+    from {
+      transform: scale(0.65, 1) translateY(12px);
+    }
+    65% {
+      transform: scale(1.03, 0.93);
+    }
+  }
+  @keyframes atelierTurn {
+    to {
+      transform: rotate(45deg);
+    }
+  }
+  @keyframes atelierRise {
+    from {
+      transform: translateY(25px) scale(0.78);
+      opacity: 0.62;
+    }
+  }
+  @keyframes atelierTide {
+    50% {
+      transform: translate(-9px, -3px);
+    }
+  }
+  @keyframes atelierGlide {
+    from {
+      transform: translateX(21px) rotate(10deg);
+    }
+  }
+  @keyframes atelierDrop {
+    from {
+      transform: translateY(-17px) rotate(-7deg);
+    }
+    68% {
+      transform: translateY(2px);
+    }
+  }
+  @keyframes atelierArc {
+    from {
+      transform: translate(8px, -19px) rotate(15deg);
+    }
+  }
+  @keyframes atelierFloat {
+    46% {
+      transform: translate(6px, -8px);
+      opacity: 0.21;
+    }
+  }
+  @keyframes atelierRing {
+    from {
+      transform: scale(0.14);
+    }
+    42% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.11);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierPlume {
+    32% {
+      transform: skewX(17deg) scaleY(1.13);
+    }
+    68% {
+      transform: skewX(-14deg) translateY(-13px);
+      opacity: 0.18;
+    }
+  }
+  @keyframes atelierSwing {
+    22%,
+    65% {
+      transform: rotate(26deg);
+    }
+    42%,
+    82% {
+      transform: rotate(-17deg);
+    }
+  }
+  @keyframes atelierSkip {
+    38% {
+      transform: translate(-5px, -14px) rotate(-14deg);
+    }
+    74% {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes atelierWag {
+    26%,
+    62% {
+      transform: rotate(-19deg);
+    }
+    43%,
+    85% {
+      transform: rotate(8deg);
+    }
+  }
+  @keyframes atelierSplash {
+    from {
+      transform: translateY(16px) scale(0.17);
+    }
+    35% {
+      transform: translateY(-9px);
+      opacity: 1;
+    }
+    70% {
+      transform: translateY(5px) scale(1.13);
+      opacity: 0.77;
+    }
+    to {
+      transform: translateY(18px);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierSlosh {
+    24% {
+      transform: rotate(-7deg) scaleY(1.32);
+    }
+    69% {
+      transform: rotate(5deg);
+    }
+  }
+  @keyframes atelierRoll {
+    36% {
+      transform: translateX(12px);
+    }
+    73% {
+      transform: translateX(-5px);
+    }
+  }
+  @keyframes atelierFlick {
+    27% {
+      transform: rotate(-18deg);
+    }
+    52% {
+      transform: rotate(6deg);
+    }
+  }
+  @keyframes atelierWing {
+    42% {
+      transform: rotate(-32deg);
+    }
+    77% {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes atelierEcho {
+    from {
+      transform: scale(0.4);
+    }
+    54% {
+      opacity: 1;
+    }
+    to {
+      transform: scale(1.33);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierGlow {
+    12%,
+    64% {
+      opacity: 0.91;
+    }
+    43%,
+    92% {
+      opacity: 0.12;
+    }
+  }
+  @keyframes atelierDash {
+    24% {
+      transform: translateX(-6px);
+    }
+    61% {
+      transform: translateX(12px);
+    }
+  }
+  @keyframes atelierRush {
+    from {
+      transform: translateX(21px) scaleX(0.52);
+    }
+    52% {
+      opacity: 0.96;
+    }
+    to {
+      transform: translateX(-8px);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierBloom {
+    22% {
+      transform: scale(0.84) rotate(-6deg);
+    }
+    53% {
+      transform: scale(1.23) rotate(11deg);
+    }
+    81% {
+      transform: scale(0.95);
+    }
+  }
+  @keyframes atelierSpinBack {
+    27% {
+      transform: rotate(21deg);
+    }
+    61% {
+      transform: rotate(-9deg);
+    }
+  }
+  @keyframes atelierBurst {
+    from {
+      transform: scale(0.46);
+    }
+    38% {
+      transform: translateY(-7px) scale(1.12);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(7px) scale(1.27);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierRun {
+    13% {
+      transform: translateY(1px);
+    }
+    75% {
+      transform: translateY(36px);
+      opacity: 0.82;
+    }
+    88% {
+      opacity: 0;
+    }
+    93% {
+      transform: translateY(-6px);
+      opacity: 0;
+    }
+  }
+  @keyframes atelierLift {
+    50% {
+      transform: translate(14px, -13px) scale(0.82);
+    }
+  }
+  @keyframes atelierCrest {
+    42% {
+      transform: translate(16px, -9px) rotate(-2deg);
+    }
+    74% {
+      transform: translate(-7px, 4px);
+    }
+  }
+  @keyframes atelierRock {
+    32% {
+      transform: rotate(17deg) translateY(-5px);
+    }
+    62% {
+      transform: rotate(-10deg);
+    }
+  }
+  @keyframes atelierToss {
+    37% {
+      transform: translate(7px, -11px) rotate(11deg);
+    }
+  }
+}

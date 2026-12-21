@@ -18,7 +18,7 @@ import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LivingHebrewAtlas, type AtlasRegionId } from './LivingHebrewAtlas';
 import { MetricRing } from './MetricRing';
 import { PersonalCoachCard } from './PersonalCoachCard';
-import { isPaintedLeadScene } from './SemanticWordIllustration';
+import { isPaintedLeadScene } from '../visuals/sceneSetting';
 import { DailyMetrics } from './DailyMetrics';
 
 /** The profile default and the local session's name: neither is a name the learner chose. */

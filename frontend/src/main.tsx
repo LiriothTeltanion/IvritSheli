@@ -18,6 +18,8 @@ import './achievement-progress.css';
 import './learning-core.css';
 import './premium-polish.css';
 
+const IllustratedCollection = lazy(() => import('./components/IllustratedCollection'));
+
 const VisualQAGallery = lazy(async () => {
   const module = await import('./components/VisualQAGallery');
   await import('./components/visual-qa-gallery.css');
@@ -56,6 +58,8 @@ const visualQAMode = visualQARequested && (import.meta.env.DEV || isPrivateQAHos
 const livingStudioMode = currentSearch.get('visualPilot') === '1'
   && (import.meta.env.DEV || isPrivateQAHost(window.location.hostname));
 
+const illustrated = currentSearch.get('collection') === 'illustrated';
+
 createRoot(root).render(
   <StrictMode>
     <I18nProvider>
@@ -64,6 +68,8 @@ createRoot(root).render(
           ? <Suspense fallback={<main className="app-loading">Loading illustration studio…</main>}><LivingSceneStudio /></Suspense>
           : visualQAMode
           ? <Suspense fallback={<main className="app-loading">Loading visual QA…</main>}><VisualQAGallery /></Suspense>
+          : illustrated
+          ? <Suspense fallback={<main className="app-loading">Ivrit Sheli…</main>}><IllustratedCollection /></Suspense>
           : <App />}
       </ErrorBoundary>
     </I18nProvider>
@@ -76,7 +82,7 @@ createRoot(root).render(
  * screen can draw, so fetching it on the login screen spent that much of a slow
  * connection for nothing. The workbench renders scenes directly and opts out.
  */
-if (visualQAMode || livingStudioMode) {
+if (visualQAMode || livingStudioMode || illustrated) {
   skipSceneLayerWarm();
 }
 
