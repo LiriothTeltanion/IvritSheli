@@ -3,6 +3,7 @@ import { useI18n } from '../i18n';
 import type { DictionaryVisual } from '../types';
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
 import { SCENE_PLAYBACK_COPY } from '../visuals/livingScenePilot';
+import { HOUSEHOLD_KEYS } from './semantic-scenes/atelier/householdKeys';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import './illustrated-collection.css';
 
@@ -51,6 +52,7 @@ const copy = {
   en: {
     heading: '14 words in motion',
     next: '12 more words · Nature and daily life',
+    domestic: 'At home and at work',
     previous: 'Back to the first 14 words',
     tip: 'Scroll to watch each scene. Tap it or press Enter for a different movement.',
     language: 'Language',
@@ -65,6 +67,7 @@ const copy = {
   es: {
     heading: '14 palabras en movimiento',
     next: '12 palabras más · Naturaleza y vida diaria',
+    domestic: 'En casa y en el trabajo',
     previous: 'Volver a las primeras 14 palabras',
     tip: 'Desliza para ver cómo entra cada escena. Tócala o pulsa Intro para ver otro gesto.',
     language: 'Idioma',
@@ -79,6 +82,7 @@ const copy = {
   he: {
     heading: '14 מילים בתנועה',
     next: 'עוד 12 מילים · טבע וחיי היומיום',
+    domestic: 'בבית ובעבודה',
     previous: 'חזרה ל־14 המילים הראשונות',
     tip: 'בגלילה כל איור מתעורר לחיים. נגיעה באיור או לחיצה על מקש אנטר מפעילה תנועה אחרת.',
     language: 'שפה',
@@ -92,11 +96,11 @@ const copy = {
   },
 };
 
-function readWords(data: unknown, second: boolean): Word[] {
+function readWords(data: unknown, volume: string): Word[] {
   if (!data || typeof data !== 'object' || !('entries' in data) || !Array.isArray(data.entries))
     throw Error('Missing sample words');
   const entries: unknown[] = data.entries;
-  return (second ? SECOND_VOLUME : KEYS).map((key) => {
+  return (volume === '3' ? HOUSEHOLD_KEYS : volume === '2' ? SECOND_VOLUME : KEYS).map((key) => {
     const word = entries.find((entry): entry is Word => {
       if (!entry || typeof entry !== 'object') return false;
       const item = entry as Partial<Word>;
@@ -123,7 +127,9 @@ export default function IllustratedCollection() {
   const { locale } = useI18n();
   const text = copy[locale];
   // Keep direct links to the original lesson stable, including on language changes.
-  const second = new URLSearchParams(window.location.search).get('volume') === '2';
+  const selected = new URLSearchParams(window.location.search).get('volume');
+  const volume = selected === '3' || selected === '2' ? selected : '1';
+  const chapter = volume === '1' ? '' : '&volume=' + volume;
   const still = usePrefersReducedMotion();
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
@@ -147,14 +153,14 @@ export default function IllustratedCollection() {
     void fetch('/content/starter-dictionary-v2.8.json', { signal: controller.signal, credentials: 'omit' })
       .then(async (response) => {
         if (!response.ok) throw Error('Unable to load sample words');
-        const words = readWords(await response.json(), second);
+        const words = readWords(await response.json(), volume);
         if (!controller.signal.aborted) setWords(words);
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true);
       });
     return () => controller.abort();
-  }, [attempt, second]);
+  }, [attempt, volume]);
 
   return (
     <main className="word-collection" lang={locale} dir={locale === 'he' ? 'rtl' : 'ltr'}>
@@ -176,7 +182,7 @@ export default function IllustratedCollection() {
             <a
               key={lang}
               aria-current={lang === locale ? 'page' : undefined}
-              href={`/?collection=illustrated&lang=${lang}${second ? '&volume=2' : ''}`}
+              href={`/?collection=illustrated&lang=${lang}${chapter}`}
               hrefLang={lang}
               lang={lang}
               aria-label={{ es: 'Español', he: 'עברית', en: 'English' }[lang]}
@@ -207,12 +213,23 @@ export default function IllustratedCollection() {
         </button>
       </header>
       <div className="collection-chapter">
-        <h1>{second ? text.heading.replace('14', String(SECOND_VOLUME.length)) : text.heading}</h1>
-        <a href={`/?collection=illustrated&lang=${locale}${second ? '' : '&volume=2'}`}>
-          {second ? text.previous : text.next}
+        <h1>
+          {volume === '3'
+            ? text.domestic
+            : volume === '2'
+              ? text.heading.replace('14', String(SECOND_VOLUME.length))
+              : text.heading}
+        </h1>
+        <a href={`/?collection=illustrated&lang=${locale}${volume !== '1' ? '' : '&volume=2'}`}>
+          {volume !== '1' ? text.previous : text.next}
         </a>
       </div>
       <p>{still ? SCENE_PLAYBACK_COPY[locale].still : text.tip}</p>
+      <div className="collection-shelf">
+        <a href={`/?collection=illustrated&lang=${locale}&volume=${volume === '3' ? '2' : '3'}`}>
+          {volume === '3' ? text.next : text.domestic}
+        </a>
+      </div>
       {error ? (
         <div role="alert">
           {text.error}{' '}
