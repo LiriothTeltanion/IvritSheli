@@ -79,6 +79,22 @@ All 14 words come from the public starter dictionary. You can explore them witho
   </a>
 </p>
 
+### Nature and daily life · 12 more words
+
+In the [second collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en&volume=2),
+scroll to **כלב** (*kelev*, dog) to see the puppy look up. Tap it to make its ears and tail move.
+Try **נחל** (*nakhal*, stream) for a fish jumping from the water. The selected volume stays open when you
+switch languages. Both collections respect reduced motion and support keyboard activation.
+
+<p align="center">
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=en&amp;volume=2">
+    <img src="assets/readme/showcase/illustrated-nature-en.webp" width="76%" alt="Second lesson on desktop with a spaniel, Negev dunes, egg, stream, key and mountain." />
+  </a>
+  <a href="https://ivrit-sheli.onrender.com/?collection=illustrated&amp;lang=he&amp;volume=2">
+    <img src="assets/readme/showcase/illustrated-nature-he.webp" width="21%" alt="Light right-to-left mobile view with a Hebrew example control below the dog." />
+  </a>
+</p>
+
 *Local browser captures from December 21, 2026. The images link to staging, which is deployed separately.*
 
 The [SVG illustrations](frontend/src/components/semantic-scenes/atelier) share the dictionary’s original

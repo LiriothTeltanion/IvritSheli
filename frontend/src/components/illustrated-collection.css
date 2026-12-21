@@ -203,3 +203,18 @@
     animation: none !important;
   }
 }
+
+.word-collection .collection-chapter {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  justify-content: space-between;
+}
+.word-collection .collection-chapter a {
+  color: var(--wc-accent);
+  font-weight: 700;
+  text-underline-offset: .22em;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}

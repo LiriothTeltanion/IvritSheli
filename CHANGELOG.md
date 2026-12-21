@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Added twelve illustrated dictionary entries for nature and daily life on 2026-12-21.
+  The second lesson uses the existing Hebrew examples, two themes and three hint stages.
+  Its motion responds separately to scrolling and direct activation, and stays still with reduced motion.
+  Original lesson links continue to open the first fourteen words.
+
 - Added an opt-in FSRS review scheduler (`REVIEW_SCHEDULER=fsrs`, py-fsrs 6.3.2) beside the bounded SM-2
   policy, which stays the default. Migration 12 adds nullable FSRS memory columns to `review_state`
   without rewriting any row; SM-2 cards are converted lazily on their next FSRS review, and switching back
