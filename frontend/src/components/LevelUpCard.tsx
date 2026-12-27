@@ -9,10 +9,13 @@ import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
 import { frameName, profilePhrase, profileScene } from '../profileRewards';
+import { levelMedal, nameStyle, party, profileEmblem, styleName } from '../profileStyles';
 import type { GamificationStatus } from '../types';
 import { paintedSource } from '../visuals/paintedWords';
 import { AvatarFrame } from './AvatarFrame';
+import { Celebration, CelebrationTile } from './Celebration';
 import { Icon } from './Icon';
+import { ProfileEmblem, StyledName } from './ProfileEmblem';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 import './level-up.css';
 
@@ -21,7 +24,7 @@ const MAX_GIFTS = 3;
 /** Ids of the rewards that are open now and were not before. What only a level brings comes first. */
 export function newRewards(before: GamificationStatus, after: GamificationStatus): string[] {
   const open = (status: GamificationStatus): string[] =>
-    [status.rewards?.scenes, status.rewards?.stickers, status.rewards?.auras, status.rewards?.backdrops, status.rewards?.frames, status.rewards?.phrases]
+    [status.rewards?.scenes, status.rewards?.emblems, status.rewards?.parties, status.rewards?.medals, status.rewards?.names, status.rewards?.stickers, status.rewards?.auras, status.rewards?.backdrops, status.rewards?.frames, status.rewards?.phrases]
       .flatMap((items) => items ?? []).filter((item) => item.unlocked).map((item) => item.id);
   const known = new Set(open(before));
   return open(after).filter((id) => !known.has(id));
@@ -35,25 +38,39 @@ function ExtraGift({ part, option, avatarId }: { part: AvatarPart; option: numbe
   return <>{picture && <img className="level-up__extra" src={picture} alt="" width={160} height={160} />}<span>{avatarStudioCopy(locale).part[part]}</span></>;
 }
 
+/** An emblem, name colour, medal or celebration, drawn the way it will look on the profile. */
+function StyleGift({ id, level, initial }: { id: string; level: number; initial: string }): React.JSX.Element {
+  const { locale } = useI18n();
+  const name = styleName(id, locale);
+  if (profileEmblem(id)) return <ProfileEmblem emblemId={id} locale={locale} meaning />;
+  if (nameStyle(id)) return <b className="style-tile__name"><StyledName styleId={id}>{name}</StyledName></b>;
+  if (levelMedal(id)) return <><AvatarFrame initial={initial} level={level} medalId={id} /><span>{name}</span></>;
+  return <><CelebrationTile partyId={id} /><span>{name}</span></>;
+}
+
 interface LevelUpCardProps {
   level: number;
   gifts: string[];
   frameId?: string | undefined;
   photoUrl?: string | null | undefined;
   avatarId?: string | undefined;
+  medalId?: string | undefined;
+  /** What plays over the page. Without a choice, confetti does. */
+  celebrationId?: string | undefined;
   initial: string;
   onSeeRewards: () => void;
   onClose: () => void;
 }
 
-export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, initial, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
+export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId, celebrationId, initial, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
   const { locale } = useI18n();
   const copy = learnerProfileCopy(locale);
   const avatarUrl = useAvatarUrl(avatarId, photoUrl);
   return (
     <section className="level-up" role="status" aria-live="polite">
+      <Celebration partyId={celebrationId} />
       <span className="level-up__rays" aria-hidden="true" />
-      <AvatarFrame className="level-up__avatar" frameId={frameId} imageUrl={avatarUrl} initial={initial} level={level} />
+      <AvatarFrame className="level-up__avatar" frameId={frameId} imageUrl={avatarUrl} initial={initial} level={level} medalId={medalId} />
       <div className="level-up__words">
         <h2>{copy.levelUp(level)}</h2>
         <p>{copy.levelUpNote}</p>
@@ -67,7 +84,9 @@ export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, initial
               const extra = extraReward(id);
               return (
                 <li key={id}>
-                  {scene
+                  {(profileEmblem(id) ?? nameStyle(id) ?? levelMedal(id) ?? party(id))
+                    ? <StyleGift id={id} level={level} initial={initial} />
+                    : scene
                     ? <><img src={paintedSource(scene.picture, 'small')} alt="" width={360} height={270} /><span>{scene.name[locale]}</span></>
                     : extra
                       ? <ExtraGift {...extra} avatarId={avatarId} />

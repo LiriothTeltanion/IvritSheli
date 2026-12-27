@@ -1,6 +1,6 @@
 """
 Module: profile rewards
-Purpose: Decide which frames, phrases, scenes and avatar extras a learner's experience has unlocked.
+Purpose: Decide which frames, phrases, scenes, avatar extras and profile styles a learner's experience has unlocked.
 Author: Kevin "Lirioth" Cusnir
 Date: 2026-12-27 | TZ: Asia/Jerusalem
 Notes: Only the rule lives here. How a frame looks and what a phrase says is a frontend catalogue.
@@ -24,6 +24,13 @@ LEVELS_PER_SCENE = 5
 STICKER_COUNT = 24
 AURA_COUNT = 12
 BACKDROP_COUNT = 12
+# Four ways to style the profile. With the older collections, every level from 2 to 100 opens something.
+STYLE_LEVELS: dict[str, tuple[int, ...]] = {
+    "emblem": (1, *range(5, 89, 4), 89, 91, 92, 93, 94, 97, 98, 100),
+    "name": (1, 1, *range(2, 90, 4)),
+    "medal": (1, 1, *range(3, 91, 4)),
+    "party": (1, 1, *range(5, 85, 4)),
+}
 # An avatar code is `me-` and one base-36 digit per part. These are the digits that hold something earned.
 AVATAR_PREFIX = "me-"
 SCENE_DIGIT = 10
@@ -154,6 +161,39 @@ def extra_threshold(kind: str, position: int) -> int:
     return xp_threshold_for_level(extra_level(kind, position))
 
 
+def style_level(kind: str, position: int) -> int:
+    """Return the level that opens one profile style.
+
+    Args:
+        kind: `emblem`, `name`, `medal` or `party`, which is a celebration.
+        position: One-based place in the collection.
+
+    Returns:
+        Level from 1 to 100.
+
+    Raises:
+        ValueError: If the style does not exist.
+
+    Example:
+        >>> style_level("name", 3), style_level("emblem", 30)
+        (2, 100)
+    """
+    levels = STYLE_LEVELS.get(kind, ())
+    if not 1 <= position <= len(levels):
+        raise ValueError("This profile style does not exist")
+    return levels[position - 1]
+
+
+def style_threshold(kind: str, position: int) -> int:
+    """Return the total experience at which one profile style opens.
+
+    Example:
+        >>> style_threshold("medal", 1)
+        0
+    """
+    return xp_threshold_for_level(style_level(kind, position))
+
+
 def avatar_threshold(avatar_id: str) -> int:
     """Return the experience needed to wear an avatar, which is that of its most valuable extra.
 
@@ -212,6 +252,8 @@ def reward_threshold(reward_id: str) -> int:
             return scene_threshold(int(number))
         if kind in {"sticker", "aura", "backdrop"}:
             return extra_threshold(kind, int(number))
+        if kind in STYLE_LEVELS:
+            return style_threshold(kind, int(number))
     raise ValueError("This reward does not exist")
 
 
@@ -222,13 +264,13 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
         total_xp: Lifetime experience.
 
     Returns:
-        Frames, phrases, scenes and avatar extras in unlocking order.
+        Frames, phrases, scenes, avatar extras and profile styles in unlocking order. A style also says its level.
 
     Example:
         >>> sum(bool(item["unlocked"]) for item in reward_shelf(0)["frames"])
         3
     """
-    return {
+    shelf: dict[str, list[dict[str, object]]] = {
         name: [
             {
                 "id": f"{kind}-{position:02d}",
@@ -246,3 +288,14 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
             ("backdrops", "backdrop", BACKDROP_COUNT, partial(extra_threshold, "backdrop")),
         )
     }
+    for name, kind in (("emblems", "emblem"), ("names", "name"), ("medals", "medal"), ("parties", "party")):
+        shelf[name] = [
+            {
+                "id": f"{kind}-{position:02d}",
+                "required_xp": style_threshold(kind, position),
+                "unlocked": total_xp >= style_threshold(kind, position),
+                "level": level,
+            }
+            for position, level in enumerate(STYLE_LEVELS[kind], start=1)
+        ]
+    return shelf

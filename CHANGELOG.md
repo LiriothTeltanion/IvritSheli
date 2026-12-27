@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- A hundred new profile styles, so there are now 300 rewards and every level from 2 to 100 opens something: 30 emblems, each
+  a Hebrew word with its painting, its sound and what it stands for; 24 name colours; 24 medals for the level number; and 22
+  celebrations that play on a new level. A celebration can be watched before it is earned, and none plays when the learner
+  prefers less motion.
 - Forty-eight new rewards for a made avatar: 24 painted stickers, 12 lights behind the figure and 12 sharper backgrounds,
   opened by level up to 99. Together with frames, phrases and scenes there are now 200 rewards. Any of them can be tried on
   at once, and the button says at which level it can be worn. The server refuses an avatar with an extra not yet earned.

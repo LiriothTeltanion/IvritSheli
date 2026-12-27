@@ -1083,6 +1083,9 @@ export default function App(): React.JSX.Element {
                 } : {})}
                 frameId={profile.avatar_frame_id}
                 phraseId={profile.profile_phrase_id}
+                emblemId={profile.profile_emblem_id}
+                nameStyleId={profile.name_style_id}
+                medalId={profile.level_medal_id}
                 onOpenProfile={() => handleSetView('profile')}
                 onOpenSettings={() => handleSetView('settings')}
                 onLogout={() => { void logout(); }}
@@ -1425,6 +1428,8 @@ export default function App(): React.JSX.Element {
             level={levelUp.level}
             gifts={levelUp.gifts}
             frameId={profile.avatar_frame_id}
+            medalId={profile.level_medal_id}
+            celebrationId={profile.celebration_id}
             photoUrl={auth?.user?.avatar_url}
             avatarId={identityAvatarPresetId}
             initial={(identityProfile.displayName ?? profile.display_name).slice(0, 1).toUpperCase()}

@@ -6,17 +6,11 @@
 
 import { memo, useId } from 'react';
 import { frameDesign, type FrameFamily, type FrameMaterial } from '../profileRewards';
+import { METALS } from '../frameMetals';
+import { levelMedal } from '../profileStyles';
+import { LevelMedalArt } from './LevelMedalArt';
 import './learner-profile.css';
-
-/** Light, middle and dark of each material. Aurora runs through several hues instead. */
-const METALS: Record<FrameMaterial, readonly string[]> = {
-  clay: ['#e9a177', '#c26a45', '#7f3d28'],
-  bronze: ['#f3c896', '#b97a3f', '#6b4020'],
-  silver: ['#ffffff', '#b9c9dc', '#62768d'],
-  turquoise: ['#b6fff1', '#2cc4b2', '#0c6a72'],
-  gold: ['#fff3bf', '#f0b93a', '#9a6410'],
-  aurora: ['#7ff5d8', '#6aa8ff', '#c07bff', '#ff7fb2', '#ffd36b', '#7ff5d8'],
-};
+import './profile-styles.css';
 
 /** Enamel band, main colour, second colour, and accent of each family. */
 const PALETTES: Record<FrameFamily, readonly [string, string, string, string]> = {
@@ -222,6 +216,8 @@ export interface AvatarFrameProps {
   initial: string;
   /** Shown on a small medal at the foot of the frame. Its metal gets richer every seventeen levels. */
   level?: number | undefined;
+  /** The medal shape the learner earned and chose. Without one, a plain pill is drawn. */
+  medalId?: string | undefined;
   className?: string;
 }
 
@@ -231,7 +227,8 @@ function levelMetal(level: number): React.CSSProperties {
   return { '--medal-light': light, '--medal': middle } as React.CSSProperties;
 }
 
-export function AvatarFrame({ frameId, imageUrl, initial, level, className = '' }: AvatarFrameProps): React.JSX.Element {
+export function AvatarFrame({ frameId, imageUrl, initial, level, medalId, className = '' }: AvatarFrameProps): React.JSX.Element {
+  const medal = levelMedal(medalId);
   const framed = Boolean(frameDesign(frameId));
   return (
     <span className={`avatar-frame ${framed ? 'is-framed' : ''} ${className}`} aria-hidden="true">
@@ -239,7 +236,9 @@ export function AvatarFrame({ frameId, imageUrl, initial, level, className = '' 
         {imageUrl ? <img src={imageUrl} alt="" referrerPolicy="no-referrer" /> : <b>{initial}</b>}
       </span>
       {framed && <MemoFrameArt frameId={frameId!} />}
-      {level !== undefined && <span key={level} className="avatar-frame__level" data-level={level} style={levelMetal(level)} />}
+      {level !== undefined && (medal
+        ? <span key={level} className="avatar-frame__level is-shaped" data-level={level} data-shape={medal.shape}><LevelMedalArt medal={medal} /></span>
+        : <span key={level} className="avatar-frame__level" data-level={level} style={levelMetal(level)} />)}
     </span>
   );
 }

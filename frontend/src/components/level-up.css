@@ -13,6 +13,8 @@
 .level-up li img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .level-up li .level-up__extra { max-inline-size: 84px; aspect-ratio: 1; }
 .level-up li .avatar-frame { max-inline-size: 74px; }
+.level-up li .emblem { display: grid; justify-items: center; padding: 0; border: 0; background: none; box-shadow: none; text-align: center; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.level-up li .celebration-tile { inline-size: 100%; aspect-ratio: 4 / 3; border-radius: 10px; background: radial-gradient(circle at 50% 30%, #24386b, #0b1430 78%); }
 .level-up__actions { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (max-width: 720px) { .level-up { inset-inline: 16px; inset-block-end: calc(96px + env(safe-area-inset-bottom)); inline-size: auto; } }
 @media (prefers-reduced-transparency: reduce) { .level-up { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }

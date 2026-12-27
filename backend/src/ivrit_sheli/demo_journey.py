@@ -221,6 +221,8 @@ def build_demo_journey(
             UPDATE profiles
             SET cefr_band = 'A1', hebrew_level = 'A1', avatar_frame_id = 'frame-11',
                 profile_phrase_id = 'phrase-10', profile_scene_id = 'scene-06', avatar_preset_id = 'art-people-01',
+                profile_emblem_id = 'emblem-02', name_style_id = 'name-03', level_medal_id = 'medal-05',
+                celebration_id = 'party-04',
                 learner_mode = 'explorer', guided_mode = 0, daily_minutes = 15,
                 onboarding_completed = 1, first_steps_completed = 1, first_steps_step = 5
             WHERE id = 1

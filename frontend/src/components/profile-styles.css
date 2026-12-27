@@ -1,0 +1,60 @@
+/* Profile styles: emblems, name colours, level medals and celebrations.
+   Movement stays inside prefers-reduced-motion: no-preference. */
+.emblem { display: inline-flex; align-items: center; gap: 10px; max-inline-size: 100%; padding: 4px 16px 4px 4px; border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent); border-radius: 99px; background: color-mix(in srgb, var(--surface-solid) 72%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--text); text-align: start; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22), 0 6px 18px rgba(0, 0, 0, .22); }
+[dir='rtl'] .emblem { padding: 4px 4px 4px 16px; }
+.emblem img { flex: none; inline-size: 46px; block-size: 46px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--gold); }
+.emblem__words { display: grid; min-inline-size: 0; }
+.emblem b { font-family: var(--font-hebrew); font-size: 1.15rem; line-height: 1.2; }
+.emblem small { color: var(--text-soft); font-size: var(--text-sm); }
+.profile-menu__who .emblem { display: inline-flex; justify-self: start; inline-size: fit-content; margin-block: 6px 2px; padding-block: 2px; padding-inline: 2px 12px; }
+.profile-menu__who .phrase-badge-wrap { justify-self: start; overflow: visible; }
+.profile-menu__who .phrase-badge { overflow: hidden; color: var(--ink); font-size: var(--text-sm); }
+.profile-menu__who :is(.emblem__words, .emblem b) { color: var(--text); }
+.profile-menu__who .emblem img { inline-size: 30px; block-size: 30px; }
+.profile-menu__who .emblem b { font-size: var(--text-base); }
+.learner-hero__badges { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; max-inline-size: 100%; }
+
+.name-style { background: linear-gradient(100deg, var(--n1), var(--n2) 34%, var(--n3) 60%, var(--n4) 82%, var(--n1)); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+[data-theme='light'] .name-style { background-image: linear-gradient(100deg, var(--d1), var(--d2) 34%, var(--d3) 60%, var(--d4) 82%, var(--d1)); }
+.profile-menu__who .name-style { color: transparent; }
+@media (forced-colors: active) { .name-style, .profile-menu__who .name-style { background: none; color: CanvasText; } }
+
+.avatar-frame .avatar-frame__level.is-shaped { display: grid; place-items: center; inline-size: 2.55em; min-inline-size: 0; block-size: 2.55em; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .45)); }
+.avatar-frame__level.is-shaped .level-medal { grid-area: 1 / 1; inline-size: 100%; block-size: 100%; overflow: visible; }
+.avatar-frame__level.is-shaped::after { grid-area: 1 / 1; position: relative; color: #1b1408; line-height: 1; text-shadow: 0 0 .22em rgba(255, 255, 255, .9), 0 0 .1em rgba(255, 255, 255, .9); }
+.avatar-frame__level.is-shaped[data-shape='crown']::after, .avatar-frame__level.is-shaped[data-shape='drop']::after { translate: 0 .28em; }
+.avatar-frame__level.is-shaped[data-shape='diamond']::after, .avatar-frame__level.is-shaped[data-shape='heart']::after { translate: 0 -.14em; }
+
+.style-shelf { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; grid-template-columns: repeat(auto-fill, minmax(min(46%, 150px), 1fr)); }
+.style-shelf li { content-visibility: auto; contain-intrinsic-size: 150px 190px; }
+.style-shelf--name { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+.style-shelf .avatar-frame { margin-block-end: 14px; }
+.style-shelf .avatar-frame__level { font-size: 1.05rem; }
+.style-shelf--emblem .reward-tile { padding: 0 0 12px; overflow: hidden; align-content: start; }
+.style-shelf--emblem .reward-tile:not(:has(.emblem)) { align-content: center; }
+.style-shelf--emblem .emblem { display: grid; gap: 6px; justify-items: center; inline-size: 100%; padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; text-align: center; }
+.style-shelf--emblem .emblem img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; border-radius: 0; box-shadow: none; }
+.style-shelf--emblem .emblem b { font-size: 1.45rem; }
+.style-tile__meaning { padding-inline: 6px; color: var(--text-soft); font-size: var(--text-sm); }
+.style-tile__name { max-inline-size: 100%; padding: 8px 4px; font-size: 1.35rem; line-height: 1.2; overflow-wrap: anywhere; }
+.reward-tile .celebration-tile { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; border-radius: 12px; background: radial-gradient(circle at 50% 30%, #24386b, #0b1430 78%); }
+.reward-tile.is-locked :is(.emblem img, .celebration-tile) { filter: saturate(.8) brightness(.8); }
+.style-shelf--medal .reward-tile.is-locked .avatar-frame__art { opacity: 1; }
+.style-shelf--party .reward-tile.is-locked { cursor: pointer; }
+.celebration { position: fixed; z-index: 70; inset: 0; inline-size: 100vw; block-size: 100dvh; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .learner-hero__badges { justify-content: center; }
+  .style-shelf { gap: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name-style--flows { animation: name-flow 9s linear infinite; }
+  .style-shelf .name-style--flows { animation-play-state: paused; }
+  .style-shelf .reward-tile:is(:hover, :focus-visible) .name-style--flows { animation-play-state: running; }
+  .emblem img { transition: transform .6s var(--ease); }
+  .style-shelf--emblem .reward-tile:not(.is-locked):is(:hover, :focus-visible) .emblem img { transform: scale(1.08); }
+  .reward-tile:is(:hover, :focus-visible) .level-medal, .learner-hero__avatar .level-medal { animation: medal-tilt 4.5s ease-in-out infinite; }
+  @keyframes name-flow { to { background-position: -220% 0; } }
+  @keyframes medal-tilt { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) scale(1.06); } }
+}
+@media (prefers-reduced-transparency: reduce) { .emblem { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }

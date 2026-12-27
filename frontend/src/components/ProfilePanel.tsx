@@ -16,8 +16,10 @@ import { AvatarFrame } from './AvatarFrame';
 import { AvatarStudio } from './AvatarStudio';
 import { ChoiceGroup } from './ChoiceGroup';
 import { Icon } from './Icon';
+import { ProfileEmblem, StyledName } from './ProfileEmblem';
 import { RoomScene } from './WordPicture';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
+import { StyleShelf } from './StyleShelf';
 import { useWordProgress, WordTopics } from './WordTopics';
 import { XPBar } from './XPBar';
 import { paintedSource } from '../visuals/paintedWords';
@@ -38,7 +40,16 @@ interface ProfilePanelProps {
   onOpenSettings: () => void;
 }
 
-type Look = Pick<Profile, 'avatar_frame_id' | 'profile_phrase_id' | 'profile_scene_id'>;
+const STYLES = {
+  emblems: { kind: 'emblem', field: 'profile_emblem_id' },
+  names: { kind: 'name', field: 'name_style_id' },
+  medals: { kind: 'medal', field: 'level_medal_id' },
+  parties: { kind: 'party', field: 'celebration_id' },
+} as const;
+type StyleShelfName = keyof typeof STYLES;
+type StyleField = (typeof STYLES)[StyleShelfName]['field'];
+type ShelfName = 'frames' | 'scenes' | 'phrases' | StyleShelfName;
+type Look = Pick<Profile, 'avatar_frame_id' | 'profile_phrase_id' | 'profile_scene_id' | StyleField>;
 
 const CALENDAR_DAYS = 35;
 const LEVELS: readonly CefrBand[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
@@ -66,7 +77,7 @@ export function ProfilePanel({
   const avatarUrl = useAvatarUrl(avatarId, photoUrl);
   const copy = learnerProfileCopy(locale);
   const { words, failed: wordsFailed, load: loadWords } = useWordProgress();
-  const [shelf, setShelf] = useState<'frames' | 'scenes' | 'phrases'>('frames');
+  const [shelf, setShelf] = useState<ShelfName>('frames');
   const [showLocked, setShowLocked] = useState(true);
   // What the learner sees at once. The saved profile replaces it, or a failed save takes it back.
   const [trying, setTrying] = useState<Look>({});
@@ -77,7 +88,11 @@ export function ProfilePanel({
   const frameId = trying.avatar_frame_id ?? profile.avatar_frame_id;
   const phraseId = trying.profile_phrase_id ?? profile.profile_phrase_id;
   const sceneId = trying.profile_scene_id ?? profile.profile_scene_id;
-  const { frames = [], phrases = [], scenes = [] } = gamification.rewards ?? {};
+  const look = (field: StyleField): string | undefined => trying[field] ?? profile[field];
+  const { frames = [], phrases = [], scenes = [], emblems = [], names = [], medals = [], parties = [] } = gamification.rewards ?? {};
+  const collections: Record<ShelfName, Reward[]> = { frames, scenes, phrases, emblems, names, medals, parties };
+  const style = shelf === 'frames' || shelf === 'scenes' || shelf === 'phrases' ? null : STYLES[shelf];
+  const everything = Object.values(gamification.rewards ?? {}).flat();
   const nextScene = scenes.find((scene) => !scene.unlocked);
   const totalXp = gamification.xp.total;
   const nextFrame = frames.find((frame) => !frame.unlocked);
@@ -117,13 +132,16 @@ export function ProfilePanel({
     <div className="learner-profile stagger-in">
       <section className="learner-hero card room" aria-labelledby="learner-profile-title">
         <RoomScene picture={profileScene(sceneId)?.picture ?? 'nature.desert'} />
-        <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} level={gamification.xp.level} />
+        <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} level={gamification.xp.level} medalId={look('level_medal_id')} />
         <div className="learner-hero__who">
           <span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.eyebrow}</span>
-          <h1 id="learner-profile-title">{learnerName}</h1>
-          {phraseId
-            ? <ProfilePhraseBadge phraseId={phraseId} locale={locale} meaning />
-            : <p className="learner-hero__hint">{copy.noPhrase}</p>}
+          <h1 id="learner-profile-title"><StyledName styleId={look('name_style_id')}>{learnerName}</StyledName></h1>
+          <div className="learner-hero__badges">
+            <ProfileEmblem emblemId={look('profile_emblem_id')} locale={locale} meaning />
+            {phraseId
+              ? <ProfilePhraseBadge phraseId={phraseId} locale={locale} meaning />
+              : <p className="learner-hero__hint">{copy.noPhrase}</p>}
+          </div>
           <p className="learner-rank">
             <strong>{copy.levelOf(gamification.xp.level, gamification.xp.max_level ?? 100)}</strong>
             <span>{copy.ranks[Math.min(copy.ranks.length - 1, Math.floor((gamification.xp.level - 1) / 10))]}</span>
@@ -201,6 +219,7 @@ export function ProfilePanel({
       <section className="card learner-rewards" aria-labelledby="learner-rewards-title">
         <header className="section-heading">
           <div><span className="eyebrow"><Icon name="trophy" size={16} /> {copy.rewardsEyebrow}</span><h2 id="learner-rewards-title">{copy.rewardsTitle}</h2></div>
+          <span className="count-chip">{copy.unlockedOf(everything.filter((item) => item.unlocked).length, everything.length)}</span>
         </header>
         <p>{readOnly ? copy.demoTry : copy.rewardsNote}</p>
         <div className="learner-rewards__bar">
@@ -209,7 +228,7 @@ export function ProfilePanel({
             value={shelf}
             onChange={setShelf}
             label={copy.rewardsTitle}
-            options={([['frames', frames], ['scenes', scenes], ['phrases', phrases]] as const).filter(([, items]) => items.length > 0).map(([value, items]) => ({
+            options={(Object.entries(collections) as [ShelfName, Reward[]][]).filter(([, items]) => items.length > 0).map(([value, items]) => ({
               value,
               label: <>{copy[value]} <small>{copy.unlockedOf(items.filter((item) => item.unlocked).length, items.length)}</small></>,
             }))}
@@ -219,6 +238,20 @@ export function ProfilePanel({
           </button>
         </div>
         <p className="learner-rewards__notice" role="status">{notice === 'saved' ? copy.saved : notice === 'error' ? copy.saveError : ''}</p>
+        {style && (
+          <StyleShelf
+            key={shelf}
+            kind={style.kind}
+            items={visible(collections[shelf])}
+            value={look(style.field)}
+            onWear={(id) => wear({ [style.field]: id })}
+            locale={locale}
+            learnerName={learnerName}
+            avatarUrl={avatarUrl}
+            frameId={frameId}
+            level={gamification.xp.level}
+          />
+        )}
         {shelf === 'scenes' && (
           <ul className="scene-shelf">
             {visible(scenes).map((scene) => {

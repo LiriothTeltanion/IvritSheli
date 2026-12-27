@@ -32,7 +32,7 @@ const FAMILY_NAMES: Record<FrameFamily, Record<Locale, string>> = {
   flames: { en: 'Candlelight', es: 'Luz de velas', he: 'אור נרות' },
 };
 
-const MATERIAL_NAMES: Record<FrameMaterial, Record<Locale, string>> = {
+export const MATERIAL_NAMES: Record<FrameMaterial, Record<Locale, string>> = {
   clay: { en: 'clay', es: 'barro', he: 'חֵמר' },
   bronze: { en: 'bronze', es: 'bronce', he: 'ארד' },
   silver: { en: 'silver', es: 'plata', he: 'כסף' },
