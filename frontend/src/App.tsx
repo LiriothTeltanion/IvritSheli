@@ -5,7 +5,7 @@
 // Notes: Comments in ENGLISH; emojis sparingly.
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api, AUTH_REQUIRED_EVENT, configureApiSession } from './api';
+import { api, AUTH_REQUIRED_EVENT, configureApiSession, retryWhenBusy } from './api';
 import { deviceRecordingOwnerScope } from './deviceAudioStorage';
 import { localeOverrideFromSearch, useI18n } from './i18n';
 import { describeErrorCode } from './locales/errorMessages';
@@ -443,9 +443,12 @@ export default function App(): React.JSX.Element {
 
   const refreshCore = useCallback(async (): Promise<void> => {
     try {
-      const nextDashboard = await api.dashboard();
-      const nextProfile = await api.profile();
-      const nextGamification = await api.gamification();
+      // Asked together, the learner waits for the slowest answer instead of the sum of the three.
+      const [nextDashboard, nextProfile, nextGamification] = await Promise.all([
+        retryWhenBusy(api.dashboard),
+        retryWhenBusy(api.profile),
+        retryWhenBusy(api.gamification),
+      ]);
       setDashboard(nextDashboard);
       setProfile(nextProfile);
       setGamification(nextGamification);

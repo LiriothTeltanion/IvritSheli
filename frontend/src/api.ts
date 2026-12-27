@@ -158,6 +158,17 @@ export class ApiError extends Error {
   }
 }
 
+/** Ask once more when the server answers that it is busy. For reads only: a write could count twice. */
+export async function retryWhenBusy<T>(read: () => Promise<T>, waitMs = 1200): Promise<T> {
+  try {
+    return await read();
+  } catch (reason) {
+    if (!(reason instanceof ApiError) || reason.status !== 503) throw reason;
+    await new Promise((resolve) => { globalThis.setTimeout(resolve, waitMs); });
+    return read();
+  }
+}
+
 type RequestInitWithTimeout = Omit<RequestInit, 'signal'> & {
   signal?: AbortSignal | null;
   timeoutMs?: number;

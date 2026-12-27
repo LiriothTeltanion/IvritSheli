@@ -1080,3 +1080,63 @@ def test_production_cloud_ai_can_allow_an_explicit_google_subject(
         assert response.status_code == 200
         assert response.json()["provider"] == "offline"
         assert response.json()["degraded_mode"] is True
+
+
+def test_opening_the_dashboard_reads_the_learner_state_once(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Every read is a round trip to a distant database, so one page must need only one."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        client.get("/api/v1/dashboard")  # The first visit also creates the learner state.
+        reads: list[str] = []
+        read_state = store.read_state
+
+        def counted(user_id: str) -> dict[str, Any]:
+            reads.append(user_id)
+            return read_state(user_id)
+
+        monkeypatch.setattr(store, "read_state", counted)
+        assert client.get("/api/v1/dashboard").json()["coach_card"] is not None
+        assert len(reads) == 1
+
+
+def test_a_shared_snapshot_never_hides_a_write() -> None:
+    """Reusing one read is only safe while nothing changes."""
+    store = MemoryCloudStore()
+    user = store.create_test_user("Snapshot learner")
+    repository = CloudLearningRepository(store, user.id, user.display_name)
+    repository.reuse_snapshot()
+    before = len(repository.list_items())
+    repository.create_item({"hebrew_text": "שלום", "translation_en": "hello"})
+    assert len(repository.list_items()) == before + 1
+
+
+def test_only_data_routes_resolve_the_session(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A signed-in page loads dozens of files, and none of them needs the database."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        resolved: list[str] = []
+        resolve_session = store.resolve_session
+
+        def counted(token: str) -> Any:
+            resolved.append(token)
+            return resolve_session(token)
+
+        monkeypatch.setattr(store, "resolve_session", counted)
+        for path in ("/", "/art-direction/words/food.coffee.webp", "/version", "/health"):
+            client.get(path)
+        assert resolved == []
+        assert client.get("/api/v1/auth/me").json()["authenticated"] is True
+        assert client.get("/api/v1/dashboard").status_code == 200
+        assert len(resolved) == 2
+        client.cookies.clear()
+        assert client.get("/api/v1/dashboard").status_code == 401

@@ -698,7 +698,13 @@ def create_app(
         container = getattr(request.app.state, "services", None)
         identity = None
 
-        if identity is None:
+        # Pages, pictures and clips are the same for everyone. Resolving the session for each
+        # of them cost one database transaction per file, enough to fill the pool with a
+        # single signed-in page. A data route left out here would answer 401, never data.
+        public_file = request.method in {"GET", "HEAD"} and not request.url.path.startswith(
+            "/api/"
+        )
+        if not public_file:
             session_token = request.cookies.get(runtime_settings.session_cookie_name)
             if container is not None and session_token:
                 try:
@@ -1550,6 +1556,8 @@ def register_routes(app: FastAPI) -> None:
     @app.get(f"{API_PREFIX}/dashboard")
     def dashboard(request: Request) -> dict[str, Any]:
         repository = repository_for(request)
+        if isinstance(repository, CloudLearningRepository):
+            repository.reuse_snapshot()
         payload = repository.dashboard()
         container = services(request)
         payload["dictionary"] = container.dictionary.stats()
