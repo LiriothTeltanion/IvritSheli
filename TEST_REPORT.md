@@ -11,7 +11,7 @@
 - Frontend: `npx tsc -b` 0 errors; `npx vitest run` 1,300 passed across 72 files; Playwright against the served build
   with CSP active: 75 passed / 46 intentional scoped skips / 0 failures on phone, tablet and desktop.
 - Backend: 491 passed, 1 skipped (PostgreSQL integration needs credentials and runs in CI); Ruff and strict MyPy passed.
-- Pictures: the 240 paintings and 150 clips were reviewed on contact sheets; clips that changed a digit or lost an object were
+- Pictures: the 240 paintings and 165 clips were reviewed on contact sheets; clips that changed a digit or lost an object were
   left out, and those words move inside the picture instead.
 - README images were captured from a clean commit with the synthetic demo learner and viewed at full size.
 
