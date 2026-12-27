@@ -4,7 +4,18 @@ import { Dog, Key, Egg, Cheese } from './companions';
 import { Desert, Mountain, Stream, FieldView as Meadow, Forest, Tree, Wind, Cloud } from './landscapes';
 import './journeys.css';
 import { Coffee } from './coffee';
-import { Goodbye, GoodNight, No, Please, Thanks, Yes } from './greetings';
+import {
+  ExcuseMe,
+  Goodbye,
+  GoodEvening,
+  GoodNight,
+  HowAreThings,
+  NiceToMeetYou,
+  No,
+  Please,
+  Thanks,
+  Yes,
+} from './greetings';
 import { Cat } from './cat';
 import { Tea, Milk, Apple } from './stillLife';
 import { Bird, Flowers } from './garden';
@@ -23,6 +34,10 @@ const illustrations = {
   'greetings.no': No,
   'greetings.good_night': GoodNight,
   'greetings.goodbye': Goodbye,
+  'greetings.excuse_me': ExcuseMe,
+  'greetings.how_are_things': HowAreThings,
+  'greetings.nice_to_meet_you': NiceToMeetYou,
+  'greetings.good_evening': GoodEvening,
   'food.coffee': Coffee,
   'nature.cat': Cat,
   'food.tea': Tea,

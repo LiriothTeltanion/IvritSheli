@@ -231,7 +231,8 @@
   display: block;
   width: 100%;
   height: auto;
-  overflow: visible;
+  /* Some floors run past the canvas; left visible they hung below the card as a grey slab. */
+  overflow: hidden;
   color: var(--semantic-ink);
   filter: drop-shadow(0 0.85rem 1.35rem rgba(72, 50, 78, 0.13));
 }

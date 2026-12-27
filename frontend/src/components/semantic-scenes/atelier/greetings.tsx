@@ -4,7 +4,7 @@
 import type { ReactNode } from 'react';
 import type { IllustrationProps } from './catalog';
 import { PersonHead } from '../PersonHead';
-import { SceneLayer, SemanticBus, SemanticPerson, type SemanticPersonPose } from '../SemanticScenePrimitives';
+import { SceneLayer, SemanticBus, SemanticPerson, SpeechBubble, type SemanticPersonPose } from '../SemanticScenePrimitives';
 import { Field, paint } from './paint';
 import './greetings.css';
 
@@ -120,10 +120,9 @@ function WaterGlass({ studio: { url }, x, y }: { studio: Studio; x: number; y: n
   );
 }
 
-/** The answer sits inside the speaker's bubble: a shape first, a color second. */
-function AnswerCard({ studio: { url }, tone, mark }: { studio: Studio; tone: 'leaf' | 'rose'; mark: string }) {
+function Bubble({ studio: { url }, place, children }: { studio: Studio; place: string; children: ReactNode }) {
   return (
-    <g transform="translate(169 67)">
+    <g transform={place}>
       <circle r="58" fill={url('halo')} opacity=".6" />
       <g className="atelier-greeting-answer">
         <path
@@ -135,10 +134,19 @@ function AnswerCard({ studio: { url }, tone, mark }: { studio: Studio; tone: 'le
           fill={url('paperCard')} stroke="#8f6a48" strokeWidth="1.3"
         />
         <path d="M-41-25Q-40-35-30-35H26" fill="none" stroke="#ffffff" strokeWidth="2.4" strokeLinecap="round" opacity=".9" />
-        <circle cy="-3" r="29" fill={url(tone)} stroke="#fffaf0" strokeWidth="2.4" />
-        <path d={mark} fill="none" stroke="#fffdf4" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        {children}
       </g>
     </g>
+  );
+}
+
+/** The answer sits inside the speaker's bubble: a shape first, a color second. */
+function AnswerCard({ studio, tone, mark }: { studio: Studio; tone: 'leaf' | 'rose'; mark: string }) {
+  return (
+    <Bubble studio={studio} place="translate(169 67)">
+      <circle cy="-3" r="29" fill={studio.url(tone)} stroke="#fffaf0" strokeWidth="2.4" />
+      <path d={mark} fill="none" stroke="#fffdf4" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+    </Bubble>
   );
 }
 
@@ -243,6 +251,91 @@ export function Goodbye(props: IllustrationProps) {
         <Portrait x={138} y={105} shirt="teal" pose="wave" facing="left" scale={1.12} />
       </>}
       anchor={<Portrait x={52} y={112} shirt="coral" pose="wave" scale={2.1} />}
+    />
+  );
+}
+
+export function ExcuseMe(props: IllustrationProps) {
+  return (
+    <Stage
+      {...props} room="scene-excuse-me" wash={0.3} glow={0.5} focus={1.1}
+      meaning={<>
+        <Portrait x={187} shirt="gold" pose="neutral" facing="left" />
+        <path d="M123 0V180" stroke="#5d7f92" strokeWidth="8" />
+        <path d="M121 0V180" stroke="#eaf8ff" strokeWidth="2.4" />
+        <Portrait x={57} shirt="teal" pose="ask" />
+      </>}
+      anchor={(
+        <Bubble studio={paint(props.sceneId)} place="translate(122 46) scale(.68)">
+          <circle cx="-29" cy="-3" r="7" fill="#16707a" />
+          <path d="M-14-3H28M13-18L29-3L13 12" fill="none" stroke="#16707a" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+        </Bubble>
+      )}
+    />
+  );
+}
+
+export function HowAreThings(props: IllustrationProps) {
+  const { url } = paint(props.sceneId);
+  return (
+    <Stage
+      {...props} room="scene-park" wash={0.18} glow={0.8}
+      meaning={<>
+        <path d="M14 104H226V118H14ZM14 126H226V140H14Z" fill={url('timber')} stroke="#33191f" strokeWidth="1.2" />
+        <path d="M18 107H222M18 129H222" stroke="#f3bd84" strokeWidth="1.3" opacity=".7" />
+        <Portrait x={57} shirt="coral" pose="ask" />
+        <Portrait x={184} shirt="teal" pose="listen" facing="left" />
+      </>}
+      anchor={<g>
+        <circle cx="121" cy="40" r="42" fill={url('halo')} opacity=".5" />
+        <g transform="translate(96 14) scale(1.05)"><SpeechBubble x={0} y={0} question /></g>
+      </g>}
+    />
+  );
+}
+
+export function NiceToMeetYou(props: IllustrationProps) {
+  const { url } = paint(props.sceneId);
+  return (
+    <Stage
+      {...props} room="scene-street" wash={0.18} glow={0.85}
+      meaning={<>
+        <circle cx="120" cy="103" r="34" fill={url('halo')} opacity=".75" />
+        <Portrait x={59} shirt="coral" pose="reach" />
+      </>}
+      anchor={<Portrait x={181} shirt="blue" pose="reach" facing="left" />}
+    />
+  );
+}
+
+export function GoodEvening(props: IllustrationProps) {
+  const { url, linear } = paint(props.sceneId);
+  const towers = [[7, 92, 26], [35, 78, 22], [59, 98, 30], [91, 84, 20], [150, 90, 24], [176, 74, 24], [202, 94, 31]] as const;
+  return (
+    <Stage
+      {...props} room="scene-evening" wash={0.2} glow={0.3} focus={2.4}
+      meaning={<>
+        <defs>
+          {linear('eveningSky', '3b2f6b b1567c ff9d5c ffd88a', 0.04, 1)}
+          {linear('eveningTown', '4a3560 2a2244 171a33', 0.1, 1)}
+        </defs>
+        <rect x="0" y="0" width="240" height="132" fill={url('eveningSky')} />
+        <circle cx="120" cy="104" r="62" fill={url('halo')} opacity=".95" />
+        <circle cx="120" cy="104" r="25" fill="#ffe9ad" stroke="#ffc262" strokeWidth="1.6" />
+        {towers.map(([x, top, width]) => (
+          <g key={x}>
+            <path d={`M${x} 134V${top}H${x + width}V134Z`} fill={url('eveningTown')} />
+            <path d={`M${x + 5} ${top + 8}h5v6h-5Zm${width - 14} 0h5v6h-5ZM${x + 5} ${top + 22}h5v6h-5Z`} fill="#ffd883" />
+          </g>
+        ))}
+        <path d="M0 131H240V180H0Z" fill="#241c3a" />
+      </>}
+      anchor={<>
+        <Portrait x={48} y={122} shirt="gold" pose="wave" scale={1.75} />
+        <Portrait x={192} y={122} shirt="blue" pose="wave" facing="left" scale={1.75} />
+        <path d="M0 160H240V180H0Z" fill={url('timber')} />
+        <path d="M0 161.5H240" stroke="#ffcf97" strokeWidth="1.6" opacity=".8" />
+      </>}
     />
   );
 }
