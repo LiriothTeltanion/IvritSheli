@@ -654,7 +654,7 @@ export default function App(): React.JSX.Element {
   // A frame earned while practising is worth a word, but only for frames won during this visit.
   const framesEarned = useRef<number | null>(null);
   const lastStatus = useRef<GamificationStatus | null>(null);
-  const [levelUp, setLevelUp] = useState<{ level: number; gifts: string[] } | null>(null);
+  const [levelUp, setLevelUp] = useState<{ level: number; gifts: string[]; occasion: 'level' | 'trophy' | 'chest'; bonus: number } | null>(null);
   useEffect(() => {
     const before = lastStatus.current;
     lastStatus.current = gamification;
@@ -663,15 +663,21 @@ export default function App(): React.JSX.Element {
       setLevelUp(null);
       return;
     }
-    if (before && gamification.xp.level > before.xp.level) {
-      framesEarned.current = gamification.rewards?.frames.filter((frame) => frame.unlocked).length ?? 0;
-      void import('./components/LevelUpCard').then(({ newRewards }) =>
-        setLevelUp({ level: gamification.xp.level, gifts: newRewards(before, gamification) }));
-      return;
-    }
     const earned = gamification.rewards?.frames.filter((frame) => frame.unlocked).length ?? 0;
-    if (framesEarned.current !== null && earned > framesEarned.current) {
+    const trophies = (status: GamificationStatus): number => status.rewards?.trophies?.filter((trophy) => trophy.unlocked).length ?? 0;
+    // One card at a time, for the biggest thing that just happened. A new level also shows the trophies that came with it.
+    const occasion = !before ? null
+      : gamification.xp.level > before.xp.level ? 'level'
+        : before.rewards?.trophies && trophies(gamification) > trophies(before) ? 'trophy'
+          : before.daily_tasks?.opened === false && gamification.daily_tasks?.opened ? 'chest' : null;
+    const steps = gamification.word_steps ?? 0;
+    if (before && occasion) {
+      void import('./components/LevelUpCard').then(({ newRewards }) =>
+        setLevelUp({ level: gamification.xp.level, gifts: newRewards(before, gamification), occasion, bonus: gamification.daily_tasks?.bonus ?? 0 }));
+    } else if (framesEarned.current !== null && earned > framesEarned.current) {
       void import('./learnerProfileCopy').then(({ learnerProfileCopy }) => setToast(learnerProfileCopy(locale).newFrame));
+    } else if (before?.word_steps !== undefined && steps > before.word_steps) {
+      void import('./learnerProfileCopy').then(({ learnerProfileCopy }) => setToast(learnerProfileCopy(locale).stepWon(steps)));
     }
     framesEarned.current = earned;
   }, [gamification, locale]);
@@ -1268,6 +1274,7 @@ export default function App(): React.JSX.Element {
               profile={profile}
               savedAccounts={savedAccounts}
               learnerLevel={gamification?.xp.level}
+              learnerSteps={gamification?.word_steps}
               /* 2026-08-26: neither of these was passed. `SettingsPanel`
                  declares `theme` with a default of 'dark' and calls
                  `onThemeChange?.(next)`, so the Claro card did nothing at all
@@ -1427,6 +1434,9 @@ export default function App(): React.JSX.Element {
           <LevelUpCard
             level={levelUp.level}
             gifts={levelUp.gifts}
+            occasion={levelUp.occasion}
+            bonus={levelUp.bonus}
+            bigChest={gamification?.daily_tasks?.chest === gamification?.daily_tasks?.chests}
             frameId={profile.avatar_frame_id}
             medalId={profile.level_medal_id}
             celebrationId={profile.celebration_id}

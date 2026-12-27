@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { avatarLevel, AVATAR_LOOKS, AVATAR_PARTS, decodeAvatar, encodeAvatar, extraReward, optionLevel, paintPixels, randomAvatar } from './avatarMaker';
+import { avatarLevel, AVATAR_LOOKS, AVATAR_PARTS, decodeAvatar, encodeAvatar, extraReward, optionLevel, optionSteps, paintPixels, randomAvatar } from './avatarMaker';
 import { AVATAR_PRESETS, avatarSource } from './profileAvatarPresets';
 
 const PIECES = new Set(Object.keys(import.meta.glob('../public/assets/avatars/kit/*.webp', { query: '?url' })));
@@ -34,6 +34,7 @@ describe('avatar maker', () => {
       // Option zero of these parts means "none", so it needs no picture.
       ['hair', OPTIONS.hair! - 1], ['beard', OPTIONS.beard! - 1], ['glasses', OPTIONS.glasses! - 1],
       ['earrings', OPTIONS.earrings! - 1], ['hat', OPTIONS.hat! - 1], ['sticker', OPTIONS.sticker! - 1],
+      ['garland', OPTIONS.garland! - 1], ['trophy', OPTIONS.trophy! - 1],
     ];
     for (const [kind, count] of files) {
       for (let index = 1; index <= count; index += 1) {
@@ -43,9 +44,10 @@ describe('avatar maker', () => {
     }
   });
 
-  it('still reads an avatar saved before stickers and lights existed', () => {
+  it('still reads an avatar saved before stickers, and one saved before trophies', () => {
     const today = encodeAvatar(AVATAR_LOOKS[3]!);
-    expect(decodeAvatar(today.slice(0, -2))).toEqual(AVATAR_LOOKS[3]);
+    expect(decodeAvatar(today.slice(0, -5))).toEqual(AVATAR_LOOKS[3]);
+    expect(decodeAvatar(today.slice(0, -3))).toEqual(AVATAR_LOOKS[3]);
     expect(decodeAvatar(today.slice(0, -1))).toBeNull();
   });
 
@@ -54,10 +56,17 @@ describe('avatar maker', () => {
     expect([1, 2, 3, 24].map((option) => optionLevel('sticker', option))).toEqual([1, 1, 4, 88]);
     expect([0, 1, 2, 12].map((option) => optionLevel('aura', option))).toEqual([1, 1, 9, 99]);
     expect([0, 23, 24, 35].map((option) => optionLevel('scene', option))).toEqual([1, 1, 8, 96]);
-    expect(optionLevel('hat', 12)).toBe(1);
+    expect([25, 35].map((option) => optionLevel('sticker', option))).toEqual([6, 94]);
+    expect([12, 13, 24].map((option) => optionLevel('hat', option))).toEqual([1, 3, 91]);
+    expect([6, 7].map((option) => optionLevel('glasses', option))).toEqual([1, 7]);
+    expect([1, 2].map((option) => optionLevel('earrings', option))).toEqual([1, 15]);
+    expect([optionLevel('aura', 13), optionLevel('garland', 12), optionLevel('place', 24)]).toEqual([5, 90, 96]);
+    expect([0, 1, 24].map((option) => optionSteps('trophy', option))).toEqual([0, 3, 2400]);
     expect(AVATAR_LOOKS.map(avatarLevel)).toEqual(AVATAR_LOOKS.map(() => 1));
     expect(extraReward('sticker-24')).toEqual({ part: 'sticker', option: 24 });
     expect(extraReward('backdrop-12')).toEqual({ part: 'scene', option: 35 });
+    expect(extraReward('hat-01')).toEqual({ part: 'hat', option: 13 });
+    expect(extraReward('trophy-24')).toEqual({ part: 'trophy', option: 24 });
     expect(extraReward('frame-01')).toBeUndefined();
   });
 

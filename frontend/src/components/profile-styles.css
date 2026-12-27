@@ -41,7 +41,7 @@
 .reward-tile.is-locked :is(.emblem img, .celebration-tile) { filter: saturate(.8) brightness(.8); }
 .style-shelf--medal .reward-tile.is-locked .avatar-frame__art { opacity: 1; }
 .style-shelf--party .reward-tile.is-locked { cursor: pointer; }
-.celebration { position: fixed; z-index: 70; inset: 0; inline-size: 100vw; block-size: 100dvh; pointer-events: none; }
+.celebration { position: fixed; z-index: 59; inset: 0; inline-size: 100vw; block-size: 100dvh; pointer-events: none; }
 
 @media (max-width: 860px) {
   .learner-hero__badges { justify-content: center; }

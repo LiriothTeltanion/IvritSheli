@@ -107,7 +107,7 @@ export function SettingsPanel({
   avatarPresetId,
   onAvatarChange,
   savedAccounts = [],
-  learnerLevel,
+  learnerLevel, learnerSteps,
   onAccountDeleted,
   onDeleteSavedAccount,
 }: {
@@ -125,6 +125,7 @@ export function SettingsPanel({
   savedAccounts?: SettingsSavedAccount[];
   /** Decides which avatar extras can be worn. */
   learnerLevel?: number | undefined;
+  learnerSteps?: number | undefined;
   onAccountDeleted: (auth: AuthState, localCleanupWarning?: string) => void;
   onDeleteSavedAccount?: (accountId: string) => void;
 }): React.JSX.Element {
@@ -399,6 +400,7 @@ export function SettingsPanel({
                 value={avatarPresetId}
                 frameId={profile.avatar_frame_id}
                 level={learnerLevel}
+                wordSteps={learnerSteps}
                 initial={draft.display_name.slice(0, 1).toUpperCase()}
                 onChange={(next) => onAvatarChange?.(next)}
               />

@@ -9,7 +9,7 @@ Notes: Only the rule lives here. How a frame looks and what a phrase says is a f
 from __future__ import annotations
 
 import math
-from functools import partial
+from dataclasses import dataclass
 
 from ivrit_sheli.gamification import xp_threshold_for_level
 
@@ -21,9 +21,6 @@ FREE_FRAMES = 3
 FREE_PHRASES = 2
 FREE_SCENES = 2
 LEVELS_PER_SCENE = 5
-STICKER_COUNT = 24
-AURA_COUNT = 12
-BACKDROP_COUNT = 12
 # Four ways to style the profile. With the older collections, every level from 2 to 100 opens something.
 STYLE_LEVELS: dict[str, tuple[int, ...]] = {
     "emblem": (1, *range(5, 89, 4), 89, 91, 92, 93, 94, 97, 98, 100),
@@ -31,13 +28,46 @@ STYLE_LEVELS: dict[str, tuple[int, ...]] = {
     "medal": (1, 1, *range(3, 91, 4)),
     "party": (1, 1, *range(5, 85, 4)),
 }
-# An avatar code is `me-` and one base-36 digit per part. These are the digits that hold something earned.
+
+
+@dataclass(frozen=True, slots=True)
+class AvatarExtra:
+    """Where an avatar code keeps one kind of extra, and the level that opens each of them.
+
+    Args:
+        digit: Zero-based place in the code, after `me-`.
+        first: The option that is the first extra. Lower options are open to everyone.
+        levels: One level per extra, in the order the options were added.
+
+    Example:
+        >>> AVATAR_EXTRAS["garland"].digit
+        13
+    """
+
+    digit: int
+    first: int
+    levels: tuple[int, ...]
+
+
+# An avatar code is `me-` and one base-36 digit per part. New options are added at the end of a digit, so an extra that
+# came later can open sooner. `frontend/src/avatarMaker.ts` holds the same table, and both sides test its milestones.
 AVATAR_PREFIX = "me-"
-SCENE_DIGIT = 10
-STICKER_DIGIT = 11
-AURA_DIGIT = 12
-# The background digit counts from zero, and its first options are open to everyone.
-OPEN_BACKDROPS = 24
+AVATAR_EXTRAS: dict[str, AvatarExtra] = {
+    "glasses": AvatarExtra(5, 7, tuple(range(7, 88, 16))),
+    "earring": AvatarExtra(6, 2, tuple(range(15, 96, 16))),
+    "hat": AvatarExtra(7, 13, tuple(range(3, 92, 8))),
+    "backdrop": AvatarExtra(10, 24, tuple(range(8, 97, 8))),
+    "sticker": AvatarExtra(11, 1, (1, 1, *range(4, 89, 4), *range(6, 79, 8), 94)),
+    "aura": AvatarExtra(12, 1, (1, *range(9, 100, 9), *range(5, 94, 8))),
+    "garland": AvatarExtra(13, 1, tuple(range(2, 91, 8))),
+    "place": AvatarExtra(15, 1, tuple(range(4, 97, 4))),
+}
+TROPHY_DIGIT = 14
+# A trophy is not bought with a level. It asks for word steps: one for every level that any word has gained.
+TROPHY_STEPS: tuple[int, ...] = (
+    *(3, 10, 20, 35, 50, 70, 95, 125, 160, 200, 250, 300),
+    *(360, 430, 500, 600, 700, 850, 1000, 1200, 1450, 1700, 2050, 2400),
+)
 
 
 def _threshold(position: int, free: int, step: int) -> int:
@@ -117,11 +147,8 @@ def scene_threshold(position: int) -> int:
 def extra_level(kind: str, position: int) -> int:
     """Return the level that opens one avatar extra.
 
-    Two stickers and one light are open from the start. After that a sticker arrives every four levels, a light every
-    nine and a painted background every eight, so the three rarely land on the same day.
-
     Args:
-        kind: `sticker`, `aura` or `backdrop`.
+        kind: A key of `AVATAR_EXTRAS`, such as `sticker`, `aura` or `hat`.
         position: One-based place in the collection.
 
     Returns:
@@ -134,21 +161,17 @@ def extra_level(kind: str, position: int) -> int:
         >>> extra_level("sticker", 3), extra_level("aura", 12), extra_level("backdrop", 1)
         (4, 99, 8)
     """
-    count, free, step = {
-        "sticker": (STICKER_COUNT, 2, 4),
-        "aura": (AURA_COUNT, 1, 9),
-        "backdrop": (BACKDROP_COUNT, 0, 8),
-    }.get(kind, (0, 0, 0))
-    if not 1 <= position <= count:
+    extra = AVATAR_EXTRAS.get(kind)
+    if extra is None or not 1 <= position <= len(extra.levels):
         raise ValueError("This avatar extra does not exist")
-    return max(1, (position - free) * step)
+    return extra.levels[position - 1]
 
 
 def extra_threshold(kind: str, position: int) -> int:
     """Return the total experience at which one avatar extra opens.
 
     Args:
-        kind: `sticker`, `aura` or `backdrop`.
+        kind: A key of `AVATAR_EXTRAS`.
         position: One-based place in the collection.
 
     Returns:
@@ -194,6 +217,12 @@ def style_threshold(kind: str, position: int) -> int:
     return xp_threshold_for_level(style_level(kind, position))
 
 
+def _avatar_option(avatar_id: str, digit: int) -> int:
+    """Read one digit of an avatar code. Codes saved before a part existed are shorter, and mean "none" for it."""
+    digits = avatar_id[len(AVATAR_PREFIX) :] if avatar_id.startswith(AVATAR_PREFIX) else ""
+    return int(digits[digit], 36) if len(digits) > digit and digits[digit] != "-" else 0
+
+
 def avatar_threshold(avatar_id: str) -> int:
     """Return the experience needed to wear an avatar, which is that of its most valuable extra.
 
@@ -210,20 +239,53 @@ def avatar_threshold(avatar_id: str) -> int:
         >>> avatar_threshold("art-people-01"), avatar_threshold("me-00000000000")
         (0, 0)
     """
-    if not avatar_id.startswith(AVATAR_PREFIX):
-        return 0
-    digits = avatar_id[len(AVATAR_PREFIX) :]
+    prices = [0]
+    for kind, extra in AVATAR_EXTRAS.items():
+        position = _avatar_option(avatar_id, extra.digit) - extra.first + 1
+        if position > 0:
+            prices.append(extra_threshold(kind, position))
+    return max(prices)
 
-    def option(digit: int) -> int:
-        # Codes saved before stickers and lights existed are shorter, and mean "none" for both.
-        return int(digits[digit], 36) if len(digits) > digit and digits[digit] != "-" else 0
 
-    extras = (
-        ("backdrop", option(SCENE_DIGIT) - OPEN_BACKDROPS + 1),
-        ("sticker", option(STICKER_DIGIT)),
-        ("aura", option(AURA_DIGIT)),
-    )
-    return max([0, *(extra_threshold(kind, position) for kind, position in extras if position > 0)])
+def trophy_steps(position: int) -> int:
+    """Return the word steps that win one trophy.
+
+    Args:
+        position: One-based place in the collection.
+
+    Returns:
+        Steps needed, where a step is one level gained by any word.
+
+    Raises:
+        ValueError: If the trophy does not exist.
+
+    Example:
+        >>> trophy_steps(1), trophy_steps(24)
+        (3, 2400)
+    """
+    if not 1 <= position <= len(TROPHY_STEPS):
+        raise ValueError("This trophy does not exist")
+    return TROPHY_STEPS[position - 1]
+
+
+def avatar_steps(avatar_id: str) -> int:
+    """Return the word steps needed to wear an avatar, which are those of the trophy it holds.
+
+    Args:
+        avatar_id: Id of a ready portrait, or the code of a made avatar.
+
+    Returns:
+        Steps needed, or zero without a trophy.
+
+    Raises:
+        ValueError: If the code names a trophy that does not exist.
+
+    Example:
+        >>> avatar_steps("me-00000000000"), avatar_steps("me-0000000000000020")
+        (0, 10)
+    """
+    trophy = _avatar_option(avatar_id, TROPHY_DIGIT)
+    return trophy_steps(trophy) if trophy else 0
 
 
 def reward_threshold(reward_id: str) -> int:
@@ -250,21 +312,23 @@ def reward_threshold(reward_id: str) -> int:
             return phrase_threshold(int(number))
         if kind == "scene":
             return scene_threshold(int(number))
-        if kind in {"sticker", "aura", "backdrop"}:
+        if kind in AVATAR_EXTRAS:
             return extra_threshold(kind, int(number))
         if kind in STYLE_LEVELS:
             return style_threshold(kind, int(number))
     raise ValueError("This reward does not exist")
 
 
-def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
+def reward_shelf(total_xp: int, word_steps: int = 0) -> dict[str, list[dict[str, object]]]:
     """List every collection with what the learner has already unlocked.
 
     Args:
         total_xp: Lifetime experience.
+        word_steps: Levels gained by all the learner's words together, which win the trophies.
 
     Returns:
-        Frames, phrases, scenes, avatar extras and profile styles in unlocking order. A style also says its level.
+        Frames, phrases, scenes, avatar extras and profile styles in unlocking order. What opens at a level also says it,
+        and a trophy says its steps.
 
     Example:
         >>> sum(bool(item["unlocked"]) for item in reward_shelf(0)["frames"])
@@ -283,9 +347,6 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
             ("frames", "frame", FRAME_COUNT, frame_threshold),
             ("phrases", "phrase", PHRASE_COUNT, phrase_threshold),
             ("scenes", "scene", SCENE_COUNT, scene_threshold),
-            ("stickers", "sticker", STICKER_COUNT, partial(extra_threshold, "sticker")),
-            ("auras", "aura", AURA_COUNT, partial(extra_threshold, "aura")),
-            ("backdrops", "backdrop", BACKDROP_COUNT, partial(extra_threshold, "backdrop")),
         )
     }
     for name, kind in (("emblems", "emblem"), ("names", "name"), ("medals", "medal"), ("parties", "party")):
@@ -298,4 +359,27 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
             }
             for position, level in enumerate(STYLE_LEVELS[kind], start=1)
         ]
+    for name, kind in (
+        *(("hats", "hat"), ("glasses", "glasses"), ("earrings", "earring"), ("stickers", "sticker")),
+        *(("auras", "aura"), ("garlands", "garland"), ("backdrops", "backdrop"), ("places", "place")),
+    ):
+        levels = AVATAR_EXTRAS[kind].levels
+        shelf[name] = [
+            {
+                "id": f"{kind}-{position:02d}",
+                "required_xp": xp_threshold_for_level(level),
+                "unlocked": total_xp >= xp_threshold_for_level(level),
+                "level": level,
+            }
+            for level, position in sorted(zip(levels, range(1, len(levels) + 1), strict=True))
+        ]
+    shelf["trophies"] = [
+        {
+            "id": f"trophy-{position:02d}",
+            "required_xp": 0,
+            "required_steps": steps,
+            "unlocked": word_steps >= steps,
+        }
+        for position, steps in enumerate(TROPHY_STEPS, start=1)
+    ]
     return shelf

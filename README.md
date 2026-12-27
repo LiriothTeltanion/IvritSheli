@@ -55,16 +55,22 @@ answers, and one idea for using Hebrew away from the screen.
 
 - **100 levels**, and a level from 0 to 10 for each word.
 - A **day streak** on a five-week calendar, and progress for all 240 words by topic.
-- **90 picture frames**, **40 everyday Hebrew phrases**, **22 painted scenes** and **48 avatar extras** (stickers, lights and backgrounds) to unlock. They depend on practice only and cannot be bought.
+- **90 picture frames**, **40 everyday Hebrew phrases**, **22 painted scenes**, **100 profile styles** and **131 avatar extras** (hats, garlands, stickers, lights and places) to unlock. They depend on practice only and cannot be bought.
+- **24 painted trophies** won word by word: each level that any word gains is one step closer to the next.
+- **A chest for the day** when its three goals are done, and a big one every seventh time. A day off never sets a learner back.
+
+<p align="center">
+  <img src="assets/readme/showcase/trophies-2.14.0.webp" width="100%" alt="Trophy room: 333 word steps and a bar towards the next trophy, over twelve painted trophies already won, from an olive cup to a silver dove, and the dark shapes of the ones still to win." />
+</p>
 
 ### Your own face
 
 <p align="center">
-  <img src="assets/readme/showcase/avatar-2.14.0.webp" width="100%" alt="Avatar studio: a painted character with violet hair and a mirrored visor in a framed preview, next to twelve ready characters and tabs for face, hair, accessories, clothes and background." />
+  <img src="assets/readme/showcase/avatar-2.14.0.webp" width="100%" alt="Avatar studio: a smiling painted character in a red knitted hat, with a wreath of anemones behind, a ruby pomegranate trophy and a coffee sticker, next to twelve garlands and the level that opens each one." />
 </p>
 
 Pick one of 48 painted portraits or build one from painted faces, hair, clothes, hats and places. The browser stacks and
-recolours the pieces and saves a 14-character code, so **no photo is ever uploaded**.
+recolours the pieces and saves a 19-character code, so **no photo is ever uploaded**.
 See [how it works](frontend/src/avatarMaker.ts).
 
 ## One app, three languages
@@ -106,7 +112,7 @@ All pictures were captured on December 27, 2026 with the demo's sample learner. 
 - **Backend:** FastAPI and Python. A deterministic learning engine picks the day's words; spaced repetition sets review dates.
 - **Storage:** SQLite on a device, PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
 - **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
-- **Tests:** 1,818 automated tests (504 on the server, 1,314 in the interface) plus browser journeys on phone, tablet and
+- **Tests:** 1,828 automated tests (509 on the server, 1,319 in the interface) plus browser journeys on phone, tablet and
   desktop with accessibility checks. They run on every change; the [test report](TEST_REPORT.md) records each gate.
 
 A few places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the

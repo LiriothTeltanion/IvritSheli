@@ -67,6 +67,9 @@ MAX_WORD_LEVEL = 10
 WORD_LEVEL_THRESHOLDS: tuple[int, ...] = (5, 15, 25, 40, 55, 75, 95, 115, 135, 160)
 STREAK_BONUS_LIMIT = 30
 DAILY_TASKS_BONUS = 25
+# Each day with its goals done opens a chest. Every seventh one is the big one, however many days there were in between.
+CHESTS_TO_BIG_ONE = 7
+BIG_CHEST_BONUS = 100
 
 
 @dataclass(frozen=True, slots=True)
@@ -372,6 +375,24 @@ def streak_bonus(streak_days: int) -> int:
         (0, 14, 30)
     """
     return min(STREAK_BONUS_LIMIT, 2 * streak_days) if streak_days >= 2 else 0
+
+
+def chest_bonus(number: int) -> int:
+    """Return the XP inside one daily chest.
+
+    A missed day does not reset the count, so the big chest never punishes a rest.
+
+    Args:
+        number: Which chest it is, counting every one the learner has opened from one.
+
+    Returns:
+        XP to pay.
+
+    Example:
+        >>> chest_bonus(1), chest_bonus(7), chest_bonus(8)
+        (25, 100, 25)
+    """
+    return BIG_CHEST_BONUS if number % CHESTS_TO_BIG_ONE == 0 else DAILY_TASKS_BONUS
 
 
 def daily_tasks(day: date, daily_minutes: int, counts: Mapping[str, int]) -> list[dict[str, int | str]]:

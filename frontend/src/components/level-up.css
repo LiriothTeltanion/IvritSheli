@@ -4,6 +4,7 @@
 .level-up__rays { position: absolute; inset-block-start: 68px; inset-inline-start: 68px; inline-size: 0; block-size: 0; }
 .level-up__rays::before { content: ''; position: absolute; inset: -240px; background: repeating-conic-gradient(color-mix(in srgb, var(--gold) 26%, transparent) 0 9deg, transparent 9deg 24deg); -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 66%); mask-image: radial-gradient(circle, #000 8%, transparent 66%); }
 .level-up__avatar { font-size: 1.5rem; }
+.level-up__chest { inline-size: 104px; }
 .level-up h2 { margin: 0; font-size: 1.7rem; color: var(--gold); }
 .level-up p { margin: 4px 0 0; color: var(--text-soft); }
 .level-up__gifts, .level-up__actions { grid-column: 1 / -1; }

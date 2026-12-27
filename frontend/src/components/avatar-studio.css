@@ -11,6 +11,8 @@
 .avatar-stage .avatar-stage__figure { transform: translate(calc(var(--look-x) * 3%), calc(var(--look-y) * 2%)); transform-origin: 50% 100%; }
 .avatar-stage__aura { transform: translate(calc(var(--look-x) * -2%), calc(var(--look-y) * -2%)); }
 .avatar-stage__sticker { transform: translate(calc(var(--look-x) * 6%), calc(var(--look-y) * 5%)); transform-origin: 76% 73%; }
+.avatar-stage__garland { transform: translate(calc(var(--look-x) * -1%), calc(var(--look-y) * -1%)); }
+.avatar-stage__trophy { transform: translate(calc(var(--look-x) * 7%), calc(var(--look-y) * 5%)); transform-origin: 23% 88%; }
 .avatar-studio__tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .avatar-studio__bench { min-inline-size: 0; display: grid; gap: 16px; }
 .avatar-studio__groups, .avatar-studio__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -24,6 +26,8 @@
 .avatar-studio__part--sticker .avatar-tile:hover canvas { transform: scale(1.9); }
 .avatar-studio__part--sticker .avatar-tile__lock { inset-block: 5px auto; }
 .avatar-studio__part--sticker .avatar-tile.is-locked[aria-pressed="true"]::after { inset-block: auto 5px; inset-inline: 5px auto; }
+.avatar-studio__part--trophy canvas { transform: scale(1.75); transform-origin: 9% 82%; }
+.avatar-studio__part--trophy .avatar-tile:hover canvas { transform: scale(1.9); }
 .avatar-studio__prizes { margin: 0 0 10px; color: var(--text-muted); font-size: var(--text-sm); }
 .avatar-tile__lock { position: absolute; inset-block-end: 5px; inset-inline: 5px; padding: 3px 4px; border: 1px solid rgba(255, 255, 255, .34); border-radius: 999px; background: rgba(6, 18, 28, .82); color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .avatar-tile.is-locked canvas { filter: saturate(.55) brightness(.86); }
@@ -53,6 +57,10 @@
   .avatar-studio__face .avatar-frame__face { animation: avatar-pop .42s var(--ease); }
   .avatar-stage__figure { animation: avatar-arrive .6s var(--ease); }
   .avatar-stage__aura { animation: avatar-light 5s ease-in-out infinite; }
+  .avatar-stage__garland { animation: avatar-stick .7s var(--ease), avatar-sway 9s ease-in-out .7s infinite; }
+  .avatar-stage__trophy { animation: avatar-stick .7s var(--ease), avatar-shine 4.5s ease-in-out .7s infinite; }
+  @keyframes avatar-sway { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.6deg; } }
+  @keyframes avatar-shine { 0%, 62%, 100% { filter: none; } 78% { filter: brightness(1.22) drop-shadow(0 0 12px rgba(255, 216, 115, .75)); } }
   .avatar-stage__sticker { animation: avatar-stick .7s var(--ease), avatar-wiggle 6s ease-in-out .7s infinite; }
   @keyframes avatar-light { 50% { scale: 1.045; opacity: .82; } }
   @keyframes avatar-stick { 0% { scale: 1.6; opacity: 0; } 60% { scale: .94; opacity: 1; } }
