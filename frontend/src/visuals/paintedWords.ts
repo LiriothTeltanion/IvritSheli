@@ -259,9 +259,39 @@ const PAINTED: Partial<Record<A0VisualKey, Entry>> = {
   'work.team': ['glint', 50, 58],
 };
 
-/** Paintings with a short filmed movement as well as the effect. */
+/** Paintings with a short, silent animation and a painted fallback. */
 const CLIPS: ReadonlySet<string> = new Set<A0VisualKey>([
   'greetings.hello',
+  'food.coffee',
+  'greetings.thanks',
+  'greetings.please',
+  'transport.train',
+  'places.sea',
+  'nature.cat',
+  'nature.flower',
+  'food.tea',
+  'transport.bicycle',
+  'home.key',
+  'places.park',
+  'places.school',
+  'shopping.shekel',
+  'greetings.goodbye',
+  'greetings.yes',
+  'greetings.no',
+  'greetings.excuse_me',
+  'greetings.good_morning',
+  'greetings.good_evening',
+  'greetings.good_night',
+  'greetings.how_are_things',
+  'greetings.nice_to_meet_you',
+  'food.water',
+  'health.help',
+  'health.doctor',
+  'nature.dog',
+  'weather.rain',
+  'weather.umbrella',
+  'weather.wind',
+  'nature.bird',
 ]);
 
 /** Blue also paints skies and shirts, so only these scenes let it ripple. */
