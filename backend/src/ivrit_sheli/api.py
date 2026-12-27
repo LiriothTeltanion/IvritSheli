@@ -1550,6 +1550,8 @@ def register_routes(app: FastAPI) -> None:
     @app.get(f"{API_PREFIX}/dashboard")
     def dashboard(request: Request) -> dict[str, Any]:
         repository = repository_for(request)
+        if isinstance(repository, CloudLearningRepository):
+            repository.reuse_snapshot()
         payload = repository.dashboard()
         container = services(request)
         payload["dictionary"] = container.dictionary.stats()

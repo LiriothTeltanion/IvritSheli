@@ -4,7 +4,7 @@
 // Date: 2026-07-16 | TZ: Asia/Jerusalem
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { api, configureApiSession } from './api';
+import { api, ApiError, configureApiSession, retryWhenBusy } from './api';
 
 describe('read-only API guard', () => {
   afterEach(() => {
@@ -464,5 +464,25 @@ describe('read-only API guard', () => {
     await expect(api.dictionaryBrowse(' GREETINGS ')).resolves.toEqual([offlineEntry]);
     expect(fetchMock).toHaveBeenNthCalledWith(2, '/content/starter-dictionary-v2.8.json');
     expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+});
+
+describe('retryWhenBusy', () => {
+  it('asks a busy server once more, and gives up after that', async () => {
+    const busy = new ApiError('Busy', 503, 'database_unavailable');
+    const read = vi.fn().mockRejectedValueOnce(busy).mockResolvedValue('ready');
+    await expect(retryWhenBusy(read, 0)).resolves.toBe('ready');
+    expect(read).toHaveBeenCalledTimes(2);
+
+    const always = vi.fn().mockRejectedValue(busy);
+    await expect(retryWhenBusy(always, 0)).rejects.toBe(busy);
+    expect(always).toHaveBeenCalledTimes(2);
+  });
+
+  it('reports any other failure at once', async () => {
+    const denied = new ApiError('Sign in', 401, 'authentication_required');
+    const read = vi.fn().mockRejectedValue(denied);
+    await expect(retryWhenBusy(read, 0)).rejects.toBe(denied);
+    expect(read).toHaveBeenCalledTimes(1);
   });
 });

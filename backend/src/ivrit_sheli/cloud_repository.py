@@ -68,6 +68,7 @@ class CloudLearningRepository:
         self.display_name = display_name
         self.seed_demo = seed_demo
         self._cached_state: dict[str, Any] | None = None
+        self._one_snapshot = False
         self._ensure_initialized()
 
     def _ensure_initialized(self) -> None:
@@ -172,13 +173,18 @@ class CloudLearningRepository:
 
     def _read(self, method: str, *args: Any, **kwargs: Any) -> Any:
         state = self._cached_state or self.store.read_state(self.user_id)
-        self._cached_state = None  # Only reuse once; subsequent reads fetch fresh
+        # Reused once by default. A page that reads several times keeps one snapshot instead.
+        self._cached_state = state if self._one_snapshot else None
         database, repository = self._hydrate(state)
         try:
             target = getattr(repository, method)
             return target(*args, **kwargs)
         finally:
             database.close()
+
+    def reuse_snapshot(self) -> None:
+        """Answer every read of this request from one PostgreSQL round trip until a write."""
+        self._one_snapshot = True
 
     def _write(self, method: str, *args: Any, **kwargs: Any) -> Any:
         def operation(state: dict[str, Any]) -> tuple[dict[str, Any], Any]:

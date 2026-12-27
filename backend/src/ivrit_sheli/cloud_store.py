@@ -1102,19 +1102,20 @@ class PostgresCloudStore:
         return str(row["code_verifier"]), str(row["redirect_path"])
 
     def read_state(self, user_id: str) -> dict[str, Any]:
-        """Read one tenant state, creating the row if absent, in a single connection."""
+        """Read one tenant state, creating the row only if it is absent."""
         with self._tenant_connection(user_id) as connection:
-            connection.execute(
-                """
-                INSERT INTO learner_states(user_id, state, revision)
-                VALUES(%s, '{}'::jsonb, 0)
-                ON CONFLICT(user_id) DO NOTHING
-                """,
-                (user_id,),
-            )
             row = connection.execute(
                 "SELECT state FROM learner_states WHERE user_id = %s", (user_id,)
             ).fetchone()
+            if row is None:
+                connection.execute(
+                    """
+                    INSERT INTO learner_states(user_id, state, revision)
+                    VALUES(%s, '{}'::jsonb, 0)
+                    ON CONFLICT(user_id) DO NOTHING
+                    """,
+                    (user_id,),
+                )
         return copy.deepcopy(row["state"] if row else {})
 
     def mutate_state(
