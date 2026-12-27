@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { AVATAR_LOOKS, encodeAvatar } from '../avatarMaker';
 import { I18nProvider } from '../i18n';
 import { AvatarStudio } from './AvatarStudio';
 
@@ -27,6 +28,7 @@ describe('AvatarStudio', () => {
     const onChange = show();
     await user.click(screen.getByRole('radio', { name: 'Make your own' }));
     expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
+    await user.click(screen.getByRole('radio', { name: 'Hair' }));
     await user.click(screen.getByRole('button', { name: 'Hairstyle 6' }));
     expect(screen.getByRole('button', { name: 'Hairstyle 6' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('radio', { name: 'Accessories' }));
@@ -35,6 +37,16 @@ describe('AvatarStudio', () => {
     await user.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.getByRole('button', { name: 'Glasses 1' })).toHaveAttribute('aria-pressed', 'true');
     await user.click(screen.getByRole('button', { name: 'Use this avatar' }));
-    expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^make-[0-9a-z]+$/));
+    expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^me-[0-9a-z]+$/));
+  });
+
+  it('starts from a ready character and opens on the maker for a made avatar', async () => {
+    const user = userEvent.setup();
+    const worn = encodeAvatar(AVATAR_LOOKS[3]!);
+    show({ value: worn });
+    expect(screen.getByRole('button', { name: 'This is your avatar' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Start from character 4' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Start from character 8' }));
+    expect(screen.getByRole('button', { name: 'Use this avatar' })).toBeEnabled();
   });
 });

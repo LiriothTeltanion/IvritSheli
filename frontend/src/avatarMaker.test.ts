@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { AVATAR_PARTS, decodeAvatar, drawAvatar, encodeAvatar, randomAvatar } from './avatarMaker';
+import { AVATAR_LOOKS, AVATAR_PARTS, decodeAvatar, encodeAvatar, paintPixels, randomAvatar } from './avatarMaker';
 import { AVATAR_PRESETS, avatarSource } from './profileAvatarPresets';
+
+const PIECES = new Set(Object.keys(import.meta.glob('../public/assets/avatars/kit/*.webp', { query: '?url' })));
+const OPTIONS = Object.fromEntries(AVATAR_PARTS);
+const paint = (pixel: number[], ...how: Parameters<typeof paintPixels> extends [unknown, infer P] ? [P] : never): number[] => {
+  const pixels = Uint8ClampedArray.from(pixel);
+  paintPixels(pixels, how[0]);
+  return [...pixels];
+};
 
 describe('avatar maker', () => {
   it('keeps a recipe through its saved id, within what the profile field accepts', () => {
@@ -12,38 +20,49 @@ describe('avatar maker', () => {
     }
   });
 
-  it('refuses ids that are not complete, drawable recipes', () => {
+  it('refuses ids that are not complete recipes', () => {
     const zeros = '0'.repeat(AVATAR_PARTS.length);
-    expect(decodeAvatar(`make-${zeros}`)).not.toBeNull();
-    for (const id of ['', undefined, 'art-people-01', `make-${zeros}0`, `make-${zeros.slice(1)}`, `make-z${zeros.slice(1)}`, `make--${zeros.slice(1)}`]) {
+    expect(decodeAvatar(`me-${zeros}`)).not.toBeNull();
+    for (const id of ['', undefined, 'art-people-01', `me-${zeros}0`, `me-${zeros.slice(1)}`, `me-z${zeros.slice(1)}`, `me--${zeros.slice(1)}`]) {
       expect(decodeAvatar(id), String(id)).toBeNull();
     }
   });
 
-  it('draws every option as well-formed SVG', () => {
-    const plain = decodeAvatar(`make-${'0'.repeat(AVATAR_PARTS.length)}`)!;
-    for (const [part, options] of AVATAR_PARTS) {
-      for (let index = 0; index < options; index += 1) {
-        const svg = drawAvatar({ ...plain, [part]: index });
-        const parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
-        expect(parsed.querySelector('parsererror'), `${part} ${index}`).toBeNull();
-        expect(svg).not.toMatch(/undefined|NaN/);
+  it('has a painted piece on disk for every option', () => {
+    const files: Array<[string, number]> = [
+      ['face', OPTIONS.face!], ['clothes', OPTIONS.clothes!],
+      // Option zero of these parts means "none", so it needs no picture.
+      ['hair', OPTIONS.hair! - 1], ['beard', OPTIONS.beard! - 1], ['glasses', OPTIONS.glasses! - 1],
+      ['earrings', OPTIONS.earrings! - 1], ['hat', OPTIONS.hat! - 1],
+    ];
+    for (const [kind, count] of files) {
+      for (let index = 1; index <= count; index += 1) {
+        const file = `../public/assets/avatars/kit/${kind}-${String(index).padStart(2, '0')}.webp`;
+        expect(PIECES.has(file), file).toBe(true);
       }
     }
   });
 
-  it('greets once and leaves the option tiles still', () => {
-    const recipe = randomAvatar(() => 0.4);
-    expect(drawAvatar(recipe)).toContain('prefers-reduced-motion');
-    expect(drawAvatar(recipe)).not.toContain('infinite');
-    expect(drawAvatar(recipe, true)).not.toContain('animation');
+  it('offers only looks that can be saved, all different', () => {
+    const ids = AVATAR_LOOKS.map(encodeAvatar);
+    expect(new Set(ids).size).toBe(AVATAR_LOOKS.length);
+    ids.forEach((id, index) => expect(decodeAvatar(id)).toEqual(AVATAR_LOOKS[index]));
   });
 
-  it('finds the picture of portraits, recipes and the first drawings, and of nothing else', () => {
+  it('recolours skin and hair but leaves eyes, teeth and empty pixels alone', () => {
+    const dark = { kind: 'skin', color: [78, 48, 34] } as const;
+    expect(paint([214, 142, 98, 255], dark)[0]).toBeLessThan(110);
+    expect(paint([250, 248, 244, 255], dark)).toEqual([250, 248, 244, 255]);
+    expect(paint([214, 142, 98, 0], dark)).toEqual([214, 142, 98, 0]);
+    const [red, green, blue] = paint([107, 107, 107, 255], { kind: 'hair', color: [32, 178, 164] });
+    expect(green!).toBeGreaterThan(red! + 80);
+    expect(blue!).toBeGreaterThan(red! + 80);
+  });
+
+  it('finds the picture of portraits and the first drawings, and of nothing else', () => {
     expect(new Set(AVATAR_PRESETS.map((preset) => preset.id)).size).toBe(AVATAR_PRESETS.length);
     for (const preset of AVATAR_PRESETS) expect(avatarSource(preset.id)).toBe(preset.imageUrl);
     expect(avatarSource('preset-amber')).toMatch(/\.webp$/);
-    expect(avatarSource(encodeAvatar(randomAvatar(() => 0.2)))).toMatch(/^data:image\/svg\+xml,/);
     expect(avatarSource('someone-else')).toBeUndefined();
   });
 });

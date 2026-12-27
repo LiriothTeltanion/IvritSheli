@@ -5,6 +5,7 @@
 
 import { useMemo, useRef, useState } from 'react';
 import { api } from '../api';
+import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
 import { frameName, profilePhrase } from '../profileRewards';
@@ -52,10 +53,11 @@ function calendarDays(today: Date): string[] {
 }
 
 export function ProfilePanel({
-  profile, learnerName, avatarUrl, avatarId, onAvatarChange, gamification, progress, readOnly,
+  profile, learnerName, avatarUrl: photoUrl, avatarId, onAvatarChange, gamification, progress, readOnly,
   onProfileChange, onOpenWord, onPractise, onOpenSettings,
 }: ProfilePanelProps): React.JSX.Element {
   const { label, locale } = useI18n();
+  const avatarUrl = useAvatarUrl(avatarId, photoUrl);
   const copy = learnerProfileCopy(locale);
   const { words, failed: wordsFailed, load: loadWords } = useWordProgress();
   const [shelf, setShelf] = useState<'frames' | 'phrases'>('frames');
@@ -179,7 +181,7 @@ export function ProfilePanel({
         <p>{readOnly ? copy.avatarDemo : copy.avatarNote}</p>
         <AvatarStudio
           value={avatarId}
-          photoUrl={avatarId ? undefined : avatarUrl}
+          photoUrl={photoUrl}
           frameId={frameId}
           level={gamification.xp.level}
           initial={learnerName.slice(0, 1).toUpperCase()}

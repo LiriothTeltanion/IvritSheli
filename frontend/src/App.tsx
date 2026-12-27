@@ -5,7 +5,6 @@
 // Notes: Comments in ENGLISH; emojis sparingly.
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { avatarSource } from './profileAvatarPresets';
 import { api, AUTH_REQUIRED_EVENT, configureApiSession, retryWhenBusy } from './api';
 import { deviceRecordingOwnerScope } from './deviceAudioStorage';
 import { localeOverrideFromSearch, useI18n } from './i18n';
@@ -1232,7 +1231,7 @@ export default function App(): React.JSX.Element {
             <ProfilePanel
               profile={profile}
               learnerName={shownName}
-              avatarUrl={avatarSource(identityAvatarPresetId) ?? auth.user?.avatar_url}
+              avatarUrl={auth.user?.avatar_url}
               avatarId={identityAvatarPresetId}
               onAvatarChange={(avatarId) => updateIdentityProfile({ displayName: identityName, avatarPresetId: avatarId })}
               gamification={gamification}

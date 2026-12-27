@@ -15,8 +15,9 @@
   picture. A review keeps the picture hidden until the answer, so it never gives the word away.
 - Added three goals for the day, sized by the learner's minutes and counted from real answers, with 25 XP when all three
   are done, and an idea for using Hebrew away from the screen.
-- Added an avatar studio: 48 painted portraits, and a maker with skin, hair, expression, clothes and scene. A made avatar
-  is saved as a short code, so no photo is ever uploaded. Portraits chosen before keep working.
+- Added an avatar studio: 48 painted portraits, and a maker with 24 faces, 24 hairstyles, 24 outfits, beards, glasses, hats,
+  earrings, colours and 24 backgrounds, all painted in the same style. Twelve ready characters give a place to start. A made
+  avatar is saved as a short code and drawn in the browser, so no photo is ever uploaded. Portraits chosen before keep working.
 - Reasons and review dates on the learning card now follow the interface language, and long phrases no longer break into
   one word per line in the practice preview.
 - Phones show one row of five named tabs instead of two rows of unnamed icons. The other rooms stay in the side menu.

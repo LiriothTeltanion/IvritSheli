@@ -6,7 +6,8 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import { avatarSource } from '../profileAvatarPresets';
+import { useAvatarUrl } from '../hooks/useAvatarUrl';
+import { AvatarPicture } from './AvatarPicture';
 import type { AppTheme } from '../hooks/usePersistentTheme';
 import {
   canStoreDeviceRecordings,
@@ -147,9 +148,7 @@ export function SettingsPanel({
   const cefrBand = (draft.cefr_band ?? draft.hebrew_level) as CefrBand;
   const curriculumTrack = draft.curriculum_track ?? 'modern_conversation';
 
-  const avatarForPreset = (avatarPresetId?: string): string => {
-    return avatarSource(avatarPresetId) ?? '/assets/avatars/painted/people-01.webp';
-  };
+  const heroAvatarUrl = useAvatarUrl(avatarPresetId);
 
   const savedAccountProviderLabel = (account: SettingsSavedAccount): string => {
     return account.provider === 'google' ? t('accountSavedByGoogle') : t('storedAccountNameHint');
@@ -333,7 +332,7 @@ export function SettingsPanel({
         <div className="settings-hero-avatar-wrap" aria-hidden="true">
           <AvatarFrame
             frameId={profile.avatar_frame_id}
-            imageUrl={avatarSource(avatarPresetId)}
+            imageUrl={heroAvatarUrl}
             initial={draft.display_name.slice(0, 1).toUpperCase()}
           />
           <span className={`settings-hero-status settings-hero-status--${localMode ? 'local' : readOnly ? 'demo' : 'online'}`} />
@@ -645,12 +644,7 @@ export function SettingsPanel({
               <div className="settings-saved-accounts-list">
                 {savedAccounts.map((account) => (
                   <article key={account.id} className="settings-saved-account-card">
-                    <img
-                      className="settings-accounts-item__avatar"
-                      src={avatarForPreset(account.avatarPresetId)}
-                      alt=""
-                      style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }}
-                    />
+                    <AvatarPicture avatarId={account.avatarPresetId} className="settings-accounts-item__avatar" />
                     <div className="settings-saved-account-text">
                       <strong>{account.displayName === 'Local learner' ? t('localLearnerName') : account.displayName}</strong>
                       <small>{savedAccountProviderLabel(account)}</small>
