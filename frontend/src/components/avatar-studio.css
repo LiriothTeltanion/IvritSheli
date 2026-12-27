@@ -1,0 +1,34 @@
+/* Avatar studio: a glass stage with the live face on one side, the bench with every option on the other. */
+.avatar-studio { display: grid; grid-template-columns: minmax(210px, 270px) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 28px); align-items: start; container-type: inline-size; }
+.avatar-studio__stage { position: sticky; inset-block-start: 96px; padding: 24px 18px; display: grid; justify-items: center; gap: 14px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 62%), color-mix(in srgb, var(--surface-solid) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.avatar-frame.avatar-studio__face { inline-size: 168px; block-size: 168px; margin-block-end: 8px; }
+.avatar-studio__face .avatar-frame__level { font-size: 1.15rem; }
+.avatar-studio__tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.avatar-studio__bench { min-inline-size: 0; display: grid; gap: 16px; }
+.avatar-studio__groups, .avatar-studio__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.avatar-studio__part { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.avatar-studio__part legend { margin-block-end: 8px; padding: 0; font-weight: 750; }
+.avatar-studio__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 10px; }
+.avatar-studio__gallery { max-block-size: 520px; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); grid-auto-rows: max-content; gap: 12px; overflow-y: auto; overscroll-behavior: contain; }
+.avatar-studio__swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.avatar-tile { position: relative; padding: 0; aspect-ratio: 1; border: 2px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface-soft); cursor: pointer; transition: transform .22s var(--ease), border-color .22s, box-shadow .22s; }
+.avatar-tile img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+.avatar-swatch { inline-size: 44px; block-size: 44px; padding: 0; border: 2px solid color-mix(in srgb, var(--text) 30%, transparent); border-radius: 50%; cursor: pointer; box-shadow: inset 0 2px 5px rgba(255, 255, 255, .34), inset 0 -4px 8px rgba(0, 0, 0, .22); transition: transform .2s var(--ease); }
+.avatar-tile:hover, .avatar-swatch:hover { transform: translateY(-3px); }
+.avatar-tile--portrait:hover img { transform: scale(1.09); }
+.avatar-tile:focus-visible, .avatar-swatch:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.avatar-tile[aria-pressed="true"], .avatar-swatch[aria-pressed="true"] { border-color: var(--teal); box-shadow: 0 0 0 3px color-mix(in srgb, var(--teal) 55%, transparent), 0 10px 24px rgba(0, 0, 0, .24); }
+.avatar-tile[aria-pressed="true"]::after { content: "✓"; position: absolute; inset-block-end: 5px; inset-inline-end: 5px; inline-size: 22px; block-size: 22px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: #04222a; font-size: .8rem; font-weight: 900; }
+
+@container (max-width: 620px) { .avatar-studio__stage { position: static; } }
+@media (max-width: 760px) {
+  .avatar-studio { grid-template-columns: minmax(0, 1fr); }
+  .avatar-studio__stage { position: static; }
+  .avatar-studio__gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); max-block-size: 400px; gap: 9px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .avatar-studio__face .avatar-frame__face { animation: avatar-pop .42s var(--ease); }
+  @keyframes avatar-pop { from { transform: scale(.9); opacity: .4; } }
+}
+@media (prefers-reduced-transparency: reduce) { .avatar-studio__stage { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }

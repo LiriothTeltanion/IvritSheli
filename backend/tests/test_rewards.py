@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -11,6 +12,7 @@ from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.database import Database
 from ivrit_sheli.demo_journey import DemoJourneyStore
 from ivrit_sheli.dictionary import DictionaryStore
+from ivrit_sheli.gamification import daily_tasks
 from ivrit_sheli.practice_catalog import reviewed_concept, word_progress
 from ivrit_sheli.repository import LearningRepository
 from ivrit_sheli.rewards import FRAME_COUNT, PHRASE_COUNT, reward_shelf, reward_threshold
@@ -102,3 +104,42 @@ def test_the_demo_shows_a_journey_and_forgets_every_change(dictionary: Dictionar
     demo.create_item({"hebrew_text": "בדיקה", "translation_en": "test"})
     again = CloudLearningRepository(store, "demo", "Ivrit Sheli Demo", seed_demo=True)
     assert again.dashboard()["stats"]["total_items"] == before
+
+
+def test_the_daily_goals_pay_once_and_only_when_all_three_are_done(
+    repository: LearningRepository,
+) -> None:
+    repository.update_profile({"daily_minutes": 5})
+    items = [
+        int(repository.create_item({"hebrew_text": word, "translation_en": word})["id"])
+        for word in ("שלום", "מים", "לחם")
+    ]
+
+    def paid() -> int:
+        rows = "SELECT COUNT(*) FROM xp_ledger WHERE source_type = 'daily_tasks'"
+        return int(repository.database.connect().execute(rows).fetchone()[0])
+
+    def answer(item_id: int, modality: str) -> None:
+        repository.submit_review(item_id, {"is_correct": True, "modality": modality})
+
+    for turn in range(6):
+        answer(items[turn % 2], "recognition")
+    assert paid() == 0
+
+    for turn in range(4):
+        answer(items[2], ("speaking", "production")[turn % 2])
+    tasks = repository.gamification_status()["daily_tasks"]["tasks"]
+    assert [(task["done"], task["target"]) for task in tasks] == [(5, 5), (3, 3), (2, 2)]
+    assert paid() == 1
+    answer(items[0], "speaking")
+    assert paid() == 1
+
+
+def test_goals_follow_the_planned_minutes_and_change_the_skill_each_day() -> None:
+    first = daily_tasks(date(2026, 1, 1), 5, {"answers": 99})
+    second = daily_tasks(date(2026, 1, 2), 45, {})
+
+    assert [task["target"] for task in first] == [5, 3, 2]
+    assert first[0]["done"] == 5
+    assert [task["target"] for task in second] == [30, 15, 2]
+    assert {first[2]["key"], second[2]["key"]} == {"speaking", "production"}

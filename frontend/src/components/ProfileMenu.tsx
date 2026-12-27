@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { avatarSource } from '../profileAvatarPresets';
 import type { LearnerMode } from '../types';
 import { AvatarFrame } from './AvatarFrame';
 import { ChoiceGroup } from './ChoiceGroup';
@@ -155,7 +155,7 @@ export function ProfileMenu({
     action();
   };
 
-  const activePresetImageUrl = AVATAR_PRESETS.find((preset) => preset.id === identityAvatarPresetId)?.imageUrl;
+  const activePresetImageUrl = avatarSource(identityAvatarPresetId);
   const profileButtonLabel = `${t('openProfileMenu')}: ${identityName}${progress ? `. ${t('level')} ${progress.level}` : ''}`;
   const hasIdentityChanges = identityDraftName.trim() !== identityName || identityDraftPreset !== identityAvatarPresetId;
   const canSaveIdentity = hasIdentityChanges && identityDraftName.trim().length > 0;

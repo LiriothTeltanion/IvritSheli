@@ -7,11 +7,13 @@
 // Date: 2026-07-15 | TZ: Asia/Jerusalem
 // Notes: Comments in ENGLISH; emojis sparingly.
 
+import { useState } from 'react';
 import { useI18n } from '../i18n';
 import { learningCoreCopy } from '../learningCoreCopy';
 import type { GamificationStatus, ProgressData } from '../types';
 import { AchievementGrid } from './AchievementGrid';
 import { Icon } from './Icon';
+import { RoomScene, WordPicture } from './WordPicture';
 import { LearningSkillMap } from './LearningSkillMap';
 import { MetricRing } from './MetricRing';
 import { SRSRetentionCurve } from './SRSRetentionCurve';
@@ -31,6 +33,7 @@ export function ProgressPanel({
   onOpenAlphabet?: (() => void) | undefined;
 }): React.JSX.Element {
   const { label, locale, t } = useI18n();
+  const [shownEvents, setShownEvents] = useState(8);
   const learningCopy = learningCoreCopy(locale);
   const averageAccuracy = progress.modalities.length
     ? progress.modalities.reduce((sum, item) => sum + item.accuracy, 0) / progress.modalities.length * 100
@@ -100,14 +103,15 @@ export function ProgressPanel({
 
   return (
     <div className="progress-page stagger-in">
-      <section className="progress-hero card">
+      <section className="progress-hero card room">
+        <RoomScene picture="nature.tree" />
         <div>
           <span className="eyebrow"><Icon name="chart" size={16} /> {t('thirtyDaySignal')}</span>
           <h1>{t('progressTitle')}</h1>
           <p>{t('progressDescription')}</p>
           <XPBar xp={gamification.xp} />
         </div>
-        <div className="ring-group">
+        <div className="ring-group room__glass">
           <MetricRing value={averageAccuracy} label={t('accuracy')} />
           <MetricRing value={averageConfidence} label={t('confidence')} />
         </div>
@@ -224,7 +228,7 @@ export function ProgressPanel({
           </div>
         ) : (
           <ol className="learning-activity-list">
-            {activityLog.map((entry) => {
+            {activityLog.slice(0, shownEvents).map((entry) => {
               const xp = entry.details.xp_awarded ?? 0;
               const result = entry.details.correct ?? entry.details.success;
               const learningCoreAssessment = entry.type !== 'learning_core_attempted'
@@ -232,6 +236,7 @@ export function ProgressPanel({
               return (
                 <li key={entry.id}>
                   <span className={`learning-activity-marker learning-activity-marker--${entry.type}`} aria-hidden="true">
+                    {entry.hebrew_text && <WordPicture hebrew={entry.hebrew_text} />}
                     {entry.type === 'item_created' ? '+' : entry.type === 'review_submitted' ? '✓' : entry.type === 'pronunciation_scored' ? '◉' : entry.type === 'learning_core_attempted' ? '✦' : '★'}
                   </span>
                   <div className="learning-activity-copy">
@@ -272,6 +277,11 @@ export function ProgressPanel({
               );
             })}
           </ol>
+        )}
+        {shownEvents < activityLog.length && (
+          <button type="button" className="secondary-button" onClick={() => setShownEvents((count) => count + 12)}>
+            <Icon name="chevron" size={17} /> {t('loadMoreWords', { shown: shownEvents, total: activityLog.length })}
+          </button>
         )}
       </section>
 

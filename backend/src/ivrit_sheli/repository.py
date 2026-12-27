@@ -15,7 +15,7 @@ import re
 import sqlite3
 from collections.abc import Mapping, Sequence
 from dataclasses import asdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, cast
 from uuid import uuid4
@@ -25,7 +25,9 @@ from ivrit_sheli.database import Database
 from ivrit_sheli.fsrs_scheduler import FsrsMemory, PolicyDecision, schedule_with_policy
 from ivrit_sheli.gamification import (
     ACHIEVEMENTS,
+    DAILY_TASKS_BONUS,
     XPAction,
+    daily_tasks,
     evaluate_achievement_keys,
     level_progress,
     streak_bonus,
@@ -3669,6 +3671,10 @@ class LearningRepository:
                 ],
                 "recent_ledger": ledger,
                 "rewards": reward_shelf(total_xp),
+                "daily_tasks": {
+                    "bonus": DAILY_TASKS_BONUS,
+                    "tasks": self._daily_tasks(connection, utc_now().date()),
+                },
             }
         finally:
             if should_close:
@@ -4865,6 +4871,7 @@ class LearningRepository:
         """
         metrics = self._metrics(connection)
         self._award_streak_day(connection, int(metrics["streak_days"]), unlocked_at)
+        self._award_daily_tasks(connection, unlocked_at)
         existing = {
             row["achievement_key"]
             for row in connection.execute(
@@ -4927,6 +4934,60 @@ class LearningRepository:
             VALUES('streak_day', ?, 'streak', ?, ?, ?)
             """,
             (amount, today, json.dumps({"streak_days": streak_days}), now),
+        )
+
+    @staticmethod
+    def _daily_tasks(connection: Any, day: date) -> list[dict[str, int | str]]:
+        """Measure the three goals of one day from the answers stored that day.
+
+        Args:
+            connection: Active SQLite connection.
+            day: UTC day, the same one the streak uses.
+
+        Returns:
+            The goals with their targets and progress.
+
+        Example:
+            Used by `gamification_status` and `_award_daily_tasks`.
+        """
+        counts = connection.execute(
+            """
+            SELECT COUNT(*) AS answers,
+                   COUNT(DISTINCT CASE WHEN is_correct = 1 THEN item_id END) AS words,
+                   COALESCE(SUM(modality = 'speaking'), 0) AS speaking,
+                   COALESCE(SUM(modality = 'production'), 0) AS production
+            FROM attempts WHERE substr(created_at, 1, 10) = ?
+            """,
+            (day.isoformat(),),
+        ).fetchone()
+        profile = connection.execute("SELECT daily_minutes FROM profiles WHERE id = 1").fetchone()
+        return daily_tasks(day, int(profile["daily_minutes"]) if profile else 10, dict(counts))
+
+    def _award_daily_tasks(self, connection: Any, now: str) -> None:
+        """Pay the bonus once, when the last of the day's three goals is reached.
+
+        Args:
+            connection: Active SQLite connection.
+            now: ISO timestamp shared by the triggering action.
+
+        Returns:
+            None.
+
+        Example:
+            Called by `_unlock_achievements` after every activity.
+        """
+        today = now[:10]
+        tasks = self._daily_tasks(connection, date.fromisoformat(today))
+        if any(int(task["done"]) < int(task["target"]) for task in tasks) or connection.execute(
+            "SELECT 1 FROM xp_ledger WHERE source_type = 'daily_tasks' AND source_id = ?", (today,)
+        ).fetchone():
+            return
+        connection.execute(
+            """
+            INSERT INTO xp_ledger(action, amount, source_type, source_id, metadata_json, created_at)
+            VALUES('daily_tasks', ?, 'daily_tasks', ?, '{}', ?)
+            """,
+            (DAILY_TASKS_BONUS, today, now),
         )
 
     def _award_xp(

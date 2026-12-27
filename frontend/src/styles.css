@@ -566,10 +566,12 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .daily-practice__briefing > header { display: grid; gap: 7px; text-align: center; }
 .daily-practice__briefing > header h2 { margin: 0; font-size: clamp(1.75rem, 5vw, 2.65rem); }
 .daily-practice__briefing > header p { max-width: 58ch; margin: 0 auto; color: var(--text-soft); font-size: 1rem; line-height: 1.6; }
-.daily-practice__briefing-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 12px; }
-.daily-practice__briefing-words > article { min-height: 190px; padding: 15px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; overflow: hidden; }
-.daily-practice__briefing-art { grid-column: 1 / -1; width: min(100%, 180px); max-height: 112px; margin-inline: auto; }
-.daily-practice__briefing-hebrew { margin: 0; font: 750 clamp(1.8rem, 5vw, 2.4rem)/1.35 var(--font-hebrew); }
+.daily-practice__briefing-words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; }
+.daily-practice__briefing-words > article { position: relative; min-height: 190px; padding: 12px; display: grid; align-content: start; gap: 12px; overflow: hidden; }
+.daily-practice__briefing-words > article > .round-action { position: absolute; inset-block-start: 18px; inset-inline-end: 18px; width: auto; min-width: 52px; }
+.daily-practice__briefing-words > article > .round-action svg { background: color-mix(in srgb, var(--surface-solid) 84%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.daily-practice__briefing-art { grid-column: 1 / -1; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+.daily-practice__briefing-hebrew { margin: 0; font: 750 clamp(1.35rem, 2.4vw, 1.75rem)/1.4 var(--font-hebrew); }
 .daily-practice__briefing-words p { margin: 2px 0; color: var(--text-soft); }
 .daily-practice__briefing-goal { padding: 16px 18px; display: flex; align-items: center; gap: 13px; background: color-mix(in srgb, var(--teal) 10%, var(--surface-solid)); }
 .daily-practice__briefing-goal > svg { flex: 0 0 auto; color: var(--teal); }
@@ -2096,7 +2098,8 @@ body {
 
 .voice-style-note {
   grid-column: 1 / -1;
-  margin: 0;
+  max-width: 780px;
+  margin: 10px auto 0;
   display: flex;
   align-items: flex-start;
   gap: 7px;

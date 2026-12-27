@@ -12,8 +12,10 @@ import type {
   CefrBand, CurriculumTrack, GamificationStatus, LearnerMode, Profile, ProgressData, Reward,
 } from '../types';
 import { AvatarFrame } from './AvatarFrame';
+import { AvatarStudio } from './AvatarStudio';
 import { ChoiceGroup } from './ChoiceGroup';
 import { Icon } from './Icon';
+import { RoomScene } from './WordPicture';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 import { useWordProgress, WordTopics } from './WordTopics';
 import { XPBar } from './XPBar';
@@ -23,6 +25,8 @@ interface ProfilePanelProps {
   profile: Profile;
   learnerName: string;
   avatarUrl?: string | null | undefined;
+  avatarId?: string | undefined;
+  onAvatarChange?: (avatarId: string | undefined) => void;
   gamification: GamificationStatus;
   progress: ProgressData;
   readOnly: boolean;
@@ -48,7 +52,7 @@ function calendarDays(today: Date): string[] {
 }
 
 export function ProfilePanel({
-  profile, learnerName, avatarUrl, gamification, progress, readOnly,
+  profile, learnerName, avatarUrl, avatarId, onAvatarChange, gamification, progress, readOnly,
   onProfileChange, onOpenWord, onPractise, onOpenSettings,
 }: ProfilePanelProps): React.JSX.Element {
   const { label, locale } = useI18n();
@@ -59,8 +63,8 @@ export function ProfilePanel({
   // What the learner sees at once. The saved profile replaces it, or a failed save takes it back.
   const [trying, setTrying] = useState<Look>({});
   const [notice, setNotice] = useState<'saved' | 'error' | null>(null);
-  const rewardsRef = useRef<HTMLElement>(null);
   const planRef = useRef<HTMLElement>(null);
+  const avatarRef = useRef<HTMLElement>(null);
 
   const frameId = trying.avatar_frame_id ?? profile.avatar_frame_id;
   const phraseId = trying.profile_phrase_id ?? profile.profile_phrase_id;
@@ -101,7 +105,8 @@ export function ProfilePanel({
 
   return (
     <div className="learner-profile stagger-in">
-      <section className="learner-hero card" aria-labelledby="learner-profile-title">
+      <section className="learner-hero card room" aria-labelledby="learner-profile-title">
+        <RoomScene picture="nature.desert" />
         <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} level={gamification.xp.level} />
         <div className="learner-hero__who">
           <span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.eyebrow}</span>
@@ -120,7 +125,7 @@ export function ProfilePanel({
             {nextFrame ? copy.nextFrame(nextFrame.required_xp - totalXp) : copy.allFrames}
           </p>
           <div className="learner-hero__actions">
-            <button type="button" className="primary-button" onClick={() => rewardsRef.current?.scrollIntoView?.({ behavior: 'smooth' })}>
+            <button type="button" className="primary-button" onClick={() => avatarRef.current?.scrollIntoView?.({ behavior: 'smooth' })}>
               <Icon name="sparkles" size={17} /> {copy.changeLook}
             </button>
             <button type="button" className="secondary-button" onClick={() => planRef.current?.scrollIntoView?.({ behavior: 'smooth' })}>
@@ -167,7 +172,22 @@ export function ProfilePanel({
         <WordTopics words={words} failed={wordsFailed} onRetry={loadWords} onOpenWord={onOpenWord} onPractise={onPractise} />
       </section>
 
-      <section className="card learner-rewards" ref={rewardsRef} aria-labelledby="learner-rewards-title">
+      <section className="card learner-avatar" ref={avatarRef} aria-labelledby="learner-avatar-title">
+        <header className="section-heading">
+          <div><span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.avatarEyebrow}</span><h2 id="learner-avatar-title">{copy.avatarTitle}</h2></div>
+        </header>
+        <p>{readOnly ? copy.avatarDemo : copy.avatarNote}</p>
+        <AvatarStudio
+          value={avatarId}
+          photoUrl={avatarId ? undefined : avatarUrl}
+          frameId={frameId}
+          level={gamification.xp.level}
+          initial={learnerName.slice(0, 1).toUpperCase()}
+          onChange={(next) => onAvatarChange?.(next)}
+        />
+      </section>
+
+      <section className="card learner-rewards" aria-labelledby="learner-rewards-title">
         <header className="section-heading">
           <div><span className="eyebrow"><Icon name="trophy" size={16} /> {copy.rewardsEyebrow}</span><h2 id="learner-rewards-title">{copy.rewardsTitle}</h2></div>
         </header>

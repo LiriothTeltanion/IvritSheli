@@ -25,6 +25,7 @@ import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { HebrewInput } from './HebrewInput';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
+import { WordPicture } from './WordPicture';
 import { MetricRing } from './MetricRing';
 import './practice-motivation.css';
 import './daily-practice.css';
@@ -555,14 +556,14 @@ export function DailyPracticeSession({
         <div className="daily-practice__briefing-words">
           {previewConcepts.map((previewConcept) => (
             <article className="card" key={previewConcept.concept_key}>
-              {visualForConcept(previewConcept) && (
+              {visualForConcept(previewConcept) ? (
                 <DictionaryVisualCue
                   visual={visualForConcept(previewConcept)!}
                   locale={locale}
                   className="daily-practice__briefing-art"
                   size="thumbnail"
                 />
-              )}
+              ) : <WordPicture hebrew={previewConcept.hebrew_text} className="daily-practice__briefing-art" />}
               <div>
                 <HebrewText
                   text={previewConcept.hebrew_with_niqqud ?? previewConcept.hebrew_text}

@@ -9,6 +9,8 @@
 .avatar-frame__art { grid-area: 1 / 1; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
 .avatar-frame__ring, .avatar-frame__beads, .avatar-frame__orbit, .avatar-frame__glow { transform-origin: 0 0; }
 .avatar-frame .avatar-frame__level { position: absolute; z-index: 1; inset-block-end: -4%; inset-inline: 0; inline-size: fit-content; min-inline-size: 1.75em; block-size: auto; margin-inline: auto; display: block; padding: 0 .42em; border: .1em solid #1b1408; border-radius: 99px; background: linear-gradient(145deg, var(--medal-light), var(--medal)); color: #1b1408; font-size: .75rem; font-weight: 800; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 1px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .7); }
+/* Drawn, not written: the controls around the medal already say the level in words. */
+.avatar-frame__level::after { content: attr(data-level); }
 .profile-menu__who-face .avatar-frame .avatar-frame__level { font-size: .8125rem; }
 .avatar-frame.learner-hero__avatar .avatar-frame__level { inset-block-end: 0; font-size: 1.35rem; }
 
@@ -51,8 +53,8 @@
 .learner-stat dt { order: 2; color: var(--text-soft); font-size: var(--text-sm); }
 .learner-stat--streak { --tone: var(--rose); } .learner-stat--xp { --tone: var(--gold); } .learner-stat--mastered { --tone: var(--violet); } .learner-stat--milestones { --tone: var(--green); }
 
-.learner-calendar, .learner-words, .learner-rewards, .learner-plan { display: grid; gap: 14px; padding: 26px; }
-.learner-calendar > p, .learner-words > p, .learner-rewards > p, .learner-plan > p { margin: 0; color: var(--text-soft); max-inline-size: 72ch; }
+.learner-calendar, .learner-words, .learner-avatar, .learner-rewards, .learner-plan { display: grid; gap: 14px; padding: 26px; }
+.learner-calendar > p, .learner-words > p, .learner-avatar > p, .learner-rewards > p, .learner-plan > p { margin: 0; color: var(--text-soft); max-inline-size: 72ch; }
 .learner-calendar__days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 7px; margin: 0; padding: 0; list-style: none; max-inline-size: 640px; }
 [data-heat] { --heat: 0%; background: color-mix(in srgb, var(--teal-strong) var(--heat), var(--surface-soft)); }
 [data-heat='1'] { --heat: 24%; } [data-heat='2'] { --heat: 42%; } [data-heat='3'] { --heat: 62%; } [data-heat='4'] { --heat: 84%; }
@@ -138,7 +140,7 @@
   .learner-stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .learner-stat { grid-column: span 2; padding-inline: 6px; }
   .learner-stat:nth-child(-n + 2) { grid-column: span 3; }
-  .learner-calendar, .learner-words, .learner-rewards, .learner-plan { padding: 18px 14px; }
+  .learner-calendar, .learner-words, .learner-avatar, .learner-rewards, .learner-plan { padding: 18px 14px; }
   .topic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .topic-words { padding: 14px 10px; }
   .topic-words ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -169,3 +171,6 @@
 @media (prefers-reduced-transparency: reduce) {
   .topic-card, .topic-word, .reward-tile, .topic-words { background: var(--surface-solid); }
 }
+
+/* The first card of the profile has a room scene behind it; its text keeps clear of the painted side. */
+@media (min-width: 721px) { .learner-hero.room > div { max-inline-size: 520px; } .learner-hero .room__scene { inline-size: 42%; } }

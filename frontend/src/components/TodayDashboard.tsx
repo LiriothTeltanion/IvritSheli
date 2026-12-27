@@ -10,11 +10,12 @@ import { Transliteration, useHebrewSpelling } from '../readingAids';
 import { resolveLearnerMode } from '../learnerMode';
 import { useSessionAccess } from '../session';
 import { starterWords, starterWordVisual } from '../starterWords';
-import type { Dashboard, VisualSpotlightEntry } from '../types';
+import type { Dashboard, VisualSpotlightEntry, GamificationStatus } from '../types';
 import { HebrewText } from './HebrewText';
 import { Icon, type IconName } from './Icon';
 import { LearningCoreJourney } from './LearningCoreJourney';
 import { AtlasRegionVocabulary } from './AtlasRegionVocabulary';
+import { DailyGoals } from './DailyGoals';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LivingHebrewAtlas, type AtlasRegionId } from './LivingHebrewAtlas';
 import { MetricRing } from './MetricRing';
@@ -27,6 +28,7 @@ const GENERIC_LEARNER_NAMES = new Set(['Learner', 'Local learner']);
 
 interface TodayDashboardProps {
   dashboard: Dashboard;
+  dailyGoals?: GamificationStatus['daily_tasks'];
   /**
    * The name she chose, as the profile menu shows it. Required on purpose: the greeting used to read the
    * dashboard's copy of the profile, loaded once, so after a rename it still said the old name (2026-11-02).
@@ -48,6 +50,7 @@ interface TodayDashboardProps {
 
 export function TodayDashboard({
   dashboard,
+  dailyGoals,
   learnerName,
   firstStepsComplete,
   onWordClick,
@@ -313,6 +316,13 @@ export function TodayDashboard({
           </div>
         </section>
       )}
+
+      <DailyGoals
+        goals={dailyGoals}
+        onPractise={onStart}
+        onSpeak={() => onOpenAudio()}
+        onOpenWord={onWordClick}
+      />
 
       <section className="visual-vocabulary card" aria-labelledby="visual-vocabulary-title">
         <header className="section-heading">

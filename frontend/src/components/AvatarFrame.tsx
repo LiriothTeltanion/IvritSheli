@@ -239,7 +239,7 @@ export function AvatarFrame({ frameId, imageUrl, initial, level, className = '' 
         {imageUrl ? <img src={imageUrl} alt="" referrerPolicy="no-referrer" /> : <b>{initial}</b>}
       </span>
       {framed && <MemoFrameArt frameId={frameId!} />}
-      {level !== undefined && <span key={level} className="avatar-frame__level" style={levelMetal(level)}>{level}</span>}
+      {level !== undefined && <span key={level} className="avatar-frame__level" data-level={level} style={levelMetal(level)} />}
     </span>
   );
 }

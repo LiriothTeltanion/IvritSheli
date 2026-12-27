@@ -314,6 +314,12 @@
   white-space: nowrap;
 }
 
+.alphabet-grid__letter.is-final small {
+  font-size: 0.8rem;
+  line-height: 1.15;
+  white-space: normal;
+}
+
 .alphabet-grid__letter > svg {
   position: absolute;
   inset-block-start: 0.3rem;
@@ -596,6 +602,7 @@
 .alphabet-example {
   padding: 1rem;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
@@ -605,6 +612,7 @@
 }
 
 .alphabet-example > div:first-child {
+  flex: 1 1 14rem;
   min-width: 0;
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

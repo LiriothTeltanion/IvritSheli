@@ -11,6 +11,7 @@ from __future__ import annotations
 from bisect import bisect_right
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 
 
@@ -65,6 +66,7 @@ MAX_WORD_LEVEL = 10
 # A word is full after about sixteen correct answers, which spaced review spreads over months.
 WORD_LEVEL_THRESHOLDS: tuple[int, ...] = (5, 15, 25, 40, 55, 75, 95, 115, 135, 160)
 STREAK_BONUS_LIMIT = 30
+DAILY_TASKS_BONUS = 25
 
 
 @dataclass(frozen=True, slots=True)
@@ -370,6 +372,33 @@ def streak_bonus(streak_days: int) -> int:
         (0, 14, 30)
     """
     return min(STREAK_BONUS_LIMIT, 2 * streak_days) if streak_days >= 2 else 0
+
+
+def daily_tasks(day: date, daily_minutes: int, counts: Mapping[str, int]) -> list[dict[str, int | str]]:
+    """Set three small goals for one day, sized by the minutes the learner planned.
+
+    Args:
+        day: The day the goals belong to. Speaking and sentence building take turns.
+        daily_minutes: Practice time chosen in the profile.
+        counts: What was done that day: `answers`, `words`, `speaking` and `production`.
+
+    Returns:
+        Each goal with its target and how much of it is done, never above the target.
+
+    Example:
+        >>> [task["target"] for task in daily_tasks(date(2026, 1, 1), 10, {})]
+        [10, 5, 2]
+    """
+    answers = max(5, min(30, daily_minutes))
+    goals = (
+        ("answers", answers),
+        ("words", max(3, answers // 2)),
+        ("speaking" if day.toordinal() % 2 else "production", 2),
+    )
+    return [
+        {"key": key, "target": target, "done": min(target, int(counts.get(key, 0)))}
+        for key, target in goals
+    ]
 
 
 def level_progress(total_xp: int) -> dict[str, int | float]:

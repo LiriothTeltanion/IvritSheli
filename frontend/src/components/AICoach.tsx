@@ -4,6 +4,7 @@ import { useI18n } from '../i18n';
 import { useSessionAccess } from '../session';
 import type { AIResponse } from '../types';
 import { AudioWaveformVisualizer } from './AudioWaveformVisualizer';
+import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 
@@ -220,7 +221,7 @@ export function AICoach({
       <article className="coach-output card" aria-live="polite">
         {!result && !loading && (
           <div className="coach-empty">
-            <div className="ai-orbit" aria-hidden="true"><Icon name="brain" size={42} /></div>
+            <DictionaryVisualCue visual={{ key: 'communication.explain', emoji: '', alt: { en: '', es: '', he: '' } }} locale={locale} className="coach-empty__art" size="card" decorative />
             <h3>{t('coachReadyTitle')}</h3>
             <p>{t('coachReadyBody')}</p>
           </div>

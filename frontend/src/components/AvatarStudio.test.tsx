@@ -1,0 +1,40 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
+import { I18nProvider } from '../i18n';
+import { AvatarStudio } from './AvatarStudio';
+
+const show = (props: Partial<React.ComponentProps<typeof AvatarStudio>> = {}) => {
+  const onChange = vi.fn();
+  render(<I18nProvider><AvatarStudio initial="K" onChange={onChange} {...props} /></I18nProvider>);
+  return onChange;
+};
+
+describe('AvatarStudio', () => {
+  it('wears a portrait at once and narrows the gallery by kind', async () => {
+    const user = userEvent.setup();
+    const onChange = show();
+    expect(screen.getAllByRole('button', { name: /^Portrait \d+$/ })).toHaveLength(48);
+    await user.click(screen.getByRole('radio', { name: 'Animals' }));
+    const animals = screen.getAllByRole('button', { name: /^Portrait \d+$/ });
+    expect(animals).toHaveLength(12);
+    await user.click(animals[0]!);
+    expect(onChange).toHaveBeenCalledWith('art-animals-01');
+  });
+
+  it('saves a made face only when asked, and can step back', async () => {
+    const user = userEvent.setup();
+    const onChange = show();
+    await user.click(screen.getByRole('radio', { name: 'Make your own' }));
+    expect(screen.getByRole('button', { name: 'Undo' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Hairstyle 6' }));
+    expect(screen.getByRole('button', { name: 'Hairstyle 6' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('radio', { name: 'Accessories' }));
+    await user.click(screen.getByRole('button', { name: 'Glasses 2' }));
+    expect(onChange).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(screen.getByRole('button', { name: 'Glasses 1' })).toHaveAttribute('aria-pressed', 'true');
+    await user.click(screen.getByRole('button', { name: 'Use this avatar' }));
+    expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^make-[0-9a-z]+$/));
+  });
+});

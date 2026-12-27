@@ -219,6 +219,8 @@ export interface CurriculumLesson {
   progress: {
     status: CurriculumProgressStatus;
     meaningful_attempts: number;
+    /** Letters are counted by shape practised, not by attempt. */
+    unit_target?: number;
     successful_attempts: number;
     last_practiced_at: string | null;
   };
@@ -1053,6 +1055,14 @@ export interface GamificationStatus {
   }>;
   /** Missing from a server that predates the rewards. */
   rewards?: { frames: Reward[]; phrases: Reward[] };
+  /** Missing from a server that predates the daily goals. */
+  daily_tasks?: { bonus: number; tasks: DailyTask[] };
+}
+
+export interface DailyTask {
+  key: 'answers' | 'words' | 'speaking' | 'production';
+  target: number;
+  done: number;
 }
 
 /** One item of the profile's reward shelf. The server decides whether it is unlocked. */

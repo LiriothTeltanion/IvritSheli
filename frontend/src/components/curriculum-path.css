@@ -64,16 +64,39 @@
   opacity: 0.7;
 }
 
-.curriculum-lesson__index {
-  width: 2.1rem;
-  height: 2.1rem;
-  display: grid;
-  place-items: center;
-  border-radius: 0.75rem;
-  background: color-mix(in srgb, var(--teal) 12%, var(--surface));
-  color: var(--teal);
-  font-size: var(--text-2xs);
-  font-weight: 900;
+.curriculum-lesson__cover {
+  position: relative;
+  align-self: stretch;
+  inline-size: clamp(92px, 11vw, 136px);
+  min-block-size: 96px;
+  overflow: hidden;
+  border-radius: 0.8rem;
+}
+
+.curriculum-lesson__cover img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease);
+}
+
+.curriculum-lesson:hover .curriculum-lesson__cover img { transform: scale(1.07); }
+.curriculum-lesson.is-locked .curriculum-lesson__cover img { filter: grayscale(0.85); }
+
+.curriculum-lesson__cover b {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-start: 6px;
+  min-inline-size: 1.7rem;
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+  background: rgba(6, 20, 32, 0.78);
+  color: #fff;
+  font-size: 0.8rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
 .curriculum-lesson__copy {

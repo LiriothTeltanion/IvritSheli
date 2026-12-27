@@ -20,6 +20,7 @@ from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.cloud_store import StateResult
 from ivrit_sheli.database import Database
 from ivrit_sheli.gamification import streak_bonus
+from ivrit_sheli.hebrew_alphabet import HEBREW_ALPHABET
 from ivrit_sheli.repository import LearningRepository, utc_now
 from ivrit_sheli.seed import STARTER_ITEMS
 
@@ -39,6 +40,17 @@ TOPIC_PROGRESS: Mapping[str, tuple[int, int]] = {
     "nature": (5, 1),
     "health": (4, 0),
 }
+# Lesson, attempts, correct ones, days ago last practised, and days ago finished.
+LESSON_PROGRESS: tuple[tuple[str, int, int, int, int | None], ...] = (
+    ("a0.greetings", 12, 11, 25, 25),
+    ("a0.survival", 12, 10, 20, 20),
+    ("a0.first_sentences", 12, 10, 16, 16),
+    ("a1.daily_life", 14, 11, 0, None),
+    ("a1.people_places", 9, 7, 2, None),
+    ("a1.questions", 5, 4, 5, None),
+)
+LETTERS_STARTED = 22
+LETTERS_MASTERED = 15
 # Days ago without practice. The current streak starts after the most recent one.
 QUIET_DAYS = frozenset({14, 15, 21, 26, 27, 28, 33})
 
@@ -173,13 +185,43 @@ def build_demo_journey(
                 """,
                 (str(words[day % len(words)][0]) if words else None, stamp(day)),
             )
+        connection.executemany(
+            """
+            INSERT INTO curriculum_progress(
+                lesson_key, status, meaningful_attempts, successful_attempts,
+                last_practiced_at, completed_at, updated_at
+            ) VALUES(?, ?, ?, ?, ?, ?, ?)
+            """,
+            [
+                (
+                    key, "completed" if finished is not None else "in_progress", attempts, correct,
+                    stamp(last), stamp(finished) if finished is not None else None, stamp(last),
+                )
+                for key, attempts, correct, last, finished in LESSON_PROGRESS
+            ],
+        )
+        for position, unit in enumerate(HEBREW_ALPHABET[:LETTERS_STARTED]):
+            known_letter = position < LETTERS_MASTERED
+            successes = 2 if known_letter else 1
+            connection.execute(
+                """
+                INSERT INTO alphabet_progress(
+                    letter_key, stage, recognition_successes, sound_successes, word_successes,
+                    review_count, first_practiced_at, last_practiced_at, next_review_at, revision, updated_at
+                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    unit.key, "mastered" if known_letter else "practiced", successes, successes, successes,
+                    successes * 3, stamp(30), stamp(position % 8), stamp(-7), successes * 3, stamp(position % 8),
+                ),
+            )
         repository._unlock_achievements(connection, stamp(3))
         connection.execute(
             """
             UPDATE profiles
             SET cefr_band = 'A1', hebrew_level = 'A1', avatar_frame_id = 'frame-11',
-                profile_phrase_id = 'phrase-10', avatar_preset_id = 'preset-sun',
-                learner_mode = 'explorer', guided_mode = 0,
+                profile_phrase_id = 'phrase-10', avatar_preset_id = 'art-people-01',
+                learner_mode = 'explorer', guided_mode = 0, daily_minutes = 15,
                 onboarding_completed = 1, first_steps_completed = 1, first_steps_step = 5
             WHERE id = 1
             """

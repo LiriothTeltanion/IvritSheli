@@ -10,7 +10,7 @@ import { useI18n } from '../i18n';
 import { Transliteration } from '../readingAids';
 import { resolveLearnerMode } from '../learnerMode';
 import { useSessionAccess } from '../session';
-import type { Dashboard, DictionaryEntry, LearnTab } from '../types';
+import type { Dashboard, DictionaryEntry, LearnTab, Locale } from '../types';
 import { AlphabetStudio } from './AlphabetStudio';
 import { AudioPractice } from './AudioPractice';
 import { CurriculumPath } from './CurriculumPath';
@@ -20,7 +20,43 @@ import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import { RegistryPanel } from './RegistryPanel';
 import { ReviewCard } from './ReviewCard';
+import { RoomScene } from './WordPicture';
 import { BrowseTopics } from './WordTopics';
+
+const ROOM_PICTURES: Record<LearnTab, string> = {
+  path: 'transport.map', alphabet: 'actions.write', practice: 'actions.learn', review: 'communication.repeat',
+  dictionary: 'services.library', audio: 'actions.speak', collection: 'actions.read',
+};
+
+const ROOM_INTROS: Record<Locale, Record<LearnTab, string>> = {
+  en: {
+    path: 'Recognition, production, listening, and speaking are trained as different skills.',
+    alphabet: 'Every letter through its shape, its sound and a real word.',
+    practice: 'One exercise at a time, chosen from what you know and what comes next.',
+    review: 'Words come back just before you would forget them.',
+    dictionary: 'All the reviewed words, as pictures by topic or by search.',
+    audio: 'Listen, repeat and compare your voice at your own speed.',
+    collection: 'Every word you keep, with what you have done with it.',
+  },
+  es: {
+    path: 'El reconocimiento, la producción, la comprensión auditiva y el habla se entrenan como habilidades diferentes.',
+    alphabet: 'Cada letra por su forma, su sonido y una palabra real.',
+    practice: 'Un ejercicio cada vez, elegido entre lo que sabes y lo que viene después.',
+    review: 'Las palabras vuelven justo antes de que las olvides.',
+    dictionary: 'Todas las palabras revisadas, en imágenes por tema o con el buscador.',
+    audio: 'Escucha, repite y compara tu voz a tu ritmo.',
+    collection: 'Todas las palabras que guardas y lo que has practicado con ellas.',
+  },
+  he: {
+    path: 'זיהוי, הפקה, האזנה ודיבור מתורגלים כמיומנויות נפרדות.',
+    alphabet: 'כל אות דרך הצורה שלה, הצליל שלה ומילה אמיתית.',
+    practice: 'תרגיל אחד בכל פעם, לפי מה שכבר ידוע ומה שבא אחריו.',
+    review: 'המילים חוזרות רגע לפני ששוכחים אותן.',
+    dictionary: 'כל המילים שנבדקו, בתמונות לפי נושא או בחיפוש.',
+    audio: 'להאזין, לחזור ולהשוות את הקול בקצב אישי.',
+    collection: 'כל המילים השמורות ומה שכבר תורגל בהן.',
+  },
+};
 
 export function LearnPanel({
   initialTab = 'review',
@@ -118,8 +154,9 @@ export function LearnPanel({
 
   return (
     <div className="learn-page stagger-in">
-      <header className="page-title-row">
-        <div><span className="eyebrow"><Icon name="book" size={16} /> {t('personalCurriculum')}</span><h1>{t('learn')}</h1><p>{t('skillsTrained')}</p></div>
+      <header className="page-title-row room room--title">
+        <RoomScene picture={ROOM_PICTURES[tab]} />
+        <div><span className="eyebrow"><Icon name="book" size={16} /> {t('personalCurriculum')}</span><h1>{tab === 'path' ? t('learn') : tabs.find((item) => item.key === tab)?.label}</h1><p>{ROOM_INTROS[locale][tab]}</p></div>
       </header>
       <nav className="workspace-tabs" aria-label={t('learningWorkspace')}>
         {tabs.map((item) => (

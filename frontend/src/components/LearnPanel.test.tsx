@@ -190,7 +190,7 @@ describe('LearnPanel dictionary identity', () => {
     expect(practice).toHaveFocus();
     await user.click(practice);
 
-    expect(await screen.findByRole('heading', { name: 'Pronunciation' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pronunciation' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Target phrase' })).toHaveValue('שָׁלוֹם ב׳');
     const transcript = screen.getByRole('textbox', { name: 'Transcript' });
     await user.type(transcript, 'שָׁלוֹם ב׳');
@@ -229,7 +229,7 @@ describe('LearnPanel dictionary identity', () => {
     expect(homographCard).not.toBeNull();
     await user.click(within(homographCard!).getByRole('button', { name: 'Practice שָׁלוֹם ב׳' }));
 
-    expect(await screen.findByRole('heading', { name: 'Pronunciation' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pronunciation' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Target phrase' })).toHaveValue('שָׁלוֹם ב׳');
     expect(learn).not.toHaveBeenCalled();
   });
