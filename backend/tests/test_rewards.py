@@ -65,7 +65,7 @@ def test_a_reward_opens_exactly_at_its_price() -> None:
     assert is_open(price) is True
 
 
-@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "sticker-25", "aura-13", "backdrop-13", "hat-01", "frame-1"])
+@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "sticker-25", "aura-13", "backdrop-13", "emblem-31", "name-25", "medal-25", "party-23", "hat-01", "frame-1"])
 def test_an_unknown_reward_has_no_price(reward_id: str) -> None:
     with pytest.raises(ValueError):
         reward_threshold(reward_id)
@@ -89,12 +89,54 @@ def test_a_scene_is_kept_only_when_its_level_was_reached(repository: LearningRep
     assert repository.get_profile()["profile_scene_id"] == "scene-02"
 
 
-def test_the_shelf_offers_two_hundred_rewards_and_the_last_arrives_near_the_top() -> None:
+def test_the_shelf_offers_three_hundred_rewards_and_the_last_arrives_near_the_top() -> None:
     shelf = reward_shelf(xp_threshold_for_level(100))
 
-    assert sum(len(rewards) for rewards in shelf.values()) == 200
+    assert sum(len(rewards) for rewards in shelf.values()) == 300
     assert all(reward["unlocked"] for name in ("stickers", "auras", "backdrops") for reward in shelf[name])
     assert (extra_level("sticker", 24), extra_level("aura", 12), extra_level("backdrop", 12)) == (88, 99, 96)
+
+
+def test_every_level_opens_something_new() -> None:
+    def opened(level: int) -> int:
+        shelf = reward_shelf(xp_threshold_for_level(level))
+        by_level = [shelf[name] for name in shelf if name not in {"frames", "phrases"}]
+        return sum(bool(reward["unlocked"]) for rewards in by_level for reward in rewards)
+
+    assert [level for level in range(2, 101) if opened(level) == opened(level - 1)] == []
+
+
+@pytest.mark.parametrize(
+    ("field", "kind"),
+    [
+        ("profile_emblem_id", "emblem"),
+        ("name_style_id", "name"),
+        ("level_medal_id", "medal"),
+        ("celebration_id", "party"),
+    ],
+)
+def test_a_profile_style_is_kept_only_when_its_level_was_reached(
+    repository: LearningRepository, field: str, kind: str
+) -> None:
+    assert repository.get_profile()[field] == ""
+    assert repository.update_profile({field: f"{kind}-01"})[field] == f"{kind}-01"
+    for refused in (f"{kind}-20", f"{kind}-99", "frame-01"):
+        with pytest.raises(ValueError):
+            repository.update_profile({field: refused})
+    assert repository.get_profile()[field] == f"{kind}-01"
+    assert repository.update_profile({field: ""})[field] == ""
+
+
+def test_the_demo_wears_only_what_its_level_opened(dictionary: DictionaryStore) -> None:
+    store = DemoJourneyStore(lambda: [reviewed_concept(card) for card in dictionary.reviewed_cards()])
+    demo = CloudLearningRepository(store, "demo", "Ivrit Sheli Demo", seed_demo=True)
+    profile, shelf = demo.get_profile(), demo.gamification_status()["rewards"]
+    earned = {reward["id"] for rewards in shelf.values() for reward in rewards if reward["unlocked"]}
+
+    assert {
+        profile[field]
+        for field in ("profile_emblem_id", "name_style_id", "level_medal_id", "celebration_id", "profile_scene_id")
+    } <= earned
 
 
 def test_an_avatar_costs_as_much_as_its_most_valuable_extra() -> None:

@@ -262,6 +262,10 @@ class ProfilePayload(StrictModel):
     avatar_frame_id: str | None = Field(default=None, pattern=r"^(frame-\d{2})?$")
     profile_phrase_id: str | None = Field(default=None, pattern=r"^(phrase-\d{2})?$")
     profile_scene_id: str | None = Field(default=None, pattern=r"^(scene-\d{2})?$")
+    profile_emblem_id: str | None = Field(default=None, pattern=r"^(emblem-\d{2})?$")
+    name_style_id: str | None = Field(default=None, pattern=r"^(name-\d{2})?$")
+    level_medal_id: str | None = Field(default=None, pattern=r"^(medal-\d{2})?$")
+    celebration_id: str | None = Field(default=None, pattern=r"^(party-\d{2})?$")
     # "" means not chosen, so the device keeps its own default theme.
     theme: Literal["", "light", "dark"] | None = None
     goals: list[dict[str, Any]] | None = None

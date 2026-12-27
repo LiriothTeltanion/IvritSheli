@@ -14,7 +14,8 @@ const shelf = (kind: string, amount: number, open: number) => Array.from({ lengt
 const GAMIFICATION: GamificationStatus = {
   xp: { total: 25, level: 1, current_threshold: 0, next_threshold: 100, xp_in_level: 25, percent: 25 },
   streak_days: 3, achievements: [], recent_ledger: [],
-  rewards: { frames: shelf('frame', 90, 3), phrases: shelf('phrase', 40, 2), scenes: shelf('scene', 22, 2) },
+  rewards: { frames: shelf('frame', 90, 3), phrases: shelf('phrase', 40, 2), scenes: shelf('scene', 22, 2),
+    emblems: shelf('emblem', 30, 1), names: shelf('name', 24, 2), medals: shelf('medal', 24, 2), parties: shelf('party', 22, 2) },
 };
 const PROGRESS: ProgressData = { modalities: [], mistakes: [], activity: [], mastery: [], streak_days: 3 };
 const PROFILE = {
@@ -72,6 +73,26 @@ describe('ProfilePanel', () => {
     fireEvent.click(screen.getByText('Mediterranean waves').closest('button')!);
     expect(update).toHaveBeenCalledWith({ profile_scene_id: 'scene-02' });
     expect(document.querySelector('.room__scene img')).toHaveAttribute('src', expect.stringContaining('places.sea'));
+  });
+
+  it.each([
+    ['Emblems', 'Flower', 'Bird', { profile_emblem_id: 'emblem-01' }],
+    ['Name colours', 'Sea breeze', 'Honey', { name_style_id: 'name-02' }],
+    ['Level medals', 'Hexagon · clay', 'Shield · clay', { level_medal_id: 'medal-02' }],
+    ['Celebrations', 'Sparks', 'Anemone petals', { celebration_id: 'party-02' }],
+  ])('wears an open style from %s and refuses the next one', (tab, mine, locked, saved) => {
+    const { update } = open();
+    fireEvent.click(screen.getByText(tab).closest('button')!);
+    fireEvent.click(screen.getByText(locked).closest('button')!);
+    expect(update).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText(mine).closest('button')!);
+    expect(update).toHaveBeenCalledWith(saved);
+    expect(screen.getByText(mine).closest('button')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('counts every reward, open or still to come', () => {
+    open();
+    expect(screen.getByText('14 of 252')).toBeInTheDocument();
   });
 
   it('opens a topic and then one of its words', async () => {

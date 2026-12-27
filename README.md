@@ -106,7 +106,7 @@ All pictures were captured on December 27, 2026 with the demo's sample learner. 
 - **Backend:** FastAPI and Python. A deterministic learning engine picks the day's words; spaced repetition sets review dates.
 - **Storage:** SQLite on a device, PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
 - **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
-- **Tests:** 1,794 automated tests (494 on the server, 1,300 in the interface) plus browser journeys on phone, tablet and
+- **Tests:** 1,818 automated tests (504 on the server, 1,314 in the interface) plus browser journeys on phone, tablet and
   desktop with accessibility checks. They run on every change; the [test report](TEST_REPORT.md) records each gate.
 
 A few places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the

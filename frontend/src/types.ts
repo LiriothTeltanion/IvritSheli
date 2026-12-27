@@ -181,6 +181,11 @@ export interface Profile {
   avatar_frame_id?: string;
   profile_phrase_id?: string;
   profile_scene_id?: string;
+  /** Emblem, name colour, level medal and celebration; '' or missing means the plain one. */
+  profile_emblem_id?: string;
+  name_style_id?: string;
+  level_medal_id?: string;
+  celebration_id?: string;
   /** The theme the learner picked; '' or missing means not chosen yet (2026-11-02). */
   theme?: '' | 'light' | 'dark';
   interface_language: Locale;
@@ -1055,7 +1060,7 @@ export interface GamificationStatus {
     created_at: string;
   }>;
   /** Missing from a server that predates the rewards. */
-  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[]; stickers?: Reward[]; auras?: Reward[]; backdrops?: Reward[] };
+  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[]; stickers?: Reward[]; auras?: Reward[]; backdrops?: Reward[]; emblems?: Reward[]; names?: Reward[]; medals?: Reward[]; parties?: Reward[] };
   /** Missing from a server that predates the daily goals. */
   daily_tasks?: { bonus: number; tasks: DailyTask[] };
 }
@@ -1071,6 +1076,8 @@ export interface Reward {
   id: string;
   required_xp: number;
   unlocked: boolean;
+  /** Sent with the styles that open at a level. */
+  level?: number;
 }
 
 export type WordStatus = 'new' | 'active' | 'needs_review' | 'mastered';

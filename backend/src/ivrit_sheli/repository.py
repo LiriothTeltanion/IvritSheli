@@ -2833,6 +2833,10 @@ class LearningRepository:
             "avatar_frame_id",
             "profile_phrase_id",
             "profile_scene_id",
+            "profile_emblem_id",
+            "name_style_id",
+            "level_medal_id",
+            "celebration_id",
             "theme",
         }
         clean: dict[str, Any] = {
@@ -2885,6 +2889,10 @@ class LearningRepository:
             ("avatar_frame_id", "frame-"),
             ("profile_phrase_id", "phrase-"),
             ("profile_scene_id", "scene-"),
+            ("profile_emblem_id", "emblem-"),
+            ("name_style_id", "name-"),
+            ("level_medal_id", "medal-"),
+            ("celebration_id", "party-"),
         ):
             if clean.get(field):
                 clean[field] = str(clean[field])

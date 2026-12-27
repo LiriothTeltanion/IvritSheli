@@ -609,6 +609,22 @@ MIGRATIONS = (
             CHECK (length(profile_scene_id) <= 16);
         """,
     ),
+    Migration(
+        version=15,
+        name="profile_styles",
+        sql="""
+        -- Emblem, name colour, level medal and celebration (2026-12-27), earned by
+        -- level. Empty means the plain one.
+        ALTER TABLE profiles ADD COLUMN profile_emblem_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(profile_emblem_id) <= 16);
+        ALTER TABLE profiles ADD COLUMN name_style_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(name_style_id) <= 16);
+        ALTER TABLE profiles ADD COLUMN level_medal_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(level_medal_id) <= 16);
+        ALTER TABLE profiles ADD COLUMN celebration_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(celebration_id) <= 16);
+        """,
+    ),
 )
 SCHEMA_VERSION = MIGRATIONS[-1].version
 

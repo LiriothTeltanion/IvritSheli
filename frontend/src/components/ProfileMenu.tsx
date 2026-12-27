@@ -6,6 +6,7 @@ import { AvatarFrame } from './AvatarFrame';
 import { ChoiceGroup } from './ChoiceGroup';
 import { FinishVisitDialog } from './FinishVisitDialog';
 import { Icon } from './Icon';
+import { ProfileEmblem, StyledName } from './ProfileEmblem';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 
 type FocusStatus = 'available' | 'busy';
@@ -23,6 +24,10 @@ interface ProfileMenuProps {
   /** The reward frame and phrase the learner wears, when there are any. */
   frameId?: string | undefined;
   phraseId?: string | undefined;
+  /** The styles opened by level. */
+  emblemId?: string | undefined;
+  nameStyleId?: string | undefined;
+  medalId?: string | undefined;
   onOpenProfile?: () => void;
   onOpenSettings: () => void;
   onLogout: () => void;
@@ -70,6 +75,9 @@ export function ProfileMenu({
   loggingOut,
   frameId,
   phraseId,
+  emblemId,
+  nameStyleId,
+  medalId,
   onOpenProfile,
   onOpenSettings,
   onLogout,
@@ -175,7 +183,7 @@ export function ProfileMenu({
         {/* The preset comes first because the learner picked it. avatarUrl is
             the provider's photo, refreshed from Google on every login, so
             testing it first made the picker below have no visible effect. */}
-        <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
+        <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} medalId={medalId} />
         <i className={online ? '' : 'is-offline'} />
       </button>
 
@@ -196,12 +204,13 @@ export function ProfileMenu({
               grid moved to Settings, where a picture she changes once belongs. */}
           <header className="profile-menu__who">
             <span className="profile-menu__who-face" aria-hidden="true">
-              <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
+              <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} medalId={medalId} />
             </span>
             <span className="profile-menu__who-text">
-              <strong>{identityName}</strong>
+              <strong><StyledName styleId={nameStyleId}>{identityName}</StyledName></strong>
               <small>{workspaceLabel}</small>
               <span>{t(learnerModeLabelKey(learnerMode))} · {t('level')} {level}</span>
+              <ProfileEmblem emblemId={emblemId} locale={locale} />
               <ProfilePhraseBadge phraseId={phraseId} locale={locale} />
             </span>
           </header>
