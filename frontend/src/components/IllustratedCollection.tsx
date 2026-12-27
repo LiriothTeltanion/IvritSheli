@@ -255,7 +255,10 @@ export default function IllustratedCollection() {
                     <bdi dir="ltr">{romanization}</bdi>
                   </span>
                 </div>
-                <DictionaryVisualCue visual={visual} locale={locale} size="card" />
+                {/* The public collection teaches through hand-drawn gestures.
+                    Keep its keyboard and scroll interactions separate from the
+                    painted scenes in daily practice and the first lesson. */}
+                <DictionaryVisualCue visual={visual} locale={locale} size="card" drawn />
                 <details>
                   <summary>{text.example}</summary>
                   <p dir="rtl" lang="he">

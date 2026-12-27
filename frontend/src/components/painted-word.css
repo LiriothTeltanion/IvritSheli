@@ -1,0 +1,148 @@
+/* Painted words. The picture is complete at rest; movement is an extra that lasts under five seconds. */
+.semantic-art.painted-word {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #2b3a45;
+  filter: none;
+  isolation: isolate;
+}
+.semantic-art--thumbnail.painted-word { border-radius: 10px; }
+.painted-word__camera {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
+}
+.semantic-art.painted-word .painted-word__camera :is(img, video, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: center;
+}
+.painted-word__effect {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.painted-word::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16), inset 0 -18px 34px rgb(12 20 30 / 0.16);
+  pointer-events: none;
+}
+:root[data-theme="dark"] .painted-word__camera > :is(img, video, canvas) { filter: brightness(0.93) contrast(1.03); }
+
+/* Progressive hints: place and light first, then the shapes, then the full picture. */
+.painted-word[data-hint-stage="0"] .painted-word__camera { filter: blur(15px) saturate(0.85); transform: scale(1.12); }
+.painted-word[data-hint-stage="1"] .painted-word__camera { filter: blur(5px); transform: scale(1.05); }
+
+/* The button is only a way to replay the scene: it adds no box of its own. The drawn scenes repeat this rule in their
+   own stylesheet, which a page of paintings never loads. */
+button.atelier-trigger,
+button.atelier-trigger:is(:hover, :focus-visible, :active) {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+  cursor: pointer;
+  transform: none;
+}
+
+/* The parent button clips nothing, but cards do: an inner ring is visible on any painting. */
+button.atelier-trigger:has(.painted-word):focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+button.atelier-trigger:focus-visible .painted-word::after { box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 8px #0b1e2c; }
+
+/* Hidden at rest: each part appears only while its own animation runs. */
+.painted-word__effect [class*="painted-fx__"], .painted-word__clip { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* A clip brings its own movement, so the camera rests and the clip dissolves in and out of the painting. */
+  .painted-word[data-playing]:not([data-clip]) .painted-word__camera { animation: paintedCamera 4.6s cubic-bezier(0.37, 0, 0.3, 1) both; }
+  .painted-word[data-clip="ready"] .painted-word__clip { animation: paintedClip 4.6s linear both; }
+  .painted-fx__glow { animation: paintedGlow 4.2s ease-in-out both; }
+  .painted-fx__beam { animation: paintedBeam 2.4s ease-in-out 0.2s both; }
+  .painted-fx__steam { animation: paintedSteam 2.8s ease-in-out both; }
+  .painted-fx__drop { animation: paintedDrop 0.85s linear 4 both; }
+  .painted-fx__leaf { animation: paintedLeaf 2.7s ease-in-out both; }
+  .painted-fx__glint { animation: paintedGlint 1.5s ease-in-out 2 both; }
+  .painted-fx__ring { animation: paintedRing 1.9s ease-out both; transform-box: fill-box; transform-origin: center; }
+  .painted-fx__mote { animation: paintedMote 2.6s ease-in-out both; }
+  .painted-fx__light { animation: paintedLight 1.8s ease-in-out both; }
+  .painted-fx__gust { stroke-dasharray: 32 100; animation: paintedGust 1.9s ease-in-out both; }
+  .painted-word:not([data-playing]):hover .painted-word__camera > img { transform: scale(1.025); }
+  .painted-word .painted-word__camera > img { transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); transform-origin: var(--focus-x, 50%) var(--focus-y, 50%); }
+}
+@keyframes paintedCamera {
+  0%, 100% { transform: scale(1); }
+  42%, 58% { transform: scale(1.085); }
+}
+@keyframes paintedClip {
+  0%, 100% { opacity: 0; }
+  6%, 86% { opacity: 1; }
+}
+@keyframes paintedGlow { 0%, 100% { opacity: 0; } 45% { opacity: 0.62; } }
+@keyframes paintedBeam {
+  0% { opacity: 0; transform: translateX(0); }
+  30%, 70% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateX(400px); }
+}
+@keyframes paintedSteam {
+  0% { opacity: 0; transform: translateY(12px); }
+  45% { opacity: 0.6; }
+  100% { opacity: 0; transform: translateY(-24px); }
+}
+@keyframes paintedDrop {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15%, 80% { opacity: 0.62; }
+  100% { opacity: 0; transform: translate(-42px, 218px); }
+}
+@keyframes paintedLeaf {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0); }
+  14%, 82% { opacity: 0.92; }
+  50% { transform: translate(150px, 34px) rotate(170deg); }
+  100% { opacity: 0; transform: translate(320px, 22px) rotate(390deg); }
+}
+@keyframes paintedGlint {
+  0%, 100% { opacity: 0; transform: scale(0.2) rotate(-18deg); }
+  45% { opacity: 0.95; transform: scale(1) rotate(0); }
+}
+@keyframes paintedRing {
+  0% { opacity: 0; transform: scale(0.18); }
+  25% { opacity: 0.8; }
+  100% { opacity: 0; transform: scale(1.55); }
+}
+@keyframes paintedMote {
+  0% { opacity: 0; transform: translate(0, 12px); }
+  45% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(9px, -26px); }
+}
+@keyframes paintedLight { 0%, 100% { opacity: 0; } 40%, 60% { opacity: 0.85; } }
+@keyframes paintedGust {
+  0% { opacity: 0; stroke-dashoffset: 32; }
+  25%, 70% { opacity: 0.62; }
+  100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@media (forced-colors: active) {
+  .semantic-art.painted-word { border: 1px solid CanvasText; }
+}

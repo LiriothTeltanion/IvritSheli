@@ -138,6 +138,8 @@ describe('PreAccountLesson', () => {
     await user.click(screen.getByRole('button', { name: skipLabel }));
 
     expect(onReady).toHaveBeenCalledWith('skipped');
+    // The skip button is gone, so focus must land on the result and not fall back to the page.
+    expect(screen.getByRole('heading', { level: 2 })).toHaveFocus();
     expect(localStorage).toHaveLength(0);
     expect(sessionStorage).toHaveLength(0);
   });

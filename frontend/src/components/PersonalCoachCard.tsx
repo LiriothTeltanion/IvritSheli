@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { codeLabels } from '../locales/codeLabels';
 import type {
   CoachCard,
   LearningFeedbackRequest,
   Locale,
 } from '../types';
+import { Transliteration } from '../readingAids';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import './personal-coach-card.css';
@@ -93,6 +95,19 @@ function feedbackKey(targetKey: string, dimension: FeedbackDimension): string {
   return `coach:${safeTarget}:${dimension}`;
 }
 
+/** A goal is free text on the server, so only the labels we wrote ourselves count as a match. */
+function goalInWords(code: string, locale: Locale): string {
+  const label = Object.hasOwn(codeLabels[locale], code) ? codeLabels[locale][code] : undefined;
+  return (label ?? code.replaceAll('_', ' ')).toLocaleLowerCase(locale);
+}
+
+/** The server lists goals as codes in parentheses; show the learner the same goals in her own language. */
+function reasonInWords(reason: string, locale: Locale): string {
+  return reason.replace(/\(([a-z_]+(?:, [a-z_]+)*)\)/g, (_match, codes: string) => (
+    `(${codes.split(', ').map((code) => goalInWords(code, locale)).join(', ')})`
+  ));
+}
+
 export function PersonalCoachCard({
   card,
   locale,
@@ -157,9 +172,7 @@ export function PersonalCoachCard({
             as="h3"
           />
           <p>{translation}</p>
-          {card.primary_action.romanization && (
-            <small dir="ltr">{card.primary_action.romanization}</small>
-          )}
+          <Transliteration as="small" text={card.primary_action.romanization} />
         </div>
         <div className="personal-coach-card__practice-action">
           <button
@@ -180,7 +193,7 @@ export function PersonalCoachCard({
       </div>
 
       <p className="personal-coach-card__reason">
-        <strong>{text.because}:</strong> {card.reason[locale]}
+        <strong>{text.because}:</strong> {reasonInWords(card.reason[locale], locale)}
       </p>
 
       {card.suggestions.length > 0 && (

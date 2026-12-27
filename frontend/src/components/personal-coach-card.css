@@ -1,4 +1,5 @@
 .personal-coach-card {
+  padding: clamp(20px, 3vw, 30px);
   display: grid;
   gap: 1.1rem;
   overflow: hidden;
@@ -61,8 +62,7 @@
 }
 
 .personal-coach-card__reason {
-  padding-inline-start: 0.9rem;
-  border-inline-start: 3px solid var(--accent);
+  color: var(--text-soft);
 }
 
 .personal-coach-card__alternatives summary {

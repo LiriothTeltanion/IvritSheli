@@ -73,6 +73,7 @@ from ivrit_sheli.learning_core import (
 from ivrit_sheli.local_learning_engine import PracticeConflictError
 from ivrit_sheli.local_personal_coach import build_examples
 from ivrit_sheli.normalization import hebrew_tokens, normalize_hebrew
+from ivrit_sheli.practice_catalog import reviewed_concept
 from ivrit_sheli.push_notifications import (
     encrypt_subscription,
     endpoint_hash,
@@ -1843,7 +1844,10 @@ def register_routes(app: FastAPI) -> None:
     @app.get(f"{API_PREFIX}/practice/today")
     def practice_today(request: Request) -> dict[str, Any]:
         """Return or create the current learner's resumable daily practice session."""
-        return repository_for(request).practice_today()
+        catalog = [
+            reviewed_concept(card) for card in services(request).dictionary.reviewed_cards()
+        ]
+        return repository_for(request).practice_today(catalog=catalog)
 
     @app.post(f"{API_PREFIX}/practice/{{session_id}}/steps/{{step_key}}")
     def submit_practice_step(

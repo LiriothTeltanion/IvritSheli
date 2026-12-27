@@ -1,0 +1,48 @@
+/* Greetings: one short gesture per scene. Everything is finite and stops under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-offer {
+    animation: atelierGreetingOffer 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-heart {
+    animation: atelierGreetingHeart 1.1s ease-in-out;
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-answer {
+    animation: atelierGreetingAnswer 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-moon {
+    animation: atelierGreetingMoon 1.2s ease-in-out;
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-step {
+    animation: atelierGreetingStep 1.1s ease-out;
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-shake {
+    animation: atelierGreetingShake 1.1s ease-in-out;
+  }
+  .semantic-art[data-atelier][data-awake] .atelier-greeting-sleeper {
+    animation: atelierGreetingBreath 3.6s ease-in-out;
+  }
+  @keyframes atelierGreetingOffer {
+    0% { transform: translateY(5px); }
+    45% { transform: translateY(-4px); }
+  }
+  @keyframes atelierGreetingHeart {
+    20%, 60% { transform: scale(1.16); }
+    40% { transform: scale(0.98); }
+  }
+  @keyframes atelierGreetingAnswer {
+    0% { transform: translate(-6px, 6px) scale(0.92); }
+  }
+  @keyframes atelierGreetingMoon {
+    50% { transform: translateY(-2px) scale(1.04); }
+  }
+  @keyframes atelierGreetingStep {
+    0% { transform: translateX(-7px); }
+  }
+  @keyframes atelierGreetingShake {
+    20%, 60% { transform: translateY(-2px); }
+    40%, 80% { transform: translateY(1.5px); }
+  }
+  @keyframes atelierGreetingBreath {
+    50% { transform: translateY(-1px); }
+  }
+}

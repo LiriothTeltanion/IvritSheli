@@ -1,10 +1,12 @@
 // Module: dictionary visual cue
 // Purpose: Route every reviewed visual through one semantic renderer with an explicit migration fallback.
 
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import type { DictionaryVisual, Locale } from '../types';
 import { isA0SemanticVisualKey } from '../visuals/a0VisualRecipes';
+import { paintedScene } from '../visuals/paintedWords';
 import { CategoryWordIllustration } from './CategoryWordIllustration';
+import { PaintedWord } from './PaintedWord';
 import type { SemanticHintStage, SemanticIllustrationSize } from './SemanticWordIllustration';
 
 /*
@@ -32,6 +34,8 @@ interface DictionaryVisualCueProps {
   size?: SemanticIllustrationSize;
   hintStage?: SemanticHintStage;
   decorative?: boolean;
+  /** Review pages ask for the drawn scene, which is also what a learner sees if a painting cannot load. */
+  drawn?: boolean;
 }
 
 /**
@@ -63,8 +67,27 @@ export function DictionaryVisualCue({
   size = 'card',
   hintStage = 2,
   decorative = false,
+  drawn = false,
 }: DictionaryVisualCueProps): React.JSX.Element | null {
+  // Remember which picture failed, so an offline or blocked image brings back the drawn scene for that word only.
+  const [missing, setMissing] = useState<string | null>(null);
   if (!visual) return null;
+  const scene = paintedScene(visual.key);
+  if (scene && !drawn && missing !== visual.key) {
+    return (
+      <PaintedWord
+        key={visual.key}
+        visual={visual}
+        scene={scene}
+        locale={locale}
+        className={className}
+        size={size}
+        hintStage={hintStage}
+        decorative={decorative}
+        onMissing={() => setMissing(visual.key)}
+      />
+    );
+  }
   if (isA0SemanticVisualKey(visual.key)) {
     return (
       <Suspense fallback={<ScenePlaceholder size={size} className={className} />}>

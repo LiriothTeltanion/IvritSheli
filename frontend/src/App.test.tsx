@@ -194,7 +194,7 @@ describe('App cloud session flow', () => {
     const user = userEvent.setup();
     renderApp();
 
-    expect(await screen.findByRole('heading', { name: 'Your Hebrew. Your progress. Your space.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Learn Hebrew through pictures of real life' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Your first three Hebrew words' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Continue with Google/i })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Skip lesson and choose how to continue' }));
@@ -204,17 +204,14 @@ describe('App cloud session flow', () => {
     expect(screen.getByText(/No password is created or stored here/i)).toBeInTheDocument();
 
     await user.click(screen.getByRole('radio', { name: 'עברית' }));
-    expect(screen.getByRole('heading', { name: 'העברית שלך. ההתקדמות שלך. המקום שלך.' })).toBeInTheDocument();
-    expect(screen.getAllByText('הדרך שלך לעברית').length).toBeGreaterThan(0);
-    // The tagline now appears in the hero and again in the footer, where the
-    // 2.10 copy pass replaced `React + FastAPI` with the learning proposition.
+    expect(screen.getByRole('heading', { name: 'לומדים עברית דרך תמונות מהחיים' })).toBeInTheDocument();
+    expect(screen.getByText('קָפֶה בְּבַקָּשָׁה')).toBeInTheDocument();
     expect(screen.getAllByText('עברית שנבנית מהחיים האמיתיים שלך').length).toBeGreaterThan(0);
-    expect(screen.getAllByText('EN · ES · HE + RTL').length).toBeGreaterThan(0);
-    expect(screen.getByLabelText('יכולות מרחב הלימוד')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'לכל מילה יש תמונה משלה' })).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('dir', 'rtl');
 
     await user.click(screen.getByRole('radio', { name: 'Español' }));
-    expect(screen.getByRole('heading', { name: 'Tu hebreo. Tu progreso. Tu espacio.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Aprende hebreo con imágenes de la vida real' })).toBeInTheDocument();
     expect(document.documentElement).toHaveAttribute('dir', 'ltr');
   });
 
@@ -530,7 +527,7 @@ describe('App cloud session flow', () => {
     await user.click(profileTrigger);
     expect(screen.getByText('Personal workspace')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Sign out' }));
-    expect(await screen.findByRole('heading', { name: 'Your Hebrew. Your progress. Your space.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Learn Hebrew through pictures of real life' })).toBeInTheDocument();
   });
 
   it('keeps the local avatar preset when the learner only updates display name', async () => {
@@ -620,7 +617,7 @@ describe('App cloud session flow', () => {
 
       expect(
         await screen.findByRole('heading', {
-          name: 'Your Hebrew. Your progress. Your space.',
+          name: 'Learn Hebrew through pictures of real life',
         }),
       ).toBeInTheDocument();
       expect(lifecycle).toEqual([
@@ -708,7 +705,7 @@ describe('App cloud session flow', () => {
     await waitFor(() => expect(screen.getByRole('main', { name: 'Good work today, Local learner' })).toHaveFocus());
 
     await user.click(screen.getByRole('button', { name: 'Finish for today and switch user' }));
-    expect(await screen.findByRole('heading', { name: 'Your Hebrew. Your progress. Your space.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Learn Hebrew through pictures of real life' })).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([input, init]) => (
       String(input).endsWith('/auth/logout') && (init as RequestInit | undefined)?.method === 'POST'
     ))).toBe(true);
@@ -825,7 +822,7 @@ describe('App cloud session flow', () => {
     await waitFor(() => expect(screen.getByRole('main', { name: 'Good work today, Local learner' })).toHaveFocus());
 
     await user.click(screen.getByRole('button', { name: 'Finish for today and switch user' }));
-    expect(await screen.findByRole('heading', { name: 'Your Hebrew. Your progress. Your space.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Learn Hebrew through pictures of real life' })).toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([input, requestInit]) => (
       String(input).endsWith('/auth/logout') && (requestInit as RequestInit | undefined)?.method === 'POST'
     ))).toBe(true);
@@ -846,7 +843,7 @@ describe('App cloud session flow', () => {
     const user = userEvent.setup();
     renderApp();
 
-    expect(await screen.findByRole('heading', { name: 'Your Hebrew. Your progress. Your space.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Learn Hebrew through pictures of real life' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Skip lesson and choose how to continue' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Your secure session expired. Sign in again to continue.');
   });

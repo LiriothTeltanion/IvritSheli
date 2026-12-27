@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+- Painted the word collection on 2026-12-27: all 240 reviewed words now open on a detailed painting of
+  everyday life in Israel.
+  `places.israel` now shows the flag above hills, sea and desert instead of a map outline.
+  The drawn scenes stay in the app and return by themselves if a painting cannot load.
+- Brought the paintings to life. Words on the first screens play a short clip; the others move inside the picture
+  (leaves sway, water ripples, the subject comes closer). Movement ends within five seconds, can be replayed with
+  a click, a touch or the keyboard, and never starts under reduced motion or in thumbnails.
+- Daily practice now draws on all 240 reviewed words. Each day brings back the words that are due and adds new ones
+  from different themes, chosen by level, goals and daily minutes. Practised words join the collection and get a review
+  date; before, a new account met the same three words every day and its answers never reached the schedule.
+- The niqqud and transliteration settings now change every study screen. Choosing hints or difficult words only hides
+  each aid once a word is familiar.
+- Speaking practice asks for the word from memory first, a missed spelling shows which letters belong, word choices look
+  alike, and the alphabet studio has a duel of similar letters.
+- Added written practice inside real sentences, an on-screen Hebrew keyboard with all 27 letter shapes, and the option
+  to see the answer after a miss. A gloss such as "hot; (weather) warm" now accepts any of its meanings.
+- Rebuilt the welcome page around one large word scene, four everyday situations and a three-word lesson, and gave
+  the Today dashboard room for its word, atlas and coach panels on laptop screens.
+- Fixed a coach goal named like a built-in object property, focus lost after the welcome lesson, and focus rings
+  clipped by their cards.
+
 - Added a third illustrated collection on 2026-12-21 with twelve home, listening, food and work words.
   These scenes and their animation rules load on demand. The original illustrations remain available
   while the new artwork loads or when its separate file is unreachable.

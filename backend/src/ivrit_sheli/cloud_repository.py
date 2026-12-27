@@ -8,7 +8,7 @@ offline behavior stable while making PostgreSQL the durable cloud system of reco
 
 from __future__ import annotations
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypeVar, cast
 
@@ -335,10 +335,14 @@ class CloudLearningRepository:
             self._write("submit_alphabet_attempt", letter_key, payload),
         )
 
-    def practice_today(self, persist: bool = True) -> dict[str, Any]:
+    def practice_today(
+        self,
+        persist: bool = True,
+        catalog: Sequence[Mapping[str, Any]] = (),
+    ) -> dict[str, Any]:
         if self.seed_demo:
-            return cast(dict[str, Any], self._read("practice_today", False))
-        return cast(dict[str, Any], self._write("practice_today", persist))
+            return cast(dict[str, Any], self._read("practice_today", False, catalog))
+        return cast(dict[str, Any], self._write("practice_today", persist, catalog))
 
     def submit_practice_step(
         self,

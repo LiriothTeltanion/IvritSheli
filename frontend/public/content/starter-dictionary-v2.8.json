@@ -6179,16 +6179,16 @@
           "topics": [],
           "visual": {
             "alt": {
-              "en": "A simple map silhouette of Israel",
-              "es": "Una silueta sencilla del mapa de Israel",
-              "he": "צללית פשוטה של מפת ישראל"
+              "en": "The flag of Israel flying above green hills, the sea and the desert",
+              "es": "La bandera de Israel ondeando sobre colinas verdes, el mar y el desierto",
+              "he": "דגל ישראל מתנופף מעל גבעות ירוקות, הים והמדבר"
             },
             "emoji": "🇮🇱",
             "key": "places.israel"
           },
-          "visual_alt_en": "A simple map silhouette of Israel",
-          "visual_alt_es": "Una silueta sencilla del mapa de Israel",
-          "visual_alt_he": "צללית פשוטה של מפת ישראל",
+          "visual_alt_en": "The flag of Israel flying above green hills, the sea and the desert",
+          "visual_alt_es": "La bandera de Israel ondeando sobre colinas verdes, el mar y el desierto",
+          "visual_alt_he": "דגל ישראל מתנופף מעל גבעות ירוקות, הים והמדבר",
           "visual_emoji": "🇮🇱",
           "visual_key": "places.israel"
         }
@@ -6198,9 +6198,9 @@
       "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
       "visual": {
         "alt": {
-          "en": "A simple map silhouette of Israel",
-          "es": "Una silueta sencilla del mapa de Israel",
-          "he": "צללית פשוטה של מפת ישראל"
+          "en": "The flag of Israel flying above green hills, the sea and the desert",
+          "es": "La bandera de Israel ondeando sobre colinas verdes, el mar y el desierto",
+          "he": "דגל ישראל מתנופף מעל גבעות ירוקות, הים והמדבר"
         },
         "emoji": "🇮🇱",
         "key": "places.israel"

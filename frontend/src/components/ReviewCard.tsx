@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
+import { FAMILIAR_AFTER, Transliteration } from '../readingAids';
 import { useSessionAccess } from '../session';
 import type { LearningItem } from '../types';
 import { HebrewText } from './HebrewText';
@@ -129,11 +130,13 @@ export function ReviewCard({
           <span className="context-pill">{label(item.context_label)}</span>
           <HebrewText
             text={item.hebrew_with_niqqud || item.hebrew_text}
+            plain={item.hebrew_text}
+            familiar={(item.repetitions ?? 0) >= FAMILIAR_AFTER}
             {...(!revealed ? { onWordClick } : {})}
             className="review-hebrew"
             as="h2"
           />
-          {item.transliteration && <p className="review-transliteration" dir="ltr">{item.transliteration}</p>}
+          <Transliteration as="p" className="review-transliteration" text={item.transliteration} familiar={(item.repetitions ?? 0) >= FAMILIAR_AFTER} />
           {!revealed && (
             <button type="button" className="primary-button review-reveal" onClick={() => setRevealed(true)}>
               <Icon name="play" size={18} /> {t('showAnswer')}

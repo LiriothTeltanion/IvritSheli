@@ -599,9 +599,17 @@ class AudioService:
             >>> AudioService(settings, db).score("תודה רבה", "תודה")["score"] < 100
             True
         """
-        breakdown = pronunciation_breakdown(target_text, transcript)
+        repository = LearningRepository(self.database)
+        # A recognizer writes full spelling even when the learner reads the pointed one.
+        breakdown = max(
+            (
+                pronunciation_breakdown(spelling, transcript)
+                for spelling in repository.spoken_spellings(target_text, item_id)
+            ),
+            key=lambda candidate: candidate.score,
+        )
         feedback = pronunciation_feedback(breakdown.score, breakdown.missing_words, breakdown.extra_words)
-        learning_update = LearningRepository(self.database).record_pronunciation_attempt(
+        learning_update = repository.record_pronunciation_attempt(
             target_text=target_text,
             transcript=transcript,
             score=breakdown.score,

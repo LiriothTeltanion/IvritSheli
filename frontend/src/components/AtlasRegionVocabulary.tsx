@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
 import type { DictionaryEntry } from '../types';
+import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import type { AtlasRegionId } from './LivingHebrewAtlas';
@@ -77,7 +78,9 @@ export function AtlasRegionVocabulary({
             return (
               <li key={entry.id}>
                 <button type="button" onClick={() => onWordClick(entry.word, entry.id)}>
-                  {sense?.visual_emoji && <span aria-hidden="true">{sense.visual_emoji}</span>}
+                  {sense?.visual
+                    ? <DictionaryVisualCue visual={sense.visual} locale={locale} size="card" decorative />
+                    : sense?.visual_emoji && <span aria-hidden="true">{sense.visual_emoji}</span>}
                   <HebrewText text={entry.display_niqqud || entry.word} as="span" className="atlas-vocabulary__word" />
                   <small>{meaning ?? ''}</small>
                 </button>

@@ -27,11 +27,6 @@
   letter-spacing: -0.045em;
 }
 
-.auth-visual__journey-art {
-  filter: saturate(.94) contrast(1.02);
-  transform: scale(1.015);
-}
-
 .auth-preview-card,
 .hero-dashboard--living-atlas,
 .visual-vocabulary__grid button,
@@ -135,7 +130,6 @@
   /*
    * Interface chrome may drop its transform: a hover lift is decoration.
    */
-  .auth-visual__journey-art,
   .visual-vocabulary__grid button {
     animation: none !important;
     transform: none !important;
