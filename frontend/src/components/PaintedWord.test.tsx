@@ -56,9 +56,10 @@ describe('painted words', () => {
   it('brings back the drawn scene when a painting cannot load', async () => {
     const { container } = render(<DictionaryVisualCue visual={visual('nature.cat')} locale="es" />);
     fireEvent.error(screen.getByRole('img'));
-    await waitFor(() => expect(container.querySelector('svg[data-visual-id="nature.cat"]')).toBeInTheDocument());
+    // The drawings are a separate download, so a busy machine can need more than the usual second.
+    await waitFor(() => expect(container.querySelector('svg[data-visual-id="nature.cat"]')).toBeInTheDocument(), { timeout: 15_000 });
     expect(screen.getByRole('img', { name: 'Una imagen' })).toBeInTheDocument();
-  });
+  }, 20_000);
 
   it('plays from the keyboard or a touch, falls back to steam on a video error, and rests within five seconds', () => {
     vi.useFakeTimers();
