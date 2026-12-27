@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import { codeLabels } from '../locales/codeLabels';
 import type {
   CoachCard,
   LearningFeedbackRequest,
@@ -93,6 +94,13 @@ function feedbackKey(targetKey: string, dimension: FeedbackDimension): string {
   return `coach:${safeTarget}:${dimension}`;
 }
 
+/** The server lists goals as codes in parentheses; show the learner the same goals in her own language. */
+function reasonInWords(reason: string, locale: Locale): string {
+  return reason.replace(/\(([a-z_]+(?:, [a-z_]+)*)\)/g, (_match, codes: string) => (
+    `(${codes.split(', ').map((code) => (codeLabels[locale][code] ?? code.replaceAll('_', ' ')).toLocaleLowerCase(locale)).join(', ')})`
+  ));
+}
+
 export function PersonalCoachCard({
   card,
   locale,
@@ -180,7 +188,7 @@ export function PersonalCoachCard({
       </div>
 
       <p className="personal-coach-card__reason">
-        <strong>{text.because}:</strong> {card.reason[locale]}
+        <strong>{text.because}:</strong> {reasonInWords(card.reason[locale], locale)}
       </p>
 
       {card.suggestions.length > 0 && (
