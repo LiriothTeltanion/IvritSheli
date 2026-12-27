@@ -30,6 +30,8 @@ interface LearningCoreCopy {
   whyHere: string;
   returns: string;
   notScheduled: string;
+  waitingForReview: string;
+  reviewDueNow: string;
   answerPrompt: string;
   answerPlaceholder: string;
   productionPrompt: string;
@@ -137,6 +139,8 @@ const en: LearningCoreCopy = {
   whyHere: 'Why this appears now',
   returns: 'When it returns',
   notScheduled: 'The next interval will be decided after a real attempt.',
+  waitingForReview: 'Its review is already planned, and the pause until then is part of learning it.',
+  reviewDueNow: 'Its review is due now.',
   answerPrompt: 'What does this phrase mean? Say it or write it before checking.',
   answerPlaceholder: 'Write what you remember…',
   productionPrompt: 'Produce the corrected Hebrew from the meaning below.',
@@ -248,6 +252,8 @@ const es: LearningCoreCopy = {
   whyHere: 'Por qué aparece ahora',
   returns: 'Cuándo regresará',
   notScheduled: 'El próximo intervalo se decidirá después de un intento real.',
+  waitingForReview: 'Su repaso ya está previsto, y la pausa hasta entonces forma parte de aprenderla.',
+  reviewDueNow: 'Su repaso toca ahora.',
   answerPrompt: '¿Qué significa esta frase? Dila o escríbela antes de comprobar.',
   answerPlaceholder: 'Escribe lo que recuerdas…',
   productionPrompt: 'Produce el hebreo corregido a partir del significado de abajo.',
@@ -359,6 +365,8 @@ const he: LearningCoreCopy = {
   whyHere: 'למה זה מופיע עכשיו',
   returns: 'מתי זה יחזור',
   notScheduled: 'המרווח הבא ייקבע אחרי ניסיון אמיתי.',
+  waitingForReview: 'החזרה כבר נקבעה, וההפסקה עד אז היא חלק מהלמידה.',
+  reviewDueNow: 'הגיע זמן החזרה.',
   answerPrompt: 'מה משמעות הביטוי? אמרו או כתבו לפני הבדיקה.',
   answerPlaceholder: 'כתבו את מה שזכרתם…',
   productionPrompt: 'הפיקו את העברית המתוקנת לפי המשמעות שלמטה.',

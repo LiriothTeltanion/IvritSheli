@@ -13,7 +13,7 @@ const REGISTRY: RegistryResponse = {
   total: 1,
   summary: { active: 0, mastered: 0, needs_review: 1 },
   offset: 0,
-  limit: 60,
+  limit: 24,
   has_more: false,
   next_offset: null,
   items: [{
@@ -78,7 +78,7 @@ describe('RegistryPanel', () => {
       total: 0,
       summary: { active: 0, mastered: 0, needs_review: 0 },
       offset: 0,
-      limit: 60,
+      limit: 24,
       has_more: false,
       next_offset: null,
     });
@@ -112,7 +112,7 @@ describe('RegistryPanel', () => {
       status: 'needs_review',
       due: 'due',
       sort: 'mastery_desc',
-      limit: 60,
+      limit: 24,
       offset: 0,
     }));
   });
@@ -128,7 +128,7 @@ describe('RegistryPanel', () => {
     }));
     const registryItems = vi.spyOn(api, 'registryItems').mockImplementation(async (options = {}) => {
       const offset = options.offset ?? 0;
-      const limit = options.limit ?? 60;
+      const limit = options.limit ?? 24;
       // Keep this component test light while preserving a realistic final 21-item page.
       const pageItems = offset === 480 ? items.slice(offset) : [items[offset] as RegistryItem];
       const nextOffset = Math.min(offset + limit, items.length);
@@ -145,7 +145,7 @@ describe('RegistryPanel', () => {
     render(<I18nProvider><RegistryPanel onWordClick={vi.fn()} /></I18nProvider>);
     await screen.findByRole('button', { name: /Load more/ });
 
-    for (let page = 1; page < 9; page += 1) {
+    for (let page = 1; page < 21; page += 1) {
       const button = document.querySelector<HTMLButtonElement>('.registry-load-more');
       expect(button).not.toBeNull();
       fireEvent.click(button as HTMLButtonElement);
@@ -154,7 +154,7 @@ describe('RegistryPanel', () => {
 
     await waitFor(() => expect(screen.queryByRole('button', { name: /Load more/ })).not.toBeInTheDocument());
     expect(registryItems).toHaveBeenLastCalledWith(expect.objectContaining({
-      limit: 60,
+      limit: 24,
       offset: 480,
     }));
     expect(document.querySelector('.registry-grid')).toHaveTextContent('שלום 501');

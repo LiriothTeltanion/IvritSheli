@@ -18,8 +18,9 @@ import type {
 } from '../types';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
+import { WordPicture } from './WordPicture';
 
-const REGISTRY_PAGE_SIZE = 60;
+const REGISTRY_PAGE_SIZE = 24;
 
 const EMPTY_REGISTRY: RegistryResponse = {
   items: [],
@@ -276,6 +277,7 @@ function RegistryCard({
         </span>
         <span><Icon name="clock" size={14} /> {item.due_state === 'due' ? t('dueNow') : t('dueOn', { date: formatDate(item.due_at) })}</span>
       </header>
+      <WordPicture hebrew={item.hebrew_text} className="registry-card__picture" />
       <HebrewText
         text={item.hebrew_with_niqqud || item.hebrew_text}
         plain={item.hebrew_text}

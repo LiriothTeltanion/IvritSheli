@@ -1,0 +1,36 @@
+/* Goals of the day on one side, one idea for real life on the other. */
+.daily-goals { padding: clamp(18px, 2.4vw, 28px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(18px, 2.4vw, 28px); }
+.daily-goals__list { min-inline-size: 0; display: grid; align-content: start; gap: 14px; }
+.daily-goals ul { margin: 0; padding: 0; display: grid; gap: 10px; list-style: none; }
+.daily-goals li { padding: 10px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 58%, transparent); transition: border-color .25s, transform .25s var(--ease); }
+.daily-goals li:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.daily-goals li.is-done { border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 11%, var(--surface-solid)); }
+.daily-goals__art.semantic-art { inline-size: 84px; block-size: 63px; border-radius: 12px; }
+.daily-goals li > div { min-inline-size: 0; display: grid; gap: 5px; }
+.daily-goals li small { color: var(--text-soft); font-size: .85rem; }
+.daily-goals progress { inline-size: 100%; block-size: 8px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--surface-hover); }
+.daily-goals progress::-webkit-progress-bar { background: var(--surface-hover); }
+.daily-goals progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: inline-size .6s var(--ease); }
+.daily-goals progress::-moz-progress-bar { border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.daily-goals__check { inline-size: 44px; block-size: 44px; display: grid; place-items: center; border-radius: 50%; background: var(--teal); color: #04222a; }
+.daily-goals__bonus { padding: 7px 13px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid color-mix(in srgb, var(--gold) 46%, var(--border)); border-radius: 99px; background: color-mix(in srgb, var(--gold) 12%, transparent); font-size: .85rem; font-weight: 700; }
+.daily-goals__bonus.is-earned { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 18%, transparent); }
+
+.daily-idea { position: relative; min-block-size: 320px; display: grid; align-items: end; border-radius: var(--radius-lg); overflow: hidden; isolation: isolate; }
+.daily-idea__art.semantic-art { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; max-inline-size: none; border: 0; border-radius: 0; }
+.daily-idea__glass { margin: 14px; padding: 16px 18px; display: grid; gap: 9px; border: 1px solid rgba(255, 255, 255, .26); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 80%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); }
+.daily-idea__glass p { margin: 0; font-size: 1.08rem; font-weight: 650; line-height: 1.5; }
+.daily-idea__glass > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+@media (max-width: 480px) {
+  .daily-idea { min-block-size: 400px; }
+  .daily-goals li { grid-template-columns: 64px minmax(0, 1fr); }
+  .daily-goals__art.semantic-art { inline-size: 64px; block-size: 48px; }
+  .daily-goals li > button { grid-column: 1 / -1; }
+  .daily-goals__check { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .daily-goals__bonus.is-earned { animation: goal-earned .7s var(--ease); }
+  @keyframes goal-earned { 40% { transform: scale(1.08); } }
+}
+@media (prefers-reduced-transparency: reduce) { .daily-idea__glass { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }

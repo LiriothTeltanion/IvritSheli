@@ -10,12 +10,13 @@ import type { XPStatus } from '../types';
 
 export function XPBar({ xp, compact = false }: { xp: XPStatus; compact?: boolean }): React.JSX.Element {
   const { t } = useI18n();
+  const atTop = xp.next_threshold <= xp.current_threshold;
   const percent = Math.min(100, Math.max(0, xp.percent));
   return (
     <section className={`xp-bar ${compact ? 'xp-bar--compact' : ''}`} aria-label={`${t('level')} ${xp.level}`}>
       <div className="xp-bar__header">
         <span className="xp-level"><Icon name="sparkles" size={16} /> {t('level')} {xp.level}</span>
-        <span>{xp.xp_in_level} / {xp.next_threshold - xp.current_threshold} XP</span>
+        <span>{atTop ? `${xp.total} XP` : `${xp.xp_in_level} / ${xp.next_threshold - xp.current_threshold} XP`}</span>
       </div>
       <div
         className="xp-track"
@@ -26,7 +27,7 @@ export function XPBar({ xp, compact = false }: { xp: XPStatus; compact?: boolean
         aria-valuenow={Math.round(percent)}
       >
         <span className="xp-fill" style={{ width: `${percent}%` }} />
-        <span className="xp-glow" style={{ left: `${Math.max(2, percent)}%` }} />
+        <span className="xp-glow" style={{ insetInlineStart: `${Math.max(2, percent)}%` }} />
       </div>
     </section>
   );

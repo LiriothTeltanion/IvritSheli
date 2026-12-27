@@ -6,7 +6,7 @@ import { api } from '../api';
 import { useI18n } from '../i18n';
 import { resolveLearnerMode } from '../learnerMode';
 import { starterWords, starterWordVisual } from '../starterWords';
-import { AVATAR_PRESETS, type AvatarPresetId } from '../profileAvatarPresets';
+import { AVATAR_PRESETS } from '../profileAvatarPresets';
 import type { LearnerMode, Locale, Profile, VoiceStyle } from '../types';
 import { createHebrewUtterance, persistVoiceStyle, readStoredVoiceStyle } from '../voicePreference';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
@@ -18,7 +18,7 @@ type BeginnerGoal = 'daily_life' | 'speaking' | 'travel' | 'medical';
 
 interface OnboardingDraft {
   displayName: string;
-  avatarPresetId: AvatarPresetId | undefined;
+  avatarPresetId: string | undefined;
   locale: Locale;
   level: BeginnerLevel;
   minutes: 5 | 10 | 15;
@@ -39,7 +39,7 @@ interface BeginnerOnboardingProps {
   storageKey: string;
   onFinished: (profile: Profile) => void;
   onSkip: () => void;
-  onIdentitySetup?: (displayName: string, avatarPresetId?: AvatarPresetId) => void;
+  onIdentitySetup?: (displayName: string, avatarPresetId?: string) => void;
 }
 
 const languageOptions: ReadonlyArray<{ code: Locale; name: string; greeting: string }> = [
@@ -271,7 +271,7 @@ export function BeginnerOnboarding({
             <div className="onboarding-avatar-field">
               <span>{t('avatar')}</span>
               <div className="onboarding-avatar-picker">
-                {AVATAR_PRESETS.map((preset, index) => (
+                {AVATAR_PRESETS.slice(0, 20).map((preset, index) => (
                   <button
                     key={preset.id}
                     type="button"

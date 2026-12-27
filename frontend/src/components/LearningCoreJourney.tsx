@@ -507,13 +507,17 @@ export function LearningCoreJourney({
           <aside className="learning-core-explanation">
             <section>
               <span><Icon name="target" size={17} /> {copy.whyHere}</span>
-              <p>{source === 'live' ? activity.rationale : copy.phaseDescriptions[currentPhase]}</p>
+              <p>{source === 'live' && locale === 'en' ? activity.rationale : copy.phaseDescriptions[currentPhase]}</p>
             </section>
             <section>
               <span><Icon name="clock" size={17} /> {copy.returns}</span>
               <p>{result?.schedule
-                ? `${copy.scheduleDays(result.schedule.interval_days)}. ${result.schedule.reason}`
-                : activity.next_review_reason || copy.notScheduled}</p>
+                ? `${copy.scheduleDays(result.schedule.interval_days)}. ${locale === 'en' ? result.schedule.reason : ''}`.trim()
+                : locale === 'en'
+                  ? activity.next_review_reason || copy.notScheduled
+                  : activity.wait_until
+                    ? copy.waitingForReview
+                    : currentPhase === 'delayed_review' ? copy.reviewDueNow : copy.notScheduled}</p>
             </section>
             {result && (
               <section className="learning-transition">

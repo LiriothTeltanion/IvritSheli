@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
 import type { CurriculumPath as CurriculumPathData, Locale } from '../types';
+import { paintedSource } from '../visuals/paintedWords';
 import { Icon } from './Icon';
 import './curriculum-path.css';
 
@@ -20,6 +21,7 @@ const copy = {
     structured: 'Structured',
     laboratory: 'Laboratory',
     attempts: 'meaningful attempts',
+    letters: 'letter shapes practised',
     locked: 'Build the previous level first',
     not_started: 'Not started',
     in_progress: 'In progress',
@@ -40,6 +42,7 @@ const copy = {
     structured: 'Estructurado',
     laboratory: 'Laboratorio',
     attempts: 'intentos significativos',
+    letters: 'formas de letra practicadas',
     locked: 'Primero avanza en el nivel anterior',
     not_started: 'Sin comenzar',
     in_progress: 'En progreso',
@@ -60,6 +63,7 @@ const copy = {
     structured: 'מובנה',
     laboratory: 'מעבדה',
     attempts: 'ניסיונות משמעותיים',
+    letters: 'צורות אות שתורגלו',
     locked: 'קודם מתקדמים ברמה הקודמת',
     not_started: 'טרם התחיל',
     in_progress: 'בתהליך',
@@ -70,6 +74,15 @@ const copy = {
     personal: 'מילים אישיות זמינות',
   },
 } satisfies Record<Locale, Record<string, string>>;
+
+const LESSON_COVERS: Record<string, string> = {
+  'a0.sounds': 'actions.write', 'a0.greetings': 'greetings.hello', 'a0.survival': 'food.water',
+  'a0.first_sentences': 'greetings.nice_to_meet_you', 'a1.daily_life': 'home.kitchen', 'a1.questions': 'communication.ask',
+  'a1.people_places': 'places.tel_aviv', 'a1.agreement': 'family.family', 'a2.common_verbs': 'actions.go',
+  'a2.time_tense': 'time.hour', 'a2.independence': 'housing.apartment', 'a2.conversation': 'communication.explain',
+  'b1.work_laboratory': 'work.team', 'b1.services_laboratory': 'services.post_office',
+  'b2.register_laboratory': 'register.opinion', 'b2.personal_laboratory': 'places.jerusalem',
+};
 
 /** The two letters whose sound needs words; every other sound is a letter that reads the same in each language. */
 const SOUND_NOTES: Record<string, Record<Locale, string>> = {
@@ -139,15 +152,19 @@ export function CurriculumPath({
 
       <ol className="curriculum-path__lessons">
         {path.lessons.map((lesson, index) => {
-          const progress = lesson.concept_target > 0
-            ? Math.min(100, Math.round((lesson.progress.meaningful_attempts / lesson.concept_target) * 100))
+          const target = lesson.progress.unit_target ?? lesson.concept_target;
+          const progress = target > 0
+            ? Math.min(100, Math.round((lesson.progress.meaningful_attempts / target) * 100))
             : 0;
           return (
             <li
               key={lesson.key}
               className={`curriculum-lesson card is-${lesson.progress.status} ${lesson.unlocked ? '' : 'is-locked'}`.trim()}
             >
-              <span className="curriculum-lesson__index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <span className="curriculum-lesson__cover" aria-hidden="true">
+                <img src={paintedSource(LESSON_COVERS[lesson.key] ?? 'communication.understand', 'small')} alt="" width={264} height={198} loading="lazy" decoding="async" />
+                <b>{index + 1}</b>
+              </span>
               <div className="curriculum-lesson__copy">
                 <span>
                   <b>{lesson.band}</b>
@@ -156,7 +173,7 @@ export function CurriculumPath({
                 <h3>{lesson.title[locale]}</h3>
                 <p>
                   {lesson.unlocked
-                    ? `${lesson.progress.meaningful_attempts}/${lesson.concept_target} ${strings.attempts}`
+                    ? `${Math.min(lesson.progress.meaningful_attempts, target)}/${target} ${lesson.progress.unit_target ? strings.letters : strings.attempts}`
                     : strings.locked}
                 </p>
                 <div

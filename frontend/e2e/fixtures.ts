@@ -34,6 +34,44 @@ const gamification = {
   streak_days: 2,
   achievements: [],
   recent_ledger: [],
+  rewards: {
+    frames: Array.from({ length: 90 }, (_, index) => ({
+      id: `frame-${String(index + 1).padStart(2, '0')}`, required_xp: index * 200, unlocked: index < 4,
+    })),
+    phrases: Array.from({ length: 40 }, (_, index) => ({
+      id: `phrase-${String(index + 1).padStart(2, '0')}`, required_xp: index * 200, unlocked: index < 3,
+    })),
+  },
+};
+
+const paintedWord = (entry_id: number, hebrew: string, translation_en: string, translation_es: string, key: string) => ({
+  entry_id,
+  hebrew,
+  translation_en,
+  translation_es,
+  visual: { key, emoji: '', alt: { en: translation_en, es: translation_es, he: hebrew } },
+  status: 'active',
+  due: false,
+  xp: 40,
+  level: 4,
+});
+
+const wordProgress = {
+  total: 240,
+  started: 2,
+  mastered: 0,
+  due: 0,
+  categories: [{
+    category: 'food',
+    total: 12,
+    started: 2,
+    mastered: 0,
+    due: 0,
+    words: [
+      paintedWord(1, 'תפוח', 'apple', 'manzana', 'food.apple'),
+      paintedWord(2, 'קפה', 'coffee', 'café', 'food.coffee'),
+    ],
+  }],
 };
 
 const learningState = {
@@ -458,6 +496,14 @@ export async function installApiFixtures(
     }
     if (path === '/profile') {
       await json(route, profile);
+      return;
+    }
+    if (path === '/progress') {
+      await json(route, { modalities: [], mistakes: [], activity: [], mastery: [], streak_days: 2 });
+      return;
+    }
+    if (path === '/progress/words') {
+      await json(route, wordProgress);
       return;
     }
     if (path === '/gamification/status') {

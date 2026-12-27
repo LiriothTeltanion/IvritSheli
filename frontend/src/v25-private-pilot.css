@@ -361,3 +361,12 @@
     max-height: calc(100dvh - 78px);
   }
 }
+
+@media (max-width: 930px) {
+  /* The phone tabs sit at the bottom, and the last button of this menu must stay reachable above them. */
+  :root .profile-menu__popover,
+  :root[dir='rtl'] .profile-menu__popover {
+    max-height: calc(100vh - 168px);
+    max-height: calc(100dvh - 168px - env(safe-area-inset-bottom));
+  }
+}

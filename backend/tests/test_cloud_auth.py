@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from ivrit_sheli import __version__
 from ivrit_sheli.api import create_app
-from ivrit_sheli.auth import GoogleOAuthClient
+from ivrit_sheli.auth import AuthService, GoogleOAuthClient
 from ivrit_sheli.cloud_repository import STATE_FORMAT, CloudLearningRepository
 from ivrit_sheli.cloud_store import MemoryCloudStore
 from ivrit_sheli.config import Settings
@@ -258,15 +258,15 @@ def test_cloud_requires_auth_and_demo_is_seeded_read_only(tmp_path: Path) -> Non
         dashboard = client.get("/api/v1/dashboard")
         items = client.get("/api/v1/items")
         assert dashboard.status_code == 200
-        assert dashboard.json()["stats"]["total_items"] == 6
+        assert dashboard.json()["stats"]["total_items"] > 90
         assert dashboard.json()["system"]["offline_ready"] is False
-        assert len(items.json()["items"]) == 6
+        assert len(items.json()["items"]) > 90
 
         learning_core = client.get("/api/v1/learning-core")
         learning_core_next = client.get("/api/v1/learning-core/next")
         assert learning_core.status_code == learning_core_next.status_code == 200
         assert learning_core.json()["contract_version"] == "2.6"
-        assert learning_core_next.json()["activity"]["phase"] == "encounter"
+        assert learning_core_next.json()["activity"]["phase"] == "delayed_review"
 
         before_safe_reads = store.read_state(demo.json()["user"]["id"])
         assert client.get("/api/v1/dictionary/lookup", params={"word": "שלום"}).status_code == 200
@@ -1090,7 +1090,7 @@ def test_opening_the_dashboard_reads_the_learner_state_once(
     with TestClient(
         create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
     ) as client:
-        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        login_github(client)
         client.get("/api/v1/dashboard")  # The first visit also creates the learner state.
         reads: list[str] = []
         read_state = store.read_state
@@ -1102,6 +1102,24 @@ def test_opening_the_dashboard_reads_the_learner_state_once(
         monkeypatch.setattr(store, "read_state", counted)
         assert client.get("/api/v1/dashboard").json()["coach_card"] is not None
         assert len(reads) == 1
+
+
+def test_the_demo_never_waits_for_the_learner_database(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A visitor's sample learner is built in memory, whatever the distance to PostgreSQL."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+
+        def refused(user_id: str) -> dict[str, Any]:
+            raise AssertionError(f"the demo read the stored state of {user_id}")
+
+        monkeypatch.setattr(store, "read_state", refused)
+        for route in ("dashboard", "profile", "gamification/status", "progress", "progress/words"):
+            assert client.get(f"/api/v1/{route}").status_code == 200
 
 
 def test_a_shared_snapshot_never_hides_a_write() -> None:
@@ -1137,6 +1155,35 @@ def test_only_data_routes_resolve_the_session(
         assert resolved == []
         assert client.get("/api/v1/auth/me").json()["authenticated"] is True
         assert client.get("/api/v1/dashboard").status_code == 200
-        assert len(resolved) == 2
+        assert len(resolved) == 1  # The demo session is remembered after the first check.
         client.cookies.clear()
         assert client.get("/api/v1/dashboard").status_code == 401
+
+
+def test_a_remembered_demo_session_ends_with_its_logout(tmp_path: Path) -> None:
+    """Remembering a visitor saves a trip to the session table; it must never outlive a logout."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        assert client.get("/api/v1/dashboard").status_code == 200
+        cookies = dict(client.cookies)
+        signed_out = client.post(
+            "/api/v1/auth/logout",
+            headers={"Content-Type": "application/json", "Origin": "http://localhost:5173"},
+        )
+        assert signed_out.status_code == 200
+        client.cookies.update(cookies)
+        assert client.get("/api/v1/dashboard").status_code == 401
+
+
+def test_a_learner_session_is_checked_every_time(tmp_path: Path) -> None:
+    """Signing out on one device ends a real session everywhere at once."""
+    store = MemoryCloudStore()
+    service = AuthService(cloud_settings(tmp_path), store)
+    learner = store.create_test_user("Signed-in learner")
+    store.create_session(learner.id, "learner-token", "csrf", 300)
+    assert service.resolve("learner-token") is not None
+    store.revoke_session("learner-token")
+    assert service.resolve("learner-token") is None

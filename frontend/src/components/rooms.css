@@ -1,0 +1,48 @@
+/* Painted scenes behind room titles, and small paintings beside saved words.
+   The scene fades out under the text, so contrast is decided by the panel and never by the picture. */
+
+.room { position: relative; isolation: isolate; overflow: hidden; }
+.room__scene { position: absolute; inset-block: 0; inset-inline-end: 0; z-index: -1; inline-size: min(58%, 720px); overflow: hidden; pointer-events: none; -webkit-mask-image: linear-gradient(to right, transparent 4%, #000 62%); mask-image: linear-gradient(to right, transparent 4%, #000 62%); }
+[dir="rtl"] .room__scene { -webkit-mask-image: linear-gradient(to left, transparent 4%, #000 62%); mask-image: linear-gradient(to left, transparent 4%, #000 62%); }
+.room__scene img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 50% 30%; }
+.room > * { position: relative; }
+.room > .room__scene { position: absolute; }
+
+.room > div:first-of-type { max-inline-size: min(56%, 620px); }
+.room--title { padding: clamp(22px, 3.2vw, 38px); border: 1px solid var(--border); border-radius: var(--radius-lg); background: linear-gradient(120deg, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--teal) 9%, var(--surface))); box-shadow: var(--shadow-soft); min-block-size: 190px; align-items: center; }
+
+/* Whatever sits over the painted side becomes frosted glass. */
+.room__glass { padding: 16px 20px; border: 1px solid rgba(255, 255, 255, .28); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--surface-solid) 74%, transparent); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25); box-shadow: 0 14px 36px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .22); }
+
+.word-picture.semantic-art { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-md); }
+
+/* Review: light from the hidden painting while the word is asked, the painting itself with the answer. */
+.review-glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; opacity: .42; pointer-events: none; }
+.review-glow .word-picture.semantic-art { position: absolute; inset: -12%; inline-size: 124%; block-size: 124%; filter: blur(38px) saturate(1.5); }
+.review-front { isolation: isolate; }
+.review-picture.semantic-art { inline-size: min(100%, 300px); margin-inline: auto; }
+
+.registry-card__picture.semantic-art { margin-block: 12px 4px; }
+
+.learning-activity-marker { position: relative; overflow: visible; }
+.learning-activity-marker .word-picture.semantic-art { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; inline-size: 56px; margin: -21px -28px; border-radius: 10px; }
+.learning-activity-list > li:has(.word-picture) { grid-template-columns: 64px minmax(0, 1fr) auto; }
+.learning-activity-log > .secondary-button { margin-block-start: 16px; }
+.learning-activity-log, .bug-card, .letter-duel.card { padding: clamp(18px, 2.4vw, 26px); }
+
+.coach-empty__art.semantic-art { inline-size: min(100%, 440px); block-size: auto; aspect-ratio: 4 / 3; border-radius: var(--radius-lg); }
+
+@media (max-width: 720px) {
+  .room__scene, [dir="rtl"] .room__scene { inset-inline: 0; inset-block-end: auto; inline-size: 100%; block-size: 190px; -webkit-mask-image: linear-gradient(to bottom, #000 42%, transparent); mask-image: linear-gradient(to bottom, #000 42%, transparent); }
+  .room { padding-block-start: 164px !important; }
+  .room--title > div, .room > div:first-of-type { max-inline-size: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .room__scene img { animation: room-settle 3.8s var(--ease) both; }
+  @keyframes room-settle { from { transform: scale(1.12); opacity: .25; } }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .room__glass { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

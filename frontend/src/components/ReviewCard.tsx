@@ -12,6 +12,7 @@ import { useSessionAccess } from '../session';
 import type { LearningItem } from '../types';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
+import { WordPicture } from './WordPicture';
 
 interface ReviewCardProps {
   active: boolean;
@@ -127,6 +128,8 @@ export function ReviewCard({
       {readOnly && <div className="demo-inline-notice" role="note"><Icon name="shield" size={16} /> {t('demoReviewNotice')}</div>}
       <div className={`review-card-inner ${revealed ? 'is-revealed' : ''}`}>
         <div className="review-face review-front" aria-hidden={revealed}>
+          {/* Colour and light only: the picture itself would give the answer away before it is asked. */}
+          <span className="review-glow" key={item.id}><WordPicture hebrew={item.hebrew_text} /></span>
           <span className="context-pill">{label(item.context_label)}</span>
           <HebrewText
             text={item.hebrew_with_niqqud || item.hebrew_text}
@@ -144,6 +147,7 @@ export function ReviewCard({
           )}
         </div>
         <div className="review-face review-back" aria-hidden={!revealed}>
+          {revealed && <WordPicture hebrew={item.hebrew_text} className="review-picture" />}
           <span className="context-pill">{t('meaning')}</span>
           <p className="review-meaning">{translation || t('missingMeaning')}</p>
           <HebrewText text={item.hebrew_text} {...(revealed ? { onWordClick } : {})} className="review-answer" as="p" />

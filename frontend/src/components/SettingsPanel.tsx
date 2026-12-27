@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
-import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { avatarSource } from '../profileAvatarPresets';
 import type { AppTheme } from '../hooks/usePersistentTheme';
 import {
   canStoreDeviceRecordings,
@@ -22,10 +22,13 @@ import { useOnlineStatus } from '../hooks/useOnlineStatus';
 import { resolveLearnerMode } from '../learnerMode';
 import { useSessionAccess } from '../session';
 import type { AuthState, CefrBand, CurriculumTrack, LearnerMode, Locale, Profile } from '../types';
+import { AvatarFrame } from './AvatarFrame';
+import { AvatarStudio } from './AvatarStudio';
 import { ChoiceGroup } from './ChoiceGroup';
 import { Icon } from './Icon';
 import { PersonalizationSettingsCard } from './PersonalizationSettingsCard';
 import { ReminderSettingsCard } from './ReminderSettingsCard';
+import { RoomScene } from './WordPicture';
 import './settings-panel.css';
 
 interface SettingsSavedAccount {
@@ -145,8 +148,7 @@ export function SettingsPanel({
   const curriculumTrack = draft.curriculum_track ?? 'modern_conversation';
 
   const avatarForPreset = (avatarPresetId?: string): string => {
-    const match = AVATAR_PRESETS.find((preset) => preset.id === avatarPresetId);
-    return match?.imageUrl ?? '/assets/avatars/avatar_east_asian_woman_1787021705776.webp';
+    return avatarSource(avatarPresetId) ?? '/assets/avatars/painted/people-01.webp';
   };
 
   const savedAccountProviderLabel = (account: SettingsSavedAccount): string => {
@@ -314,7 +316,8 @@ export function SettingsPanel({
 
   return (
     <div className="settings-page stagger-in">
-      <section className="settings-hero card">
+      <section className="settings-hero card room">
+        <RoomScene picture="home.window" />
         <div>
           <span className="eyebrow"><Icon name="settings" size={16} /> {t('learnerControlCenter')}</span>
           <h1>{t('settings')}</h1>
@@ -328,7 +331,11 @@ export function SettingsPanel({
           </span>
         </div>
         <div className="settings-hero-avatar-wrap" aria-hidden="true">
-          <div className="settings-hero-avatar-initials">{draft.display_name.slice(0, 1).toUpperCase()}</div>
+          <AvatarFrame
+            frameId={profile.avatar_frame_id}
+            imageUrl={avatarSource(avatarPresetId)}
+            initial={draft.display_name.slice(0, 1).toUpperCase()}
+          />
           <span className={`settings-hero-status settings-hero-status--${localMode ? 'local' : readOnly ? 'demo' : 'online'}`} />
         </div>
       </section>
@@ -386,30 +393,12 @@ export function SettingsPanel({
             <p className="settings-note">{t('interfaceLanguageHelp')}</p>
             <div className="avatar-setting">
               <div className="settings-field-group__label">{t('avatar')}</div>
-              <div className="avatar-setting__grid">
-                {AVATAR_PRESETS.map((preset, index) => {
-                  const chosen = avatarPresetId === preset.id;
-                  return (
-                    <button
-                      key={preset.id}
-                      type="button"
-                      className={`avatar-setting__tile ${chosen ? 'is-active' : ''}`}
-                      aria-label={`${t('avatar')} ${index + 1}`}
-                      aria-pressed={chosen}
-                      onClick={() => onAvatarChange?.(chosen ? undefined : preset.id)}
-                    >
-                      <img
-                        src={preset.imageUrl}
-                        alt=""
-                        width={64}
-                        height={64}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </button>
-                  );
-                })}
-              </div>
+              <AvatarStudio
+                value={avatarPresetId}
+                frameId={profile.avatar_frame_id}
+                initial={draft.display_name.slice(0, 1).toUpperCase()}
+                onChange={(next) => onAvatarChange?.(next)}
+              />
               <p className="settings-note">{t('avatarSettingDetail')}</p>
             </div>
 
@@ -441,7 +430,7 @@ export function SettingsPanel({
                 <button
                   key={code}
                   type="button"
-                  className={draft.interface_language === code ? 'active' : ''}
+                  className={locale === code ? 'active' : ''}
                   onClick={() => changeLocale(code)}
                 >
                   <span>{short}</span><strong>{label}</strong>

@@ -11,6 +11,7 @@ import { useSessionAccess } from '../session';
 import type { ConnectorState } from '../types';
 import { HebrewText } from './HebrewText';
 import { Icon, type IconName } from './Icon';
+import { RoomScene } from './WordPicture';
 
 interface PhrasePreview {
   hebrew: string;
@@ -77,13 +78,14 @@ export function ConnectorPanel({ onImported }: { onImported: () => void }): Reac
 
   return (
     <div className="connectors-page stagger-in">
-      <section className="connector-hero card">
+      <section className="connector-hero card room">
+        <RoomScene picture="home.key" />
         <div>
           <span className="eyebrow"><Icon name="shield" size={16} /> {t('consentBeforeContext')}</span>
           <h1>{t('connectorHeroTitle')}</h1>
           <p>{t('connectorHeroBody')}</p>
         </div>
-        <div className="privacy-seal"><Icon name="shield" size={34} /><strong>{t('readOnly')}</strong><span>{t('localConsentLog')}</span></div>
+        <div className="privacy-seal room__glass"><Icon name="shield" size={34} /><strong>{t('readOnly')}</strong><span>{t('localConsentLog')}</span></div>
       </section>
 
       {readOnly && <div className="demo-inline-notice" role="note"><Icon name="shield" size={16} /> {t('demoConnectorNotice')} {readOnlyReason}</div>}

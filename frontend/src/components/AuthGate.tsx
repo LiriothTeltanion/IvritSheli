@@ -14,7 +14,7 @@ import { IvritSheliWordmark } from './IvritSheliWordmark';
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
 import { markIntroLessonSeen } from './PreAccountLesson';
 import { PreAccountLesson } from './PreAccountLesson';
-import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { AVATAR_PRESETS, avatarSource } from '../profileAvatarPresets';
 import { HERO_SITUATIONS, SHOWCASE_WORDS, type HeroSituation } from '../landingWords';
 import { VERSION_HISTORY_COPY } from '../versionHistory';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
@@ -57,8 +57,7 @@ const creatorLinks = {
 } as const;
 
 function avatarForPreset(avatarPresetId?: string): string {
-  const match = AVATAR_PRESETS.find((preset) => preset.id === avatarPresetId);
-  return match?.imageUrl ?? '/assets/avatars/avatar_east_asian_woman_1787021705776.webp';
+  return avatarSource(avatarPresetId) ?? '/assets/avatars/painted/people-01.webp';
 }
 
 /* How many faces the community strip shows before it starts counting. The

@@ -1,10 +1,12 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
-import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { avatarSource } from '../profileAvatarPresets';
 import type { LearnerMode } from '../types';
+import { AvatarFrame } from './AvatarFrame';
 import { ChoiceGroup } from './ChoiceGroup';
 import { FinishVisitDialog } from './FinishVisitDialog';
 import { Icon } from './Icon';
+import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 
 type FocusStatus = 'available' | 'busy';
 
@@ -18,6 +20,10 @@ interface ProfileMenuProps {
   localMode: boolean;
   online: boolean;
   loggingOut: boolean;
+  /** The reward frame and phrase the learner wears, when there are any. */
+  frameId?: string | undefined;
+  phraseId?: string | undefined;
+  onOpenProfile?: () => void;
   onOpenSettings: () => void;
   onLogout: () => void;
   onFinishVisit: () => void;
@@ -62,13 +68,16 @@ export function ProfileMenu({
   localMode,
   online,
   loggingOut,
+  frameId,
+  phraseId,
+  onOpenProfile,
   onOpenSettings,
   onLogout,
   onFinishVisit,
   onIdentityUpdate,
   progress,
 }: ProfileMenuProps): React.JSX.Element {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const menuId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -146,8 +155,8 @@ export function ProfileMenu({
     action();
   };
 
-  const activePresetImageUrl = AVATAR_PRESETS.find((preset) => preset.id === identityAvatarPresetId)?.imageUrl;
-  const profileButtonLabel = `${t('openProfileMenu')}: ${identityName}`;
+  const activePresetImageUrl = avatarSource(identityAvatarPresetId);
+  const profileButtonLabel = `${t('openProfileMenu')}: ${identityName}${progress ? `. ${t('level')} ${progress.level}` : ''}`;
   const hasIdentityChanges = identityDraftName.trim() !== identityName || identityDraftPreset !== identityAvatarPresetId;
   const canSaveIdentity = hasIdentityChanges && identityDraftName.trim().length > 0;
 
@@ -166,11 +175,7 @@ export function ProfileMenu({
         {/* The preset comes first because the learner picked it. avatarUrl is
             the provider's photo, refreshed from Google on every login, so
             testing it first made the picker below have no visible effect. */}
-        {activePresetImageUrl
-          ? <img src={activePresetImageUrl} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
-          : avatarUrl
-            ? <img src={avatarUrl} alt="" referrerPolicy="no-referrer" />
-            : <span>{identityName.slice(0, 1).toUpperCase()}</span>}
+        <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
         <i className={online ? '' : 'is-offline'} />
       </button>
 
@@ -191,16 +196,13 @@ export function ProfileMenu({
               grid moved to Settings, where a picture she changes once belongs. */}
           <header className="profile-menu__who">
             <span className="profile-menu__who-face" aria-hidden="true">
-              {activePresetImageUrl
-                ? <img src={activePresetImageUrl} alt="" />
-                : avatarUrl
-                  ? <img src={avatarUrl} alt="" referrerPolicy="no-referrer" />
-                  : <b>{identityName.slice(0, 1).toUpperCase()}</b>}
+              <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
             </span>
             <span className="profile-menu__who-text">
               <strong>{identityName}</strong>
               <small>{workspaceLabel}</small>
               <span>{t(learnerModeLabelKey(learnerMode))} · {t('level')} {level}</span>
+              <ProfilePhraseBadge phraseId={phraseId} locale={locale} />
             </span>
           </header>
 
@@ -222,6 +224,12 @@ export function ProfileMenu({
                 <dd>{progress.masteryPercent}%</dd>
               </div>
             </dl>
+          )}
+
+          {onOpenProfile && (
+            <button type="button" className="profile-menu__open-profile" onClick={() => runAndClose(onOpenProfile)}>
+              <Icon name="trophy" size={18} /> {t('myProfile')}
+            </button>
           )}
 
           <section className="profile-menu__identity">

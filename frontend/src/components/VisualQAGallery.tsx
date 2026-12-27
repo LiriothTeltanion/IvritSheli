@@ -12,7 +12,7 @@ import {
   isA0SemanticVisualKey,
   type A0VisualKey,
 } from '../visuals/a0VisualRecipes';
-import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { AVATAR_PRESETS, avatarSource } from '../profileAvatarPresets';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { atlasRegions } from './LivingHebrewAtlas';
 
@@ -799,8 +799,7 @@ function parseAuthProvider(value: unknown): 'google' | 'github' | undefined {
 }
 
 function avatarForPreset(avatarPresetId?: string): string {
-  const match = AVATAR_PRESETS.find((preset) => preset.id === avatarPresetId);
-  return match?.imageUrl ?? '/assets/avatars/avatar_east_asian_woman_1787021705776.webp';
+  return avatarSource(avatarPresetId) ?? '/assets/avatars/painted/people-01.webp';
 }
 
 const QA_CATEGORIES = [...new Set(A0_SEMANTIC_VISUAL_KEYS.map((key) => key.split('.', 1)[0]!))];

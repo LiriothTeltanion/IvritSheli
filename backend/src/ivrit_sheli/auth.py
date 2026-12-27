@@ -6,7 +6,9 @@ import base64
 import hashlib
 import hmac
 import secrets
+import time
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Any, Protocol
 from urllib.parse import urlencode, urlparse
 
@@ -207,6 +209,10 @@ class SessionGrant:
     identity: SessionIdentity
 
 
+REMEMBER_DEMO_SECONDS = 300.0
+MAX_REMEMBERED_DEMOS = 500
+
+
 class AuthService:
     """Coordinate OAuth attempts and hashed server-side sessions."""
 
@@ -221,12 +227,38 @@ class AuthService:
         self.store = store
         self.github_oauth_client = oauth_client or GitHubOAuthClient()
         self.google_oauth_client = google_oauth_client or GoogleOAuthClient()
+        self._demo_user: AuthUser | None = None
+        self._demo_sessions: dict[bytes, tuple[SessionIdentity, float]] = {}
 
     def resolve(self, token: str | None) -> SessionIdentity | None:
         """Resolve a cookie bearer without revealing why it is invalid."""
         if not token:
             return None
-        return self.store.resolve_session(token)
+        key = hashlib.sha256(token.encode()).digest()
+        remembered = self._demo_sessions.get(key)
+        if remembered is not None and remembered[1] > time.monotonic():
+            return remembered[0]
+        identity = self.store.resolve_session(token)
+        self._remember_demo(key, identity)
+        return identity
+
+    def _remember_demo(self, key: bytes, identity: SessionIdentity | None) -> None:
+        """Keep a visitor's demo session for a few minutes, so a click needs no trip to the session table.
+
+        Only the shared read-only demo qualifies. A learner's session is always checked against the store, because
+        signing out elsewhere must end it at once.
+        """
+        if identity is None or not identity.user.is_demo:
+            self._demo_sessions.pop(key, None)
+            return
+        now = time.monotonic()
+        if len(self._demo_sessions) >= MAX_REMEMBERED_DEMOS:
+            for old in [item for item, (_, until) in list(self._demo_sessions.items()) if until <= now]:
+                self._demo_sessions.pop(old, None)
+        if len(self._demo_sessions) >= MAX_REMEMBERED_DEMOS:
+            return
+        left = (identity.expires_at - datetime.now(timezone.utc)).total_seconds()
+        self._demo_sessions[key] = (identity, now + min(REMEMBER_DEMO_SECONDS, left))
 
     def start_github(self, redirect_path: str = "/") -> tuple[str, str]:
         """Create a browser-bound, short-lived OAuth state and PKCE verifier."""
@@ -305,11 +337,14 @@ class AuthService:
 
     def start_demo(self) -> SessionGrant:
         """Issue a session for the deterministic non-admin read-only demo user."""
-        return self._grant(self.store.ensure_demo_user())
+        if self._demo_user is None:
+            self._demo_user = self.store.ensure_demo_user()
+        return self._grant(self._demo_user)
 
     def logout(self, token: str | None) -> None:
         """Revoke the current session when present; the operation is idempotent."""
         if token:
+            self._demo_sessions.pop(hashlib.sha256(token.encode()).digest(), None)
             self.store.revoke_session(token)
 
     def _consume_oauth_state(

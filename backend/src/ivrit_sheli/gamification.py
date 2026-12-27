@@ -8,9 +8,10 @@ Notes: Minimal deps; comments in ENGLISH; emojis sparingly.
 
 from __future__ import annotations
 
-import math
+from bisect import bisect_right
 from collections.abc import Mapping
 from dataclasses import dataclass
+from datetime import date
 from enum import Enum
 
 
@@ -53,6 +54,19 @@ DAILY_SOFT_CAPS: Mapping[XPAction, int] = {
     XPAction.CORRECT_REVIEW: 300,
     XPAction.ALPHABET_PRACTICE: 60,
 }
+
+
+MAX_LEVEL = 100
+# Total XP that starts each level. The first levels come in a day, the last ones take weeks. No step is dearer than
+# in the earlier unbounded curve, so nobody's level went down when it changed.
+LEVEL_THRESHOLDS: tuple[int, ...] = tuple(
+    round(4 * (level - 1) ** 1.6) * 10 for level in range(1, MAX_LEVEL + 1)
+)
+MAX_WORD_LEVEL = 10
+# A word is full after about sixteen correct answers, which spaced review spreads over months.
+WORD_LEVEL_THRESHOLDS: tuple[int, ...] = (5, 15, 25, 40, 55, 75, 95, 115, 135, 160)
+STREAK_BONUS_LIMIT = 30
+DAILY_TASKS_BONUS = 25
 
 
 @dataclass(frozen=True, slots=True)
@@ -180,6 +194,19 @@ ACHIEVEMENTS: tuple[AchievementDefinition, ...] = (
         "קצב של שלושה ימים",
         "assets/badges/streak.svg",
     ),
+    *(
+        AchievementDefinition(
+            f"streak_{days}", "streak_days", days, reward, title_en, title_es, title_he, "assets/badges/streak.svg"
+        )
+        for days, reward, title_en, title_es, title_he in (
+            (14, 120, "Two Weeks Strong", "Dos semanas seguidas", "שבועיים ברצף"),
+            (30, 250, "A Month of Hebrew", "Un mes de hebreo", "חודש של עברית"),
+            (60, 400, "Two-Month Habit", "Un hábito de dos meses", "הרגל של חודשיים"),
+            (100, 600, "One Hundred Days", "Cien días", "מאה ימים"),
+            (200, 900, "Two Hundred Days", "Doscientos días", "מאתיים ימים"),
+            (365, 1500, "A Year in Hebrew", "Un año en hebreo", "שנה בעברית"),
+        )
+    ),
     AchievementDefinition(
         "bilingual",
         "locales_used",
@@ -280,18 +307,18 @@ def level_from_xp(total_xp: int) -> int:
         total_xp: Non-negative lifetime XP.
 
     Returns:
-        Current level.
+        Current level, from 1 to `MAX_LEVEL`.
 
     Raises:
         ValueError: If XP is negative.
 
     Example:
         >>> level_from_xp(400)
-        3
+        5
     """
     if total_xp < 0:
         raise ValueError("total_xp cannot be negative")
-    return int(math.sqrt(total_xp / 100)) + 1
+    return bisect_right(LEVEL_THRESHOLDS, total_xp)
 
 
 def xp_threshold_for_level(level: int) -> int:
@@ -304,15 +331,74 @@ def xp_threshold_for_level(level: int) -> int:
         XP threshold.
 
     Raises:
-        ValueError: If level is below one.
+        ValueError: If the level does not exist.
 
     Example:
         >>> xp_threshold_for_level(3)
-        400
+        120
     """
-    if level < 1:
-        raise ValueError("level must be at least 1")
-    return 100 * (level - 1) ** 2
+    if not 1 <= level <= MAX_LEVEL:
+        raise ValueError(f"level must be between 1 and {MAX_LEVEL}")
+    return LEVEL_THRESHOLDS[level - 1]
+
+
+def word_level(word_xp: int) -> int:
+    """Place one word between 0 and `MAX_WORD_LEVEL` from the XP earned with it.
+
+    Args:
+        word_xp: XP from every answer about this word.
+
+    Returns:
+        The word's level. Zero means it has not been practised.
+
+    Example:
+        >>> word_level(0), word_level(20), word_level(400)
+        (0, 2, 10)
+    """
+    return bisect_right(WORD_LEVEL_THRESHOLDS, word_xp)
+
+
+def streak_bonus(streak_days: int) -> int:
+    """XP a learner receives once a day for keeping a streak alive.
+
+    Args:
+        streak_days: Current streak.
+
+    Returns:
+        Two XP for each day in a row, up to `STREAK_BONUS_LIMIT`. A single day is not a streak yet.
+
+    Example:
+        >>> streak_bonus(1), streak_bonus(7), streak_bonus(90)
+        (0, 14, 30)
+    """
+    return min(STREAK_BONUS_LIMIT, 2 * streak_days) if streak_days >= 2 else 0
+
+
+def daily_tasks(day: date, daily_minutes: int, counts: Mapping[str, int]) -> list[dict[str, int | str]]:
+    """Set three small goals for one day, sized by the minutes the learner planned.
+
+    Args:
+        day: The day the goals belong to. Speaking and sentence building take turns.
+        daily_minutes: Practice time chosen in the profile.
+        counts: What was done that day: `answers`, `words`, `speaking` and `production`.
+
+    Returns:
+        Each goal with its target and how much of it is done, never above the target.
+
+    Example:
+        >>> [task["target"] for task in daily_tasks(date(2026, 1, 1), 10, {})]
+        [10, 5, 2]
+    """
+    answers = max(5, min(30, daily_minutes))
+    goals = (
+        ("answers", answers),
+        ("words", max(3, answers // 2)),
+        ("speaking" if day.toordinal() % 2 else "production", 2),
+    )
+    return [
+        {"key": key, "target": target, "done": min(target, int(counts.get(key, 0)))}
+        for key, target in goals
+    ]
 
 
 def level_progress(total_xp: int) -> dict[str, int | float]:
@@ -322,18 +408,29 @@ def level_progress(total_xp: int) -> dict[str, int | float]:
         total_xp: Lifetime XP.
 
     Returns:
-        Level, current threshold, next threshold, XP within level, and percent.
+        Level, highest level, current threshold, next threshold, XP within level, and percent.
+        At the highest level both thresholds are equal and the percent is 100.
 
     Example:
-        >>> level_progress(50)["percent"]
+        >>> level_progress(80)["percent"]
         50.0
     """
     level = level_from_xp(total_xp)
     current = xp_threshold_for_level(level)
+    if level == MAX_LEVEL:
+        return {
+            "level": level,
+            "max_level": MAX_LEVEL,
+            "current_threshold": current,
+            "next_threshold": current,
+            "xp_in_level": total_xp - current,
+            "percent": 100.0,
+        }
     next_threshold = xp_threshold_for_level(level + 1)
-    span = max(next_threshold - current, 1)
+    span = next_threshold - current
     return {
         "level": level,
+        "max_level": MAX_LEVEL,
         "current_threshold": current,
         "next_threshold": next_threshold,
         "xp_in_level": total_xp - current,

@@ -5,6 +5,7 @@
 // Notes: Comments in ENGLISH; emojis sparingly.
 
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { avatarSource } from './profileAvatarPresets';
 import { api, AUTH_REQUIRED_EVENT, configureApiSession, retryWhenBusy } from './api';
 import { deviceRecordingOwnerScope } from './deviceAudioStorage';
 import { localeOverrideFromSearch, useI18n } from './i18n';
@@ -40,6 +41,7 @@ const AICoach = lazy(async () => ({ default: (await import('./components/AICoach
 const ConnectorPanel = lazy(async () => ({ default: (await import('./components/ConnectorPanel')).ConnectorPanel }));
 const DictionaryDrawer = lazy(async () => ({ default: (await import('./components/DictionaryDrawer')).DictionaryDrawer }));
 const LearnPanel = lazy(async () => ({ default: (await import('./components/LearnPanel')).LearnPanel }));
+const ProfilePanel = lazy(async () => ({ default: (await import('./components/ProfilePanel')).ProfilePanel }));
 const ProgressPanel = lazy(async () => ({ default: (await import('./components/ProgressPanel')).ProgressPanel }));
 const QuickCapture = lazy(async () => ({ default: (await import('./components/QuickCapture')).QuickCapture }));
 const SettingsPanel = lazy(async () => ({ default: (await import('./components/SettingsPanel')).SettingsPanel }));
@@ -58,6 +60,7 @@ const MENU_SECTIONS: NavigationSection[] = [
     items: [
       { key: 'today', icon: 'home', labelKey: 'today', modes: ['guided', 'explorer', 'experienced'] },
       { key: 'learn', icon: 'book', labelKey: 'words', modes: ['guided', 'explorer', 'experienced'] },
+      { key: 'profile', icon: 'trophy', labelKey: 'myProfile', modes: ['guided', 'explorer', 'experienced'] },
     ],
   },
   {
@@ -65,7 +68,7 @@ const MENU_SECTIONS: NavigationSection[] = [
     items: [
       { key: 'coach', icon: 'sparkles', labelKey: 'coach', modes: ['explorer', 'experienced'] },
       { key: 'progress', icon: 'chart', labelKey: 'progress', modes: ['explorer', 'experienced'] },
-      { key: 'dictionary', icon: 'book', labelKey: 'dictionary', modes: ['explorer', 'experienced'] },
+      { key: 'dictionary', icon: 'search', labelKey: 'dictionary', modes: ['explorer', 'experienced'] },
       { key: 'audio', icon: 'volume', labelKey: 'audio', modes: ['explorer', 'experienced'] },
     ],
   },
@@ -110,10 +113,13 @@ interface LocalIdentityProfile {
   avatarPresetId?: string | undefined;
 }
 
+// A thumb reaches five tabs that can still show their names. Every other room stays in the side menu.
+const PHONE_TABS = new Set<ViewKey>(['today', 'learn', 'dictionary', 'audio', 'profile', 'help']);
+
 interface NavigationItem {
   key: ViewKey;
   icon: IconName;
-  labelKey: 'today' | 'learn' | 'words' | 'coach' | 'progress' | 'connectors' | 'settings' | 'help' | 'dictionary' | 'audio';
+  labelKey: 'today' | 'myProfile' | 'learn' | 'words' | 'coach' | 'progress' | 'connectors' | 'settings' | 'help' | 'dictionary' | 'audio';
   modes: LearnerMode[];
 }
 
@@ -203,11 +209,13 @@ function navigationLabelKey(
   learnerMode: LearnerMode,
 ): Exclude<NavigationItem['labelKey'], 'learn'> | 'learn' | 'words' | 'dictionary' | 'audio' {
   if (item === 'learn' && learnerMode === 'guided') return 'words';
+  if (item === 'profile') return 'myProfile';
   return item === 'learn' ? 'learn' : item;
 }
 
 type NavigationHintKey =
   | 'navTodayHint'
+  | 'navProfileHint'
   | 'navWordsHint'
   | 'navLearnHint'
   | 'navCoachHint'
@@ -220,6 +228,7 @@ type NavigationHintKey =
 
 function navigationHintKey(key: ViewKey, mode: LearnerMode): NavigationHintKey {
   if (key === 'today') return 'navTodayHint';
+  if (key === 'profile') return 'navProfileHint';
   if (key === 'learn') return mode === 'guided' ? 'navWordsHint' : 'navLearnHint';
   if (key === 'coach') return 'navCoachHint';
   if (key === 'progress') return 'navProgressHint';
@@ -555,7 +564,7 @@ export default function App(): React.JSX.Element {
     return () => window.clearTimeout(timer);
   }, [toast]);
   useEffect(() => {
-    if (view === 'progress' && (!progress || !gamification)) {
+    if ((view === 'progress' || view === 'profile') && (!progress || !gamification)) {
       void Promise.all([api.progress(), api.gamification()])
         .then(([nextProgress, nextGamification]) => {
           setProgress(nextProgress);
@@ -611,7 +620,7 @@ export default function App(): React.JSX.Element {
     [activeLearnerMode, visibleNavigation],
   );
   const bottomNavigation = useMemo(
-    () => flatNavigation.filter((item) => item.key !== 'settings'),
+    () => flatNavigation.filter((item) => PHONE_TABS.has(item.key)),
     [flatNavigation],
   );
   useEffect(() => {
@@ -641,6 +650,20 @@ export default function App(): React.JSX.Element {
     const scale = Number.isFinite(requested) ? Math.min(2, Math.max(0.8, requested)) : 1;
     document.documentElement.style.setProperty('--text-scale', String(scale));
   }, [profile?.text_scale]);
+
+  // A frame earned while practising is worth a word, but only for frames won during this visit.
+  const framesEarned = useRef<number | null>(null);
+  useEffect(() => {
+    if (!gamification) {
+      framesEarned.current = null;
+      return;
+    }
+    const earned = gamification.rewards?.frames.filter((frame) => frame.unlocked).length ?? 0;
+    if (framesEarned.current !== null && earned > framesEarned.current) {
+      void import('./learnerProfileCopy').then(({ learnerProfileCopy }) => setToast(learnerProfileCopy(locale).newFrame));
+    }
+    framesEarned.current = earned;
+  }, [gamification, locale]);
 
   const updateIdentityProfile = (nextProfile: LocalIdentityProfile): void => {
     setIdentityProfile(nextProfile);
@@ -1047,6 +1070,9 @@ export default function App(): React.JSX.Element {
                     masteryPercent: dashboard.stats.mastery_percent,
                   },
                 } : {})}
+                frameId={profile.avatar_frame_id}
+                phraseId={profile.profile_phrase_id}
+                onOpenProfile={() => handleSetView('profile')}
                 onOpenSettings={() => handleSetView('settings')}
                 onLogout={() => { void logout(); }}
                 onFinishVisit={() => setVisitFinished(true)}
@@ -1146,6 +1172,7 @@ export default function App(): React.JSX.Element {
           {view === 'today' && !firstStepsOpen && (
             <TodayDashboard
               dashboard={dashboard}
+              dailyGoals={gamification?.daily_tasks}
               learnerName={identityName}
               firstStepsComplete={firstStepsComplete}
               onWordClick={openDictionary}
@@ -1201,6 +1228,23 @@ export default function App(): React.JSX.Element {
               onRefresh={() => { void refreshCore(); }}
             />
           )}
+          {view === 'profile' && progress && gamification && (
+            <ProfilePanel
+              profile={profile}
+              learnerName={shownName}
+              avatarUrl={avatarSource(identityAvatarPresetId) ?? auth.user?.avatar_url}
+              avatarId={identityAvatarPresetId}
+              onAvatarChange={(avatarId) => updateIdentityProfile({ displayName: identityName, avatarPresetId: avatarId })}
+              gamification={gamification}
+              progress={progress}
+              readOnly={auth.read_only}
+              onProfileChange={setProfile}
+              onOpenWord={openDictionary}
+              onPractise={() => goToLearn('practice')}
+              onOpenSettings={() => handleSetView('settings')}
+            />
+          )}
+          {view === 'profile' && !(progress && gamification) && <section className="card skeleton-page"><div className="skeleton" /><div className="skeleton" /></section>}
           {view === 'coach' && <AICoach cloudAvailable={false} onWordClick={openDictionary} />}
           {view === 'progress' && progress && <ProgressPanel progress={progress} gamification={gamification} cefrBand={profile.cefr_band ?? profile.hebrew_level} onStartPractice={() => goToLearn('practice')} onOpenAlphabet={() => goToLearn('alphabet')} />}
           {view === 'progress' && !progress && <section className="card skeleton-page"><div className="skeleton" /><div className="skeleton" /></section>}

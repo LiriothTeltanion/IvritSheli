@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypeVar, cast
 
-from ivrit_sheli.cloud_store import CloudStore
+from ivrit_sheli.cloud_store import LearnerStateStore
 from ivrit_sheli.database import Database
 from ivrit_sheli.repository import LearningRepository
 from ivrit_sheli.scheduler import ReviewPolicy
@@ -55,7 +55,7 @@ class CloudLearningRepository:
 
     def __init__(
         self,
-        store: CloudStore,
+        store: LearnerStateStore,
         user_id: str,
         display_name: str,
         *,
@@ -400,7 +400,8 @@ class CloudLearningRepository:
         return cast(dict[str, Any], self._write("personalization_profile"))
 
     def coach_learner_context(self) -> dict[str, Any]:
-        if self.seed_demo:
+        # A page that only looks does not need to store the refreshed model: that would lock and rewrite the document.
+        if self.seed_demo or self._one_snapshot:
             return cast(dict[str, Any], self._read("coach_learner_context"))
         return cast(dict[str, Any], self._write("coach_learner_context"))
 

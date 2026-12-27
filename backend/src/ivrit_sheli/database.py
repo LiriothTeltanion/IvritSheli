@@ -583,6 +583,21 @@ MIGRATIONS = (
             CHECK (fsrs_step IS NULL OR fsrs_step >= 0);
         """,
     ),
+    Migration(
+        version=13,
+        name="profile_rewards",
+        sql="""
+        -- The frame around a learner's picture and the Hebrew phrase under her
+        -- name (2026-12-27). They travel with the profile like the avatar does,
+        -- and an empty string means "none", so both can be taken off again.
+        -- Whether she has earned one is decided from her experience ledger when
+        -- she puts it on, never trusted from the device.
+        ALTER TABLE profiles ADD COLUMN avatar_frame_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(avatar_frame_id) <= 16);
+        ALTER TABLE profiles ADD COLUMN profile_phrase_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(profile_phrase_id) <= 16);
+        """,
+    ),
 )
 SCHEMA_VERSION = MIGRATIONS[-1].version
 

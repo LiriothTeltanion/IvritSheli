@@ -62,6 +62,7 @@ from ivrit_sheli.cloud_store import (
 from ivrit_sheli.config import Settings
 from ivrit_sheli.connectors import ConnectorError, ConnectorService, ContextPreview
 from ivrit_sheli.database import Database
+from ivrit_sheli.demo_journey import DemoJourneyStore
 from ivrit_sheli.dictionary import DICTIONARY_SCHEMA_VERSION, DictionaryStore
 from ivrit_sheli.hebrew_alphabet import AlphabetConflictError
 from ivrit_sheli.learner_model import CONTEXT_KEYS
@@ -73,7 +74,7 @@ from ivrit_sheli.learning_core import (
 from ivrit_sheli.local_learning_engine import PracticeConflictError
 from ivrit_sheli.local_personal_coach import build_examples
 from ivrit_sheli.normalization import hebrew_tokens, normalize_hebrew
-from ivrit_sheli.practice_catalog import reviewed_concept
+from ivrit_sheli.practice_catalog import reviewed_concept, word_progress
 from ivrit_sheli.push_notifications import (
     encrypt_subscription,
     endpoint_hash,
@@ -257,6 +258,9 @@ class ProfilePayload(StrictModel):
     focus_status: Literal["available", "busy"] | None = None
     # No min_length: "" is how a learner clears the avatar she picked.
     avatar_preset_id: str | None = Field(default=None, max_length=64)
+    # "" takes the frame or the phrase off again.
+    avatar_frame_id: str | None = Field(default=None, pattern=r"^(frame-\d{2})?$")
+    profile_phrase_id: str | None = Field(default=None, pattern=r"^(phrase-\d{2})?$")
     # "" means not chosen, so the device keeps its own default theme.
     theme: Literal["", "light", "dark"] | None = None
     goals: list[dict[str, Any]] | None = None
@@ -499,6 +503,7 @@ class Services:
     cloud_store: CloudStore
     auth: AuthService
     speech_evidence: SpeechEvidenceSigner
+    demo_store: DemoJourneyStore
 
 
 def build_services(
@@ -572,6 +577,9 @@ def build_services(
             google_oauth_client,
         ),
         speech_evidence=SpeechEvidenceSigner(settings.session_secret or None),
+        demo_store=DemoJourneyStore(
+            lambda: [reviewed_concept(card) for card in dictionary.reviewed_cards()]
+        ),
     )
 
 
@@ -980,7 +988,7 @@ def repository_for(
     identity = getattr(request.state, "session_identity", None)
     if container.settings.cloud_mode and identity is not None:
         return CloudLearningRepository(
-            container.cloud_store,
+            container.demo_store if identity.user.is_demo else container.cloud_store,
             identity.user.id,
             identity.user.display_name,
             seed_demo=identity.user.is_demo,
@@ -1934,6 +1942,15 @@ def register_routes(app: FastAPI) -> None:
     @app.get(f"{API_PREFIX}/progress")
     def progress(request: Request) -> dict[str, Any]:
         return repository_for(request).progress()
+
+    @app.get(f"{API_PREFIX}/progress/words")
+    def progress_words(request: Request) -> dict[str, Any]:
+        """Place every reviewed word in its category with the learner's own state."""
+        cards = services(request).dictionary.reviewed_cards()
+        states = repository_for(request).learning_states_for_sources(
+            [f"dictionary:{int(card['id'])}" for card in cards]
+        )
+        return word_progress(cards, states)
 
     @app.post(f"{API_PREFIX}/coach/examples")
     def coach_examples(

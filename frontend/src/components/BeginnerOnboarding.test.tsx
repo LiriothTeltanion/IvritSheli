@@ -125,7 +125,7 @@ describe('BeginnerOnboarding', () => {
     await user.click(await screen.findByRole('button', { name: /Start my first lesson/i }));
 
     expect(onIdentitySetup).toHaveBeenCalledOnce();
-    expect(onIdentitySetup).toHaveBeenCalledWith('Marta', 'preset-dark');
+    expect(onIdentitySetup).toHaveBeenCalledWith('Marta', 'art-people-04');
     expect(onFinished).toHaveBeenCalled();
   });
 });

@@ -8,15 +8,21 @@ Notes: Minimal deps; comments in ENGLISH; emojis sparingly.
 
 from __future__ import annotations
 
+import itertools
+import math
 from datetime import datetime, timedelta, timezone
 
 import pytest
 
 from ivrit_sheli.gamification import (
+    LEVEL_THRESHOLDS,
+    MAX_LEVEL,
     XPAction,
     evaluate_achievement_keys,
     level_from_xp,
     level_progress,
+    streak_bonus,
+    word_level,
     xp_for_action,
 )
 from ivrit_sheli.personalization import MasteryState, choose_focus, update_mastery
@@ -111,8 +117,25 @@ def test_xp_levels_and_soft_caps_are_predictable() -> None:
     assert xp_for_action(XPAction.CORRECT_REVIEW, earned_today_for_action=300) == 2
     assert xp_for_action(XPAction.ALPHABET_PRACTICE, earned_today_for_action=55) == 5
     assert xp_for_action(XPAction.ALPHABET_PRACTICE, earned_today_for_action=60) == 0
-    assert level_from_xp(400) == 3
-    assert level_progress(50)["percent"] == 50.0
+    assert level_from_xp(400) == 5
+    assert level_progress(80)["percent"] == 50.0
+
+
+def test_a_hundred_levels_are_progressive_and_never_lower_an_earlier_level() -> None:
+    steps = [after - before for before, after in itertools.pairwise(LEVEL_THRESHOLDS)]
+
+    assert len(LEVEL_THRESHOLDS) == MAX_LEVEL == 100
+    assert all(step > 0 for step in steps)
+    assert steps[-1] > 20 * steps[0]
+    for total_xp in range(0, 70_000, 50):
+        assert level_from_xp(total_xp) >= min(MAX_LEVEL, math.isqrt(total_xp // 100) + 1)
+    top = level_progress(LEVEL_THRESHOLDS[-1] + 5_000)
+    assert (top["level"], top["percent"]) == (100, 100.0)
+
+
+def test_words_and_streaks_grow_step_by_step() -> None:
+    assert [word_level(xp) for xp in (0, 4, 5, 60, 159, 160, 9_999)] == [0, 0, 1, 5, 9, 10, 10]
+    assert [streak_bonus(days) for days in (0, 1, 2, 10, 15, 400)] == [0, 0, 4, 20, 30, 30]
 
 
 def test_achievement_evaluation_excludes_existing_unlocks() -> None:
