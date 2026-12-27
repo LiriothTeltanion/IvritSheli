@@ -6,6 +6,7 @@
   opened by level up to 99. Together with frames, phrases and scenes there are now 200 rewards. Any of them can be tried on
   at once, and the button says at which level it can be worn. The server refuses an avatar with an extra not yet earned.
 - The avatar stage now moves place, light, person and sticker apart. Avatars saved before this change keep their look.
+- Fifteen more words move in a short clip: work, housing and repairs. 165 of the 240 words now have one.
 
 ## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
 
