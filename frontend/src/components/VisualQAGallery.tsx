@@ -1262,7 +1262,7 @@ export function VisualQAGallery(): React.JSX.Element {
           {target ? (
             <div className="visual-qa__recognition-stage" aria-live="polite" data-target-visual={target.visual.key}>
               <div className="visual-qa__blind-scene" role="img" aria-label={copy.recognitionImage}>
-                <DictionaryVisualCue visual={target.visual} locale={locale} size="hero" decorative />
+                <DictionaryVisualCue visual={target.visual} locale={locale} size="hero" decorative drawn />
               </div>
               {!choicesVisible && <strong className="visual-qa__countdown">{copy.observe}</strong>}
               {choicesVisible && (
@@ -1459,6 +1459,7 @@ export function VisualQAGallery(): React.JSX.Element {
                               visual={entry.visual}
                               locale={locale}
                               size={size === 'hero' ? 'hero' : size === 'thumbnail' ? 'thumbnail' : 'card'}
+                              drawn
                             />
                           )}
                           {view === 'compare' && <figcaption>{compareSizeLabel(size, !!repintadoReference, copy)}</figcaption>}

@@ -1,0 +1,155 @@
+// Module: painted word illustration
+// Purpose: Show the painting of a word, bring it to life for a few seconds, and fall back to the drawn scene.
+// Notes: The painting never carries the meaning alone. Its alternative text is the dictionary's reviewed one, and
+//        every movement is finite and lives in painted-word.css inside prefers-reduced-motion: no-preference.
+
+import { useEffect, useRef, useState } from 'react';
+import type { DictionaryVisual, Locale } from '../types';
+import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
+import { SCENE_PLAYBACK_COPY } from '../visuals/livingScenePilot';
+import { playPainting } from '../visuals/paintedMotion';
+import { hasWater, paintedClip, paintedSource, type PaintedWordScene } from '../visuals/paintedWords';
+import type { SemanticHintStage, SemanticIllustrationSize } from './SemanticWordIllustration';
+import { PaintedWordEffect } from './PaintedWordEffect';
+import './painted-word.css';
+
+interface PaintedWordProps {
+  visual: DictionaryVisual;
+  scene: PaintedWordScene;
+  locale: Locale;
+  className: string;
+  size: SemanticIllustrationSize;
+  hintStage: SemanticHintStage;
+  decorative: boolean;
+  onMissing: () => void;
+}
+
+/** One pass of the camera and the effect. Under the five seconds of WCAG 2.2.2, so no pause control is needed. */
+const PLAY_MS = 4600;
+/** On a slow connection the still picture waits this long for its clip before giving up. */
+const CLIP_WAIT_MS = 12000;
+
+export function PaintedWord({
+  visual,
+  scene,
+  locale,
+  className,
+  size,
+  hintStage,
+  decorative,
+  onMissing,
+}: PaintedWordProps): React.JSX.Element {
+  const title = visual.alt[locale] || visual.alt.en || visual.alt.es || visual.alt.he;
+  const reducedMotion = usePrefersReducedMotion();
+  const still = reducedMotion || size === 'thumbnail';
+  const frameRef = useRef<HTMLSpanElement>(null);
+  // Each run gets a number: a new number remounts the moving parts, which restarts them cleanly.
+  const [run, setRun] = useState(0);
+  const [playing, setPlaying] = useState(false);
+  // A clip that cannot load leaves the painting to move on its own.
+  const [clipFailed, setClipFailed] = useState(false);
+  const [clipReady, setClipReady] = useState(false);
+  const clip = still || clipFailed ? undefined : paintedClip(visual.key);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const livingRef = useRef<HTMLCanvasElement>(null);
+
+  const play = (): void => {
+    if (still) return;
+    setRun((previous) => previous + 1);
+    setClipReady(false);
+    setPlaying(true);
+  };
+
+  useEffect(() => {
+    if (!playing) return undefined;
+    const timer = window.setTimeout(() => setPlaying(false), clip && !clipReady ? CLIP_WAIT_MS : PLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, run, clip, clipReady]);
+
+  // The canvas exists only while the scene plays, so a page of resting cards costs no more than its pictures.
+  useEffect(() => {
+    if (!playing || clip || hintStage !== 2 || !imageRef.current || !livingRef.current) return undefined;
+    return playPainting({
+      image: imageRef.current,
+      target: livingRef.current,
+      focus: [scene.x / 100, scene.y / 100],
+      water: hasWater(visual.key),
+      duration: PLAY_MS / 1000,
+    });
+  }, [playing, run, clip, hintStage, scene.x, scene.y, visual.key]);
+
+  // A card plays once each time at least half of it comes into view. Thumbnails stay still: a page shows dozens.
+  useEffect(() => {
+    const node = frameRef.current;
+    if (!node || still || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry || entry.intersectionRatio < 0.5) return;
+      setRun((previous) => previous + 1);
+      setClipReady(false);
+      setPlaying(true);
+    }, { threshold: 0.5 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [still, visual.key]);
+
+  const interactive = !decorative && !still;
+  const artwork = (
+    <span
+      ref={frameRef}
+      className={`semantic-art semantic-art--${size} painted-word ${className}`.trim()}
+      style={{ '--focus-x': `${scene.x}%`, '--focus-y': `${scene.y}%` } as React.CSSProperties}
+      data-visual-id={visual.key}
+      data-visual-detail="painted"
+      data-size={size}
+      data-hint-stage={hintStage}
+      data-effect={scene.effect}
+      data-playing={playing ? '' : undefined}
+      data-clip={clip ? (clipReady ? 'ready' : 'waiting') : undefined}
+      onPointerDown={interactive ? undefined : play}
+    >
+      <span className="painted-word__camera" key={`camera-${run}`}>
+        <img
+          ref={imageRef}
+          src={paintedSource(visual.key, size === 'thumbnail' ? 'small' : 'large')}
+          alt={decorative ? '' : title}
+          width={size === 'thumbnail' ? 264 : 720}
+          height={size === 'thumbnail' ? 198 : 540}
+          loading={size === 'hero' ? 'eager' : 'lazy'}
+          decoding="async"
+          draggable={false}
+          onError={onMissing}
+        />
+        {!clip && playing && hintStage === 2 && <canvas className="painted-word__living" ref={livingRef} aria-hidden="true" />}
+        {clip && playing && hintStage === 2 && (
+          <video
+            className="painted-word__clip"
+            src={clip}
+            muted
+            autoPlay
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            tabIndex={-1}
+            onPlaying={() => setClipReady(true)}
+            onError={() => setClipFailed(true)}
+          />
+        )}
+      </span>
+      {!still && !clip && hintStage === 2 && playing && (
+        <PaintedWordEffect key={`effect-${run}`} scene={scene} />
+      )}
+    </span>
+  );
+
+  if (!interactive) return artwork;
+  return (
+    <button
+      type="button"
+      className="atelier-trigger"
+      aria-label={`${SCENE_PLAYBACK_COPY[locale].play} · ${title}`}
+      onClick={play}
+    >
+      {artwork}
+    </button>
+  );
+}

@@ -196,7 +196,7 @@ describe('SemanticWordIllustration', () => {
     await waitFor(() => {
       expect(container.querySelector('[data-visual-id="home.room"]')).toHaveAttribute(
         'data-visual-detail',
-        'semantic',
+        'painted',
       );
     });
 

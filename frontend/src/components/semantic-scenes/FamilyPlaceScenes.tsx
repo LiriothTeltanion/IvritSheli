@@ -192,39 +192,24 @@ export function FamilyPlaceScene({
           hintStage={hintStage}
           context={(
             <>
-              <path className="semantic-art__water" d="M18 18h72v140H18Z" />
-              <path className="semantic-art__water-deep" d="M18 18h30v140H18Z" />
-              <path className="semantic-art__water-stream" d="M88 18v140M30 42q22-14 45 0M29 77q22-14 45 0M29 112q22-14 45 0" />
-              <path className="semantic-art__foam" d="M80 30v118" />
+              <circle className="semantic-art__sun-halo" cx="193" cy="40" r="28" />
+              <path className="semantic-art__water" d="M150 112h72v46h-72Z" />
+              <path className="semantic-art__water-stream" d="M160 126q12-8 24 0M182 140q12-8 24 0" />
+              <path className="semantic-art__gold-soft" d="M18 128q46-34 92-10t62 40H18Z" />
+              <path className="semantic-art__shade" d="M18 146q58-24 130 12H18Z" />
             </>
           )}
           meaning={(
             <>
-              {/* The country's own drop shadow lifts it off the map plate. */}
-              <path
-                className="semantic-art__prop-shadow"
-                d="M135 24q21 17 15 36l15 18-10 20 18 23-21 46-27-12 10-37-15-24 9-30-8-21Z"
-              />
-              <path
-                className="semantic-art__gold-soft semantic-art__outlined"
-                d="M129 18q21 17 15 36l15 18-10 20 18 23-21 46-27-12 10-37-15-24 9-30-8-21Z"
-              />
-              <path className="semantic-art__shade" d="m159 72-10 20 18 23-21 46-14-6 20-43-14-22Z" />
+              <path className="semantic-art__surface semantic-art__outlined" d="M62 32q30-8 56 0t56 0v66q-30 8-56 0t-56 0Z" />
+              <path className="semantic-art__water-deep" d="M62 42q30-8 56 0t56 0v10q-30 8-56 0t-56 0ZM62 78q30-8 56 0t56 0v10q-30 8-56 0t-56 0Z" />
+              <path className="semantic-art__detail" d="m118 53 12 20h-24ZM118 81l-12-20h24Z" />
             </>
           )}
           anchor={(
             <>
-              {/* Three cities pinned on the map, north to south. */}
-              <circle className="semantic-art__ink" cx="128" cy="52" r="3.5" />
-              <circle className="semantic-art__ink" cx="126" cy="118" r="3.5" />
-              <circle className="semantic-art__ink" cx="140" cy="146" r="3.5" />
-              <path className="semantic-art__detail semantic-art__detail--thin" d="M128 52h22M126 118h26M140 146h20" />
-              <circle className="semantic-art__coral semantic-art__outlined" cx="139" cy="84" r="13" />
-              <circle className="semantic-art__surface semantic-art__outlined" cx="139" cy="84" r="5" />
-              <path className="semantic-art__coral semantic-art__outlined" d="m139 104-10-17h20Z" />
-              <circle className="semantic-art__sun-halo" cx="193" cy="40" r="28" />
-              <circle className="semantic-art__gold semantic-art__outlined" cx="193" cy="40" r="16" />
-              <circle className="semantic-art__sun-core" cx="189" cy="36" r="8" />
+              <path className="semantic-art__detail" d="M60 24v122" />
+              <circle className="semantic-art__gold-soft semantic-art__outlined" cx="60" cy="23" r="4.5" />
             </>
           )}
         />
