@@ -470,7 +470,7 @@ export function SettingsPanel({
                 ['B1', t('levelIntermediate')],
                 ['B2', t('levelUpperIntermediate')],
                 ['C1', t('levelAdvanced')],
-                ['C2', 'Fluent'],
+                ['C2', t('levelFluent')],
               ] as [CefrBand, string][]).map(([band, desc]) => ({
                 value: band,
                 ariaLabel: `${band} — ${desc}`,
@@ -663,7 +663,7 @@ export function SettingsPanel({
                       style={{ width: 42, height: 42, borderRadius: '50%', objectFit: 'cover' }}
                     />
                     <div className="settings-saved-account-text">
-                      <strong>{account.displayName}</strong>
+                      <strong>{account.displayName === 'Local learner' ? t('localLearnerName') : account.displayName}</strong>
                       <small>{savedAccountProviderLabel(account)}</small>
                     </div>
                     <button

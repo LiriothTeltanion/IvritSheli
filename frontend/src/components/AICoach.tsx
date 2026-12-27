@@ -177,7 +177,7 @@ export function AICoach({
             className={`mic-button ${recording ? 'is-recording' : ''}`}
             onClick={recording ? stopRecording : () => void startRecording()}
             disabled={readOnly || loading}
-            aria-label={recording ? 'Stop recording' : 'Start recording'}
+            aria-label={recording ? t('stopRecording') : t('startRecording')}
             style={{
               width: '54px', height: '54px', borderRadius: '50%',
               display: 'grid', placeItems: 'center', flexShrink: 0,
@@ -193,6 +193,7 @@ export function AICoach({
             <AudioWaveformVisualizer
               stream={recordingStream}
               isRecording={recording}
+              label={t('audioWaveform')}
               themeColor={recording ? 'coral' : 'cyan'}
               height={54}
             />

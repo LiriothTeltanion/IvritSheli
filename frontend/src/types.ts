@@ -239,6 +239,8 @@ export interface CurriculumPath {
     approach: 'sound_first';
     base_letters: 22;
     entries: Array<{ letter: string; name: string; sound: string }>;
+    /** The 27 reviewed forms, with their names in every interface language */
+    units?: AlphabetUnit[];
   };
 }
 

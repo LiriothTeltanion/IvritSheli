@@ -870,6 +870,10 @@ export default function App(): React.JSX.Element {
   const localMode = auth.mode === 'local';
   const learnerMode = activeLearnerMode;
   const identityName = readIdentityDisplayName(auth, profile);
+  // Nobody has chosen this name, so it follows the interface language.
+  const shownName = identityName === UNSET_PROFILE_NAME || identityName === 'Local learner'
+    ? t('localLearnerName')
+    : identityName;
   /* Local first so an offline pick stays visible until it syncs, then the
      server, which is what makes it survive a new device. */
   const identityAvatarPresetId = identityProfile.avatarPresetId ?? (profile.avatar_preset_id || undefined);
@@ -1020,7 +1024,7 @@ export default function App(): React.JSX.Element {
             <div className="session-identity">
               <ProfileMenu
                 avatarUrl={auth.user?.avatar_url}
-                identityName={identityName}
+                identityName={shownName}
                 identityAvatarPresetId={identityAvatarPresetId}
                 workspaceLabel={auth.demo ? t('demoWorkspace') : localMode ? t('localWorkspace') : t('personalWorkspace')}
                 learnerMode={learnerMode}

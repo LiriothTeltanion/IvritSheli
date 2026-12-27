@@ -71,6 +71,12 @@ const copy = {
   },
 } satisfies Record<Locale, Record<string, string>>;
 
+/** The two letters whose sound needs words; every other sound is a letter that reads the same in each language. */
+const SOUND_NOTES: Record<string, Record<Locale, string>> = {
+  'silent / glottal carrier': { en: 'silent / carries a vowel', es: 'muda / lleva la vocal', he: 'שקטה / נושאת תנועה' },
+  'pharyngeal / silent': { en: 'from the throat / silent', es: 'gutural / muda', he: 'גרונית / שקטה' },
+};
+
 export function CurriculumPath({
   onStartPractice,
   onOpenAlphabet,
@@ -112,6 +118,8 @@ export function CurriculumPath({
       </section>
     );
   }
+
+  const letterNames = new Map((path.reading_track.units ?? []).map((unit) => [unit.letter, unit.name[locale]]));
 
   return (
     <section className="curriculum-path" aria-labelledby="curriculum-path-title">
@@ -185,8 +193,8 @@ export function CurriculumPath({
           {path.reading_track.entries.map((entry) => (
             <li key={entry.letter}>
               <strong lang="he" dir="rtl">{entry.letter}</strong>
-              <span>{entry.name}</span>
-              <small>{entry.sound}</small>
+              <span>{letterNames.get(entry.letter.charAt(0)) ?? entry.name}</span>
+              <small>{SOUND_NOTES[entry.sound]?.[locale] ?? entry.sound}</small>
             </li>
           ))}
         </ol>
