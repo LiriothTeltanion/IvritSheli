@@ -9,6 +9,7 @@ Notes: Minimal deps; comments in ENGLISH; emojis sparingly.
 from __future__ import annotations
 
 import sqlite3
+import threading
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
@@ -624,10 +625,49 @@ class Database:
     """
 
     migrations = MIGRATIONS
+    _blank: Database | None = None
+    _blank_lock = threading.Lock()
 
     def __init__(self, path: Path) -> None:
         self.path = path
         self._memory_connection: sqlite3.Connection | None = None
+
+    @classmethod
+    def blank_in_memory(cls) -> Database:
+        """Return a new, isolated in-memory database that already has the current schema.
+
+        Running every migration costs far more than reading one learner, and the hosted app
+        needs a fresh database for each read. The migrations run once per process, and later
+        calls copy that empty result. Nothing is ever written to the shared original.
+
+        Returns:
+            An empty database that shares no data with any other.
+
+        Example:
+            >>> db = Database.blank_in_memory()
+            >>> db.connect().execute("SELECT COUNT(*) FROM profiles").fetchone()[0]
+            0
+        """
+        with Database._blank_lock:
+            if Database._blank is None:
+                original = cls(Path(":memory:"))
+                original.initialize()
+                Database._blank = original
+            return Database._blank.copy_in_memory()
+
+    def copy_in_memory(self) -> Database:
+        """Return an isolated in-memory copy. Changes to the copy never reach this database.
+
+        Callers that share one original between threads must hold a lock around this call.
+
+        Example:
+            >>> db = Database.blank_in_memory()
+            >>> db.copy_in_memory().connect() is db.connect()
+            False
+        """
+        database = Database(Path(":memory:"))
+        self.connect().backup(database.connect())
+        return database
 
     def connect(self) -> sqlite3.Connection:
         """Open a configured SQLite connection.

@@ -524,3 +524,28 @@ def test_invalid_migration_sequence_is_rejected(
 
     with pytest.raises(SchemaMigrationError, match="ordered, and contiguous"):
         InvalidDatabase(tmp_path / "invalid-sequence.db").initialize()
+
+
+def test_a_blank_copy_matches_a_migrated_database_and_shares_nothing() -> None:
+    """The quick copy must have the exact schema and guards of a full migration."""
+
+    def schema(database: Database) -> list[tuple[str, str]]:
+        rows = database.connect().execute(
+            "SELECT name, COALESCE(sql, '') AS sql FROM sqlite_master ORDER BY type, name"
+        )
+        return [(row["name"], row["sql"]) for row in rows]
+
+    migrated = Database(Path(":memory:"))
+    migrated.initialize()
+    first, second = Database.blank_in_memory(), Database.blank_in_memory()
+    assert schema(first) == schema(second) == schema(migrated)
+    assert first._read_schema_version(first.connect()) == SCHEMA_VERSION
+    assert first.connect().execute("PRAGMA foreign_keys").fetchone()[0] == 1
+    first.connect().execute(
+        "INSERT INTO user_events(event_type, created_at) VALUES('only here', '2026-12-27')"
+    )
+    first.connect().commit()
+    count = "SELECT COUNT(*) FROM user_events"
+    assert first.connect().execute(count).fetchone()[0] == 1
+    assert second.connect().execute(count).fetchone()[0] == 0
+    assert Database.blank_in_memory().connect().execute(count).fetchone()[0] == 0

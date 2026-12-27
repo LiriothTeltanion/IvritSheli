@@ -7,6 +7,8 @@
   at once, and the button says at which level it can be worn. The server refuses an avatar with an extra not yet earned.
 - The avatar stage now moves place, light, person and sticker apart. Avatars saved before this change keep their look.
 - Fifteen more words move in a short clip: work, housing and repairs. 165 of the 240 words now have one.
+- Pages open with far less work on the server. It used to build every table again for each read; now it copies a ready
+  empty database, loads a learner once per page, and keeps the sample learner loaded. Learners stay separate as before.
 
 ## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
 
