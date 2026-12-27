@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
+import { FAMILIAR_AFTER, Transliteration } from '../readingAids';
 import type {
   RegistryDueFilter,
   RegistryItem,
@@ -277,11 +278,13 @@ function RegistryCard({
       </header>
       <HebrewText
         text={item.hebrew_with_niqqud || item.hebrew_text}
+        plain={item.hebrew_text}
+        familiar={item.repetitions >= FAMILIAR_AFTER}
         onWordClick={onWordClick}
         className="collection-hebrew"
         as="h3"
       />
-      {item.transliteration && <p className="collection-transliteration" dir="ltr">{item.transliteration}</p>}
+      <Transliteration as="p" className="collection-transliteration" text={item.transliteration} familiar={item.repetitions >= FAMILIAR_AFTER} />
       {translation && <p className="registry-card__translation">{translation}</p>}
 
       <div className="registry-mastery" aria-label={t('masteryBySkill')}>

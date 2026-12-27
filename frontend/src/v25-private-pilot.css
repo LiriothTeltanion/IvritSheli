@@ -129,7 +129,9 @@
   background-position: center;
   background-size: cover;
   filter: saturate(0.92) contrast(1.02);
-  transform: scale(1.015);
+  /* Grown from the left so the half building at the right edge, which read as a seam, leaves the frame. */
+  transform: scale(1.1);
+  transform-origin: left center;
   transition: transform 700ms var(--ease), filter 500ms ease;
 }
 
@@ -146,7 +148,7 @@
 
 .hero-dashboard--living-atlas:hover::before {
   filter: saturate(1) contrast(1.04);
-  transform: scale(1.03);
+  transform: scale(1.115);
 }
 
 .hero-dashboard--living-atlas .hero-kicker,
@@ -293,11 +295,11 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-dashboard--living-atlas::before {
     transition: none;
-    transform: none;
+    transform: scale(1.1);
   }
 
   .hero-dashboard--living-atlas:hover::before {
-    transform: none;
+    transform: scale(1.1);
   }
 }
 

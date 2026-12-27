@@ -14,6 +14,7 @@ import { usePersistentTheme } from './hooks/usePersistentTheme';
 import { resolveLearnerMode } from './learnerMode';
 import { unsubscribeFromDailyPractice } from './pushNotifications';
 import { RELEASE_VERSION } from './release';
+import { ReadingAidsProvider } from './readingAids';
 import { SessionAccessProvider } from './session';
 import type { AuthState, Dashboard, GamificationStatus, LearnerMode, LearnTab, Locale, Profile, ProgressData, ViewKey } from './types';
 import { AuthGate } from './components/AuthGate';
@@ -898,6 +899,10 @@ export default function App(): React.JSX.Element {
       localMode={localMode}
       recordingOwnerScope={recordingOwnerScope}
     >
+    <ReadingAidsProvider
+      niqqud={profile?.niqqud_mode ?? 'always'}
+      transliteration={profile?.transliteration_mode ?? 'always'}
+    >
     <div className={`app-shell learner-mode--${learnerMode} ${auth.demo ? 'is-demo' : ''}`} data-learner-mode={learnerMode}>
       <div className="ambient ambient--one" aria-hidden="true" />
       <div className="ambient ambient--two" aria-hidden="true" />
@@ -1353,6 +1358,7 @@ export default function App(): React.JSX.Element {
       </Suspense>
       {toast && <div className="toast" role="status"><Icon name="check" size={17} /> {toast}</div>}
     </div>
+    </ReadingAidsProvider>
     </SessionAccessProvider>
   );
 }

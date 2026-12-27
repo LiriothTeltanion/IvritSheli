@@ -6,6 +6,7 @@ import type {
   LearningFeedbackRequest,
   Locale,
 } from '../types';
+import { Transliteration } from '../readingAids';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import './personal-coach-card.css';
@@ -171,9 +172,7 @@ export function PersonalCoachCard({
             as="h3"
           />
           <p>{translation}</p>
-          {card.primary_action.romanization && (
-            <small dir="ltr">{card.primary_action.romanization}</small>
-          )}
+          <Transliteration as="small" text={card.primary_action.romanization} />
         </div>
         <div className="personal-coach-card__practice-action">
           <button

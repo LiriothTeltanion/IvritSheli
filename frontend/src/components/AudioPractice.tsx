@@ -8,6 +8,7 @@ import {
   saveDeviceRecording,
 } from '../deviceAudioStorage';
 import { useI18n } from '../i18n';
+import { Transliteration } from '../readingAids';
 import { useSessionAccess } from '../session';
 import type {
   AudioCapabilities,
@@ -1163,7 +1164,7 @@ export function TranscriptUnderstanding({
                 className="audio-hebrew"
                 as="h3"
               />
-              {entry?.romanization && <p>{entry.romanization}</p>}
+              <Transliteration as="p" text={entry?.romanization} />
               {meanings.length > 0 ? (
                 <ul>
                   {meanings.map((meaning) => <li key={meaning}>{meaning}</li>)}

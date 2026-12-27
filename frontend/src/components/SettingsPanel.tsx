@@ -612,8 +612,8 @@ export function SettingsPanel({
               </div>
             </div>
             <div className="hebrew-preview-glass" dir="rtl" lang="he">
-              <strong>אֲנִי לוֹמֵד עִבְרִית</strong>
-              <span>Ani lomed Ivrit</span>
+              <strong>{draft.niqqud_mode === 'hidden' ? 'אני לומד עברית' : 'אֲנִי לוֹמֵד עִבְרִית'}</strong>
+              {draft.transliteration_mode !== 'hidden' && <span dir="ltr">Ani lomed Ivrit</span>}
             </div>
           </section>
         )}

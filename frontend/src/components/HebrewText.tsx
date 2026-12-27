@@ -7,6 +7,7 @@
 // Notes: Comments in ENGLISH; emojis sparingly.
 
 import { useI18n } from '../i18n';
+import { useHebrewSpelling } from '../readingAids';
 
 interface HebrewTextProps {
   text: string;
@@ -15,6 +16,10 @@ interface HebrewTextProps {
   as?: 'span' | 'strong' | 'p' | 'div' | 'h2' | 'h3';
   /** When true, Hebrew vowel diacritics (niqqud) are rendered in cyan and consonants in white */
   niqqudHighlight?: boolean;
+  /** Reviewed spelling without vowel points, used when the learner hides them */
+  plain?: string | null;
+  /** A familiar word loses its points when the learner asks for them only on difficult words */
+  familiar?: boolean;
 }
 
 // Matches full Hebrew tokens (letters + any attached niqqud) for clickability
@@ -67,8 +72,17 @@ export function HebrewText({
   className,
   as: Tag = 'span',
   niqqudHighlight = false,
+  plain,
+  familiar = false,
 }: HebrewTextProps): React.JSX.Element {
   const { t } = useI18n();
+  const shown = useHebrewSpelling()(text, plain, familiar);
+  // Every token still opens the entry of the original spelling, whatever is displayed.
+  const originals = text.match(TOKENIZER) ?? [];
+  const sameTokens = (shown.match(TOKENIZER) ?? []).length === originals.length;
+  const target = (token: string, position: number): string => (
+    sameTokens ? originals[position] ?? token : token
+  );
 
   if (niqqudHighlight) {
     // Character-level split with bicolor niqqud rendering
@@ -77,25 +91,28 @@ export function HebrewText({
     let match: RegExpExecArray | null;
     const re = new RegExp(TOKENIZER.source, 'gu');
     re.lastIndex = 0;
+    let position = 0;
 
-    while ((match = re.exec(text)) !== null) {
+    while ((match = re.exec(shown)) !== null) {
       if (match.index > lastIndex) {
-        parts.push(<span key={`gap-${lastIndex}`}>{text.slice(lastIndex, match.index)}</span>);
+        parts.push(<span key={`gap-${lastIndex}`}>{shown.slice(lastIndex, match.index)}</span>);
       }
       const word = match[0];
+      const opens = target(word, position);
+      position += 1;
       parts.push(
         <NiqqudToken
           key={`tok-${match.index}`}
           text={word}
-          word={word}
+          word={opens}
           onWordClick={onWordClick}
-          label={t('openDictionaryFor', { word })}
+          label={t('openDictionaryFor', { word: opens })}
         />
       );
       lastIndex = match.index + word.length;
     }
-    if (lastIndex < text.length) {
-      parts.push(<span key={`tail-${lastIndex}`}>{text.slice(lastIndex)}</span>);
+    if (lastIndex < shown.length) {
+      parts.push(<span key={`tail-${lastIndex}`}>{shown.slice(lastIndex)}</span>);
     }
 
     return (
@@ -106,20 +123,22 @@ export function HebrewText({
   }
 
   // Default rendering: full tokens as clickable buttons (original behavior)
-  const parts = text.split(/([\u0590-\u05FF]+)/gu);
+  const parts = shown.split(/([\u0590-\u05FF]+)/gu);
   return (
     <Tag className={className} dir="rtl" lang="he">
       {parts.map((part, index) => {
         if (!HEBREW_TOKEN.test(part) || !onWordClick) {
           return <span key={`${part}-${index}`}>{part}</span>;
         }
+        // split() alternates gaps and tokens, so token n sits at index 2n + 1.
+        const opens = target(part, (index - 1) / 2);
         return (
           <button
             key={`${part}-${index}`}
             type="button"
             className="hebrew-token"
-            onClick={() => onWordClick(part)}
-            aria-label={t('openDictionaryFor', { word: part })}
+            onClick={() => onWordClick(opens)}
+            aria-label={t('openDictionaryFor', { word: opens })}
           >
             {part}
           </button>

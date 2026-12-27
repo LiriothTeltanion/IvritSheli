@@ -4,9 +4,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { api, ApiError } from '../api';
 import { useI18n } from '../i18n';
+import { FAMILIAR_AFTER, Transliteration, useHebrewSpelling } from '../readingAids';
 import { useSessionAccess } from '../session';
 import { starterVisualByKey } from '../starterWords';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
+import { clozeSentence, compareLetters, hebrewMatches, meaningMatches } from '../practiceAnswers';
+import { codeLabels } from '../locales/codeLabels';
 import { createHebrewUtterance } from '../voicePreference';
 import type {
   Dashboard,
@@ -19,6 +22,7 @@ import type {
 } from '../types';
 import { AudioPractice } from './AudioPractice';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
+import { HebrewInput } from './HebrewInput';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import { MetricRing } from './MetricRing';
@@ -80,6 +84,23 @@ const copy = {
     hearWord: 'Hear {word}',
     beginPractice: 'Start practice',
     visualHint: 'Show visual hint',
+    showAnswer: 'Show the answer',
+    answerIs: 'Answer',
+    completeSentence: 'Write the missing word',
+    writeHebrew: 'Write it in Hebrew',
+    inSentence: 'In a sentence',
+    hearSentence: 'Hear the sentence',
+    focusLabel: 'Today’s lesson',
+    newWords: 'New words',
+    reviewWords: 'Review',
+    returnTomorrow: 'Come back tomorrow: new words and the ones due for review will be ready.',
+    recordOne: 'Record one meaningful action with the written fallback.',
+    tryFirst: 'Say it in Hebrew from memory before you hear it.',
+    trySaid: 'I said it — now let me check',
+    lettersChecked: 'Your letters',
+    letterRight: 'belongs',
+    letterWrong: 'check it',
+    letterCount: 'The word has {count} letters.',
   },
   es: {
     loading: 'Preparando la práctica de hoy…',
@@ -129,6 +150,23 @@ const copy = {
     hearWord: 'Escuchar {word}',
     beginPractice: 'Empezar práctica',
     visualHint: 'Mostrar pista visual',
+    showAnswer: 'Ver la respuesta',
+    answerIs: 'Respuesta',
+    completeSentence: 'Escribe la palabra que falta',
+    writeHebrew: 'Escríbela en hebreo',
+    inSentence: 'En una frase',
+    hearSentence: 'Escuchar la frase',
+    focusLabel: 'Lección de hoy',
+    newWords: 'Palabras nuevas',
+    reviewWords: 'Repaso',
+    returnTomorrow: 'Vuelve mañana: tendrás palabras nuevas y las que toque repasar.',
+    recordOne: 'Registra una acción significativa con la alternativa escrita.',
+    tryFirst: 'Dilo en hebreo de memoria antes de escucharlo.',
+    trySaid: 'Ya lo dije: ahora compruebo',
+    lettersChecked: 'Tus letras',
+    letterRight: 'está bien',
+    letterWrong: 'revísala',
+    letterCount: 'La palabra tiene {count} letras.',
   },
   he: {
     loading: 'מכינים את התרגול של היום…',
@@ -178,12 +216,25 @@ const copy = {
     hearWord: 'השמעת {word}',
     beginPractice: 'התחלת התרגול',
     visualHint: 'הצגת רמז חזותי',
+    showAnswer: 'הצגת התשובה',
+    answerIs: 'התשובה',
+    completeSentence: 'כתבו את המילה החסרה',
+    writeHebrew: 'כתבו בעברית',
+    inSentence: 'במשפט',
+    hearSentence: 'השמעת המשפט',
+    focusLabel: 'השיעור של היום',
+    newWords: 'מילים חדשות',
+    reviewWords: 'חזרה',
+    returnTomorrow: 'חזרו מחר: יחכו לכם מילים חדשות ומילים לחזרה.',
+    recordOne: 'רשמו פעולה משמעותית אחת בעזרת החלופה הכתובה.',
+    tryFirst: 'אומרים את המילה בעברית מהזיכרון, לפני ששומעים אותה.',
+    trySaid: 'אמרתי — עכשיו בודקים',
+    lettersChecked: 'האותיות שלך',
+    letterRight: 'נכונה',
+    letterWrong: 'כדאי לבדוק',
+    letterCount: 'במילה יש {count} אותיות.',
   },
 } satisfies Record<Locale, Record<string, string>>;
-
-function normalizeAnswer(value: string): string {
-  return value.trim().toLocaleLowerCase().normalize('NFKD').replace(/\p{Diacritic}/gu, '');
-}
 
 function newIdempotencyKey(): string {
   if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
@@ -196,6 +247,10 @@ function translationFor(concept: PracticeConcept, locale: Locale): string {
   if (locale === 'es') return concept.translation_es ?? concept.translation_en ?? '';
   if (locale === 'he') return concept.translation_en ?? concept.translation_es ?? '';
   return concept.translation_en ?? concept.translation_es ?? '';
+}
+
+function isFamiliar(concept: PracticeConcept): boolean {
+  return (concept.repetitions ?? 0) >= FAMILIAR_AFTER;
 }
 
 function visualForConcept(concept: PracticeConcept) {
@@ -211,6 +266,7 @@ export function DailyPracticeSession({
 }: DailyPracticeSessionProps): React.JSX.Element {
   const { errorText, locale, t } = useI18n();
   const strings = copy[locale];
+  const spell = useHebrewSpelling();
   const { readOnly, localMode } = useSessionAccess();
   const [session, setSession] = useState<PracticeSession | null>(null);
   const [loading, setLoading] = useState(true);
@@ -223,6 +279,10 @@ export function DailyPracticeSession({
   const [introDismissed, setIntroDismissed] = useState(false);
   const [visualHintRevealed, setVisualHintRevealed] = useState(false);
   const [confidence, setConfidence] = useState(3);
+  const [missed, setMissed] = useState(false);
+  const [answerShown, setAnswerShown] = useState(false);
+  const [missedAnswer, setMissedAnswer] = useState('');
+  const [triedAloud, setTriedAloud] = useState(false);
   const online = useOnlineStatus();
   const attemptKeyRef = useRef<string | null>(null);
   const startedAtRef = useRef(Date.now());
@@ -248,9 +308,13 @@ export function DailyPracticeSession({
 
   const resetStepState = (): void => {
     setAnswer('');
+    setMissedAnswer('');
+    setTriedAloud(false);
     setRevealed(false);
     setManualFallback(false);
     setVisualHintRevealed(false);
+    setMissed(false);
+    setAnswerShown(false);
     setConfidence(3);
     startedAtRef.current = Date.now();
   };
@@ -397,15 +461,18 @@ export function DailyPracticeSession({
   const submitWrittenAnswer = (event: FormEvent): void => {
     event.preventDefault();
     if (!concept || !answer.trim()) return;
-    const expected = currentStep?.exercise_type === 'hebrew_to_meaning'
-      ? [concept.translation_en, concept.translation_es].filter(Boolean) as string[]
-      : [concept.hebrew_text, concept.hebrew_with_niqqud].filter(Boolean) as string[];
-    const correct = expected.some((value) => normalizeAnswer(value) === normalizeAnswer(answer));
+    const correct = currentStep?.exercise_type === 'hebrew_to_meaning'
+      ? meaningMatches(answer, concept)
+      : hebrewMatches(answer, concept);
+    if (!correct) {
+      setMissed(true);
+      setMissedAnswer(answer);
+    }
     void submit(correct ? 'completed' : 'failed', {
       is_correct: correct,
       answer_text: answer,
       confidence,
-      hints_used: visualHintRevealed ? 1 : 0,
+      hints_used: Number(visualHintRevealed) + Number(answerShown) + Number(manualFallback),
     });
   };
 
@@ -417,7 +484,20 @@ export function DailyPracticeSession({
     practiceConcept: PracticeConcept,
     recordUnsupported = false,
   ): void => {
-    const text = practiceConcept.hebrew_with_niqqud ?? practiceConcept.hebrew_text;
+    speakHebrew(
+      practiceConcept.hebrew_with_niqqud ?? practiceConcept.hebrew_text,
+      practiceConcept.hebrew_text,
+      practiceConcept.transliteration,
+      recordUnsupported,
+    );
+  };
+
+  const speakHebrew = (
+    text: string,
+    plainText: string,
+    transliteration?: string,
+    recordUnsupported = false,
+  ): void => {
     if (!text || !('speechSynthesis' in window)) {
       setNotice(strings.audioUnavailable);
       setManualFallback(true);
@@ -430,8 +510,8 @@ export function DailyPracticeSession({
     const utterance = createHebrewUtterance(
       {
         displayText: text,
-        speechText: practiceConcept.hebrew_text,
-        transliteration: practiceConcept.transliteration,
+        speechText: plainText,
+        ...(transliteration ? { transliteration } : {}),
       },
       window.speechSynthesis.getVoices(),
       undefined,
@@ -457,6 +537,13 @@ export function DailyPracticeSession({
           <span className="eyebrow"><Icon name="book" size={16} /> {strings.beforeStart}</span>
           <h2 id="practice-briefing-title">{strings.beforeStart}</h2>
           <p>{strings.beforeStartDetail}</p>
+          {session.plan.focus && (
+            <ul className="practice-focus" aria-label={strings.focusLabel}>
+              {session.plan.focus.themes.map((theme) => <li key={theme}>{codeLabels[locale][theme] ?? theme}</li>)}
+              {session.plan.focus.new_words > 0 && <li>{strings.newWords}: {session.plan.focus.new_words}</li>}
+              {session.plan.focus.review_words > 0 && <li>{strings.reviewWords}: {session.plan.focus.review_words}</li>}
+            </ul>
+          )}
         </header>
         <div className="daily-practice__briefing-words">
           {previewConcepts.map((previewConcept) => (
@@ -472,11 +559,13 @@ export function DailyPracticeSession({
               <div>
                 <HebrewText
                   text={previewConcept.hebrew_with_niqqud ?? previewConcept.hebrew_text}
-                  onWordClick={(word) => onWordClick(word, previewConcept.item_id)}
+                  plain={previewConcept.hebrew_text}
+                  familiar={isFamiliar(previewConcept)}
+                  onWordClick={(word) => onWordClick(word, previewConcept.dictionary_entry_id)}
                   className="daily-practice__briefing-hebrew"
                   as="h3"
                 />
-                {previewConcept.transliteration && <p dir="ltr">{previewConcept.transliteration}</p>}
+                <Transliteration as="p" text={previewConcept.transliteration} familiar={isFamiliar(previewConcept)} />
                 <strong>{translationFor(previewConcept, locale)}</strong>
               </div>
               <button
@@ -509,6 +598,36 @@ export function DailyPracticeSession({
   }
 
   const currentVisual = concept ? visualForConcept(concept) : null;
+  const cloze = concept?.example && currentStep?.exercise_type === 'cloze_order'
+    ? clozeSentence(concept.example.hebrew_text, concept.hebrew_text)
+    : null;
+  // A missed word is taught before it is asked again; seeing it counts as a hint.
+  const answerHelp = concept && missed && (answerShown ? (
+    <p className="practice-answer" role="status">
+      {strings.answerIs}: <strong dir="rtl" lang="he">{concept.hebrew_with_niqqud ?? concept.hebrew_text}</strong>
+      {concept.transliteration ? ` · ${concept.transliteration}` : ''} · {expectedTranslation}
+    </p>
+  ) : (
+    <button type="button" className="text-button" onClick={() => setAnswerShown(true)}>
+      <Icon name="sparkles" size={17} /> {strings.showAnswer}
+    </button>
+  ));
+
+  const letterHelp = concept && missedAnswer && (
+    <div className="practice-letters" role="status">
+      <span>{strings.lettersChecked}:</span>
+      <ol dir="rtl" lang="he">
+        {compareLetters(missedAnswer, concept.hebrew_text).map((mark, index) => (
+          <li key={`${mark.letter}-${index}`} className={mark.right ? 'is-right' : 'is-wrong'}>
+            <b>{mark.letter}</b>
+            <Icon name={mark.right ? 'check' : 'close'} size={12} />
+            <span className="sr-only" lang={locale}>{mark.right ? strings.letterRight : strings.letterWrong}</span>
+          </li>
+        ))}
+      </ol>
+      <small>{strings.letterCount.replace('{count}', String([...concept.hebrew_text.replace(/[^א-ת]/g, '')].length))}</small>
+    </div>
+  );
 
   return (
     <section className="daily-practice" aria-labelledby="daily-practice-title">
@@ -569,14 +688,30 @@ export function DailyPracticeSession({
           )}
           <HebrewText
             text={concept.hebrew_with_niqqud ?? concept.hebrew_text}
-            onWordClick={(word) => onWordClick(word, concept.item_id)}
+            plain={concept.hebrew_text}
+            familiar={isFamiliar(concept)}
+            onWordClick={(word) => onWordClick(word, concept.dictionary_entry_id)}
             className="audio-hebrew"
             as="p"
           />
-          {concept.transliteration && <p>{concept.transliteration}</p>}
+          <Transliteration as="p" text={concept.transliteration} familiar={isFamiliar(concept)} />
           {revealed
             ? <p><strong>{expectedTranslation}</strong></p>
             : <button type="button" className="secondary-button" onClick={() => setRevealed(true)}>{strings.reveal}</button>}
+          {revealed && concept.example && (
+            <div className="practice-example">
+              <small>{strings.inSentence}</small>
+              <p className="practice-example__he" dir="rtl" lang="he">{spell(concept.example.hebrew_text)}</p>
+              <p>{(locale === 'es' ? concept.example.translation_es : concept.example.translation_en) ?? ''}</p>
+              <button
+                type="button"
+                className="text-button"
+                onClick={() => speakHebrew(concept.example!.hebrew_text, concept.example!.hebrew_text)}
+              >
+                <Icon name="volume" size={17} /> {strings.hearSentence}
+              </button>
+            </div>
+          )}
           {revealed && (
             <button type="button" className="primary-button" disabled={busy} onClick={() => { void submit('completed', { is_correct: true, hints_used: 1 }); }}>
               {strings.metWord}
@@ -603,7 +738,7 @@ export function DailyPracticeSession({
             />
           )}
           <div className="daily-practice__actions">
-            {wordChoices.map((word) => (
+            {(currentStep.choices ?? wordChoices).map((word) => (
               <button
                 key={word}
                 type="button"
@@ -612,10 +747,11 @@ export function DailyPracticeSession({
                 onClick={() => {
                   const correct = word === concept.hebrew_text;
                   setAnswer(word);
+                  if (!correct) setMissed(true);
                   void submit(correct ? 'completed' : 'failed', {
                     is_correct: correct,
                     answer_text: word,
-                    hints_used: visualHintRevealed ? 1 : 0,
+                    hints_used: Number(visualHintRevealed) + Number(answerShown),
                   });
                 }}
               >
@@ -623,12 +759,27 @@ export function DailyPracticeSession({
               </button>
             ))}
           </div>
+          {answerHelp}
         </div>
       )}
 
       {currentStep?.kind === 'retrieval' && concept && currentStep.exercise_type !== 'meaning_to_hebrew_word_bank' && (
         <form className="card daily-practice__exercise" onSubmit={submitWrittenAnswer}>
-          <p><strong>{currentStep.exercise_type === 'hebrew_to_meaning' ? concept.hebrew_text : expectedTranslation}</strong></p>
+          {currentStep.exercise_type === 'hebrew_to_meaning' ? (
+            <p className="audio-hebrew" dir="rtl" lang="he"><strong>{spell(concept.hebrew_with_niqqud ?? concept.hebrew_text, concept.hebrew_text, isFamiliar(concept))}</strong></p>
+          ) : cloze ? (
+            <>
+              <p>{strings.completeSentence}: <strong>{expectedTranslation}</strong></p>
+              <p className="practice-sentence" dir="rtl" lang="he">
+                {spell(cloze.before)}
+                <span className="practice-sentence__blank">{answer || '\u00a0'}</span>
+                {spell(cloze.after)}
+              </p>
+              <p>{(locale === 'es' ? concept.example?.translation_es : concept.example?.translation_en) ?? ''}</p>
+            </>
+          ) : (
+            <p>{strings.writeHebrew}: <strong>{expectedTranslation}</strong></p>
+          )}
           {currentVisual && !visualHintRevealed && (
             <button type="button" className="secondary-button" onClick={() => setVisualHintRevealed(true)}>
               <Icon name="sparkles" size={18} /> {strings.visualHint}
@@ -642,17 +793,23 @@ export function DailyPracticeSession({
               size="card"
             />
           )}
-          <label className="field">
-            <span>{strings.answer}</span>
-            <input
-              value={answer}
-              dir={currentStep.exercise_type === 'hebrew_to_meaning' ? 'ltr' : 'rtl'}
-              lang={currentStep.exercise_type === 'hebrew_to_meaning' ? locale : 'he'}
-              onChange={(event) => setAnswer(event.target.value)}
-              autoComplete="off"
-            />
-          </label>
+          {currentStep.exercise_type === 'hebrew_to_meaning' ? (
+            <label className="field">
+              <span>{strings.answer}</span>
+              <input
+                value={answer}
+                dir="ltr"
+                lang={locale === 'he' ? 'en' : locale}
+                onChange={(event) => setAnswer(event.target.value)}
+                autoComplete="off"
+              />
+            </label>
+          ) : (
+            <HebrewInput label={strings.answer} value={answer} onChange={setAnswer} disabled={busy} />
+          )}
+          {currentStep.exercise_type !== 'hebrew_to_meaning' && letterHelp}
           <button type="submit" className="primary-button" disabled={busy || !answer.trim()}>{strings.check}</button>
+          {answerHelp}
         </form>
       )}
 
@@ -660,10 +817,8 @@ export function DailyPracticeSession({
         <form className="card daily-practice__exercise" onSubmit={submitWrittenAnswer}>
           <button type="button" className="round-action" onClick={playListening}><Icon name="volume" size={24} /> {strings.listen}</button>
           {manualFallback && <p dir="rtl" lang="he"><strong>{concept.hebrew_with_niqqud ?? concept.hebrew_text}</strong></p>}
-          <label className="field">
-            <span>{strings.heard}</span>
-            <input dir="rtl" lang="he" value={answer} onChange={(event) => setAnswer(event.target.value)} />
-          </label>
+          <HebrewInput label={strings.heard} value={answer} onChange={setAnswer} disabled={busy} />
+          {letterHelp}
           <button type="submit" className="primary-button" disabled={busy || !answer.trim()}>{strings.check}</button>
           {!manualFallback && (
             <button type="button" className="secondary-button" onClick={() => setManualFallback(true)}>{strings.writtenFallback}</button>
@@ -672,7 +827,18 @@ export function DailyPracticeSession({
       )}
 
       {currentStep?.kind === 'speaking' && concept && (
-        <>
+        !triedAloud && !manualFallback ? (
+          <div className="card daily-practice__exercise">
+            {currentVisual && (
+              <DictionaryVisualCue visual={currentVisual} locale={locale} className="daily-practice__hint-art" size="card" />
+            )}
+            <p><strong>{expectedTranslation}</strong></p>
+            <p>{strings.tryFirst}</p>
+            <button type="button" className="primary-button" onClick={() => setTriedAloud(true)}>
+              <Icon name="mic" size={18} /> {strings.trySaid}
+            </button>
+          </div>
+        ) : <>
           <p>{strings.speakingPrompt}</p>
           {!manualFallback && (
             <AudioPractice
@@ -699,10 +865,7 @@ export function DailyPracticeSession({
               event.preventDefault();
               if (answer.trim()) void submit('completed', { transcript: answer, answer_text: answer, confidence });
             }}>
-              <label className="field">
-                <span>{strings.manualLabel}</span>
-                <input dir="rtl" lang="he" value={answer} onChange={(event) => setAnswer(event.target.value)} />
-              </label>
+              <HebrewInput label={strings.manualLabel} value={answer} onChange={setAnswer} disabled={busy} />
               <button type="submit" className="primary-button" disabled={busy || !answer.trim()}>{strings.saveManual}</button>
             </form>
           )}
@@ -746,7 +909,9 @@ export function DailyPracticeSession({
           <h3>{strings.summary}</h3>
           <p>{session.persisted && session.summary?.saved ? strings.summarySaved : strings.summaryPreview}</p>
           <p>{strings.meaningful}: <strong>{session.summary?.meaningful_actions ?? session.daily_goal.completed}</strong></p>
-          {session.summary?.next_action && <p>{strings.next}: {session.summary.next_action}</p>}
+          {session.summary && (
+            <p>{strings.next}: {session.summary.meaningful_actions > 0 ? strings.returnTomorrow : strings.recordOne}</p>
+          )}
           <button type="button" className="secondary-button" onClick={() => { void load(); }}>
             <Icon name="play" size={17} /> {strings.startAgain}
           </button>
