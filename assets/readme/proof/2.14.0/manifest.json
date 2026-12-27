@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "collection": "Ivrit Sheli 2.14.0 visual proof (private candidate)",
+  "source_version": "2.14.0",
+  "publication_status": "private-candidate",
+  "latest_published_release": "v2.13.0",
+  "promoted_at": "2026-12-27T21:29:29+02:00",
+  "status": "approved_for_readme_use",
+  "asset_count": 6,
+  "runtime_evidence": {
+    "repository_commit": "ae53f74d9ae9c46004b33ab5189428909c5a1c86",
+    "repository_working_tree_dirty": false,
+    "environment": "local",
+    "boundary": "Captured from the locally served 2.14.0 source with the sample learner of the read-only demo. These images do not claim anything about provider sign-in or the hosted service. The commit belongs to the pull-request branch; main receives it inside a squash commit."
+  },
+  "privacy_review": {
+    "status": "passed",
+    "method": "Every image was viewed at full size. The learner shown is the synthetic demo learner; no personal account, name or photo appears."
+  },
+  "assets": [
+    {
+      "file": "alphabet-desktop-light-en.webp",
+      "sha256": "4613DB3F693D8D57D0AA4A7B4C3401E852A49222E86CA5AA20A12828D2203403",
+      "bytes": 101994,
+      "dimensions": {
+        "width": 1600,
+        "height": 1000
+      },
+      "alt": "English light-theme Alphabet room under a painting of a hand writing, with the seven learning tabs and the Hebrew alphabet studio."
+    },
+    {
+      "file": "dictionary-desktop-dark-en.webp",
+      "sha256": "DC21BEED4F816BBB7C1B8CC6C4663A9D90FBD95302FB12126CF6282C2DD4A313",
+      "bytes": 198806,
+      "dimensions": {
+        "width": 1600,
+        "height": 1000
+      },
+      "alt": "English dark-theme dictionary: painted topic cards such as Greetings, Family, Transport and Health, each with the learner's progress."
+    },
+    {
+      "file": "today-desktop-dark-en.webp",
+      "sha256": "F45B0E4C8D3E5FB85426A7B4594C458750918D5F1983A4001B90C2C55D1F4E15",
+      "bytes": 131056,
+      "dimensions": {
+        "width": 1600,
+        "height": 1000
+      },
+      "alt": "English dark-theme Today dashboard: a greeting beside a painting of poppies on green hills for the word teva, nature, and cards for a 14-day streak, level 22 and accuracy."
+    },
+    {
+      "file": "today-desktop-dark-he.webp",
+      "sha256": "235B09866439C4F9571A9D95347017282C940891A0A642914F917BCBACE6CC2E",
+      "bytes": 137820,
+      "dimensions": {
+        "width": 1600,
+        "height": 1000
+      },
+      "alt": "Hebrew right-to-left Today dashboard with mirrored navigation and the same painted word."
+    },
+    {
+      "file": "today-phone-light-en.webp",
+      "sha256": "05FF8A665524559449AE7BF26A539DF0ADD2AD04156BB9E31361A68244DD256F",
+      "bytes": 152010,
+      "dimensions": {
+        "width": 780,
+        "height": 1688
+      },
+      "alt": "English light-theme phone view of Today with the lesson button, the painted word and five named tabs."
+    },
+    {
+      "file": "ivrit-sheli-tour.gif",
+      "sha256": "8DBB18DEAC5D5206006A6FFE295398E5369FD6A72CE236A4D6A1EFEEFBD4C326",
+      "bytes": 946496,
+      "dimensions": {
+        "width": 960,
+        "height": 600
+      },
+      "alt": "Eleven-second tour that plays once: Today, the painted dictionary, the learner profile, the goals for the day and the Hebrew layout.",
+      "loop_policy": "no-loop"
+    }
+  ]
+}

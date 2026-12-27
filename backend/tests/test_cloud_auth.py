@@ -1141,7 +1141,7 @@ def test_only_data_routes_resolve_the_session(
     with TestClient(
         create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
     ) as client:
-        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        login_github(client)
         resolved: list[str] = []
         resolve_session = store.resolve_session
 
@@ -1155,7 +1155,11 @@ def test_only_data_routes_resolve_the_session(
         assert resolved == []
         assert client.get("/api/v1/auth/me").json()["authenticated"] is True
         assert client.get("/api/v1/dashboard").status_code == 200
-        assert len(resolved) == 1  # The demo session is remembered after the first check.
+        assert len(resolved) == 2  # A learner is checked on every data request.
+        client.cookies.clear()
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        assert client.get("/api/v1/dashboard").status_code == 200
+        assert len(resolved) == 2  # The demo that was just opened needs no second trip.
         client.cookies.clear()
         assert client.get("/api/v1/dashboard").status_code == 401
 

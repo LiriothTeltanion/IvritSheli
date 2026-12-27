@@ -24,6 +24,7 @@ Every one of the 240 words has its own painting (240/240). The latest published 
   avatar is saved as a short code and drawn in the browser, so no photo is ever uploaded. Portraits chosen before keep working.
 - Reasons and review dates on the learning card now follow the interface language, and long phrases no longer break into
   one word per line in the practice preview.
+- Opening the demo and signing in now store the session in one trip to the database instead of seven.
 - Phones show one row of five named tabs instead of two rows of unnamed icons. The other rooms stay in the side menu.
 - The dictionary now opens on the painted words by topic, so a beginner can browse before knowing what to search for.
 - A visitor's demo session is checked once and then remembered for five minutes. Learner sessions are still checked on
