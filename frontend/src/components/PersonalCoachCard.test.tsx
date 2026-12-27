@@ -80,6 +80,22 @@ describe('PersonalCoachCard', () => {
     expect(onPractice).toHaveBeenCalledWith('מַיִם', 42);
   });
 
+  it('names the learner goals in words instead of their stored codes', () => {
+    render(
+      <I18nProvider>
+        <PersonalCoachCard
+          card={{ ...card, reason: { ...card.reason, es: 'Ajustado a tu nivel A0 y objetivos (daily_life, constructor).' } }}
+          locale="es"
+          readOnly
+          onPractice={vi.fn()}
+          onWordClick={vi.fn()}
+        />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByText(/objetivos \(vida diaria, constructor\)/)).toBeInTheDocument();
+  });
+
   it('reuses a stable dimension key when a feedback response is lost', async () => {
     const request = vi.spyOn(api, 'learningFeedback')
       .mockRejectedValueOnce(new Error('response lost'))

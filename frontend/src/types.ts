@@ -434,6 +434,17 @@ export interface PracticeConcept {
   concept_key: string;
   lesson_key: string;
   item_id?: number;
+  dictionary_entry_id?: number;
+  /** Successful reviews in a row; absent for a word met for the first time */
+  repetitions?: number;
+  level?: string;
+  theme?: string;
+  example?: {
+    hebrew_text: string;
+    romanization?: string | null;
+    translation_en?: string | null;
+    translation_es?: string | null;
+  };
   hebrew_text: string;
   hebrew_with_niqqud?: string;
   transliteration?: string;
@@ -445,6 +456,8 @@ export interface PracticeConcept {
 }
 
 export interface PracticeStep {
+  /** Reviewed look-alike words offered next to the answer */
+  choices?: string[];
   key: string;
   kind: PracticeStepKind;
   exercise_type:
@@ -470,6 +483,12 @@ export interface PracticePlan {
   };
   source: 'personal_learning_items' | 'reviewed_starter';
   reason: string;
+  focus?: {
+    themes: string[];
+    level: string | null;
+    new_words: number;
+    review_words: number;
+  };
   steps: PracticeStep[];
 }
 

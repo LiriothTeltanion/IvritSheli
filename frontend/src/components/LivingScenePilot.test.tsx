@@ -38,6 +38,7 @@ describe("living scene integration", () => {
         visual={visual("food.water")}
         locale="es"
         size="hero"
+        drawn
       />,
     );
     const replay = await screen.findByRole("button", {

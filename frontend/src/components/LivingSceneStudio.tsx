@@ -306,6 +306,7 @@ export function LivingSceneStudio(): React.JSX.Element {
                       visual={entry.visual}
                       locale={locale}
                       size="hero"
+                      drawn
                     />
                     <figcaption>{copy.current}</figcaption>
                   </figure>

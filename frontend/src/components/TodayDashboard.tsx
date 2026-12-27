@@ -6,6 +6,7 @@
 
 import { useState } from 'react';
 import { useI18n } from '../i18n';
+import { Transliteration, useHebrewSpelling } from '../readingAids';
 import { resolveLearnerMode } from '../learnerMode';
 import { useSessionAccess } from '../session';
 import { starterWords, starterWordVisual } from '../starterWords';
@@ -62,6 +63,7 @@ export function TodayDashboard({
   onRefresh,
 }: TodayDashboardProps): React.JSX.Element {
   const { locale, label, t } = useI18n();
+  const spell = useHebrewSpelling();
   const { readOnly } = useSessionAccess();
   const [atlasRegion, setAtlasRegion] = useState<AtlasRegionId>('jerusalem');
   const learnerMode = resolveLearnerMode(dashboard.profile);
@@ -214,8 +216,8 @@ export function TodayDashboard({
         <div className="hero-visual guided-word-visual">
           <DictionaryVisualCue visual={firstWord.visual} locale={locale} size="hero" />
           <div className="guided-word-visual__label">
-            <strong lang="he" dir="rtl">{firstWord.display_niqqud}</strong>
-            <span dir="ltr">{firstWord.romanization}</span>
+            <strong lang="he" dir="rtl">{spell(firstWord.display_niqqud, firstWord.word)}</strong>
+            <Transliteration text={firstWord.romanization} />
             <p>{localizedSpotlightMeaning(firstWord)}</p>
           </div>
         </div>
@@ -321,7 +323,7 @@ export function TodayDashboard({
           {visualSpotlight.map((word) => (
             <button type="button" key={word.entry_id} onClick={() => onWordClick(word.word)} aria-label={`${word.display_niqqud} ${localizedSpotlightMeaning(word)} — ${t('openDictionaryFor', { word: word.word })}`}>
               <DictionaryVisualCue visual={word.visual} locale={locale} size="thumbnail" />
-              <strong lang="he" dir="rtl">{word.display_niqqud}</strong>
+              <strong lang="he" dir="rtl">{spell(word.display_niqqud, word.word)}</strong>
               {' '}
               <span>{localizedSpotlightMeaning(word)}</span>
             </button>

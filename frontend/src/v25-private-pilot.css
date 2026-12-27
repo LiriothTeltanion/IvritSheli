@@ -40,17 +40,7 @@
   mask-image: linear-gradient(270deg, transparent 4%, rgba(0, 0, 0, 0.22) 38%, #000 100%);
 }
 
-:root[data-theme='light'] .auth-copy h1 {
-  background: linear-gradient(135deg, #172033 18%, #0f766e 70%, #087c91 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 18px rgba(15, 118, 110, 0.1));
-}
-
-:root[data-theme='light'] .auth-feature-pill,
 :root[data-theme='light'] .auth-stats-strip,
-:root[data-theme='light'] .auth-situations-bar,
 :root[data-theme='light'] .auth-saved-accounts-strip,
 :root[data-theme='light'] .auth-region-switcher {
   border-color: rgba(54, 65, 83, 0.13);
@@ -139,7 +129,9 @@
   background-position: center;
   background-size: cover;
   filter: saturate(0.92) contrast(1.02);
-  transform: scale(1.015);
+  /* Grown from the left so the half building at the right edge, which read as a seam, leaves the frame. */
+  transform: scale(1.1);
+  transform-origin: left center;
   transition: transform 700ms var(--ease), filter 500ms ease;
 }
 
@@ -156,7 +148,7 @@
 
 .hero-dashboard--living-atlas:hover::before {
   filter: saturate(1) contrast(1.04);
-  transform: scale(1.03);
+  transform: scale(1.115);
 }
 
 .hero-dashboard--living-atlas .hero-kicker,
@@ -174,18 +166,23 @@
   color: #87e3d2;
 }
 
-.hero-dashboard--living-atlas .guided-word-visual,
-:root[data-theme='dark'] .hero-dashboard--living-atlas .guided-word-visual {
-  color-scheme: light;
-  --warm-navy: #102f3d;
-  --warm-teal: #087f73;
-  --text: #102f3d;
-  --text-soft: #46566b;
+.hero-dashboard--living-atlas .guided-word-visual {
   border: 1px solid rgba(255, 255, 255, 0.26);
   background: rgba(255, 253, 248, 0.93);
-  box-shadow: 0 1.2rem 3.2rem rgba(3, 16, 26, 0.31);
-  -webkit-backdrop-filter: blur(16px) saturate(1.08);
-  backdrop-filter: blur(16px) saturate(1.08);
+}
+
+/* Translucent on the painted street, so the place stays visible behind the word. */
+:root[data-theme='dark'] .hero-dashboard--living-atlas .guided-word-visual {
+  --warm-navy: #fffdf8;
+  --warm-teal: #87e3d2;
+  --text-soft: #dbe6ee;
+  background: rgba(8, 24, 36, 0.72);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  backdrop-filter: blur(18px) saturate(1.15);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root[data-theme='dark'] .hero-dashboard--living-atlas .guided-word-visual { background: #0b1e2c; }
 }
 
 :root[data-theme='light'] .hero-dashboard--living-atlas {
@@ -270,7 +267,7 @@
     background-position: 35% center;
   }
 
-  .hero-dashboard--living-atlas .guided-word-visual {
+  :root[data-theme='light'] .hero-dashboard--living-atlas .guided-word-visual {
     background: rgba(255, 253, 248, 0.97);
   }
 }
@@ -284,20 +281,25 @@
     background: rgba(2, 16, 27, 0.9);
   }
 
-  .hero-dashboard--living-atlas .guided-word-visual {
-    border-color: #fff;
+  :root[data-theme='light'] .hero-dashboard--living-atlas .guided-word-visual {
+    border-color: #172033;
     background: #fff;
+  }
+
+  :root[data-theme='dark'] .hero-dashboard--living-atlas .guided-word-visual {
+    border-color: #fff;
+    background: #04121d;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-dashboard--living-atlas::before {
     transition: none;
-    transform: none;
+    transform: scale(1.1);
   }
 
   .hero-dashboard--living-atlas:hover::before {
-    transform: none;
+    transform: scale(1.1);
   }
 }
 

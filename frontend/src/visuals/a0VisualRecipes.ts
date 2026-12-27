@@ -296,9 +296,9 @@ export const A0_VISUAL_RECIPES = {
   },
   'places.israel': {
     template: 'place',
-    setting: 'israel-map-journey',
+    setting: 'flag-over-the-country',
     meaning: 'locating-israel',
-    anchor: 'country-outline-sea-and-journey-dot',
+    anchor: 'flag-with-star-hills-and-sea',
   },
   'places.jerusalem': {
     template: 'place',

@@ -34,6 +34,25 @@
 
 > **The Living Hebrew Journey** — explore a beautifully crafted, evidence-based learning environment with 240 exact semantic scenes that adapts to your language, your pacing, and your daily life in Israel. Privacy is built-in; your progress stays local by default until you decide to back it up.
 
+## 🎨 A first lesson before sign-in
+
+[Start in English](https://ivrit-sheli.onrender.com/?lang=en) · [Practicar en español](https://ivrit-sheli.onrender.com/?lang=es) · [לתרגל בעברית](https://ivrit-sheli.onrender.com/?lang=he)
+
+Choose the meaning of **שָׁלוֹם**. Try a different answer, then switch to Hebrew.
+The layout changes direction while the lesson keeps your answer. No account is required for these first three words.
+
+<a href="https://ivrit-sheli.onrender.com/?lang=es"><img src="assets/readme/first-lesson-painted.jpg" width="100%" alt="A Spanish-speaking learner selects the meaning of shalom and sees a short Hebrew example alongside two neighbours greeting each other."></a>
+
+The current source pairs **240 words** with paintings at two resolutions. A muted greeting clip rests after
+one pass. With reduced motion, the image stays still. If a painting cannot load, the original drawing takes
+its place. The [illustrated collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en)
+keeps its hand-drawn scroll and keyboard gestures.
+
+Daily practice now mixes due reviews with new vocabulary. Learners can use an on-screen Hebrew keyboard,
+compare similar letters and choose when to show vowel points or transliteration.
+See the [practice catalog](backend/src/ivrit_sheli/practice_catalog.py), [answer checks](frontend/src/practiceAnswers.ts)
+and [art history](docs/ART_AND_UI_EVOLUTION.md). Hosted staging can lag behind this branch.
+
 ## 🎬 Try your first Hebrew word
 
 <p align="center">

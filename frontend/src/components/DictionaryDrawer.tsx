@@ -8,6 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { useI18n } from '../i18n';
+import { Transliteration } from '../readingAids';
 import { useSessionAccess } from '../session';
 import type { DictionaryEntry } from '../types';
 import { createHebrewUtterance } from '../voicePreference';
@@ -332,15 +333,15 @@ export function DictionaryDrawer({ word, initialEntryId, onClose, onOpenWord, on
                   />
                 </div>
               )}
-              <HebrewText text={entry.display_niqqud || entry.word} onWordClick={onOpenWord} className="dictionary-word" as="h2" niqqudHighlight={true} />
+              <HebrewText text={entry.display_niqqud || entry.word} plain={entry.word} onWordClick={onOpenWord} className="dictionary-word" as="h2" niqqudHighlight={true} />
               <button type="button" className="voice-orb" onClick={play} aria-label={t('pronunciation')}>
                 <Icon name="volume" size={24} />
               </button>
-              {(entry.romanization || entry.sounds.find((item) => item.romanization)?.romanization) && (
-                <p className="dictionary-romanization" dir="ltr">
-                  {entry.romanization || entry.sounds.find((item) => item.romanization)?.romanization}
-                </p>
-              )}
+              <Transliteration
+                as="p"
+                className="dictionary-romanization"
+                text={entry.romanization || entry.sounds.find((item) => item.romanization)?.romanization}
+              />
               <div className="tag-row">
                 {entry.pos && <span>{label(entry.pos)}</span>}
                 {entry.level && <span>{entry.level}</span>}
@@ -418,7 +419,7 @@ export function DictionaryDrawer({ word, initialEntryId, onClose, onOpenWord, on
                       {(locale === 'es' ? example.translation_es ?? example.translation_en : example.translation_en ?? example.translation_es) && (
                         <p>{locale === 'es' ? example.translation_es ?? example.translation_en : example.translation_en ?? example.translation_es}</p>
                       )}
-                      {example.romanization && <small dir="ltr">{example.romanization}</small>}
+                      <Transliteration as="small" text={example.romanization} />
                     </article>
                   ))}
                 </div>

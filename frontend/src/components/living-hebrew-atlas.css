@@ -48,7 +48,7 @@
   width: 100%;
   overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(18rem, 0.9fr) minmax(24rem, 1.1fr);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
   gap: clamp(1.5rem, 4vw, 4.5rem);
   padding: clamp(1.35rem, 4vw, 3.5rem);
   border: 1px solid var(--atlas-border);
@@ -101,12 +101,12 @@
 }
 
 .ivrit-atlas h2 {
-  max-width: 17ch;
+  max-width: 24ch;
   margin: 0;
   color: var(--atlas-ink);
-  font-size: clamp(2rem, 4.7vw, 4.25rem);
-  line-height: 0.98;
-  letter-spacing: -0.055em;
+  font-size: clamp(1.75rem, 2.8vw, 2.625rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
@@ -128,7 +128,7 @@
   margin: 1.6rem 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(15.5rem, 100%), 1fr));
   gap: 0.55rem;
   list-style: none;
 }
@@ -263,9 +263,9 @@
 
 .ivrit-atlas__visual {
   position: relative;
-  align-self: center;
+  align-self: stretch;
   min-width: 0;
-  aspect-ratio: 0.92;
+  min-height: 34rem;
   overflow: hidden;
   border: 1px solid rgba(23, 32, 51, 0.17);
   border-radius: clamp(1.6rem, 3vw, 2.4rem);
@@ -608,6 +608,7 @@ button.ivrit-atlas__marker:focus-visible {
   .ivrit-atlas__visual {
     width: min(100%, 40rem);
     justify-self: center;
+    min-height: 0;
     aspect-ratio: 0.96;
   }
 }

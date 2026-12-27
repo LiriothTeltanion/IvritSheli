@@ -7,6 +7,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
+import { Transliteration } from '../readingAids';
 import { resolveLearnerMode } from '../learnerMode';
 import { useSessionAccess } from '../session';
 import type { Dashboard, DictionaryEntry, LearnTab } from '../types';
@@ -187,8 +188,8 @@ export function LearnPanel({
                       className="dictionary-result__visual"
                       size="thumbnail"
                     />
-                    <HebrewText text={entry.display_niqqud || entry.word} className="dictionary-result__word" as="h3" />
-                    <span dir="ltr">{entry.romanization || '—'}</span>
+                    <HebrewText text={entry.display_niqqud || entry.word} plain={entry.word} className="dictionary-result__word" as="h3" />
+                    <Transliteration text={entry.romanization} />
                     <p>{meaning || t('noDefinition')}</p>
                     <div className="tag-row">
                       {entry.level && <span>{entry.level}</span>}

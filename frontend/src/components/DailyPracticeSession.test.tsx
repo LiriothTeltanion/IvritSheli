@@ -184,7 +184,7 @@ describe('DailyPracticeSession', () => {
     expect(screen.getByText('shalom')).toBeInTheDocument();
     expect(screen.getByText('toda')).toBeInTheDocument();
     expect(screen.getByText('Recall, listen and speak without penalties for mistakes.')).toBeInTheDocument();
-    expect(await screen.findByRole('img', { name: 'Two neighbors facing each other and waving hello' }, { timeout: 5_000 })).toHaveAttribute(
+    expect((await screen.findByRole('img', { name: 'Two neighbors facing each other and waving hello' }, { timeout: 5_000 })).closest('[data-visual-id]')).toHaveAttribute(
       'data-visual-id',
       'greetings.hello',
     );
@@ -212,9 +212,9 @@ describe('DailyPracticeSession', () => {
     renderSession();
 
     expect(
-      await screen.findByRole('img', {
+      (await screen.findByRole('img', {
         name: 'Two neighbors facing each other and waving hello',
-      }),
+      })).closest('[data-visual-id]'),
     ).toHaveAttribute('data-visual-id', 'greetings.hello');
   });
 
@@ -253,6 +253,49 @@ describe('DailyPracticeSession', () => {
     expect(screen.getByText('Step 2 of 7')).toBeInTheDocument();
   });
 
+  it('teaches a missed word on request and counts the help as a hint', async () => {
+    vi.spyOn(api, 'practiceToday').mockResolvedValue({ session: makeSession(1) });
+    const submit = vi.spyOn(api, 'submitPracticeStep').mockResolvedValue(responseFor(makeSession(1), 'retry'));
+    const user = userEvent.setup();
+    renderSession();
+
+    const answer = await screen.findByLabelText('Your answer');
+    expect(screen.queryByRole('button', { name: 'Show the answer' })).not.toBeInTheDocument();
+    await user.type(answer, 'goodbye');
+    await user.click(screen.getByRole('button', { name: 'Check answer' }));
+    await user.click(await screen.findByRole('button', { name: 'Show the answer' }));
+    expect(screen.getByText(/Answer:/)).toHaveTextContent('שָׁלוֹם · shalom · hello');
+
+    await user.clear(answer);
+    await user.type(answer, 'Hello');
+    await user.click(screen.getByRole('button', { name: 'Check answer' }));
+    await waitFor(() => expect(submit).toHaveBeenCalledTimes(2));
+    expect(submit.mock.calls[1]?.[2]).toMatchObject({ is_correct: true, hints_used: 1 });
+  });
+
+  it('completes a reviewed sentence and names the day’s lesson', async () => {
+    const example = {
+      hebrew_text: 'שָׁלוֹם, אֲנִי מִרְיָם.', translation_en: 'Hello, I am Miriam.', translation_es: 'Hola, soy Miriam.',
+    };
+    const steps = STEPS.map((step, index) => index === 1
+      ? { ...step, exercise_type: 'cloze_order' as const, concept: { ...CONCEPTS[0]!, example } }
+      : step);
+    const base = makeSession(0);
+    const plan = { ...base.plan, steps, focus: { themes: ['greetings', 'food'], level: 'A0', new_words: 2, review_words: 1 } };
+    vi.spyOn(api, 'practiceToday').mockResolvedValueOnce({ session: { ...base, plan } })
+      .mockResolvedValueOnce({ session: { ...makeSession(1), plan } });
+    renderSession();
+    const focus = await screen.findByRole('list', { name: 'Today’s lesson' });
+    expect(focus).toHaveTextContent('Greetings');
+    expect(focus).toHaveTextContent('Food');
+    expect(focus).toHaveTextContent('New words: 2');
+    expect(focus).toHaveTextContent('Review: 1');
+
+    renderSession();
+    expect(await screen.findByText('Hello, I am Miriam.')).toBeInTheDocument();
+    expect(document.querySelector('.practice-sentence')).not.toHaveTextContent('שלום');
+  });
+
   it('records unsupported speech and requires a manual fallback before advancing', async () => {
     vi.spyOn(api, 'practiceToday').mockResolvedValue({ session: makeSession(4) });
     const submit = vi.spyOn(api, 'submitPracticeStep')
@@ -261,6 +304,7 @@ describe('DailyPracticeSession', () => {
     const user = userEvent.setup();
     renderSession();
 
+    await user.click(await screen.findByRole('button', { name: 'I said it — now let me check' }));
     await user.click(await screen.findByRole('button', { name: 'My microphone is unavailable' }));
     expect(await screen.findByLabelText('Manual fallback: type what you said')).toBeInTheDocument();
     expect(screen.getByText('Step 5 of 7')).toBeInTheDocument();

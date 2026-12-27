@@ -17,6 +17,7 @@ import { createHebrewUtterance } from '../voicePreference';
 import { HebrewText } from './HebrewText';
 import { HebrewStrokeViewer } from './HebrewStrokeViewer';
 import { Icon } from './Icon';
+import { LetterDuel } from './LetterDuel';
 import './alphabet-studio.css';
 
 const copy = {
@@ -781,6 +782,8 @@ export function AlphabetStudio({
           </p>
         )}
       </section>
+
+      <LetterDuel units={catalog.units} selectedKey={selectedUnit.key} onSpeak={speak} />
     </section>
   );
 }

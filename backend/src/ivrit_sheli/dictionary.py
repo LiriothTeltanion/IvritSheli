@@ -1186,6 +1186,7 @@ class DictionaryStore:
     def __init__(self, path: Path) -> None:
         self.path = path
         self._memory_connection: sqlite3.Connection | None = None
+        self._reviewed_cards: list[dict[str, Any]] | None = None
 
     def connect(self) -> sqlite3.Connection:
         """Open a configured dictionary connection.
@@ -1749,6 +1750,42 @@ class DictionaryStore:
         finally:
             if should_close:
                 connection.close()
+
+    def reviewed_cards(self) -> list[dict[str, Any]]:
+        """Return every reviewed entry card in editorial order.
+
+        The reviewed collection only changes when the application seeds it, so the hydrated
+        cards are kept after the first read. Bulk imports never add reviewed entries.
+
+        Returns:
+            Entry cards that carry a level, a category and an exact visual.
+
+        Example:
+            >>> store = DictionaryStore(Path(":memory:")); store.initialize(); store.seed_demo()
+            >>> len(store.reviewed_cards()) == len(DEMO_ENTRIES)
+            True
+        """
+        if self._reviewed_cards is None:
+            connection = self.connect()
+            should_close = str(self.path) != ":memory:"
+            try:
+                rows = connection.execute(
+                    """
+                    SELECT DISTINCT e.id
+                    FROM dictionary_entries e
+                    JOIN dictionary_senses s ON s.entry_id = e.id
+                    WHERE s.visual_key IS NOT NULL AND s.level IS NOT NULL
+                    ORDER BY e.id
+                    """
+                ).fetchall()
+                cards = [self._entry_card(connection, int(row["id"])) for row in rows]
+            finally:
+                if should_close:
+                    connection.close()
+            if not cards:
+                return []
+            self._reviewed_cards = cards
+        return self._reviewed_cards
 
     def _entry_card(self, connection: sqlite3.Connection, entry_id: int) -> dict[str, Any]:
         """Hydrate an entry and all linked language information.

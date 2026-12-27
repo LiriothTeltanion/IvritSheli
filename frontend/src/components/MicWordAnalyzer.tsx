@@ -665,7 +665,9 @@ function LocalDictionaryFacts({
           <div key={example.id}>
             <strong><HebrewText text={example.hebrew_text} /></strong>
             {example.romanization && <p>{t('transliteration')} · {example.romanization}</p>}
-            {example.translation_en && <p><small>{t('meaningEnglish')}</small> {example.translation_en}</p>}
+            {locale === 'es' && example.translation_es
+              ? <p><small>{t('meaningSpanish')}</small> {example.translation_es}</p>
+              : example.translation_en && <p><small>{t('meaningEnglish')}</small> {example.translation_en}</p>}
           </div>
         ))}</>
       )}

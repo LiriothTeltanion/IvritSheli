@@ -4,6 +4,18 @@ import { Dog, Key, Egg, Cheese } from './companions';
 import { Desert, Mountain, Stream, FieldView as Meadow, Forest, Tree, Wind, Cloud } from './landscapes';
 import './journeys.css';
 import { Coffee } from './coffee';
+import {
+  ExcuseMe,
+  Goodbye,
+  GoodEvening,
+  GoodNight,
+  HowAreThings,
+  NiceToMeetYou,
+  No,
+  Please,
+  Thanks,
+  Yes,
+} from './greetings';
 import { Cat } from './cat';
 import { Tea, Milk, Apple } from './stillLife';
 import { Bird, Flowers } from './garden';
@@ -16,6 +28,16 @@ export type IllustrationProps = { sceneId: string; hintStage: SemanticHintStage 
 // Only these exact dictionary meanings opt in. All remaining recipes retain
 // their original artwork and the existing six living scenes keep their player.
 const illustrations = {
+  'greetings.thanks': Thanks,
+  'greetings.please': Please,
+  'greetings.yes': Yes,
+  'greetings.no': No,
+  'greetings.good_night': GoodNight,
+  'greetings.goodbye': Goodbye,
+  'greetings.excuse_me': ExcuseMe,
+  'greetings.how_are_things': HowAreThings,
+  'greetings.nice_to_meet_you': NiceToMeetYou,
+  'greetings.good_evening': GoodEvening,
   'food.coffee': Coffee,
   'nature.cat': Cat,
   'food.tea': Tea,

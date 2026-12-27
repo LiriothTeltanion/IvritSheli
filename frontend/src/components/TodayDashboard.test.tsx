@@ -185,7 +185,7 @@ describe('TodayDashboard product tour', () => {
     // The scene layer is a dynamic import now, so the drawings arrive a tick
     // after the grid does. The count is still the assertion.
     await waitFor(() => {
-      expect(document.querySelectorAll('.visual-vocabulary__grid [data-visual-detail="semantic"]')).toHaveLength(6);
+      expect(document.querySelectorAll('.visual-vocabulary__grid [data-visual-id]')).toHaveLength(6);
     });
     // The family tree is a diagram, so the hero card leads with the first painted place: the bread.
     expect(document.querySelector('.hero-visual [data-visual-id="food.bread"]')).toBeInTheDocument();
@@ -213,7 +213,7 @@ describe('TodayDashboard product tour', () => {
     renderDashboard(false, actionSpies(), olderDashboard);
 
     await waitFor(() => {
-      expect(document.querySelectorAll('.visual-vocabulary__grid [data-visual-detail="semantic"]')).toHaveLength(6);
+      expect(document.querySelectorAll('.visual-vocabulary__grid [data-visual-id]')).toHaveLength(6);
     });
     expect(document.querySelector('[data-visual-id="food.water"]')).toBeInTheDocument();
   });
