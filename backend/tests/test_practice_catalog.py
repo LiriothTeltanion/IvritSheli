@@ -265,6 +265,8 @@ def test_choices_look_like_the_answer_and_never_share_its_meaning(
     words = {str(concept["hebrew_text"]) for concept in catalog}
     for concept in catalog:
         choices = similar_words(concept, catalog)
+        parts = set(concept["hebrew_text"].split())
+        assert not any(parts & set(choice.split()) for choice in choices)
         assert len(choices) == len(set(choices)) == 3
         assert concept["hebrew_text"] not in choices
         assert set(choices) <= words

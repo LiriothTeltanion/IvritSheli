@@ -92,7 +92,8 @@ def similar_words(
     """Return reviewed words that look like the answer, so choosing means really reading.
 
     Spelling decides first and the kind of word breaks ties. Words sharing a translation with
-    the answer are left out: they would be a second correct choice.
+    the answer are left out: they would be a second correct choice. So are expressions that
+    share a whole word with it, such as ועד בית for בית: they give the answer away.
     """
     word = str(concept["hebrew_text"])
     meanings = {
@@ -104,7 +105,7 @@ def similar_words(
     for other in catalog:
         spelling = str(other["hebrew_text"])
         shared = {str(other.get(f) or "").casefold() for f in ("translation_en", "translation_es")}
-        if spelling == word or meanings & shared:
+        if set(word.split()) & set(spelling.split()) or meanings & shared:
             continue
         likeness = SequenceMatcher(None, word, spelling, autojunk=False).ratio()
         ranked.setdefault(spelling, (likeness, other.get("item_type") == concept.get("item_type")))
