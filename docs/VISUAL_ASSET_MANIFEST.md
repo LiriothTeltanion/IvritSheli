@@ -128,7 +128,7 @@ reference remains preserved under `docs/art-direction/`.
 ## Painted words — 2026-12-27
 
 `frontend/public/art-direction/words/` holds one painting per reviewed word, in two WebP sizes: 720 x 540 for cards
-and heroes, 264 x 198 for thumbnails. Some words add a silent MP4 clip of about four seconds. The list of words, the
+and heroes, 264 x 198 for thumbnails. Many words add a silent AV1 clip (MP4, up to four seconds, about 170 KB). The list of words, the
 position of each subject and its small effect live in `frontend/src/visuals/paintedWords.ts`.
 
 - **Origin.** Kevin Cusnir directed the style. The paintings are generated images (OpenAI image generation), made in
@@ -140,5 +140,7 @@ position of each subject and its small effect live in `frontend/src/visuals/pain
 - **Meaning.** Each picture was compared with the word and its existing alternative text, including counts, clock
   hands, arrows, and the feminine and masculine pairs. Only one alternative text changed:
   `places.israel` was a map outline and is now the flag above hills, sea and desert, in all three languages.
-- **Fallback.** The drawn scene replaces a painting that cannot load.
+- **Clips reviewed.** Every clip was watched as frames before it was added. Clips that changed the meaning, a face or
+  a limb were rejected or shortened; those words keep the painting and move inside the picture.
+- **Fallback.** The drawn scene replaces a painting that cannot load. A browser without AV1 shows the moving painting.
 - **Still open.** A native speaker has not reviewed the Hebrew, and no learner study has measured recognition.
