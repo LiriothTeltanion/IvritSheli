@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Sixty new words, so there are now 300: the body, clothes, feelings, colors and the market. Each has its own painting, a
+  sentence, vowel points, a transliteration and English and Spanish meanings, and is taught in the daily lessons. Feelings
+  and colors also show their feminine form. Earlier words keep their number, so no learner loses progress.
+- The dictionary can be browsed by all 25 themes. It used to offer the first twelve.
+- The water effect plays again only in the eleven pictures that show water. The list had been overwritten by the list of
+  words with a clip, and a test now keeps the two apart.
 - A trophy room with 24 painted trophies that are won word by word. Each time any word goes up a level the learner takes one
   step, and 3 to 2,400 steps win them. The profile shows the steps, the next trophy and how far it is.
 - A chest for the day: finishing the three goals opens it and pays 25 XP, and every seventh chest is a big one with 100 XP.

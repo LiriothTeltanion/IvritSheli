@@ -342,7 +342,7 @@ describe('read-only API guard', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it('rejects cached dictionary content that does not match the reviewed 240-entry contract', async () => {
+  it('rejects cached dictionary content that does not match the reviewed 300-entry contract', async () => {
     const fetchMock = vi.fn()
       .mockRejectedValueOnce(new TypeError('Network request failed'))
       .mockResolvedValueOnce(new Response(JSON.stringify({
@@ -411,7 +411,7 @@ describe('read-only API guard', () => {
       examples: [],
       sounds: [],
     };
-    const fillerEntries = Array.from({ length: 239 }, (_, index) => {
+    const fillerEntries = Array.from({ length: 299 }, (_, index) => {
       const id = index + 2;
       const word = `מילה${id}`;
       const visual = {
@@ -449,7 +449,7 @@ describe('read-only API guard', () => {
       .mockResolvedValueOnce(new Response(JSON.stringify({
         contract_version: '2.8',
         content: 'reviewed_starter_dictionary',
-        entry_count: 240,
+        entry_count: 300,
         entries,
       }), {
         status: 200,

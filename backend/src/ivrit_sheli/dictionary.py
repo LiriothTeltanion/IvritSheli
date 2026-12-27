@@ -24,6 +24,7 @@ from ivrit_sheli.normalization import hebrew_tokens, normalize_hebrew
 from ivrit_sheli.starter_lexicon_v2 import EXPANDED_STARTER_ENTRIES
 from ivrit_sheli.starter_lexicon_v3 import LEARNING_EXPANSION_ENTRIES
 from ivrit_sheli.starter_lexicon_v4 import A2_EXPANSION_ENTRIES
+from ivrit_sheli.starter_lexicon_v5 import EVERYDAY_EXPANSION_ENTRIES
 from ivrit_sheli.starter_lexicon_validation import validate_starter_vocabulary
 
 LOGGER = logging.getLogger(__name__)
@@ -1142,6 +1143,7 @@ DEMO_ENTRIES: tuple[dict[str, Any], ...] = (
 DEMO_ENTRIES += EXPANDED_STARTER_ENTRIES
 DEMO_ENTRIES += LEARNING_EXPANSION_ENTRIES
 DEMO_ENTRIES += A2_EXPANSION_ENTRIES
+DEMO_ENTRIES += EVERYDAY_EXPANSION_ENTRIES
 validate_starter_vocabulary(DEMO_ENTRIES)
 
 
@@ -1314,7 +1316,7 @@ class DictionaryStore:
             connection.execute(f"ALTER TABLE {table} ADD COLUMN {column_definition}")
 
     def seed_demo(self) -> int:
-        """Install the reviewed 240-concept visual starter vocabulary.
+        """Install the reviewed 300-concept visual starter vocabulary.
 
         Returns:
             Number of new entries inserted.

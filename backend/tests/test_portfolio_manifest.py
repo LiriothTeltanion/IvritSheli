@@ -322,7 +322,7 @@ def test_readme_truth_contract_accepts_private_candidate_without_hosting() -> No
     """Natural README wording must distinguish a candidate from its prior release."""
     readme = """
     # Ivrit Sheli 2.12.3
-    The private 2.12.3 candidate contains 240 reviewed concepts.
+    The private 2.12.3 candidate contains 300 reviewed concepts.
     The latest published release is v2.12.2.
     No durable hosted demo is currently verified.
     """
@@ -341,7 +341,7 @@ def test_readme_truth_contract_accepts_published_source_without_hosting() -> Non
     """A source release may be published while its hosted demo remains unavailable."""
     readme = """
     # Ivrit Sheli 2.12.2
-    The published 2.12.2 source release contains 240 reviewed concepts.
+    The published 2.12.2 source release contains 300 reviewed concepts.
     The latest published release is v2.12.2.
     No durable hosted demo is currently verified.
     """
@@ -374,7 +374,7 @@ def test_readme_truth_contract_rejects_current_or_ephemeral_host_claims(
     """The README validator must fail closed on the stale hosting language."""
     readme = f"""
     # Ivrit Sheli 2.12.3
-    The private 2.12.3 candidate contains 240 reviewed concepts.
+    The private 2.12.3 candidate contains 300 reviewed concepts.
     The latest published release is v2.12.2.
     No durable hosted demo is currently verified.
     {false_claim}
@@ -396,7 +396,7 @@ def test_readme_verified_staging_requires_the_exact_https_url() -> None:
     """A generic staging claim cannot stand in for the URL recorded in metadata."""
     readme = """
     # Ivrit Sheli 2.12.3
-    The private 2.12.3 candidate contains 240 reviewed concepts.
+    The private 2.12.3 candidate contains 300 reviewed concepts.
     The latest published release is v2.12.2.
     This is a verified HTTPS staging demo for invited testers.
     """

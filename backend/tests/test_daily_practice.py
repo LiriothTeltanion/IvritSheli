@@ -56,10 +56,10 @@ def test_curriculum_contract_is_honest_and_sound_first() -> None:
         "structured": ["A0", "A1", "A2"],
         "laboratory": ["B1", "B2"],
         "complete_course_claim": False,
-        "concept_target": 240,
+        "concept_target": 300,
         "available_personal_concepts": 0,
     }
-    assert sum(lesson.concept_target for lesson in CURRICULUM_LESSONS) == 240
+    assert sum(lesson.concept_target for lesson in CURRICULUM_LESSONS) == 300
     assert path["reading_track"]["approach"] == "sound_first"
     assert path["reading_track"]["base_letters"] == 22
     assert len(path["reading_track"]["entries"]) == 22
@@ -397,7 +397,7 @@ def test_api_contract_validates_and_resumes_daily_practice(
     path = client.get("/api/v1/curriculum/path")
     today = client.get("/api/v1/practice/today")
     assert path.status_code == today.status_code == 200
-    assert path.json()["coverage"]["concept_target"] == 240
+    assert path.json()["coverage"]["concept_target"] == 300
 
     session = today.json()["session"]
     invalid = client.post(

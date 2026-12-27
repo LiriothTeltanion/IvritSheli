@@ -6,6 +6,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
+import { STARTER_CATEGORIES } from '../dictionaryThemes';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { useI18n } from '../i18n';
 import { Transliteration } from '../readingAids';
@@ -26,13 +27,6 @@ function safeExternalUrl(value: string | null): string | null {
     return null;
   }
 }
-
-// The twelve reviewed starter categories, matching
-// EXPECTED_STARTER_CATEGORY_COUNTS in backend starter_lexicon_validation.py.
-const STARTER_CATEGORIES = [
-  'greetings', 'family', 'home', 'food', 'transport', 'shopping',
-  'health', 'places', 'numbers', 'time', 'weather', 'nature',
-] as const;
 
 interface DictionaryDrawerProps {
   word: string | null;

@@ -1,6 +1,8 @@
 # 2.10.0 visual-catalog status — 2026-08-10
 
-The reviewed starter catalog now has **240/240 exact semantic scenes**. No reviewed concept depends on a category or emoji fallback; fallback rendering is retained only for future unsupported/imported entries. The exact-scene system remains deterministic, accessible, theme-aware and compatible with reduced motion. See `VISUAL_BIBLE.md` for the current art and motion rules.
+The reviewed starter catalog has 300 painted words. The first 240 also have a drawn scene: **240/240 exact semantic scenes**. The
+60 everyday words added on 2026-12-28 (body, clothes, feelings, colors, market) are painted only and fall back to the drawing
+of their theme if a picture cannot load. No reviewed concept depends on a category or emoji fallback; fallback rendering is retained only for future unsupported/imported entries. The exact-scene system remains deterministic, accessible, theme-aware and compatible with reduced motion. See `VISUAL_BIBLE.md` for the current art and motion rules.
 
 # Vocabulary illustration system
 

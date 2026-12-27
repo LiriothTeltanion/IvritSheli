@@ -31,6 +31,7 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
     shopping: 'Shopping', health: 'Health', places: 'Places', numbers: 'Numbers', time: 'Time',
     weather: 'Weather', nature: 'Nature',
     work: 'Work', services: 'Services', housing: 'Housing', communication: 'Communication', autonomy: 'Getting by', register: 'Politeness', actions: 'Actions',
+    body: 'The body', clothes: 'Clothes', feelings: 'Feelings', colors: 'Colors', market: 'At the market',
   },
   es: {
     alphabet_practiced_units: 'Formas de letras practicadas', alphabet_base_letters_practiced: 'Letras base practicadas', alphabet_final_forms_practiced: 'Formas finales practicadas',
@@ -59,6 +60,7 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
     shopping: 'Compras', health: 'Salud', places: 'Lugares', numbers: 'Números', time: 'Tiempo',
     weather: 'Clima', nature: 'Naturaleza',
     work: 'Trabajo', services: 'Servicios', housing: 'Vivienda', communication: 'Comunicación', autonomy: 'Desenvolverse', register: 'Cortesía', actions: 'Acciones',
+    body: 'El cuerpo', clothes: 'Ropa', feelings: 'Sentimientos', colors: 'Colores', market: 'En el mercado',
   },
   he: {
     alphabet_practiced_units: 'צורות אותיות שתורגלו', alphabet_base_letters_practiced: 'אותיות בסיס שתורגלו', alphabet_final_forms_practiced: 'צורות סופיות שתורגלו',
@@ -87,5 +89,6 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
     shopping: 'קניות', health: 'בריאות', places: 'מקומות', numbers: 'מספרים', time: 'זמן',
     weather: 'מזג אוויר', nature: 'טבע',
     work: 'עבודה', services: 'שירותים', housing: 'דיור', communication: 'תקשורת', autonomy: 'להסתדר', register: 'נימוס', actions: 'פעולות',
+    body: 'הגוף', clothes: 'בגדים', feelings: 'רגשות', colors: 'צבעים', market: 'בשוק',
   },
 };
