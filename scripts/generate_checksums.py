@@ -90,6 +90,31 @@ def indexed_blob(relative: str) -> bytes:
     ).stdout
 
 
+def indexed_digests(paths: list[str]) -> list[str]:
+    """Hash many index blobs through one Git process.
+
+    Starting Git once per file took minutes on Windows, where every new process is scanned.
+    """
+    request = "".join(f":{path}\n" for path in paths).encode("utf-8", errors="surrogateescape")
+    output = subprocess.run(
+        ["git", "-C", str(ROOT), "cat-file", "--batch"],
+        input=request,
+        capture_output=True,
+        check=True,
+    ).stdout
+    digests: list[str] = []
+    position = 0
+    for path in paths:
+        end = output.index(b"\n", position)
+        header = output[position:end].split()
+        if len(header) != 3 or header[1] != b"blob":
+            raise RuntimeError(f"Git index has no file for {path}")
+        start = end + 1
+        position = start + int(header[2]) + 1
+        digests.append(hashlib.sha256(output[start : position - 1]).hexdigest())
+    return digests
+
+
 def packaged_blob(relative: str) -> bytes:
     """Read one extracted canonical-package file without byte conversion.
 
@@ -104,8 +129,12 @@ def main() -> int:
     """Write a deterministic checksum manifest for the available source mode."""
     use_index = git_index_available()
     paths = tracked_files() if use_index else packaged_files()
-    reader = indexed_blob if use_index else packaged_blob
-    lines = [f"{hashlib.sha256(reader(relative)).hexdigest()}  {relative}" for relative in paths]
+    digests = (
+        indexed_digests(paths)
+        if use_index
+        else [hashlib.sha256(packaged_blob(path)).hexdigest() for path in paths]
+    )
+    lines = [f"{digest}  {path}" for digest, path in zip(digests, paths, strict=True)]
     MANIFEST.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     mode = "canonical Git-index" if use_index else "clean packaged-file"
     print(f"[OK] Wrote {len(lines)} {mode} checksums to {MANIFEST.name}.")

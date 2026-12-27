@@ -1,3 +1,12 @@
+# Ivrit Sheli 2.14.0 — A Painted World
+
+- Source version: `2.14.0`
+- Latest published source release: `v2.13.0`
+- Status: private candidate, 2026-12-27. No tag or GitHub Release exists for it.
+- Scope: 240 painted words with motion, a learner profile with 100 levels and unlockable frames and phrases, an avatar
+  studio built from painted pieces, daily goals and personalised daily practice.
+- Historical package and verification records below remain attached to their original versions.
+
 # Ivrit Sheli 2.13.0 — Living Painted Scenes
 
 - Source version: `2.13.0`

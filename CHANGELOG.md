@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
+
+Every one of the 240 words has its own painting (240/240). The latest published source release is v2.13.0.
+
 - Added a profile page. It shows the day streak on a five-week calendar, all 240 words by topic with the learner's
   progress in each, and a plan that can be adjusted by level, minutes, focus and amount of guidance.
 - Practice now unlocks ninety picture frames and forty everyday Hebrew phrases to wear on the profile. They depend on
