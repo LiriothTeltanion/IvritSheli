@@ -60,11 +60,13 @@ describe('painted words', () => {
     expect(screen.getByRole('img', { name: 'Una imagen' })).toBeInTheDocument();
   });
 
-  it('plays from the keyboard or a touch, shows its effect, and rests within five seconds', () => {
+  it('lets the painting move by itself when its clip cannot load, and rests within five seconds', () => {
     vi.useFakeTimers();
     const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
     const frame = container.querySelector('[data-visual-id="food.food"]')!;
     expect(frame).not.toHaveAttribute('data-playing');
+    fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
+    fireEvent.error(container.querySelector('video')!);
     for (let count = 0; count < 2; count += 1) {
       fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
       expect(frame).toHaveAttribute('data-playing');
@@ -73,6 +75,17 @@ describe('painted words', () => {
     act(() => vi.advanceTimersByTime(4999));
     expect(frame).not.toHaveAttribute('data-playing');
     expect(container.querySelector('.painted-word__effect')).not.toBeInTheDocument();
+  });
+
+  it('plays the clip of the word silently and shows it only once it runs', () => {
+    const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
+    fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
+    const clip = container.querySelector('video')!;
+    expect(clip.muted).toBe(true);
+    expect(clip).toHaveAttribute('src', expect.stringContaining('food.food.mp4'));
+    expect(container.querySelector('[data-clip="waiting"]')).toBeInTheDocument();
+    fireEvent.playing(clip);
+    expect(container.querySelector('[data-clip="ready"]')).toBeInTheDocument();
   });
 
   it('stays still in a list and under reduced motion', () => {
@@ -86,12 +99,41 @@ describe('painted words', () => {
     expect(still.container.querySelector('[data-playing], button')).not.toBeInTheDocument();
   });
 
+  it('wakes with a resting mouse, not with one passing by or a finger scrolling', () => {
+    vi.useFakeTimers();
+    const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
+    const button = container.querySelector('button')!;
+    fireEvent(button, new MouseEvent('pointerenter'));
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    const mouse = (type: string): Event => Object.assign(new MouseEvent(type), { pointerType: 'mouse' });
+    fireEvent(button, mouse('pointerenter'));
+    act(() => { vi.advanceTimersByTime(40); });
+    fireEvent(button, mouse('pointerleave'));
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    fireEvent(button, mouse('pointerenter'));
+    act(() => { vi.advanceTimersByTime(120); });
+    expect(container.querySelector('[data-playing]')).toBeInTheDocument();
+  });
+
+  it('lets the control around a thumbnail wake it from the mouse', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <button type="button"><DictionaryVisualCue visual={visual('food.food')} locale="es" size="thumbnail" /></button>,
+    );
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    fireEvent(container.querySelector('button')!, Object.assign(new MouseEvent('pointerenter'), { pointerType: 'mouse' }));
+    act(() => { vi.advanceTimersByTime(120); });
+    expect(container.querySelector('[data-playing]')).toBeInTheDocument();
+  });
+
   it('uncovers the picture step by step and plays only the last one', () => {
     const { container } = render(<>{([0, 1, 2] as const).map((stage) => (
       <DictionaryVisualCue key={stage} visual={visual('food.food')} locale="es" hintStage={stage} />
     ))}</>);
     screen.getAllByRole('button').forEach((button) => fireEvent.click(button));
-    expect(container.querySelectorAll('.painted-word__effect')).toHaveLength(1);
+    expect(container.querySelectorAll('.painted-word__clip')).toHaveLength(1);
   });
 
   it('starts movement only where motion is welcome', () => {

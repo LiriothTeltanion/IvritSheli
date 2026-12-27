@@ -26,6 +26,8 @@ interface PaintedWordProps {
 
 /** One pass of the camera and the effect. Under the five seconds of WCAG 2.2.2, so no pause control is needed. */
 const PLAY_MS = 4600;
+/** How long the mouse rests on a card before it plays. */
+const HOVER_INTENT_MS = 90;
 /** On a slow connection the still picture waits this long for its clip before giving up. */
 const CLIP_WAIT_MS = 12000;
 
@@ -41,11 +43,15 @@ export function PaintedWord({
 }: PaintedWordProps): React.JSX.Element {
   const title = visual.alt[locale] || visual.alt.en || visual.alt.es || visual.alt.he;
   const reducedMotion = usePrefersReducedMotion();
-  const still = reducedMotion || size === 'thumbnail';
+  const still = reducedMotion;
+  // A page shows dozens of thumbnails, so they never start by themselves: only the pointer or the keyboard wakes them.
+  const quiet = still || size === 'thumbnail';
   const frameRef = useRef<HTMLSpanElement>(null);
   // Each run gets a number: a new number remounts the moving parts, which restarts them cleanly.
   const [run, setRun] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const playingRef = useRef(false);
+  playingRef.current = playing;
   // A clip that cannot load leaves the painting to move on its own.
   const [clipFailed, setClipFailed] = useState(false);
   const [clipReady, setClipReady] = useState(false);
@@ -78,10 +84,42 @@ export function PaintedWord({
     });
   }, [playing, run, clip, hintStage, scene.x, scene.y, visual.key]);
 
-  // A card plays once each time at least half of it comes into view. Thumbnails stay still: a page shows dozens.
+  // Mouse and keyboard wake the scene through whatever control holds it; a touch uses the press itself.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || still) return undefined;
+    const host = frame.closest<HTMLElement>('button, a') ?? frame;
+    let intent = 0;
+    const wake = (): void => {
+      setClipReady(false);
+      setRun((previous) => previous + 1);
+      setPlaying(true);
+    };
+    const enter = (event: PointerEvent): void => {
+      if (event.pointerType !== 'mouse' || playingRef.current) return;
+      // A pointer that only crosses the card does not start it.
+      window.clearTimeout(intent);
+      intent = window.setTimeout(wake, HOVER_INTENT_MS);
+    };
+    const leave = (): void => window.clearTimeout(intent);
+    const focus = (): void => {
+      if (host.matches(':focus-visible') && !playingRef.current) wake();
+    };
+    host.addEventListener('pointerenter', enter);
+    host.addEventListener('pointerleave', leave);
+    host.addEventListener('focus', focus);
+    return () => {
+      window.clearTimeout(intent);
+      host.removeEventListener('pointerenter', enter);
+      host.removeEventListener('pointerleave', leave);
+      host.removeEventListener('focus', focus);
+    };
+  }, [still, visual.key]);
+
+  // A card plays once each time at least half of it comes into view.
   useEffect(() => {
     const node = frameRef.current;
-    if (!node || still || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!node || quiet || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry || entry.intersectionRatio < 0.5) return;
       setRun((previous) => previous + 1);
@@ -90,9 +128,9 @@ export function PaintedWord({
     }, { threshold: 0.5 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [still, visual.key]);
+  }, [quiet, visual.key]);
 
-  const interactive = !decorative && !still;
+  const interactive = !decorative && !quiet;
   const artwork = (
     <span
       ref={frameRef}
