@@ -90,9 +90,15 @@ const copy = {
 
 type FeedbackDimension = 'useful' | 'difficulty' | 'relevance' | 'note';
 
-function feedbackKey(targetKey: string, dimension: FeedbackDimension): string {
+/**
+ * The server stores each key once and refuses it for any other answer. With the answer inside
+ * the key, repeating it is harmless and a learner who changes her mind is still heard.
+ */
+function feedbackKey(targetKey: string, dimension: FeedbackDimension, answer: string): string {
   const safeTarget = targetKey.replace(/[^A-Za-z0-9._:-]/g, '_').slice(0, 96);
-  return `coach:${safeTarget}:${dimension}`;
+  let hash = 0;
+  for (const character of answer) hash = (Math.imul(hash, 31) + character.codePointAt(0)!) >>> 0;
+  return `coach:${safeTarget}:${dimension}:${hash.toString(36)}`;
 }
 
 /** A goal is free text on the server, so only the labels we wrote ourselves count as a match. */
@@ -141,7 +147,7 @@ export function PersonalCoachCard({
     setStatus('saving');
     try {
       await api.learningFeedback({
-        feedback_key: feedbackKey(card.feedback_target.target_key, dimension),
+        feedback_key: feedbackKey(card.feedback_target.target_key, dimension, JSON.stringify(response)),
         ...card.feedback_target,
         ...response,
       });

@@ -266,7 +266,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .locale-compact__menu { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 60; min-width: 176px; padding: 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-raised); box-shadow: var(--shadow-soft), 0 18px 40px rgba(0, 0, 0, .28); }
 .locale-compact__list { display: grid; gap: 4px; }
 .locale-compact__option { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 1rem; text-align: start; cursor: pointer; }
-.locale-compact__option b { min-width: 28px; color: var(--text-muted); font-size: .78rem; }
+.locale-compact__option b { min-width: 28px; color: var(--text-soft); font-size: .78rem; }
 .locale-compact__option.active { background: var(--surface-soft); color: var(--teal); }
 .locale-compact__option.active b { color: var(--teal); }
 .locale-compact__option:focus-visible { outline: 3px solid var(--focus-ring, var(--teal)); outline-offset: -2px; }

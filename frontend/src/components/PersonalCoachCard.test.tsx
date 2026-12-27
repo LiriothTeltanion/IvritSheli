@@ -134,4 +134,21 @@ describe('PersonalCoachCard', () => {
       request.mock.calls[1]?.[0].feedback_key,
     );
   });
+
+  it('sends a different key when the learner changes her mind', async () => {
+    const request = vi.spyOn(api, 'learningFeedback').mockRejectedValue(new Error('offline'));
+    render(
+      <I18nProvider>
+        <PersonalCoachCard card={card} locale="en" readOnly={false} onPractice={vi.fn()} onWordClick={vi.fn()} />
+      </I18nProvider>,
+    );
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Useful' }));
+    await user.click(screen.getByRole('button', { name: 'Not useful' }));
+
+    const keys = request.mock.calls.map(([feedback]) => feedback.feedback_key);
+    expect(new Set(keys).size).toBe(2);
+    keys.forEach((key) => expect(key).toMatch(/^[A-Za-z0-9._:-]{8,128}$/));
+  });
 });
