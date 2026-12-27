@@ -541,6 +541,7 @@ def build_services(
                 connection_acquire_timeout=(
                     settings.cloud_connection_acquire_timeout_seconds
                 ),
+                background_release=True,
             )
             if settings.cloud_mode and settings.database_url != "memory://"
             else MemoryCloudStore(

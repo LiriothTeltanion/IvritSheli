@@ -18,7 +18,10 @@ import hmac
 import json
 import queue
 import threading
+import time
+import weakref
 from collections.abc import Callable, Iterator
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
@@ -40,6 +43,8 @@ RUNTIME_DATABASE_ROLE = "ivrit_sheli_runtime"
 # held until the socket layer gives up.
 DEFAULT_MAX_CONNECTIONS = 8
 DEFAULT_CONNECTION_ACQUIRE_TIMEOUT = 5.0
+# How long a connection that has just answered is trusted without asking it again.
+FRESH_CONNECTION_SECONDS = 20.0
 
 
 def database_url_role(database_url: str) -> str:
@@ -567,6 +572,8 @@ class PostgresCloudStore:
         max_snapshot_bytes: int = 4_194_304,
         max_connections: int = DEFAULT_MAX_CONNECTIONS,
         connection_acquire_timeout: float = DEFAULT_CONNECTION_ACQUIRE_TIMEOUT,
+        *,
+        background_release: bool = False,
     ) -> None:
         try:
             import psycopg
@@ -595,7 +602,19 @@ class PostgresCloudStore:
         # so `open == checked_out + idle` can never exceed `max_connections`.
         # Returning a connection releases its permit, and that release is what
         # wakes a request waiting in `_connection`.
-        self._pool: queue.Queue[Any] = queue.Queue(maxsize=max_connections)
+        # Last in, first out: the connection used a moment ago is the one still alive.
+        self._pool: queue.Queue[Any] = queue.LifoQueue(maxsize=max_connections)
+        # When each idle connection last answered. A reset that just succeeded is
+        # already a liveness probe, so the next borrower does not pay for another.
+        self._answered_at: weakref.WeakKeyDictionary[Any, float] = (
+            weakref.WeakKeyDictionary()
+        )
+        # Resetting costs a round trip that the learner has no reason to wait for.
+        self._releaser = (
+            ThreadPoolExecutor(max_workers=2, thread_name_prefix="pg-release")
+            if background_release
+            else None
+        )
         self._capacity = threading.BoundedSemaphore(max_connections)
 
     def _create_raw_connection(self) -> Any:
@@ -618,6 +637,13 @@ class PostgresCloudStore:
             if getattr(connection, "closed", True):
                 continue
 
+            answered_at = self._answered_at.get(connection)
+            if (
+                answered_at is not None
+                and time.monotonic() - answered_at < FRESH_CONNECTION_SECONDS
+            ):
+                return connection
+
             try:
                 connection.execute("SELECT 1")
                 return connection
@@ -632,10 +658,14 @@ class PostgresCloudStore:
         if getattr(connection, "closed", True):
             return
         try:
+            # Autocommit is switched on the client, so the reset travels alone
+            # instead of between a BEGIN and a COMMIT of its own. The commit then
+            # sends nothing, and still guarantees that no transaction stays open.
+            connection.autocommit = True
             connection.execute("DISCARD TEMP; RESET ALL;")
-            # That reset opens its own transaction; commit it so the connection
-            # does not sit in the pool idle-in-transaction.
             connection.commit()
+            connection.autocommit = False
+            self._answered_at[connection] = time.monotonic()
             self._pool.put_nowait(connection)
         except Exception:
             try:
@@ -677,13 +707,28 @@ class PostgresCloudStore:
                 raise
             else:
                 connection.commit()
-            finally:
-                self._release_connection(connection)
         finally:
-            # Outermost on purpose: even if returning the connection throws, the
+            self._give_back(connection)
+
+    def _give_back(self, connection: Any) -> None:
+        """Reset and pool a connection, then free its permit, in that order."""
+
+        def give_back() -> None:
+            # `finally` on purpose: even if returning the connection throws, the
             # permit is still handed back, so one broken socket cannot cost the
             # process a permanent slot.
-            self._capacity.release()
+            try:
+                self._release_connection(connection)
+            finally:
+                self._capacity.release()
+
+        if self._releaser is not None:
+            try:
+                self._releaser.submit(give_back)
+                return
+            except RuntimeError:
+                pass  # The process is shutting down and takes no more work.
+        give_back()
 
     @contextmanager
     def _tenant_connection(self, user_id: str) -> Iterator[Any]:
@@ -692,11 +737,18 @@ class PostgresCloudStore:
             # is_local=True scopes the tenant to the current transaction. On a
             # pooled connection a session-scoped setting outlives the request and
             # the next borrower would read the previous learner's rows.
-            connection.execute("SELECT set_config('app.user_id', %s, true)", (user_id,))
-            yield connection
+            #
+            # The pipeline sends consecutive statements together. The database is
+            # an ocean away, so each separate statement costs a round trip.
+            with connection.pipeline():
+                connection.execute("SELECT set_config('app.user_id', %s, true)", (user_id,))
+                yield connection
+                connection.commit()
 
     def close(self) -> None:
         """Close and drain pooled PostgreSQL connections."""
+        if self._releaser is not None:
+            self._releaser.shutdown(wait=True)
         while not self._pool.empty():
             try:
                 connection = self._pool.get_nowait()
@@ -1019,17 +1071,20 @@ class PostgresCloudStore:
     def resolve_session(self, token: str) -> SessionIdentity | None:
         """Resolve only unexpired, non-revoked sessions."""
         with self._connection() as connection:
-            row = connection.execute(
-                """
-                SELECT u.*, s.csrf_hash, s.expires_at
-                FROM sessions s
-                JOIN users u ON u.id = s.user_id
-                WHERE s.token_hash = %s
-                  AND s.revoked_at IS NULL
-                  AND s.expires_at > NOW()
-                """,
-                (self.hash_bearer(token),),
-            ).fetchone()
+            with connection.pipeline():
+                cursor = connection.execute(
+                    """
+                    SELECT u.*, s.csrf_hash, s.expires_at
+                    FROM sessions s
+                    JOIN users u ON u.id = s.user_id
+                    WHERE s.token_hash = %s
+                      AND s.revoked_at IS NULL
+                      AND s.expires_at > NOW()
+                    """,
+                    (self.hash_bearer(token),),
+                )
+                connection.commit()
+            row = cursor.fetchone()
         if row is None:
             return None
         return SessionIdentity(self._user(row), row["csrf_hash"], row["expires_at"])
@@ -1104,19 +1159,22 @@ class PostgresCloudStore:
     def read_state(self, user_id: str) -> dict[str, Any]:
         """Read one tenant state, creating the row only if it is absent."""
         with self._tenant_connection(user_id) as connection:
-            row = connection.execute(
+            cursor = connection.execute(
                 "SELECT state FROM learner_states WHERE user_id = %s", (user_id,)
-            ).fetchone()
-            if row is None:
-                connection.execute(
-                    """
-                    INSERT INTO learner_states(user_id, state, revision)
-                    VALUES(%s, '{}'::jsonb, 0)
-                    ON CONFLICT(user_id) DO NOTHING
-                    """,
-                    (user_id,),
-                )
-        return copy.deepcopy(row["state"] if row else {})
+            )
+        row = cursor.fetchone()
+        if row is not None:
+            return copy.deepcopy(row["state"])
+        with self._tenant_connection(user_id) as connection:
+            connection.execute(
+                """
+                INSERT INTO learner_states(user_id, state, revision)
+                VALUES(%s, '{}'::jsonb, 0)
+                ON CONFLICT(user_id) DO NOTHING
+                """,
+                (user_id,),
+            )
+        return {}
 
     def mutate_state(
         self,
