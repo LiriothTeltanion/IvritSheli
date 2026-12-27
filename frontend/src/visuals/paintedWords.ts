@@ -261,10 +261,15 @@ const PAINTED: Partial<Record<A0VisualKey, Entry>> = {
 
 /** Paintings with a short, silent animation and a painted fallback. */
 const CLIPS: ReadonlySet<string> = new Set<A0VisualKey>([
+  'family.brother',
+  'family.daughter',
   'family.family',
   'family.father',
+  'family.grandfather',
+  'family.grandmother',
   'family.mother',
   'family.parents',
+  'family.sister',
   'family.son',
   'food.apple',
   'food.bread',
@@ -310,6 +315,7 @@ const CLIPS: ReadonlySet<string> = new Set<A0VisualKey>([
   'nature.field',
   'nature.flower',
   'nature.forest',
+  'nature.garden',
   'nature.mountain',
   'nature.nature',
   'nature.stream',
@@ -349,10 +355,15 @@ const CLIPS: ReadonlySet<string> = new Set<A0VisualKey>([
 
 /** Blue also paints skies and shirts, so only these scenes let it ripple. */
 const WATER: ReadonlySet<string> = new Set<A0VisualKey>([
+  'family.brother',
+  'family.daughter',
   'family.family',
   'family.father',
+  'family.grandfather',
+  'family.grandmother',
   'family.mother',
   'family.parents',
+  'family.sister',
   'family.son',
   'food.apple',
   'food.bread',
@@ -398,6 +409,7 @@ const WATER: ReadonlySet<string> = new Set<A0VisualKey>([
   'nature.field',
   'nature.flower',
   'nature.forest',
+  'nature.garden',
   'nature.mountain',
   'nature.nature',
   'nature.stream',

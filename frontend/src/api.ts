@@ -33,6 +33,7 @@ import type {
   PracticeStepSubmitResponse,
   PracticeToday,
   ProgressData,
+  WordProgress,
   RegistryDueFilter,
   RegistryResponse,
   RegistrySort,
@@ -513,6 +514,7 @@ export const api = {
   ): Promise<Record<string, unknown>> =>
     request(`/reviews/${itemId}`, { method: 'POST', body: JSON.stringify(payload) }),
   progress: (): Promise<ProgressData> => request('/progress'),
+  wordProgress: (): Promise<WordProgress> => request('/progress/words'),
   coachExamples: (
     selection: { dictionary_entry_id?: number; word?: string },
   ): Promise<{

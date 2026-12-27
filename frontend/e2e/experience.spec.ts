@@ -119,11 +119,12 @@ test.describe('language, direction, and learner depth', () => {
 
       await expect(page.locator('.app-shell')).toHaveAttribute('data-learner-mode', mode);
       const primaryNavigation = page.locator('.side-nav');
-      const expectedCount = mode === 'guided' ? 3 : 8;
+      const expectedCount = mode === 'guided' ? 4 : 9;
       await expect(primaryNavigation.getByRole('button')).toHaveCount(expectedCount);
       if (mode === 'guided') {
         await expect(primaryNavigation).toContainText('Today');
         await expect(primaryNavigation).toContainText('Words');
+        await expect(primaryNavigation).toContainText('My profile');
         await expect(primaryNavigation).toContainText('Help');
       }
     });
@@ -540,4 +541,36 @@ test.describe('visual recognition expansion', () => {
     await page.getByRole('button', { name: 'Next scene' }).click();
     await expect(page.getByText('Observe the scene… 5 seconds')).toBeVisible();
   });
+});
+
+test.describe('learner profile', () => {
+  test('a press on a moving picture still opens what it belongs to', async ({ page }) => {
+    await openWorkspace(page, { mode: 'explorer' });
+    await page.getByRole('button', { name: /My profile/ }).filter({ visible: true }).first().click();
+
+    // The press restarts the scene. A press that lands on the replaced picture would lose its click.
+    const topic = page.locator('.topic-card').first();
+    await topic.locator('.painted-word').hover();
+    await page.waitForTimeout(400);
+    await topic.locator('.painted-word').click();
+    await expect(page.locator('.topic-words')).toBeVisible();
+    await expect(page.locator('.topic-word')).toHaveCount(2);
+  });
+
+  for (const [theme, locale] of [['light', 'he'], ['dark', 'en']] as const) {
+    test(`has no serious axe violations or overflow in ${theme} ${locale}`, async ({ page }) => {
+      await openWorkspace(page, { mode: 'explorer', theme, locale });
+      await page.locator('.side-nav button, .bottom-nav button').filter({ visible: true }).nth(2).click();
+      await page.locator('.topic-card').first().click();
+      await expect(page.locator('.topic-words')).toBeVisible();
+
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze();
+      const blocking = results.violations.filter(({ impact }) => impact === 'serious' || impact === 'critical');
+      expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
+      const { clientWidth, scrollWidth } = await documentOverflow(page);
+      expect(scrollWidth).toBeLessThanOrEqual(clientWidth + 1);
+    });
+  }
 });

@@ -5,7 +5,7 @@
 // Notes: Comments in ENGLISH; emojis sparingly.
 
 export type Locale = 'en' | 'es' | 'he';
-export type ViewKey = 'today' | 'learn' | 'dictionary' | 'audio' | 'coach' | 'progress' | 'connectors' | 'settings' | 'help';
+export type ViewKey = 'today' | 'profile' | 'learn' | 'dictionary' | 'audio' | 'coach' | 'progress' | 'connectors' | 'settings' | 'help';
 export type LearnTab = 'path' | 'alphabet' | 'practice' | 'review' | 'dictionary' | 'audio' | 'collection';
 export type VoiceStyle = 'masculine' | 'feminine';
 export type LearnerMode = 'guided' | 'explorer' | 'experienced';
@@ -177,6 +177,9 @@ export interface Profile {
   display_name: string;
   /** The avatar the learner picked. Optional: a server that predates it omits it. */
   avatar_preset_id?: string;
+  /** The reward frame and Hebrew phrase the learner wears; '' or missing means none. */
+  avatar_frame_id?: string;
+  profile_phrase_id?: string;
   /** The theme the learner picked; '' or missing means not chosen yet (2026-11-02). */
   theme?: '' | 'light' | 'dark';
   interface_language: Locale;
@@ -576,6 +579,8 @@ export interface XPStatus {
   level: number;
   current_threshold: number;
   next_threshold: number;
+  /** Absent from responses saved by an earlier version. */
+  max_level?: number;
   xp_in_level: number;
   percent: number;
   total?: number;
@@ -1045,6 +1050,43 @@ export interface GamificationStatus {
     action: string;
     amount: number;
     created_at: string;
+  }>;
+  /** Missing from a server that predates the rewards. */
+  rewards?: { frames: Reward[]; phrases: Reward[] };
+}
+
+/** One item of the profile's reward shelf. The server decides whether it is unlocked. */
+export interface Reward {
+  id: string;
+  required_xp: number;
+  unlocked: boolean;
+}
+
+export type WordStatus = 'new' | 'active' | 'needs_review' | 'mastered';
+
+export interface WordProgress {
+  total: number;
+  started: number;
+  mastered: number;
+  due: number;
+  categories: Array<{
+    category: string;
+    total: number;
+    started: number;
+    mastered: number;
+    due: number;
+    words: Array<{
+      entry_id: number;
+      hebrew: string;
+      translation_en: string | null;
+      translation_es: string | null;
+      visual: DictionaryVisual | null;
+      status: WordStatus;
+      due: boolean;
+      xp: number;
+      /** 0 to 10, from the experience earned with this word. */
+      level: number;
+    }>;
   }>;
 }
 

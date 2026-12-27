@@ -361,8 +361,8 @@ describe('App cloud session flow', () => {
     expect(labels.some((label) => label?.includes('AI Coach'))).toBe(hasCoach);
     expect(labels.some((label) => label?.includes('Connections'))).toBe(mode !== 'guided');
     if (mode === 'guided') {
-      expect(labels).toEqual(expect.arrayContaining(['Today', 'Words', 'Help']));
-      expect(labels).toHaveLength(3);
+      expect(labels).toEqual(expect.arrayContaining(['Today', 'Words', 'My profile', 'Help']));
+      expect(labels).toHaveLength(4);
     } else {
       expect(labels).toEqual(expect.arrayContaining(['Today', 'Learn', 'AI Coach', 'Progress', 'Connections', 'Dictionary', 'Audio', 'Settings']));
     }
@@ -382,7 +382,7 @@ describe('App cloud session flow', () => {
     renderApp();
 
     const navigation = await screen.findByRole('navigation', { name: 'Primary navigation' });
-    expect(navigation.querySelectorAll('button')).toHaveLength(3);
+    expect(navigation.querySelectorAll('button')).toHaveLength(4);
 
     await user.click(screen.getByRole('button', { name: /Open profile menu: Kevin/i }));
     await user.click(screen.getByRole('button', { name: 'Settings' }));
@@ -393,7 +393,7 @@ describe('App cloud session flow', () => {
       // The settings panel is a lazily imported chunk; 5s was borderline.
       { timeout: 15_000 },
     )).toBeInTheDocument();
-    expect(navigation.querySelectorAll('button')).toHaveLength(3);
+    expect(navigation.querySelectorAll('button')).toHaveLength(4);
   });
 
   it('lets the learner choose the light theme from the screen that exists to change it', async () => {

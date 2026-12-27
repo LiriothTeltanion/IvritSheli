@@ -178,7 +178,18 @@ class SessionIdentity:
     expires_at: datetime
 
 
-class CloudStore(Protocol):
+class LearnerStateStore(Protocol):
+    """The part of a store that keeps one learner's document."""
+
+    def read_state(self, user_id: str) -> dict[str, Any]: ...
+    def mutate_state(
+        self,
+        user_id: str,
+        operation: Callable[[dict[str, Any]], tuple[dict[str, Any], StateResult]],
+    ) -> StateResult: ...
+
+
+class CloudStore(LearnerStateStore, Protocol):
     """Storage contract used by authentication and tenant repositories."""
 
     def close(self) -> None: ...
@@ -228,12 +239,6 @@ class CloudStore(Protocol):
     def consume_oauth_state(
         self, state: str, *, provider: str = "github"
     ) -> tuple[str, str] | None: ...
-    def read_state(self, user_id: str) -> dict[str, Any]: ...
-    def mutate_state(
-        self,
-        user_id: str,
-        operation: Callable[[dict[str, Any]], tuple[dict[str, Any], StateResult]],
-    ) -> StateResult: ...
 
 
 class MemoryCloudStore:

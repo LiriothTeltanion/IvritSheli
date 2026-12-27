@@ -16,6 +16,8 @@
   inset: 0;
   display: block;
   transform-origin: var(--focus-x, 50%) var(--focus-y, 50%);
+  /* A press restarts the scene and replaces this layer. The press must land on the frame, or its click is lost. */
+  pointer-events: none;
 }
 .semantic-art.painted-word .painted-word__camera :is(img, video, canvas) {
   position: absolute;

@@ -11,6 +11,8 @@ from collections.abc import Collection, Mapping, Sequence
 from difflib import SequenceMatcher
 from typing import Any
 
+from ivrit_sheli.gamification import word_level
+
 _LEVEL_PATHS: dict[str, tuple[str, ...]] = {
     "A0": ("A0", "A1", "A2"),
     "A1": ("A1", "A0", "A2"),
@@ -155,3 +157,65 @@ def new_words(
         for turn in range(max((len(queue) for queue in queues), default=0)):
             picked.extend(dict(queue[turn]) for queue in queues if turn < len(queue))
     return picked[: max(0, count)]
+
+
+def word_progress(
+    cards: Sequence[Mapping[str, Any]],
+    states: Mapping[str, Mapping[str, Any]],
+) -> dict[str, Any]:
+    """Group the reviewed words by category with what this learner has done with each.
+
+    Args:
+        cards: Reviewed dictionary cards in editorial order.
+        states: Learner state keyed by `dictionary:<id>`.
+
+    Returns:
+        Totals, and one group per category with its words.
+
+    Example:
+        >>> word_progress([], {})["total"]
+        0
+    """
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for card in cards:
+        state = states.get(f"dictionary:{int(card['id'])}")
+        status = str(state["status"]) if state else "new"
+        sense: Mapping[str, Any] = next(
+            (item for item in card.get("senses", []) if item.get("visual") is not None), {}
+        )
+        groups.setdefault(str(card.get("category") or "other"), []).append(
+            {
+                "entry_id": int(card["id"]),
+                "hebrew": str(card["word"]),
+                "translation_en": sense.get("gloss_en"),
+                "translation_es": sense.get("gloss_es"),
+                "visual": card.get("visual"),
+                "status": status,
+                "due": bool(state and state["due_state"] == "due"),
+                "xp": int(state["xp"]) if state else 0,
+                "level": word_level(int(state["xp"])) if state else 0,
+            }
+        )
+
+    def count(words: Sequence[Mapping[str, Any]], *statuses: str) -> int:
+        return sum(word["status"] in statuses for word in words)
+
+    categories = [
+        {
+            "category": category,
+            "total": len(words),
+            "started": len(words) - count(words, "new"),
+            "mastered": count(words, "mastered"),
+            "due": sum(bool(word["due"]) for word in words),
+            "words": words,
+        }
+        for category, words in groups.items()
+    ]
+    everything = [word for words in groups.values() for word in words]
+    return {
+        "total": len(everything),
+        "started": len(everything) - count(everything, "new"),
+        "mastered": count(everything, "mastered"),
+        "due": sum(bool(word["due"]) for word in everything),
+        "categories": categories,
+    }

@@ -7,7 +7,7 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
   en: {
     alphabet_practiced_units: 'Letter shapes practised', alphabet_base_letters_practiced: 'Base letters practised', alphabet_final_forms_practiced: 'Final forms practised',
     alphabet_practice: 'Alphabet practice', correct_review: 'Correct review', dictionary_explore: 'Dictionary exploration', difficult_mastery: 'Difficult word mastered',
-    new_capture: 'New word saved', real_life_mission: 'Real-life mission', speaking_attempt: 'Speaking practice', weekly_plan: 'Weekly plan',
+    new_capture: 'New word saved', real_life_mission: 'Real-life mission', speaking_attempt: 'Speaking practice', weekly_plan: 'Weekly plan', streak_day: 'Streak bonus',
     recognition: 'Recognition', production: 'Production', listening: 'Listening', speaking: 'Speaking',
     active_recall: 'Active recall', mixed_review: 'Mixed review', targeted_review: 'Targeted review',
     preposition_drill: 'Preposition drill', agreement_production: 'Agreement production', conjugation_drill: 'Conjugation drill',
@@ -35,7 +35,7 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
   es: {
     alphabet_practiced_units: 'Formas de letras practicadas', alphabet_base_letters_practiced: 'Letras base practicadas', alphabet_final_forms_practiced: 'Formas finales practicadas',
     alphabet_practice: 'Práctica del alfabeto', correct_review: 'Repaso correcto', dictionary_explore: 'Exploración del diccionario', difficult_mastery: 'Palabra difícil dominada',
-    new_capture: 'Palabra nueva guardada', real_life_mission: 'Misión en la vida real', speaking_attempt: 'Práctica oral', weekly_plan: 'Plan semanal',
+    new_capture: 'Palabra nueva guardada', real_life_mission: 'Misión en la vida real', speaking_attempt: 'Práctica oral', weekly_plan: 'Plan semanal', streak_day: 'Premio de racha',
     recognition: 'Reconocimiento', production: 'Producción', listening: 'Comprensión auditiva', speaking: 'Expresión oral',
     active_recall: 'Recuerdo activo', mixed_review: 'Repaso mixto', targeted_review: 'Repaso dirigido',
     preposition_drill: 'Práctica de preposiciones', agreement_production: 'Producción de concordancia', conjugation_drill: 'Práctica de conjugación',
@@ -63,7 +63,7 @@ export const codeLabels: Record<Locale, Record<string, string>> = {
   he: {
     alphabet_practiced_units: 'צורות אותיות שתורגלו', alphabet_base_letters_practiced: 'אותיות בסיס שתורגלו', alphabet_final_forms_practiced: 'צורות סופיות שתורגלו',
     alphabet_practice: 'תרגול אלפבית', correct_review: 'חזרה נכונה', dictionary_explore: 'היכרות עם המילון', difficult_mastery: 'מילה קשה שנלמדה',
-    new_capture: 'מילה חדשה שנשמרה', real_life_mission: 'משימה מהחיים', speaking_attempt: 'תרגול דיבור', weekly_plan: 'תוכנית שבועית',
+    new_capture: 'מילה חדשה שנשמרה', real_life_mission: 'משימה מהחיים', speaking_attempt: 'תרגול דיבור', weekly_plan: 'תוכנית שבועית', streak_day: 'בונוס רצף',
     recognition: 'זיהוי', production: 'הפקה', listening: 'הבנת הנשמע', speaking: 'דיבור',
     active_recall: 'שליפה פעילה', mixed_review: 'חזרה משולבת', targeted_review: 'חזרה ממוקדת',
     preposition_drill: 'תרגול מילות יחס', agreement_production: 'תרגול התאמה דקדוקית', conjugation_drill: 'תרגול נטייה',

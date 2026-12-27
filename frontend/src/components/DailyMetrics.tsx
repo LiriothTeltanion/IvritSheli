@@ -34,7 +34,7 @@ export function DailyMetrics({ dashboard }: DailyMetricsProps): React.JSX.Elemen
         <div className="metric-info">
           <div className="xp-level-row">
             <strong>{locale === 'es' ? `Nivel ${dashboard.xp.level}` : locale === 'he' ? `רמה ${dashboard.xp.level}` : `Level ${dashboard.xp.level}`}</strong>
-            <span className="xp-text">{dashboard.xp.xp_in_level} / {dashboard.xp.next_threshold} XP</span>
+            <span className="xp-text">{dashboard.xp.xp_in_level} / {Math.max(dashboard.xp.next_threshold - dashboard.xp.current_threshold, dashboard.xp.xp_in_level)} XP</span>
           </div>
           <div className="daily-metrics__xp-track">
             <div className="daily-metrics__xp-fill" style={{ width: `${Math.min(100, Math.max(0, dashboard.xp.percent))}%` }} />

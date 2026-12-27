@@ -28,6 +28,7 @@ from ivrit_sheli.gamification import (
     XPAction,
     evaluate_achievement_keys,
     level_progress,
+    streak_bonus,
     xp_for_action,
 )
 from ivrit_sheli.hebrew_alphabet import (
@@ -75,6 +76,7 @@ from ivrit_sheli.local_learning_engine import (
 from ivrit_sheli.normalization import normalize_hebrew
 from ivrit_sheli.personalization import MasteryState, focus_summary, update_mastery
 from ivrit_sheli.recommendation import RecommendationCandidate, rank_candidates
+from ivrit_sheli.rewards import reward_shelf, reward_threshold
 from ivrit_sheli.scheduler import ReviewPolicy, ReviewState, review_urgency
 
 PRONUNCIATION_MASTERY_THRESHOLD = 70
@@ -629,10 +631,15 @@ class LearningRepository:
                        COALESCE(m.listening, 0) AS mastery_listening,
                        COALESCE(m.speaking, 0) AS mastery_speaking,
                        COALESCE(m.observations, 0) AS mastery_observations,
-                       m.updated_at AS mastery_updated_at
+                       m.updated_at AS mastery_updated_at,
+                       COALESCE(x.earned, 0) AS word_xp
                 FROM learning_items i
                 JOIN review_state r ON r.item_id = i.id
                 LEFT JOIN skill_mastery m ON m.concept_key = 'item:' || i.id
+                LEFT JOIN (
+                    SELECT source_id, SUM(amount) AS earned FROM xp_ledger
+                    WHERE source_type IN ('attempt', 'learning_item') GROUP BY source_id
+                ) x ON x.source_id = CAST(i.id AS TEXT)
                 WHERE i.archived_at IS NULL AND i.source_label IN ({placeholders})
                 ORDER BY i.created_at
                 """,
@@ -648,6 +655,7 @@ class LearningRepository:
                         "item_id": record["id"],
                         "status": record["status"],
                         "due_state": record["due_state"],
+                        "xp": int(row["word_xp"]),
                     },
                 )
             return states
@@ -2820,6 +2828,8 @@ class LearningRepository:
             "text_scale",
             "focus_status",
             "avatar_preset_id",
+            "avatar_frame_id",
+            "profile_phrase_id",
             "theme",
         }
         clean: dict[str, Any] = {
@@ -2865,6 +2875,14 @@ class LearningRepository:
                     "avatar_preset_id must be up to 64 lowercase letters, digits or hyphens"
                 )
             clean["avatar_preset_id"] = preset
+        for field, kind in (("avatar_frame_id", "frame-"), ("profile_phrase_id", "phrase-")):
+            if clean.get(field):
+                clean[field] = str(clean[field])
+                if not clean[field].startswith(kind):
+                    raise ValueError(f"{field} must name a {kind[:-1]}")
+                needed = reward_threshold(clean[field])
+                if self.total_xp() < needed:
+                    raise ValueError(f"This {kind[:-1]} unlocks at {needed} XP")
         if "cloud_consent" in clean:
             clean["cloud_consent"] = int(bool(clean["cloud_consent"]))
         if "onboarding_step" in clean and not 0 <= int(clean["onboarding_step"]) <= 4:
@@ -3454,8 +3472,8 @@ class LearningRepository:
                 ORDER BY day
                 """,
                 (
-                    (utc_now() - timedelta(days=30)).isoformat(timespec="seconds"),
-                    (utc_now() - timedelta(days=30)).isoformat(timespec="seconds"),
+                    (utc_now() - timedelta(days=35)).isoformat(timespec="seconds"),
+                    (utc_now() - timedelta(days=35)).isoformat(timespec="seconds"),
                 ),
             ).fetchall()
             mastery_rows = connection.execute(
@@ -3570,6 +3588,25 @@ class LearningRepository:
             if should_close:
                 connection.close()
 
+    def total_xp(self) -> int:
+        """Return the learner's lifetime experience from the ledger.
+
+        Returns:
+            Sum of every award.
+
+        Example:
+            >>> db = Database(Path(":memory:")); db.initialize(); repo = LearningRepository(db)
+            >>> repo.total_xp()
+            0
+        """
+        connection = self.database.connect()
+        should_close = str(self.database.path) != ":memory:"
+        try:
+            return self._total_xp(connection)
+        finally:
+            if should_close:
+                connection.close()
+
     def gamification_status(self) -> dict[str, Any]:
         """Return XP, achievement definitions, unlock state, and streak.
 
@@ -3631,6 +3668,7 @@ class LearningRepository:
                     for definition in ACHIEVEMENTS
                 ],
                 "recent_ledger": ledger,
+                "rewards": reward_shelf(total_xp),
             }
         finally:
             if should_close:
@@ -4826,6 +4864,7 @@ class LearningRepository:
             Used after captures and reviews so rewards arrive immediately.
         """
         metrics = self._metrics(connection)
+        self._award_streak_day(connection, int(metrics["streak_days"]), unlocked_at)
         existing = {
             row["achievement_key"]
             for row in connection.execute(
@@ -4854,6 +4893,41 @@ class LearningRepository:
                 ),
             )
         return newly_unlocked
+
+    def _award_streak_day(self, connection: Any, streak_days: int, now: str) -> None:
+        """Pay the streak bonus once a day, and only on a day that already has practice.
+
+        Args:
+            connection: Active SQLite connection.
+            streak_days: Current streak.
+            now: ISO timestamp shared by the triggering action.
+
+        Returns:
+            None.
+
+        Example:
+            Called by `_unlock_achievements` after every activity.
+        """
+        today = now[:10]
+        amount = streak_bonus(streak_days)
+        if not amount or connection.execute(
+            """
+            SELECT EXISTS(SELECT 1 FROM xp_ledger WHERE source_type = 'streak' AND source_id = ?)
+                OR NOT EXISTS(
+                    SELECT 1 FROM user_events
+                    WHERE event_type = 'review_submitted' AND substr(created_at, 1, 10) = ?
+                )
+            """,
+            (today, today),
+        ).fetchone()[0]:
+            return
+        connection.execute(
+            """
+            INSERT INTO xp_ledger(action, amount, source_type, source_id, metadata_json, created_at)
+            VALUES('streak_day', ?, 'streak', ?, ?, ?)
+            """,
+            (amount, today, json.dumps({"streak_days": streak_days}), now),
+        )
 
     def _award_xp(
         self,

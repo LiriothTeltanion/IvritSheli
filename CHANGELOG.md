@@ -2,8 +2,17 @@
 
 ## Unreleased
 
-- Sent each group of PostgreSQL statements in one trip and moved the connection reset out of the learner's wait. Reading
-  a session or a learner state now costs one trip instead of seven or eight.
+- Added a profile page. It shows the day streak on a five-week calendar, all 240 words by topic with the learner's
+  progress in each, and a plan that can be adjusted by level, minutes, focus and amount of guidance.
+- Practice now unlocks ninety picture frames and forty everyday Hebrew phrases to wear on the profile. They depend on
+  experience only, cannot be bought and never lock again.
+- Levels now run from 1 to 100 and every word has its own level from 0 to 10. A streak adds a daily bonus, and six new
+  milestones mark 14 to 365 days. The new curve never asks for more than the old one, so no learner loses a level.
+- The public demo opens on a sample learner with five weeks of practice. It lives in memory, so a visitor does not wait
+  for the learner database and nothing they try is kept.
+- Fixed a press on a moving picture that restarted the scene and lost the click, the experience bar in Hebrew, and a
+  demo notice that covered part of the screen on phones.
+- Rebuilt eight clips and added six more.
 - Opened the signed-in dashboard with far fewer database trips. Public pages, pictures and clips no longer check the
   session, one page reads the learner state once, and the first three requests run together. A busy answer is asked
   again once.
