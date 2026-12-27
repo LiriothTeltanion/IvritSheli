@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sent each group of PostgreSQL statements in one trip and moved the connection reset out of the learner's wait. Reading
+  a session or a learner state now costs one trip instead of seven or eight.
 - Opened the signed-in dashboard with far fewer database trips. Public pages, pictures and clips no longer check the
   session, one page reads the learner state once, and the first three requests run together. A busy answer is asked
   again once.
