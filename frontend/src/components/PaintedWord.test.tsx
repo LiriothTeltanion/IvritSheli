@@ -60,7 +60,7 @@ describe('painted words', () => {
     expect(screen.getByRole('img', { name: 'Una imagen' })).toBeInTheDocument();
   });
 
-  it('plays from the keyboard or a touch, shows its effect, and rests within five seconds', () => {
+  it('plays from the keyboard or a touch, falls back to steam on a video error, and rests within five seconds', () => {
     vi.useFakeTimers();
     const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
     const frame = container.querySelector('[data-visual-id="food.food"]')!;
@@ -68,6 +68,12 @@ describe('painted words', () => {
     for (let count = 0; count < 2; count += 1) {
       fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
       expect(frame).toHaveAttribute('data-playing');
+      if (count === 0) {
+        const video = container.querySelector('video')!;
+        expect(video.src).toContain('food.food.mp4');
+        fireEvent.error(video);
+      }
+      expect(container.querySelector('video')).toBeNull();
       expect(container.querySelectorAll('.painted-fx__steam')).toHaveLength(3);
     }
     act(() => vi.advanceTimersByTime(4999));
@@ -91,6 +97,10 @@ describe('painted words', () => {
       <DictionaryVisualCue key={stage} visual={visual('food.food')} locale="es" hintStage={stage} />
     ))}</>);
     screen.getAllByRole('button').forEach((button) => fireEvent.click(button));
+    const clips = container.querySelectorAll('video');
+    expect(clips).toHaveLength(1);
+    expect(clips[0]!.muted).toBe(true);
+    fireEvent.error(clips[0]!);
     expect(container.querySelectorAll('.painted-word__effect')).toHaveLength(1);
   });
 
