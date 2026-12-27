@@ -61,6 +61,8 @@
 .learner-calendar__scale i { inline-size: 18px; block-size: 14px; border-radius: 4px; border: 1px solid var(--border); }
 
 .topic-grid, .topic-words ul, .frame-shelf, .phrase-shelf { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.dictionary-topics { display: grid; gap: 14px; }
+.dictionary-topics > p { margin: 0; color: var(--text-soft); }
 .topic-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .topic-card { display: grid; inline-size: 100%; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; background: var(--surface-soft); color: var(--text); text-align: start; cursor: pointer; }
 .topic-card:hover, .topic-card.is-open { border-color: var(--border-strong); background: var(--surface-hover); }

@@ -3,19 +3,19 @@
 // Notes: Experience is earned by practising, never bought, and a reward never locks again. The server decides what is
 //        unlocked. In the read-only demo a visitor can try every unlocked look, and nothing is saved.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { api, retryWhenBusy } from '../api';
+import { useMemo, useRef, useState } from 'react';
+import { api } from '../api';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
 import { frameName, profilePhrase } from '../profileRewards';
 import type {
-  CefrBand, CurriculumTrack, GamificationStatus, LearnerMode, Profile, ProgressData, Reward, WordProgress,
+  CefrBand, CurriculumTrack, GamificationStatus, LearnerMode, Profile, ProgressData, Reward,
 } from '../types';
 import { AvatarFrame } from './AvatarFrame';
 import { ChoiceGroup } from './ChoiceGroup';
-import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { Icon } from './Icon';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
+import { useWordProgress, WordTopics } from './WordTopics';
 import { XPBar } from './XPBar';
 import './learner-profile.css';
 
@@ -53,9 +53,7 @@ export function ProfilePanel({
 }: ProfilePanelProps): React.JSX.Element {
   const { label, locale } = useI18n();
   const copy = learnerProfileCopy(locale);
-  const [words, setWords] = useState<WordProgress | null>(null);
-  const [wordsFailed, setWordsFailed] = useState(false);
-  const [topic, setTopic] = useState<string | null>(null);
+  const { words, failed: wordsFailed, load: loadWords } = useWordProgress();
   const [shelf, setShelf] = useState<'frames' | 'phrases'>('frames');
   const [showLocked, setShowLocked] = useState(true);
   // What the learner sees at once. The saved profile replaces it, or a failed save takes it back.
@@ -63,13 +61,6 @@ export function ProfilePanel({
   const [notice, setNotice] = useState<'saved' | 'error' | null>(null);
   const rewardsRef = useRef<HTMLElement>(null);
   const planRef = useRef<HTMLElement>(null);
-  const topicRef = useRef<HTMLDivElement>(null);
-
-  const loadWords = useCallback((): void => {
-    setWordsFailed(false);
-    retryWhenBusy(api.wordProgress).then(setWords).catch(() => setWordsFailed(true));
-  }, []);
-  useEffect(loadWords, [loadWords]);
 
   const frameId = trying.avatar_frame_id ?? profile.avatar_frame_id;
   const phraseId = trying.profile_phrase_id ?? profile.profile_phrase_id;
@@ -104,14 +95,7 @@ export function ProfilePanel({
   const busiest = Math.max(1, ...days.map((day) => practised.get(day) ?? 0));
   const dateLocale = locale === 'he' ? 'he-IL' : locale === 'es' ? 'es-ES' : 'en-GB';
   const dayName = new Intl.DateTimeFormat(dateLocale, { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  const openTopic = words?.categories.find((category) => category.category === topic);
   const number = new Intl.NumberFormat(dateLocale);
-
-  const chooseTopic = (next: string): void => {
-    const closing = topic === next;
-    setTopic(closing ? null : next);
-    if (!closing) window.requestAnimationFrame(() => topicRef.current?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' }));
-  };
 
   const visible = (rewards: Reward[]): Reward[] => showLocked ? rewards : rewards.filter((reward) => reward.unlocked);
 
@@ -180,59 +164,7 @@ export function ProfilePanel({
           <div><span className="eyebrow"><Icon name="book" size={16} /> {copy.wordsEyebrow}</span><h2 id="learner-words-title">{copy.wordsTitle}</h2></div>
           {words && <span className="count-chip">{words.started}/{words.total}</span>}
         </header>
-        <p>{copy.wordsNote}</p>
-        {wordsFailed && <p role="alert">{copy.wordsError} <button type="button" className="text-button" onClick={loadWords}>{copy.retry}</button></p>}
-        {!words && !wordsFailed && <p role="status" className="muted-copy">{copy.loadingWords}</p>}
-        {words && (
-          <ul className="topic-grid">
-            {words.categories.map((category) => {
-              const cover = category.words.find((word) => word.visual)?.visual;
-              const share = Math.round(category.started / category.total * 100);
-              const mastered = Math.round(category.mastered / category.total * 100);
-              const name = label(category.category);
-              return (
-                <li key={category.category}>
-                  <button
-                    type="button"
-                    className={`topic-card ${topic === category.category ? 'is-open' : ''}`}
-                    aria-expanded={topic === category.category}
-                    onClick={() => chooseTopic(category.category)}
-                  >
-                    {cover && <DictionaryVisualCue visual={cover} locale={locale} size="thumbnail" decorative />}
-                    <span className="topic-card__text">
-                      <strong>{name}</strong>
-                      <span><span aria-hidden="true">{category.started}/{category.total}</span><span className="sr-only">{copy.wordsOf(category.started, category.total)}. {copy.masteredCount(category.mastered)}.</span>{category.due > 0 && <em>{copy.dueCount(category.due)}</em>}</span>
-                      <span className="topic-card__bar"><i style={{ inlineSize: `${share}%` }} /><b style={{ inlineSize: `${mastered}%` }} /></span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-        {openTopic && (
-          <div className="topic-words" ref={topicRef} role="region" aria-label={label(openTopic.category)}>
-            <header>
-              <h3>{label(openTopic.category)}</h3>
-              <span>{copy.wordsOf(openTopic.started, openTopic.total)} · {copy.masteredCount(openTopic.mastered)}</span>
-              <button type="button" className="secondary-button" onClick={onPractise}><Icon name="play" size={16} /> {copy.practiseNow}</button>
-              <button type="button" className="icon-button" aria-label={copy.closeTopic} onClick={() => setTopic(null)}><Icon name="close" size={17} /></button>
-            </header>
-            <ul>
-              {openTopic.words.map((word) => (
-                <li key={word.entry_id}>
-                  <button type="button" className={`topic-word topic-word--${word.status}`} onClick={() => onOpenWord(word.hebrew, word.entry_id)}>
-                    {word.visual && <DictionaryVisualCue visual={word.visual} locale={locale} size="thumbnail" decorative />}
-                    <strong lang="he" dir="rtl">{word.hebrew}</strong>
-                    {locale !== 'he' && <span className="topic-word__meaning">{locale === 'es' ? word.translation_es ?? word.translation_en : word.translation_en}</span>}
-                    <span className="word-level" role="img" aria-label={copy.wordLevel(word.level)} style={{ '--level': word.level } as React.CSSProperties} />
-                    <em>{copy.status[word.status]}</em>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
-        )}
+        <WordTopics words={words} failed={wordsFailed} onRetry={loadWords} onOpenWord={onOpenWord} onPractise={onPractise} />
       </section>
 
       <section className="card learner-rewards" ref={rewardsRef} aria-labelledby="learner-rewards-title">

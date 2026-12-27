@@ -20,6 +20,7 @@ import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import { RegistryPanel } from './RegistryPanel';
 import { ReviewCard } from './ReviewCard';
+import { BrowseTopics } from './WordTopics';
 
 export function LearnPanel({
   initialTab = 'review',
@@ -224,6 +225,7 @@ export function LearnPanel({
               );
             })}
           </div>
+          {!query.trim() && <BrowseTopics onOpenWord={onWordClick} />}
           {!loading && query && dictionaryResults.length === 0 && <p className="muted-copy">{t('noDefinition')}</p>}
         </section>
       )}

@@ -10,6 +10,9 @@
   milestones mark 14 to 365 days. The new curve never asks for more than the old one, so no learner loses a level.
 - The public demo opens on a sample learner with five weeks of practice. It lives in memory, so a visitor does not wait
   for the learner database and nothing they try is kept.
+- The dictionary now opens on the painted words by topic, so a beginner can browse before knowing what to search for.
+- A visitor's demo session is checked once and then remembered for five minutes. Learner sessions are still checked on
+  every request, so signing out ends them at once.
 - Fixed a press on a moving picture that restarted the scene and lost the click, the experience bar in Hebrew, and a
   demo notice that covered part of the screen on phones.
 - Rebuilt eight clips and added six more.

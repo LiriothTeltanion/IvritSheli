@@ -11,7 +11,7 @@ from fastapi.testclient import TestClient
 
 from ivrit_sheli import __version__
 from ivrit_sheli.api import create_app
-from ivrit_sheli.auth import GoogleOAuthClient
+from ivrit_sheli.auth import AuthService, GoogleOAuthClient
 from ivrit_sheli.cloud_repository import STATE_FORMAT, CloudLearningRepository
 from ivrit_sheli.cloud_store import MemoryCloudStore
 from ivrit_sheli.config import Settings
@@ -1155,6 +1155,35 @@ def test_only_data_routes_resolve_the_session(
         assert resolved == []
         assert client.get("/api/v1/auth/me").json()["authenticated"] is True
         assert client.get("/api/v1/dashboard").status_code == 200
-        assert len(resolved) == 2
+        assert len(resolved) == 1  # The demo session is remembered after the first check.
         client.cookies.clear()
         assert client.get("/api/v1/dashboard").status_code == 401
+
+
+def test_a_remembered_demo_session_ends_with_its_logout(tmp_path: Path) -> None:
+    """Remembering a visitor saves a trip to the session table; it must never outlive a logout."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        assert client.get("/api/v1/dashboard").status_code == 200
+        cookies = dict(client.cookies)
+        signed_out = client.post(
+            "/api/v1/auth/logout",
+            headers={"Content-Type": "application/json", "Origin": "http://localhost:5173"},
+        )
+        assert signed_out.status_code == 200
+        client.cookies.update(cookies)
+        assert client.get("/api/v1/dashboard").status_code == 401
+
+
+def test_a_learner_session_is_checked_every_time(tmp_path: Path) -> None:
+    """Signing out on one device ends a real session everywhere at once."""
+    store = MemoryCloudStore()
+    service = AuthService(cloud_settings(tmp_path), store)
+    learner = store.create_test_user("Signed-in learner")
+    store.create_session(learner.id, "learner-token", "csrf", 300)
+    assert service.resolve("learner-token") is not None
+    store.revoke_session("learner-token")
+    assert service.resolve("learner-token") is None
