@@ -9,6 +9,8 @@
 .avatar-stage img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: transform .5s var(--ease); }
 .avatar-stage__scene { transform: scale(1.14) translate(calc(var(--look-x) * -5%), calc(var(--look-y) * -4%)); }
 .avatar-stage .avatar-stage__figure { transform: translate(calc(var(--look-x) * 3%), calc(var(--look-y) * 2%)); transform-origin: 50% 100%; }
+.avatar-stage__aura { transform: translate(calc(var(--look-x) * -2%), calc(var(--look-y) * -2%)); }
+.avatar-stage__sticker { transform: translate(calc(var(--look-x) * 6%), calc(var(--look-y) * 5%)); transform-origin: 76% 73%; }
 .avatar-studio__tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .avatar-studio__bench { min-inline-size: 0; display: grid; gap: 16px; }
 .avatar-studio__groups, .avatar-studio__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -18,6 +20,15 @@
 .avatar-studio__gallery { max-block-size: 520px; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); grid-auto-rows: max-content; gap: 12px; overflow-y: auto; overscroll-behavior: contain; }
 .avatar-studio__part--clothes canvas { transform: scale(1.5); transform-origin: 50% 100%; }
 .avatar-studio__part--clothes .avatar-tile:hover canvas { transform: scale(1.6); }
+.avatar-studio__part--sticker canvas { transform: scale(1.75); transform-origin: 88% 84%; }
+.avatar-studio__part--sticker .avatar-tile:hover canvas { transform: scale(1.9); }
+.avatar-studio__part--sticker .avatar-tile__lock { inset-block: 5px auto; }
+.avatar-studio__part--sticker .avatar-tile.is-locked[aria-pressed="true"]::after { inset-block: auto 5px; inset-inline: 5px auto; }
+.avatar-studio__prizes { margin: 0 0 10px; color: var(--text-muted); font-size: var(--text-sm); }
+.avatar-tile__lock { position: absolute; inset-block-end: 5px; inset-inline: 5px; padding: 3px 4px; border: 1px solid rgba(255, 255, 255, .34); border-radius: 999px; background: rgba(6, 18, 28, .82); color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.avatar-tile.is-locked canvas { filter: saturate(.55) brightness(.86); }
+.avatar-tile.is-locked:hover canvas, .avatar-tile.is-locked[aria-pressed="true"] canvas { filter: none; }
+.avatar-tile.is-locked[aria-pressed="true"]::after { inset-block: 5px auto; }
 .avatar-studio__swatches { display: flex; flex-wrap: wrap; gap: 10px; }
 
 .avatar-tile { position: relative; padding: 0; aspect-ratio: 1; border: 2px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--surface-soft); cursor: pointer; transition: transform .22s var(--ease), border-color .22s, box-shadow .22s; }
@@ -41,6 +52,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .avatar-studio__face .avatar-frame__face { animation: avatar-pop .42s var(--ease); }
   .avatar-stage__figure { animation: avatar-arrive .6s var(--ease); }
+  .avatar-stage__aura { animation: avatar-light 5s ease-in-out infinite; }
+  .avatar-stage__sticker { animation: avatar-stick .7s var(--ease), avatar-wiggle 6s ease-in-out .7s infinite; }
+  @keyframes avatar-light { 50% { scale: 1.045; opacity: .82; } }
+  @keyframes avatar-stick { 0% { scale: 1.6; opacity: 0; } 60% { scale: .94; opacity: 1; } }
+  @keyframes avatar-wiggle { 0%, 82%, 100% { rotate: 0deg; } 87% { rotate: -5deg; } 93% { rotate: 4deg; } }
   .avatar-stage__scene { animation: avatar-place 4s ease-out; }
   @keyframes avatar-arrive { 0% { scale: .97 .95; } 45% { scale: 1.015 1.03; } }
   @keyframes avatar-place { from { scale: 1.12; } }

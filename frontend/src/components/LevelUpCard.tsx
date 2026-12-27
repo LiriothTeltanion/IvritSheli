@@ -3,6 +3,8 @@
 // Notes: It never takes the focus or covers the exercise, so a learner in the middle of an answer can finish it. The
 //        gifts are the difference between two answers from the server, so nothing is promised that is not already theirs.
 
+import { AVATAR_LOOKS, decodeAvatar, encodeAvatar, extraReward, type AvatarPart, type AvatarRecipe } from '../avatarMaker';
+import { avatarStudioCopy } from '../avatarStudioCopy';
 import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
@@ -16,13 +18,21 @@ import './level-up.css';
 
 const MAX_GIFTS = 3;
 
-/** Ids of the rewards that are open now and were not before. Scenes come first because only a level brings them. */
+/** Ids of the rewards that are open now and were not before. What only a level brings comes first. */
 export function newRewards(before: GamificationStatus, after: GamificationStatus): string[] {
   const open = (status: GamificationStatus): string[] =>
-    [status.rewards?.scenes, status.rewards?.frames, status.rewards?.phrases]
+    [status.rewards?.scenes, status.rewards?.stickers, status.rewards?.auras, status.rewards?.backdrops, status.rewards?.frames, status.rewards?.phrases]
       .flatMap((items) => items ?? []).filter((item) => item.unlocked).map((item) => item.id);
   const known = new Set(open(before));
   return open(after).filter((id) => !known.has(id));
+}
+
+/** An avatar extra, shown on the learner's own made face, or on the first character when they wear something else. */
+function ExtraGift({ part, option, avatarId }: { part: AvatarPart; option: number; avatarId?: string | undefined }): React.JSX.Element {
+  const { locale } = useI18n();
+  const base: AvatarRecipe = decodeAvatar(avatarId) ?? AVATAR_LOOKS[0]!;
+  const picture = useAvatarUrl(encodeAvatar({ ...base, [part]: option }));
+  return <>{picture && <img className="level-up__extra" src={picture} alt="" width={160} height={160} />}<span>{avatarStudioCopy(locale).part[part]}</span></>;
 }
 
 interface LevelUpCardProps {
@@ -54,11 +64,14 @@ export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, initial
           <ul>
             {gifts.slice(0, MAX_GIFTS).map((id) => {
               const scene = profileScene(id);
+              const extra = extraReward(id);
               return (
                 <li key={id}>
                   {scene
                     ? <><img src={paintedSource(scene.picture, 'small')} alt="" width={360} height={270} /><span>{scene.name[locale]}</span></>
-                    : profilePhrase(id)
+                    : extra
+                      ? <ExtraGift {...extra} avatarId={avatarId} />
+                      : profilePhrase(id)
                       ? <ProfilePhraseBadge phraseId={id} locale={locale} />
                       : <><AvatarFrame frameId={id} imageUrl={avatarUrl} initial={initial} /><span>{frameName(id, locale)}</span></>}
                 </li>

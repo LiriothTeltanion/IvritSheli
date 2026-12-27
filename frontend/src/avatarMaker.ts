@@ -4,6 +4,7 @@
 //        column. New options go at the END of a list and new parts at the END of AVATAR_PARTS, or saved avatars change face.
 //        Every piece was painted on the same mannequin, so all of them share one 362-pixel square and simply stack.
 
+import { AURAS, drawAura } from './avatarAuras';
 import { paintedSource } from './visuals/paintedWords';
 
 type Rgb = readonly [number, number, number];
@@ -24,6 +25,12 @@ const STUDIO: ReadonlyArray<readonly [string, string]> = [
   ['#7fe3d4', '#0e6b74'], ['#ffd58a', '#d9583b'], ['#a9c8ff', '#3459a8'], ['#f7b5cf', '#8b3f8f'],
   ['#c8eaa1', '#2f6b45'], ['#8f7bff', '#1b1450'], ['#ff8fb1', '#33115c'], ['#e9eef3', '#7b8da0'],
 ];
+/** Painted places earned by level. They stay sharper than the first ones, because they are the prize. */
+const BACKDROPS = [
+  'weather.sun', 'transport.train', 'nature.nature', 'places.city', 'weather.rain', 'home.kitchen',
+  'time.morning', 'nature.tree', 'weather.winter', 'places.beer_sheva', 'transport.street', 'places.park',
+] as const;
+const STICKERS = 24;
 /** Hats that press the hair down, with the line (in piece pixels) above which no hair may show. */
 const HAT_BRIM: Readonly<Record<number, number>> = { 1: 92, 2: 129, 3: 134, 4: 140, 9: 133, 10: 125, 11: 146, 12: 143 };
 const HEADSCARF = 5;
@@ -31,7 +38,8 @@ const HEADSCARF = 5;
 /** Part name and how many options it has, in recipe order. */
 export const AVATAR_PARTS = [
   ['face', 24], ['skin', SKIN.length], ['hair', 25], ['hairColor', HAIR.length], ['beard', 6], ['glasses', 7], ['earrings', 2],
-  ['hat', 13], ['clothes', 24], ['clothesColor', CLOTH.length + 1], ['scene', SCENES.length + STUDIO.length],
+  ['hat', 13], ['clothes', 24], ['clothesColor', CLOTH.length + 1], ['scene', SCENES.length + STUDIO.length + BACKDROPS.length],
+  ['sticker', STICKERS + 1], ['aura', AURAS + 1],
 ] as const;
 
 export type AvatarPart = (typeof AVATAR_PARTS)[number][0];
@@ -47,6 +55,30 @@ export const PART_COLORS: Partial<Record<AvatarPart, readonly string[]>> = {
 };
 
 const PREFIX = 'me-';
+/** Avatars saved before stickers and lights existed have a shorter code. They wear neither. */
+const FIRST_PARTS = 11;
+
+/** The level that opens an option, or 1 when it is open to everyone. The server holds the same rule and has the last word. */
+export function optionLevel(part: AvatarPart, option: number): number {
+  const [position, free, step] = part === 'sticker' ? [option, 2, 4]
+    : part === 'aura' ? [option, 1, 9]
+      : part === 'scene' ? [option - SCENES.length - STUDIO.length + 1, 0, 8] : [0, 0, 0];
+  return Math.max(1, (position - free) * step);
+}
+
+/** The level a whole avatar needs: that of its most valuable option. */
+export function avatarLevel(recipe: AvatarRecipe): number {
+  return Math.max(...AVATAR_PARTS.map(([part]) => optionLevel(part, recipe[part])));
+}
+
+/** The option behind a reward id such as `sticker-03`, on a figure that shows it well. */
+export function extraReward(id: string): { part: AvatarPart; option: number } | undefined {
+  const [, kind, number] = /^(sticker|aura|backdrop)-(\d{2})$/.exec(id) ?? [];
+  if (!kind) return undefined;
+  return kind === 'backdrop'
+    ? { part: 'scene', option: SCENES.length + STUDIO.length + Number(number) - 1 }
+    : { part: kind as AvatarPart, option: Number(number) };
+}
 
 export function encodeAvatar(recipe: AvatarRecipe): string {
   return PREFIX + AVATAR_PARTS.map(([part]) => recipe[part].toString(36)).join('');
@@ -54,27 +86,32 @@ export function encodeAvatar(recipe: AvatarRecipe): string {
 
 /** Returns null for anything that is not a complete recipe. */
 export function decodeAvatar(id: string | null | undefined): AvatarRecipe | null {
-  if (!id?.startsWith(PREFIX) || id.length !== PREFIX.length + AVATAR_PARTS.length) return null;
+  const length = (id?.length ?? 0) - PREFIX.length;
+  if (!id?.startsWith(PREFIX) || (length !== AVATAR_PARTS.length && length !== FIRST_PARTS)) return null;
   const recipe = {} as AvatarRecipe;
   for (const [index, [part, options]] of AVATAR_PARTS.entries()) {
-    const value = Number.parseInt(id[PREFIX.length + index]!, 36);
+    const value = Number.parseInt(id[PREFIX.length + index] ?? '0', 36);
     if (!(value < options)) return null;
     recipe[part] = value;
   }
   return recipe;
 }
 
-export function randomAvatar(random: () => number = Math.random): AvatarRecipe {
+export function randomAvatar(random: () => number = Math.random, level = 1): AvatarRecipe {
   const recipe = Object.fromEntries(AVATAR_PARTS.map(([part, options]) => [part, Math.floor(random() * options)])) as AvatarRecipe;
   // A surprise should look like someone, not like everything at once: most faces come without each of the extras.
-  for (const part of ['beard', 'glasses', 'earrings', 'hat', 'clothesColor'] as const) if (random() < 0.66) recipe[part] = 0;
+  for (const part of ['beard', 'glasses', 'earrings', 'hat', 'clothesColor', 'sticker', 'aura'] as const) if (random() < 0.66) recipe[part] = 0;
   // The second dozen of faces and hairstyles was painted on a broader head; beards were painted for it.
   if (recipe.face < 12) recipe.beard = 0;
+  // A surprise can be worn at once, so it never uses something the learner has not reached.
+  for (const part of ['scene', 'sticker', 'aura'] as const) {
+    while (optionLevel(part, recipe[part]) > level) recipe[part] = Math.floor(recipe[part] / 2);
+  }
   return recipe;
 }
 
 const look = (...values: number[]): AvatarRecipe => (
-  Object.fromEntries(AVATAR_PARTS.map(([part], index) => [part, values[index]!])) as AvatarRecipe
+  Object.fromEntries(AVATAR_PARTS.map(([part], index) => [part, values[index] ?? 0])) as AvatarRecipe
 );
 
 /** Twelve characters to start from: face, skin, hair, hair colour, beard, glasses, earrings, hat, clothes, colour, scene. */
@@ -193,11 +230,13 @@ async function drawScene(context: CanvasRenderingContext2D, scene: number, size:
     context.fillRect(0, 0, size, size);
     return;
   }
-  const picture = await loadPicture(paintedSource(SCENES[scene]!, 'small'));
+  const earned = BACKDROPS[scene - SCENES.length - STUDIO.length];
+  const picture = await loadPicture(paintedSource(earned ?? SCENES[scene]!, 'small'));
   // Shrinking and enlarging the painting is a blur every browser has: the place stays readable and the face leads.
-  const [small, brush] = canvasOf(30);
+  const detail = earned ? 84 : 30;
+  const [small, brush] = canvasOf(detail);
   const side = Math.min(picture.naturalWidth, picture.naturalHeight);
-  brush.drawImage(picture, (picture.naturalWidth - side) / 2, 0, side, side, 0, 0, 30, 30);
+  brush.drawImage(picture, (picture.naturalWidth - side) / 2, 0, side, side, 0, 0, detail, detail);
   context.drawImage(small, 0, 0, size, size);
 }
 
@@ -237,24 +276,46 @@ async function drawFigure(context: CanvasRenderingContext2D, recipe: AvatarRecip
   for (const part of [glasses, hat]) if (part) context.drawImage(part, 0, 0);
 }
 
+/** The sticker sits on the shoulder, inside the circle every frame cuts and clear of the level medal. */
+async function drawSticker(context: CanvasRenderingContext2D, sticker: number, size: number): Promise<void> {
+  if (!sticker) return;
+  const side = size * 0.34;
+  const picture = await layer(piece('sticker', sticker), Math.round(side));
+  context.save();
+  context.translate(size * 0.765, size * 0.725);
+  context.rotate(0.13);
+  context.shadowColor = 'rgb(0 0 0 / .42)';
+  context.shadowBlur = size * 0.022;
+  context.shadowOffsetY = size * 0.012;
+  context.drawImage(picture, -side / 2, -side / 2, side, side);
+  context.restore();
+}
+
+export type AvatarLayer = 'scene' | 'aura' | 'figure' | 'sticker';
+
+async function drawLayers(context: CanvasRenderingContext2D, recipe: AvatarRecipe, size: number, only?: AvatarLayer): Promise<void> {
+  if (!only || only === 'scene') await drawScene(context, recipe.scene, size);
+  if (!only || only === 'aura') drawAura(context, recipe.aura, size);
+  if (!only || only === 'figure') await drawFigure(context, recipe, size);
+  if (!only || only === 'sticker') await drawSticker(context, recipe.sticker, size);
+}
+
 /** Draws a small avatar straight into a tile. `current` says whether the tile still wants this one when it is ready. */
 export async function paintAvatar(target: HTMLCanvasElement, recipe: AvatarRecipe, current: () => boolean): Promise<void> {
   const size = target.width;
   const [canvas, context] = canvasOf(size);
-  await drawScene(context, recipe.scene, size);
-  await drawFigure(context, recipe, size);
+  await drawLayers(context, recipe, size);
   if (current()) target.getContext('2d')?.drawImage(canvas, 0, 0);
 }
 
-/** Draws the whole avatar, or only its scene or figure, and returns an address any `<img>` can show. */
-export function composeAvatar(recipe: AvatarRecipe, size = PIECE_SIZE, only?: 'scene' | 'figure'): Promise<string> {
+/** Draws the whole avatar, or only one of its layers, and returns an address any `<img>` can show. */
+export function composeAvatar(recipe: AvatarRecipe, size = PIECE_SIZE, only?: AvatarLayer): Promise<string> {
   const key = `${encodeAvatar(recipe)}@${size}${only ?? ''}`;
   let url = finished.get(key);
   if (!url) {
     url = (async () => {
       const [canvas, context] = canvasOf(size);
-      if (only !== 'figure') await drawScene(context, recipe.scene, size);
-      if (only !== 'scene') await drawFigure(context, recipe, size);
+      await drawLayers(context, recipe, size, only);
       const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/webp', 0.92));
       if (!blob) throw new Error('The avatar could not be drawn');
       return URL.createObjectURL(blob);

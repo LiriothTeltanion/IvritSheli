@@ -24,6 +24,12 @@ describe('LevelUpCard', () => {
     expect(newRewards(status(4, 2, 1), status(5, 2, 1))).toEqual([]);
   });
 
+  it('names an avatar extra by what it is', () => {
+    render(<I18nProvider><LevelUpCard level={9} gifts={['aura-02', 'sticker-04']} initial="D" onSeeRewards={vi.fn()} onClose={vi.fn()} /></I18nProvider>);
+    expect(screen.getByText('Light')).toBeInTheDocument();
+    expect(screen.getByText('Sticker')).toBeInTheDocument();
+  });
+
   it('announces the level, shows the gift and leaves the focus where it was', () => {
     const onSeeRewards = vi.fn();
     const answer = document.body.appendChild(document.createElement('input'));

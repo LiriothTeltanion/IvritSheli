@@ -1,6 +1,6 @@
 """
 Module: profile rewards
-Purpose: Decide which avatar frames, Hebrew phrases and profile scenes a learner's experience has unlocked.
+Purpose: Decide which frames, phrases, scenes and avatar extras a learner's experience has unlocked.
 Author: Kevin "Lirioth" Cusnir
 Date: 2026-12-27 | TZ: Asia/Jerusalem
 Notes: Only the rule lives here. How a frame looks and what a phrase says is a frontend catalogue.
@@ -9,6 +9,7 @@ Notes: Only the rule lives here. How a frame looks and what a phrase says is a f
 from __future__ import annotations
 
 import math
+from functools import partial
 
 from ivrit_sheli.gamification import xp_threshold_for_level
 
@@ -20,6 +21,16 @@ FREE_FRAMES = 3
 FREE_PHRASES = 2
 FREE_SCENES = 2
 LEVELS_PER_SCENE = 5
+STICKER_COUNT = 24
+AURA_COUNT = 12
+BACKDROP_COUNT = 12
+# An avatar code is `me-` and one base-36 digit per part. These are the digits that hold something earned.
+AVATAR_PREFIX = "me-"
+SCENE_DIGIT = 10
+STICKER_DIGIT = 11
+AURA_DIGIT = 12
+# The background digit counts from zero, and its first options are open to everyone.
+OPEN_BACKDROPS = 24
 
 
 def _threshold(position: int, free: int, step: int) -> int:
@@ -96,6 +107,85 @@ def scene_threshold(position: int) -> int:
     return xp_threshold_for_level((position - FREE_SCENES) * LEVELS_PER_SCENE)
 
 
+def extra_level(kind: str, position: int) -> int:
+    """Return the level that opens one avatar extra.
+
+    Two stickers and one light are open from the start. After that a sticker arrives every four levels, a light every
+    nine and a painted background every eight, so the three rarely land on the same day.
+
+    Args:
+        kind: `sticker`, `aura` or `backdrop`.
+        position: One-based place in the collection.
+
+    Returns:
+        Level from 1 to 100.
+
+    Raises:
+        ValueError: If the extra does not exist.
+
+    Example:
+        >>> extra_level("sticker", 3), extra_level("aura", 12), extra_level("backdrop", 1)
+        (4, 99, 8)
+    """
+    count, free, step = {
+        "sticker": (STICKER_COUNT, 2, 4),
+        "aura": (AURA_COUNT, 1, 9),
+        "backdrop": (BACKDROP_COUNT, 0, 8),
+    }.get(kind, (0, 0, 0))
+    if not 1 <= position <= count:
+        raise ValueError("This avatar extra does not exist")
+    return max(1, (position - free) * step)
+
+
+def extra_threshold(kind: str, position: int) -> int:
+    """Return the total experience at which one avatar extra opens.
+
+    Args:
+        kind: `sticker`, `aura` or `backdrop`.
+        position: One-based place in the collection.
+
+    Returns:
+        Experience needed, which is where its level starts.
+
+    Example:
+        >>> extra_threshold("sticker", 1)
+        0
+    """
+    return xp_threshold_for_level(extra_level(kind, position))
+
+
+def avatar_threshold(avatar_id: str) -> int:
+    """Return the experience needed to wear an avatar, which is that of its most valuable extra.
+
+    Args:
+        avatar_id: Id of a ready portrait, or the code of a made avatar.
+
+    Returns:
+        Experience needed. Portraits and avatars without extras are free.
+
+    Raises:
+        ValueError: If the code names an extra that does not exist.
+
+    Example:
+        >>> avatar_threshold("art-people-01"), avatar_threshold("me-00000000000")
+        (0, 0)
+    """
+    if not avatar_id.startswith(AVATAR_PREFIX):
+        return 0
+    digits = avatar_id[len(AVATAR_PREFIX) :]
+
+    def option(digit: int) -> int:
+        # Codes saved before stickers and lights existed are shorter, and mean "none" for both.
+        return int(digits[digit], 36) if len(digits) > digit and digits[digit] != "-" else 0
+
+    extras = (
+        ("backdrop", option(SCENE_DIGIT) - OPEN_BACKDROPS + 1),
+        ("sticker", option(STICKER_DIGIT)),
+        ("aura", option(AURA_DIGIT)),
+    )
+    return max([0, *(extra_threshold(kind, position) for kind, position in extras if position > 0)])
+
+
 def reward_threshold(reward_id: str) -> int:
     """Return the experience behind an id such as `frame-07` or `phrase-12`.
 
@@ -120,6 +210,8 @@ def reward_threshold(reward_id: str) -> int:
             return phrase_threshold(int(number))
         if kind == "scene":
             return scene_threshold(int(number))
+        if kind in {"sticker", "aura", "backdrop"}:
+            return extra_threshold(kind, int(number))
     raise ValueError("This reward does not exist")
 
 
@@ -130,7 +222,7 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
         total_xp: Lifetime experience.
 
     Returns:
-        Frames, phrases and scenes in unlocking order.
+        Frames, phrases, scenes and avatar extras in unlocking order.
 
     Example:
         >>> sum(bool(item["unlocked"]) for item in reward_shelf(0)["frames"])
@@ -149,5 +241,8 @@ def reward_shelf(total_xp: int) -> dict[str, list[dict[str, object]]]:
             ("frames", "frame", FRAME_COUNT, frame_threshold),
             ("phrases", "phrase", PHRASE_COUNT, phrase_threshold),
             ("scenes", "scene", SCENE_COUNT, scene_threshold),
+            ("stickers", "sticker", STICKER_COUNT, partial(extra_threshold, "sticker")),
+            ("auras", "aura", AURA_COUNT, partial(extra_threshold, "aura")),
+            ("backdrops", "backdrop", BACKDROP_COUNT, partial(extra_threshold, "backdrop")),
         )
     }

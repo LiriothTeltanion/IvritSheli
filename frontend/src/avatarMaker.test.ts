@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { AVATAR_LOOKS, AVATAR_PARTS, decodeAvatar, encodeAvatar, paintPixels, randomAvatar } from './avatarMaker';
+import { avatarLevel, AVATAR_LOOKS, AVATAR_PARTS, decodeAvatar, encodeAvatar, extraReward, optionLevel, paintPixels, randomAvatar } from './avatarMaker';
 import { AVATAR_PRESETS, avatarSource } from './profileAvatarPresets';
 
 const PIECES = new Set(Object.keys(import.meta.glob('../public/assets/avatars/kit/*.webp', { query: '?url' })));
@@ -13,7 +13,7 @@ const paint = (pixel: number[], ...how: Parameters<typeof paintPixels> extends [
 describe('avatar maker', () => {
   it('keeps a recipe through its saved id, within what the profile field accepts', () => {
     for (let step = 0; step < 60; step += 1) {
-      const recipe = randomAvatar(() => (step * 0.37 + 0.011) % 1);
+      const recipe = randomAvatar(() => (step * 0.37 + 0.011) % 1, 100);
       const id = encodeAvatar(recipe);
       expect(id).toMatch(/^[a-z0-9-]{1,64}$/);
       expect(decodeAvatar(id)).toEqual(recipe);
@@ -33,13 +33,38 @@ describe('avatar maker', () => {
       ['face', OPTIONS.face!], ['clothes', OPTIONS.clothes!],
       // Option zero of these parts means "none", so it needs no picture.
       ['hair', OPTIONS.hair! - 1], ['beard', OPTIONS.beard! - 1], ['glasses', OPTIONS.glasses! - 1],
-      ['earrings', OPTIONS.earrings! - 1], ['hat', OPTIONS.hat! - 1],
+      ['earrings', OPTIONS.earrings! - 1], ['hat', OPTIONS.hat! - 1], ['sticker', OPTIONS.sticker! - 1],
     ];
     for (const [kind, count] of files) {
       for (let index = 1; index <= count; index += 1) {
         const file = `../public/assets/avatars/kit/${kind}-${String(index).padStart(2, '0')}.webp`;
         expect(PIECES.has(file), file).toBe(true);
       }
+    }
+  });
+
+  it('still reads an avatar saved before stickers and lights existed', () => {
+    const today = encodeAvatar(AVATAR_LOOKS[3]!);
+    expect(decodeAvatar(today.slice(0, -2))).toEqual(AVATAR_LOOKS[3]);
+    expect(decodeAvatar(today.slice(0, -1))).toBeNull();
+  });
+
+  it('opens each extra at the level the server asks for', () => {
+    // The same milestones are checked in backend/tests/test_rewards.py.
+    expect([1, 2, 3, 24].map((option) => optionLevel('sticker', option))).toEqual([1, 1, 4, 88]);
+    expect([0, 1, 2, 12].map((option) => optionLevel('aura', option))).toEqual([1, 1, 9, 99]);
+    expect([0, 23, 24, 35].map((option) => optionLevel('scene', option))).toEqual([1, 1, 8, 96]);
+    expect(optionLevel('hat', 12)).toBe(1);
+    expect(AVATAR_LOOKS.map(avatarLevel)).toEqual(AVATAR_LOOKS.map(() => 1));
+    expect(extraReward('sticker-24')).toEqual({ part: 'sticker', option: 24 });
+    expect(extraReward('backdrop-12')).toEqual({ part: 'scene', option: 35 });
+    expect(extraReward('frame-01')).toBeUndefined();
+  });
+
+  it('surprises only with what the learner can wear', () => {
+    for (let step = 0; step < 80; step += 1) {
+      const recipe = randomAvatar(() => (step * 0.61 + 0.7) % 1, 12);
+      expect(avatarLevel(recipe)).toBeLessThanOrEqual(12);
     }
   });
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Forty-eight new rewards for a made avatar: 24 painted stickers, 12 lights behind the figure and 12 sharper backgrounds,
+  opened by level up to 99. Together with frames, phrases and scenes there are now 200 rewards. Any of them can be tried on
+  at once, and the button says at which level it can be worn. The server refuses an avatar with an extra not yet earned.
+- The avatar stage now moves place, light, person and sticker apart. Avatars saved before this change keep their look.
+
 ## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
 
 Every one of the 240 words has its own painting (240/240). The latest published source release is v2.13.0.

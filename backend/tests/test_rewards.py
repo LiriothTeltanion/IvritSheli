@@ -19,6 +19,8 @@ from ivrit_sheli.rewards import (
     FRAME_COUNT,
     PHRASE_COUNT,
     SCENE_COUNT,
+    avatar_threshold,
+    extra_level,
     reward_shelf,
     reward_threshold,
 )
@@ -45,10 +47,11 @@ def test_the_shelf_holds_ninety_frames_and_forty_phrases_that_never_get_cheaper(
     shelf = reward_shelf(0)
 
     assert (len(shelf["frames"]), len(shelf["phrases"])) == (FRAME_COUNT, PHRASE_COUNT) == (90, 40)
-    for rewards in shelf.values():
+    for name, rewards in shelf.items():
         prices = [reward["required_xp"] for reward in rewards]
         assert prices == sorted(prices)  # type: ignore[type-var]
-        assert prices[0] == 0
+        # Every collection but the earned backgrounds has something for the first day.
+        assert (prices[0] == 0) is (name != "backdrops")
 
 
 def test_a_reward_opens_exactly_at_its_price() -> None:
@@ -62,7 +65,7 @@ def test_a_reward_opens_exactly_at_its_price() -> None:
     assert is_open(price) is True
 
 
-@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "hat-01", "frame-1"])
+@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "sticker-25", "aura-13", "backdrop-13", "hat-01", "frame-1"])
 def test_an_unknown_reward_has_no_price(reward_id: str) -> None:
     with pytest.raises(ValueError):
         reward_threshold(reward_id)
@@ -84,6 +87,36 @@ def test_a_scene_is_kept_only_when_its_level_was_reached(repository: LearningRep
     with pytest.raises(ValueError):
         repository.update_profile({"profile_scene_id": "frame-01"})
     assert repository.get_profile()["profile_scene_id"] == "scene-02"
+
+
+def test_the_shelf_offers_two_hundred_rewards_and_the_last_arrives_near_the_top() -> None:
+    shelf = reward_shelf(xp_threshold_for_level(100))
+
+    assert sum(len(rewards) for rewards in shelf.values()) == 200
+    assert all(reward["unlocked"] for name in ("stickers", "auras", "backdrops") for reward in shelf[name])
+    assert (extra_level("sticker", 24), extra_level("aura", 12), extra_level("backdrop", 12)) == (88, 99, 96)
+
+
+def test_an_avatar_costs_as_much_as_its_most_valuable_extra() -> None:
+    plain = "me-" + "0" * 10
+
+    assert avatar_threshold(plain + "n") == avatar_threshold(plain + "n21") == 0
+    assert avatar_threshold(plain + "o") == xp_threshold_for_level(8)
+    assert avatar_threshold(plain + "z10") == xp_threshold_for_level(96)
+    assert avatar_threshold(plain + "03c") == xp_threshold_for_level(99)
+    with pytest.raises(ValueError):
+        avatar_threshold(plain + "0z0")
+
+
+def test_a_locked_avatar_extra_is_refused_and_the_old_avatar_stays(repository: LearningRepository) -> None:
+    worn = "me-0000000000012"
+    with pytest.raises(ValueError):
+        repository.update_profile({"avatar_preset_id": worn[:-2] + "30"})
+    kept = worn[:-1] + "1"
+    assert repository.update_profile({"avatar_preset_id": kept})["avatar_preset_id"] == kept
+    with pytest.raises(ValueError):
+        repository.update_profile({"avatar_preset_id": worn})
+    assert repository.get_profile()["avatar_preset_id"] == kept
 
 
 def test_a_learner_wears_what_they_earned_and_nothing_else(repository: LearningRepository) -> None:

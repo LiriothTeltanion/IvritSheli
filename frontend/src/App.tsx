@@ -1264,6 +1264,7 @@ export default function App(): React.JSX.Element {
             <SettingsPanel
               profile={profile}
               savedAccounts={savedAccounts}
+              learnerLevel={gamification?.xp.level}
               /* 2026-08-26: neither of these was passed. `SettingsPanel`
                  declares `theme` with a default of 'dark' and calls
                  `onThemeChange?.(next)`, so the Claro card did nothing at all

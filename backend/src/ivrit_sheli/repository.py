@@ -78,7 +78,7 @@ from ivrit_sheli.local_learning_engine import (
 from ivrit_sheli.normalization import normalize_hebrew
 from ivrit_sheli.personalization import MasteryState, focus_summary, update_mastery
 from ivrit_sheli.recommendation import RecommendationCandidate, rank_candidates
-from ivrit_sheli.rewards import reward_shelf, reward_threshold
+from ivrit_sheli.rewards import avatar_threshold, reward_shelf, reward_threshold
 from ivrit_sheli.scheduler import ReviewPolicy, ReviewState, review_urgency
 
 PRONUNCIATION_MASTERY_THRESHOLD = 70
@@ -2877,6 +2877,9 @@ class LearningRepository:
                 raise ValueError(
                     "avatar_preset_id must be up to 64 lowercase letters, digits or hyphens"
                 )
+            needed = avatar_threshold(preset)
+            if self.total_xp() < needed:
+                raise ValueError(f"This avatar has an extra that unlocks at {needed} XP")
             clean["avatar_preset_id"] = preset
         for field, kind in (
             ("avatar_frame_id", "frame-"),
