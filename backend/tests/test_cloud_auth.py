@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 from typing import Any
+from unittest.mock import Mock
 from urllib.parse import parse_qs, urlparse
 
 import pytest
@@ -1131,6 +1132,47 @@ def test_a_shared_snapshot_never_hides_a_write() -> None:
     before = len(repository.list_items())
     repository.create_item({"hebrew_text": "שלום", "translation_en": "hello"})
     assert len(repository.list_items()) == before + 1
+
+
+def test_repeated_reads_load_a_learner_once_and_never_share_them() -> None:
+    """A loaded learner may be copied within one request, and never reaches another person."""
+    store = MemoryCloudStore()
+    people = [store.create_test_user(name) for name in ("First learner", "Second learner")]
+    for user, word in zip(people, ("שלום", "תודה"), strict=True):
+        CloudLearningRepository(store, user.id, user.display_name).create_item(
+            {"hebrew_text": word, "translation_en": "word"}
+        )
+    seen = []
+    for user in (*people, *people):
+        repository = CloudLearningRepository(store, user.id, user.display_name)
+        repository.reuse_snapshot()
+        hydrate = repository._hydrate
+        repository._hydrate = Mock(side_effect=hydrate)  # type: ignore[method-assign]
+        words = [[item["hebrew_text"] for item in repository.list_items()] for _ in range(3)]
+        assert words[0] == words[1] == words[2]
+        assert repository.get_profile()["display_name"] == user.display_name
+        assert repository._hydrate.call_count == 1  # type: ignore[attr-defined]
+        seen.append(words[0])
+    assert seen == [["שלום"], ["תודה"]] * 2
+
+
+def test_the_kept_demo_learner_cannot_be_changed_by_a_visitor(tmp_path: Path) -> None:
+    """Every visitor reads a copy of the sample learner, even after one tries to change it."""
+    with TestClient(
+        create_app(
+            cloud_settings(tmp_path), cloud_store=MemoryCloudStore(), oauth_client=FakeGitHubOAuth()
+        )
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        before = client.get("/api/v1/profile").json()
+        demo = CloudLearningRepository(
+            client.app.state.services.demo_store, "demo", "Visitor", seed_demo=True
+        )
+        database, _ = demo._loaded_copy(demo.store.read_state("demo"))
+        database.connect().execute("UPDATE profiles SET display_name = 'Changed'")
+        database.close()
+        assert demo.get_profile()["display_name"] != "Changed"
+        assert client.get("/api/v1/profile").json() == before
 
 
 def test_only_data_routes_resolve_the_session(

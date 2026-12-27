@@ -8,6 +8,7 @@ offline behavior stable while making PostgreSQL the durable cloud system of reco
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypeVar, cast
@@ -53,6 +54,11 @@ Result = TypeVar("Result")
 class CloudLearningRepository:
     """Expose the local domain repository against one authenticated tenant document."""
 
+    # The demo learner is the same read-only state for everyone, so its loaded database can be
+    # kept between requests. A real learner's is only ever kept inside their own request.
+    _demo_original: tuple[dict[str, Any], Database] | None = None
+    _demo_lock = threading.Lock()
+
     def __init__(
         self,
         store: LearnerStateStore,
@@ -69,6 +75,7 @@ class CloudLearningRepository:
         self.seed_demo = seed_demo
         self._cached_state: dict[str, Any] | None = None
         self._one_snapshot = False
+        self._original: tuple[dict[str, Any], Database] | None = None
         self._ensure_initialized()
 
     def _ensure_initialized(self) -> None:
@@ -94,8 +101,7 @@ class CloudLearningRepository:
         self._cached_state = self.store.read_state(self.user_id)
 
     def _hydrate(self, state: dict[str, Any]) -> tuple[Database, LearningRepository]:
-        database = Database(Path(":memory:"))
-        database.initialize()
+        database = Database.blank_in_memory()
         tables = state.get("tables") if state.get("format") == STATE_FORMAT else None
         if isinstance(tables, dict):
             connection = database.connect()
@@ -175,12 +181,33 @@ class CloudLearningRepository:
         state = self._cached_state or self.store.read_state(self.user_id)
         # Reused once by default. A page that reads several times keeps one snapshot instead.
         self._cached_state = state if self._one_snapshot else None
-        database, repository = self._hydrate(state)
+        database, repository = self._loaded_copy(state)
         try:
             target = getattr(repository, method)
             return target(*args, **kwargs)
         finally:
             database.close()
+
+    def _loaded_copy(self, state: dict[str, Any]) -> tuple[Database, LearningRepository]:
+        """Load a state once and copy it for each read that repeats it.
+
+        Every read still gets a database of its own. The original is matched by identity, so
+        a new state is always loaded again.
+        """
+        if self.seed_demo:
+            with CloudLearningRepository._demo_lock:
+                kept = CloudLearningRepository._demo_original
+                if kept is None or kept[0] is not state:
+                    kept = (state, self._hydrate(state)[0])
+                    CloudLearningRepository._demo_original = kept
+                database = kept[1].copy_in_memory()
+        elif self._one_snapshot:
+            if self._original is None or self._original[0] is not state:
+                self._original = (state, self._hydrate(state)[0])
+            database = self._original[1].copy_in_memory()
+        else:
+            return self._hydrate(state)
+        return database, LearningRepository(database, self.review_scheduler)
 
     def reuse_snapshot(self) -> None:
         """Answer every read of this request from one PostgreSQL round trip until a write."""
