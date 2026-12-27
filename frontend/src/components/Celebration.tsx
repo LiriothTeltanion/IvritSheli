@@ -45,7 +45,9 @@ export function Celebration({ partyId, onDone }: { partyId?: string | undefined;
     frame = requestAnimationFrame(step);
     return () => cancelAnimationFrame(frame);
   }, [partyId, still]);
-  return still ? null : createPortal(<canvas ref={canvas} className="celebration" aria-hidden="true" />, document.body);
+  // The app is a layer of its own. Drawing inside it lets a card sit above the party instead of under it.
+  const layer = document.querySelector('.app-shell') ?? document.body;
+  return still ? null : createPortal(<canvas ref={canvas} className="celebration" aria-hidden="true" />, layer);
 }
 
 export function CelebrationTile({ partyId }: { partyId: string }): React.JSX.Element {
