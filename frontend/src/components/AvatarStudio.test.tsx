@@ -40,6 +40,20 @@ describe('AvatarStudio', () => {
     expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^me-[0-9a-z]+$/));
   });
 
+  it('lets a locked sticker be tried on, and says when it can be worn', async () => {
+    const user = userEvent.setup();
+    const onChange = show({ level: 4 });
+    await user.click(screen.getByRole('radio', { name: 'Make your own' }));
+    await user.click(screen.getByRole('radio', { name: 'Stickers' }));
+    expect(screen.getByText(/^3 of 24 yours/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Sticker 5 · Level 8' }));
+    expect(screen.getByRole('button', { name: 'Opens at level 8' })).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: 'Sticker 4' }));
+    await user.click(screen.getByRole('button', { name: 'Use this avatar' }));
+    expect(onChange).toHaveBeenCalledOnce();
+    expect(onChange).toHaveBeenCalledWith(expect.stringMatching(/^me-.{11}30$/));
+  });
+
   it('starts from a ready character and opens on the maker for a made avatar', async () => {
     const user = userEvent.setup();
     const worn = encodeAvatar(AVATAR_LOOKS[3]!);

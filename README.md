@@ -55,7 +55,7 @@ answers, and one idea for using Hebrew away from the screen.
 
 - **100 levels**, and a level from 0 to 10 for each word.
 - A **day streak** on a five-week calendar, and progress for all 240 words by topic.
-- **90 picture frames**, **40 everyday Hebrew phrases** and **22 painted scenes** to unlock. They depend on practice only and cannot be bought.
+- **90 picture frames**, **40 everyday Hebrew phrases**, **22 painted scenes** and **48 avatar extras** (stickers, lights and backgrounds) to unlock. They depend on practice only and cannot be bought.
 
 ### Your own face
 
@@ -106,7 +106,7 @@ All pictures were captured on December 27, 2026 with the demo's sample learner. 
 - **Backend:** FastAPI and Python. A deterministic learning engine picks the day's words; spaced repetition sets review dates.
 - **Storage:** SQLite on a device, PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
 - **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
-- **Tests:** 1,780 automated tests (485 on the server, 1,295 in the interface) plus browser journeys on phone, tablet and
+- **Tests:** 1,791 automated tests (491 on the server, 1,300 in the interface) plus browser journeys on phone, tablet and
   desktop with accessibility checks. They run on every change; the [test report](TEST_REPORT.md) records each gate.
 
 A few places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the

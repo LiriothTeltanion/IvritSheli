@@ -1055,7 +1055,7 @@ export interface GamificationStatus {
     created_at: string;
   }>;
   /** Missing from a server that predates the rewards. */
-  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[] };
+  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[]; stickers?: Reward[]; auras?: Reward[]; backdrops?: Reward[] };
   /** Missing from a server that predates the daily goals. */
   daily_tasks?: { bonus: number; tasks: DailyTask[] };
 }
