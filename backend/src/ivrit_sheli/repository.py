@@ -13,6 +13,7 @@ import hmac
 import json
 import re
 import sqlite3
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -1374,18 +1375,23 @@ class LearningRepository:
             summary["by_key"] = by_key
         return summary
 
-    def practice_today(self, persist: bool = True) -> dict[str, Any]:
+    def practice_today(
+        self,
+        persist: bool = True,
+        catalog: Sequence[Mapping[str, Any]] = (),
+    ) -> dict[str, Any]:
         """Return or create today's resumable practice plan.
 
         `persist=False` is reserved for the read-only public demo. It returns the same
-        deterministic starter plan without changing tenant state.
+        deterministic starter plan without changing tenant state. `catalog` holds the
+        reviewed concepts a new plan may introduce; a plan already saved today is kept.
         """
         local_date = datetime.now(PRACTICE_TIMEZONE).date().isoformat()
         if not persist:
             connection = self.database.connect()
             should_close = str(self.database.path) != ":memory:"
             try:
-                plan = self._build_practice_plan(connection)
+                plan = self._build_practice_plan(connection, catalog)
                 return {
                     "session": {
                         "id": f"demo-{local_date}",
@@ -1419,7 +1425,7 @@ class LearningRepository:
             if session is None:
                 now = iso_now()
                 session_id = uuid4().hex
-                plan = self._build_practice_plan(connection)
+                plan = self._build_practice_plan(connection, catalog)
                 connection.execute(
                     """
                     INSERT INTO practice_sessions(
@@ -1594,6 +1600,7 @@ class LearningRepository:
                 raise sqlite3.DatabaseError("SQLite did not return a practice event ID")
 
             progress_payload = None
+            xp_awarded = 0
             if meaningful:
                 concept = expected_step.get("concept")
                 lesson_key = (
@@ -1607,6 +1614,14 @@ class LearningRepository:
                     lesson_key=lesson_key,
                     successful=successful,
                     updated_at=now,
+                )
+                xp_awarded = self._record_practice_review(
+                    connection,
+                    session_id=clean_session_id,
+                    plan=plan,
+                    step=expected_step,
+                    answer=normalized_payload,
+                    successful=successful,
                 )
 
             step_completed = outcome == "completed"
@@ -1639,7 +1654,7 @@ class LearningRepository:
                 "accepted": True,
                 "saved": True,
                 "duplicate": False,
-                "xp_awarded": 0,
+                "xp_awarded": xp_awarded,
                 "next_action": (
                     "continue"
                     if step_completed
@@ -2004,6 +2019,16 @@ class LearningRepository:
             >>> repo.submit_review(item["id"], {"is_correct": True, "confidence": 4})["schedule"]["repetitions"]
             1
         """
+        with self.database.transaction() as connection:
+            return self._review_in_transaction(connection, item_id, payload)
+
+    def _review_in_transaction(
+        self,
+        connection: sqlite3.Connection,
+        item_id: int,
+        payload: Mapping[str, Any],
+    ) -> dict[str, Any]:
+        """Apply one review and its schedule, mastery and XP in the active transaction."""
         confidence = int(payload.get("confidence", 3))
         is_correct = bool(payload.get("is_correct", False))
         response_ms = int(payload.get("response_ms", 0))
@@ -2013,95 +2038,94 @@ class LearningRepository:
         now_dt = utc_now()
         now = now_dt.isoformat(timespec="seconds")
 
-        with self.database.transaction() as connection:
-            row = connection.execute(
-                """
-                SELECT r.*
-                FROM learning_items i
-                JOIN review_state r ON r.item_id = i.id
-                WHERE i.id = ?
-                """,
-                (item_id,),
-            ).fetchone()
-            if row is None:
-                raise KeyError(f"Learning item {item_id} not found")
+        row = connection.execute(
+            """
+            SELECT r.*
+            FROM learning_items i
+            JOIN review_state r ON r.item_id = i.id
+            WHERE i.id = ?
+            """,
+            (item_id,),
+        ).fetchone()
+        if row is None:
+            raise KeyError(f"Learning item {item_id} not found")
 
-            previous = self._review_state_from_row(row)
-            result = self._apply_review_policy(
-                connection,
-                item_id=item_id,
-                row=row,
-                is_correct=is_correct,
-                confidence=confidence,
-                hints_used=hints_used,
-                now_dt=now_dt,
+        previous = self._review_state_from_row(row)
+        result = self._apply_review_policy(
+            connection,
+            item_id=item_id,
+            row=row,
+            is_correct=is_correct,
+            confidence=confidence,
+            hints_used=hints_used,
+            now_dt=now_dt,
+        )
+        decision = result.decision
+        connection.execute(
+            """
+            INSERT INTO attempts(
+                item_id, exercise_type, modality, is_correct, response_ms,
+                confidence, hints_used, mistake_category, answer_text, created_at
+            ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                item_id,
+                exercise_type,
+                modality,
+                int(is_correct),
+                response_ms,
+                confidence,
+                hints_used,
+                payload.get("mistake_category"),
+                payload.get("answer_text"),
+                now,
+            ),
+        )
+
+        mastery = self._update_item_mastery(
+            connection,
+            item_id=item_id,
+            modality=modality,
+            is_correct=is_correct,
+            confidence=confidence,
+            response_ms=response_ms,
+            hints_used=hints_used,
+            updated_at=now,
+        )
+
+        xp_before = self._total_xp(connection)
+        xp_awarded = 0
+        if is_correct:
+            multiplier = 1.8 if previous.lapses >= 3 and decision.was_successful else 1.0
+            action = XPAction.DIFFICULT_MASTERY if multiplier > 1 else XPAction.CORRECT_REVIEW
+            xp_awarded = self._award_xp(connection, action, "attempt", str(item_id), multiplier)
+        if modality == "speaking":
+            xp_awarded += self._award_xp(
+                connection, XPAction.SPEAKING_ATTEMPT, "attempt", str(item_id)
             )
-            decision = result.decision
-            connection.execute(
-                """
-                INSERT INTO attempts(
-                    item_id, exercise_type, modality, is_correct, response_ms,
-                    confidence, hints_used, mistake_category, answer_text, created_at
-                ) VALUES(?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    item_id,
-                    exercise_type,
-                    modality,
-                    int(is_correct),
-                    response_ms,
-                    confidence,
-                    hints_used,
-                    payload.get("mistake_category"),
-                    payload.get("answer_text"),
-                    now,
+
+        newly_unlocked = self._unlock_achievements(connection, now)
+        xp_awarded += sum(achievement.xp_reward for achievement in newly_unlocked)
+
+        connection.execute(
+            """
+            INSERT INTO user_events(event_type, entity_type, entity_id, payload_json, created_at)
+            VALUES('review_submitted', 'learning_item', ?, ?, ?)
+            """,
+            (
+                str(item_id),
+                json.dumps(
+                    {
+                        "correct": is_correct,
+                        "modality": modality,
+                        "quality": decision.quality,
+                        "xp_awarded": xp_awarded,
+                    }
                 ),
-            )
-
-            mastery = self._update_item_mastery(
-                connection,
-                item_id=item_id,
-                modality=modality,
-                is_correct=is_correct,
-                confidence=confidence,
-                response_ms=response_ms,
-                hints_used=hints_used,
-                updated_at=now,
-            )
-
-            xp_before = self._total_xp(connection)
-            xp_awarded = 0
-            if is_correct:
-                multiplier = 1.8 if previous.lapses >= 3 and decision.was_successful else 1.0
-                action = XPAction.DIFFICULT_MASTERY if multiplier > 1 else XPAction.CORRECT_REVIEW
-                xp_awarded = self._award_xp(connection, action, "attempt", str(item_id), multiplier)
-            if modality == "speaking":
-                xp_awarded += self._award_xp(
-                    connection, XPAction.SPEAKING_ATTEMPT, "attempt", str(item_id)
-                )
-
-            newly_unlocked = self._unlock_achievements(connection, now)
-            xp_awarded += sum(achievement.xp_reward for achievement in newly_unlocked)
-
-            connection.execute(
-                """
-                INSERT INTO user_events(event_type, entity_type, entity_id, payload_json, created_at)
-                VALUES('review_submitted', 'learning_item', ?, ?, ?)
-                """,
-                (
-                    str(item_id),
-                    json.dumps(
-                        {
-                            "correct": is_correct,
-                            "modality": modality,
-                            "quality": decision.quality,
-                            "xp_awarded": xp_awarded,
-                        }
-                    ),
-                    now,
-                ),
-            )
-            xp_after = self._total_xp(connection)
+                now,
+            ),
+        )
+        xp_after = self._total_xp(connection)
 
         return {
             "item_id": item_id,
@@ -2111,6 +2135,28 @@ class LearningRepository:
             "xp": level_progress(xp_after),
             "new_achievements": [asdict(item) for item in newly_unlocked],
         }
+
+    def spoken_spellings(self, target_text: str, item_id: int | None) -> tuple[str, ...]:
+        """Return every reviewed spelling a speech recognizer may use for one saved word."""
+        if item_id is None:
+            return (target_text,)
+        connection = self.database.connect()
+        should_close = str(self.database.path) != ":memory:"
+        try:
+            row = connection.execute(
+                "SELECT hebrew_text, hebrew_with_niqqud FROM learning_items WHERE id = ?",
+                (item_id,),
+            ).fetchone()
+        finally:
+            if should_close:
+                connection.close()
+        if row is None:
+            return (target_text,)
+        spellings = {str(value) for value in row if value}
+        known = {normalize_hebrew(spelling) for spelling in spellings}
+        if normalize_hebrew(target_text) not in known:
+            return (target_text,)
+        return (target_text, *sorted(spellings - {target_text}))
 
     def record_pronunciation_attempt(
         self,
@@ -3789,7 +3835,7 @@ class LearningRepository:
         if requested_item_id is not None:
             row = connection.execute(
                 """
-                SELECT id, normalized_text
+                SELECT id, normalized_text, hebrew_with_niqqud
                 FROM learning_items
                 WHERE id = ? AND archived_at IS NULL
                 """,
@@ -3797,7 +3843,12 @@ class LearningRepository:
             ).fetchone()
             if row is None:
                 raise KeyError(f"Learning item {requested_item_id} not found")
-            if row["normalized_text"] != normalized_target:
+            # Pointed spelling often drops a vowel letter (מאד for מאוד): both name the same word.
+            spellings = {
+                str(row["normalized_text"]),
+                normalize_hebrew(str(row["hebrew_with_niqqud"] or "")),
+            }
+            if normalized_target not in spellings:
                 raise ValueError("Pronunciation target does not match the selected learning item")
             return int(row["id"])
 
@@ -3885,10 +3936,14 @@ class LearningRepository:
         )
         return mastery
 
-    def _build_practice_plan(self, connection: sqlite3.Connection) -> dict[str, Any]:
+    def _build_practice_plan(
+        self,
+        connection: sqlite3.Connection,
+        catalog: Sequence[Mapping[str, Any]] = (),
+    ) -> dict[str, Any]:
         """Build a daily plan from due/important learner items and reviewed fallbacks."""
         profile = connection.execute(
-            "SELECT cefr_band, learner_mode FROM profiles WHERE id = 1"
+            "SELECT cefr_band, learner_mode, daily_minutes FROM profiles WHERE id = 1"
         ).fetchone()
         if profile is None:
             raise KeyError("Local profile is not initialized")
@@ -3915,6 +3970,7 @@ class LearningRepository:
                    i.priority,
                    i.context_label,
                    r.due_at,
+                   r.repetitions,
                    CASE WHEN r.due_at IS NOT NULL AND r.due_at <= ? THEN 1 ELSE 0 END
                        AS due_now,
                    COALESCE(evidence.recent_accuracy, 0.5) AS recent_accuracy,
@@ -3962,10 +4018,135 @@ class LearningRepository:
             """,
             (iso_now(), iso_now(), iso_now()),
         ).fetchall()
+        candidates = [dict(row) for row in rows]
+        if not catalog:
+            return LocalLearningEngine().build_daily_plan(dict(profile), candidates)
+
+        by_word = {normalize_hebrew(str(concept["hebrew_text"])): concept for concept in catalog}
+        for candidate in candidates:
+            # A saved word keeps the picture and lesson of its reviewed entry.
+            reviewed = by_word.get(normalize_hebrew(str(candidate["hebrew_text"])))
+            if reviewed is not None:
+                for field in (
+                    "dictionary_entry_id",
+                    "lesson_key",
+                    "visual_id",
+                    "visual",
+                    "example",
+                    "level",
+                    "theme",
+                ):
+                    candidate[field] = reviewed[field]
+        known = {
+            str(by_word[str(row["normalized_text"])]["hebrew_text"])
+            for row in connection.execute("SELECT normalized_text FROM learning_items").fetchall()
+            if str(row["normalized_text"]) in by_word
+        }
+        goals = [
+            str(row["goal_type"])
+            for row in connection.execute(
+                """
+                SELECT goal_type FROM goals
+                WHERE profile_id = 1 AND is_active = 1
+                ORDER BY weight DESC, goal_type
+                """
+            ).fetchall()
+        ]
         return LocalLearningEngine().build_daily_plan(
             dict(profile),
-            [dict(row) for row in rows],
+            candidates,
+            catalog=catalog,
+            known_words=known,
+            goals=goals,
         )
+
+    def _record_practice_review(
+        self,
+        connection: sqlite3.Connection,
+        *,
+        session_id: str,
+        plan: dict[str, Any],
+        step: Mapping[str, Any],
+        answer: Mapping[str, Any],
+        successful: bool,
+    ) -> int:
+        """Schedule the practised word for review and return the XP it earned.
+
+        Only retrieval counts: it is checked against a known answer, once per word. A word
+        met for the first time joins the learner's collection here, not when it is shown.
+        """
+        concept = step.get("concept")
+        if step.get("kind") != "retrieval" or not isinstance(concept, dict):
+            return 0
+        xp_before = self._total_xp(connection)
+        item_id = concept.get("item_id")
+        entry_id = concept.get("dictionary_entry_id")
+        if item_id is None and entry_id is not None:
+            source_label = f"dictionary:{int(entry_id)}"
+            existing = connection.execute(
+                """
+                SELECT id FROM learning_items
+                WHERE source_label = ? AND archived_at IS NULL
+                ORDER BY id LIMIT 1
+                """,
+                (source_label,),
+            ).fetchone()
+            if existing is not None:
+                item_id = int(existing["id"])
+            else:
+                payload = {
+                    **concept,
+                    "context_label": "dictionary",
+                    "source_label": source_label,
+                    "priority": 0.65,
+                }
+                hebrew_text, normalized = self._validate_item_identity(payload)
+                item_id = self._create_item_in_transaction(
+                    connection,
+                    payload,
+                    hebrew_text=hebrew_text,
+                    normalized=normalized,
+                )
+            # Later steps on the same word can now attach their evidence to the item.
+            for planned in plan["steps"]:
+                planned_concept = planned.get("concept")
+                if (
+                    isinstance(planned_concept, dict)
+                    and planned_concept.get("dictionary_entry_id") == entry_id
+                ):
+                    planned_concept["item_id"] = item_id
+            connection.execute(
+                "UPDATE practice_sessions SET plan_json = ? WHERE id = ?",
+                (
+                    json.dumps(plan, ensure_ascii=False, sort_keys=True, separators=(",", ":")),
+                    session_id,
+                ),
+            )
+        if item_id is None:
+            return 0
+        if (
+            connection.execute(
+                "SELECT 1 FROM review_state WHERE item_id = ?", (int(item_id),)
+            ).fetchone()
+            is None
+        ):
+            return 0
+        self._review_in_transaction(
+            connection,
+            int(item_id),
+            {
+                "is_correct": successful,
+                "confidence": answer.get("confidence") or 3,
+                "response_ms": answer.get("response_ms") or 0,
+                "hints_used": answer.get("hints_used") or 0,
+                "answer_text": answer.get("answer_text"),
+                "modality": (
+                    "production" if step.get("exercise_type") == "cloze_order" else "recognition"
+                ),
+                "exercise_type": f"daily_{step.get('exercise_type')}",
+            },
+        )
+        return self._total_xp(connection) - xp_before
 
     @staticmethod
     def _decode_practice_plan(raw_plan: Any) -> dict[str, Any]:

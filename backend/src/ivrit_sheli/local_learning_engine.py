@@ -7,7 +7,7 @@ same in local SQLite mode and tenant-scoped PostgreSQL snapshot mode.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Literal
 
@@ -17,6 +17,7 @@ from ivrit_sheli.hebrew_alphabet import (
     HEBREW_ALPHABET,
     public_alphabet_units,
 )
+from ivrit_sheli.practice_catalog import new_words, similar_words
 
 PRACTICE_CONTRACT_VERSION = "2.8"
 CURRICULUM_CONTRACT_VERSION = "2.8"
@@ -265,8 +266,17 @@ class LocalLearningEngine:
         self,
         profile: Mapping[str, Any],
         candidates: Sequence[Mapping[str, Any]],
+        *,
+        catalog: Sequence[Mapping[str, Any]] = (),
+        known_words: Collection[str] = (),
+        goals: Sequence[str] = (),
     ) -> dict[str, Any]:
-        """Build one deterministic session, filling empty accounts with reviewed starters."""
+        """Build one deterministic session from due items and unseen reviewed words.
+
+        Without a catalog the plan keeps the three embedded starters as its only fallback.
+        With one, due items leave room for at least one new word, and items that are not due
+        yet only return when nothing else is available.
+        """
         mode = str(profile.get("learner_mode", "guided"))
         band = str(profile.get("cefr_band", "A0")).upper()
         retrieval_target = {
@@ -274,7 +284,37 @@ class LocalLearningEngine:
             "explorer": 4,
             "experienced": 5,
         }.get(mode, 3)
-        selected = self._select_concepts(candidates, target_count=retrieval_target)
+        if catalog:
+            # Each extra ten minutes a day adds one word, up to three.
+            minutes = int(profile.get("daily_minutes") or 10)
+            retrieval_target += max(0, min(3, (minutes - 10) // 10))
+            due = [item for item in candidates if item.get("due_now")]
+            selected = self._select_concepts(
+                due, target_count=retrieval_target, fill_with_starters=False
+            )
+            fresh = new_words(
+                catalog,
+                {*known_words, *(str(item["hebrew_text"]) for item in selected)},
+                band=band,
+                goals=goals,
+                count=max(1, retrieval_target - len(selected)),
+            )
+            selected = [*selected[: retrieval_target - len(fresh)], *fresh]
+            if len(selected) < retrieval_target:
+                chosen = {str(item["hebrew_text"]) for item in selected}
+                later = [item for item in candidates if str(item["hebrew_text"]) not in chosen]
+                selected.extend(
+                    self._select_concepts(
+                        later,
+                        target_count=retrieval_target - len(selected),
+                        fill_with_starters=False,
+                    )
+                )
+            # A session needs two different words for its listening and speaking steps.
+            if len(selected) < 3:
+                selected = self._select_concepts(selected, target_count=3)
+        else:
+            selected = self._select_concepts(candidates, target_count=retrieval_target)
         steps: list[dict[str, Any]] = [
             self._step(
                 "encounter",
@@ -290,15 +330,18 @@ class LocalLearningEngine:
             "cloze_order",
         )
         for index, concept in enumerate(selected):
-            steps.append(
-                self._step(
-                    "retrieval",
-                    index,
-                    concept,
-                    retrieval_types[index % len(retrieval_types)],
-                    "Retrieve reviewed Hebrew before revealing the answer.",
-                )
+            step = self._step(
+                "retrieval",
+                index,
+                concept,
+                retrieval_types[index % len(retrieval_types)],
+                "Retrieve reviewed Hebrew before revealing the answer.",
             )
+            if catalog and step["exercise_type"] == "meaning_to_hebrew_word_bank":
+                step["choices"] = sorted(
+                    [str(concept["hebrew_text"]), *similar_words(concept, catalog)]
+                )
+            steps.append(step)
         steps.extend(
             (
                 self._step(
@@ -342,7 +385,19 @@ class LocalLearningEngine:
                 else "reviewed_starter"
             ),
             "reason": self._plan_reason(selected),
+            **({"focus": self._plan_focus(selected)} if catalog else {}),
             "steps": steps,
+        }
+
+    @staticmethod
+    def _plan_focus(selected: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+        """Say what the session is made of, as data the client can word in any language."""
+        fresh = [concept for concept in selected if concept.get("source") != "personal"]
+        return {
+            "themes": list(dict.fromkeys(str(item["theme"]) for item in fresh if item.get("theme"))),
+            "level": next((str(item["level"]) for item in fresh if item.get("level")), None),
+            "new_words": len(fresh),
+            "review_words": len(selected) - len(fresh),
         }
 
     @staticmethod
@@ -395,6 +450,14 @@ class LocalLearningEngine:
                 "concept_key",
                 "lesson_key",
                 "item_id",
+                "repetitions",
+                "dictionary_entry_id",
+                "level",
+                "theme",
+                "item_type",
+                "root",
+                "binyan",
+                "grammatical_gender",
                 "hebrew_text",
                 "hebrew_with_niqqud",
                 "transliteration",
@@ -402,6 +465,7 @@ class LocalLearningEngine:
                 "translation_es",
                 "visual_id",
                 "visual",
+                "example",
                 "source",
             )
             if concept.get(key) is not None
@@ -421,8 +485,10 @@ class LocalLearningEngine:
         candidates: Sequence[Mapping[str, Any]],
         *,
         target_count: int = 3,
+        fill_with_starters: bool = True,
     ) -> list[dict[str, Any]]:
-        target_count = max(3, min(5, target_count))
+        if fill_with_starters:
+            target_count = max(3, min(5, target_count))
         selected: list[dict[str, Any]] = []
         seen: set[str] = set()
         ranked = sorted(
@@ -448,7 +514,7 @@ class LocalLearningEngine:
             selected.append(item)
             if len(selected) == target_count:
                 break
-        for starter in STARTER_CONCEPTS:
+        for starter in STARTER_CONCEPTS if fill_with_starters else ():
             if len(selected) >= target_count:
                 break
             hebrew = str(starter["hebrew_text"])
@@ -503,4 +569,6 @@ class LocalLearningEngine:
                 f"Selected {personal} personal item(s) using due date, priority, and recent "
                 "learning evidence; reviewed starter words fill any remaining places."
             )
+        if any(concept.get("dictionary_entry_id") for concept in selected):
+            return "No review items are due, so today's plan introduces new reviewed words."
         return "No personal review items are ready, so today's plan uses three reviewed A0 words."
