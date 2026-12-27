@@ -1,9 +1,7 @@
 // Module: profile avatars
-// Purpose: Name every ready-made portrait and turn any saved avatar id into the picture to show.
-// Notes: An id is a painted portrait, a recipe from the avatar maker, or one of the first drawings. The first drawings are no
-//        longer offered, but whoever chose one keeps it.
-
-import { madeAvatarUrl } from './avatarMaker';
+// Purpose: Name every ready-made portrait and find its picture.
+// Notes: An id can also be a recipe from the avatar maker, which has no file and is drawn by useAvatarUrl. The first drawings
+//        are no longer offered, but whoever chose one keeps it.
 
 export const AVATAR_FAMILIES = ['people', 'animals', 'dreams'] as const;
 export type AvatarFamily = (typeof AVATAR_FAMILIES)[number];
@@ -39,5 +37,5 @@ const FIRST_DRAWINGS: Readonly<Record<string, string>> = {
 
 export function avatarSource(id: string | null | undefined): string | undefined {
   if (!id) return undefined;
-  return AVATAR_PRESETS.find((preset) => preset.id === id)?.imageUrl ?? FIRST_DRAWINGS[id] ?? madeAvatarUrl(id);
+  return AVATAR_PRESETS.find((preset) => preset.id === id)?.imageUrl ?? FIRST_DRAWINGS[id];
 }

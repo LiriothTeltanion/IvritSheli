@@ -14,7 +14,8 @@ import { IvritSheliWordmark } from './IvritSheliWordmark';
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
 import { markIntroLessonSeen } from './PreAccountLesson';
 import { PreAccountLesson } from './PreAccountLesson';
-import { AVATAR_PRESETS, avatarSource } from '../profileAvatarPresets';
+import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { AvatarPicture } from './AvatarPicture';
 import { HERO_SITUATIONS, SHOWCASE_WORDS, type HeroSituation } from '../landingWords';
 import { VERSION_HISTORY_COPY } from '../versionHistory';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
@@ -55,10 +56,6 @@ const creatorLinks = {
   privacy: 'https://github.com/LiriothTeltanion/IvritSheli/blob/main/PRIVACY.md',
   terms: 'https://github.com/LiriothTeltanion/IvritSheli/blob/main/TERMS.md',
 } as const;
-
-function avatarForPreset(avatarPresetId?: string): string {
-  return avatarSource(avatarPresetId) ?? '/assets/avatars/painted/people-01.webp';
-}
 
 /* How many faces the community strip shows before it starts counting. The
    remainder is derived, never written down twice. */
@@ -474,7 +471,7 @@ export function AuthGate({
                     onClick={handleContinueSavedAccount}
                     disabled={googleDisabled}
                   >
-                    <img src={avatarForPreset(account.avatarPresetId)} alt="" />
+                    <AvatarPicture avatarId={account.avatarPresetId} />
                     <span>{account.displayName}</span>
                     <Icon name="chevron" size={13} />
                   </button>
