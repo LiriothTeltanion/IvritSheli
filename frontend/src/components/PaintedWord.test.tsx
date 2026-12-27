@@ -60,16 +60,20 @@ describe('painted words', () => {
     expect(screen.getByRole('img', { name: 'Una imagen' })).toBeInTheDocument();
   });
 
-  it('lets the painting move by itself when its clip cannot load, and rests within five seconds', () => {
+  it('plays from the keyboard or a touch, falls back to steam on a video error, and rests within five seconds', () => {
     vi.useFakeTimers();
     const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
     const frame = container.querySelector('[data-visual-id="food.food"]')!;
     expect(frame).not.toHaveAttribute('data-playing');
-    fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
-    fireEvent.error(container.querySelector('video')!);
     for (let count = 0; count < 2; count += 1) {
       fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
       expect(frame).toHaveAttribute('data-playing');
+      if (count === 0) {
+        const video = container.querySelector('video')!;
+        expect(video.src).toContain('food.food.mp4');
+        fireEvent.error(video);
+      }
+      expect(container.querySelector('video')).toBeNull();
       expect(container.querySelectorAll('.painted-fx__steam')).toHaveLength(3);
     }
     act(() => vi.advanceTimersByTime(4999));
@@ -133,7 +137,40 @@ describe('painted words', () => {
       <DictionaryVisualCue key={stage} visual={visual('food.food')} locale="es" hintStage={stage} />
     ))}</>);
     screen.getAllByRole('button').forEach((button) => fireEvent.click(button));
-    expect(container.querySelectorAll('.painted-word__clip')).toHaveLength(1);
+    const clips = container.querySelectorAll('video');
+    expect(clips).toHaveLength(1);
+    expect(clips[0]!.muted).toBe(true);
+    fireEvent.error(clips[0]!);
+    expect(container.querySelectorAll('.painted-word__effect')).toHaveLength(1);
+  });
+
+  it('plays the muted greeting, then keeps its still picture if the movie fails', () => {
+    const { container } = render(<DictionaryVisualCue visual={visual('greetings.hello')} locale="en" />);
+    expect(container.querySelector('video')).toBeNull();
+    fireEvent.click(screen.getByRole('button'));
+    const video = container.querySelector('video')!;
+    expect(video.muted).toBe(true);
+    expect(video.src).toContain('greetings.hello.mp4');
+    fireEvent.playing(video);
+    expect(container.querySelector('[data-clip="ready"]')).toBeInTheDocument();
+    fireEvent.error(video);
+    expect(container.querySelector('video')).toBeNull();
+    expect(screen.getByRole('img')).toHaveAttribute('src', expect.stringContaining('greetings.hello.webp'));
+  });
+
+  it('stops all drawing and playback as soon as reduced motion is requested', () => {
+    let change: ((event: MediaQueryListEvent) => void) | undefined;
+    vi.stubGlobal('matchMedia', () => ({
+      matches: false,
+      addEventListener: (_: string, listener: typeof change) => { change = listener; },
+      removeEventListener() {},
+    }));
+    const { container } = render(<DictionaryVisualCue visual={visual('greetings.hello')} locale="en" />);
+    fireEvent.click(screen.getByRole('button'));
+    expect(container.querySelector('video')).toBeInTheDocument();
+    act(() => change?.({ matches: true } as MediaQueryListEvent));
+    expect(container.querySelector('canvas, video, button, [data-playing]')).toBeNull();
+    expect(screen.getByRole('img')).toBeVisible();
   });
 
   it('starts movement only where motion is welcome', () => {

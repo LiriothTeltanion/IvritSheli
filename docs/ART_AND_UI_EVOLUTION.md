@@ -94,3 +94,12 @@ The drawn figures were exact but not convincing, so the words now open on painti
 picture a word gets, so the dictionary, lessons, practice and atlas changed together without new data. The painting
 is a normal image: it can be described, cached and replaced. Movement is a separate layer that starts and ends on the
 still picture. The earlier scenes remain as the fallback and in the review studio.
+
+### Interaction check · 2026-12-27
+
+The public illustrated collection opens on the paintings, like the rest of the app. Its drawn layers remain at
+`?collection=illustrated&art=drawn`, with the scroll and keyboard gestures that a single image cannot reproduce.
+The painted first lesson uses a silent greeting clip. A failed movie leaves its picture available.
+Changing the motion preference during playback stops the renderer, including its video and canvas.
+The Spanish error and retry flow retained the correct answer through Hebrew and English at 360, 390,
+768 and 1440 CSS pixels in Chromium. This checks the interface, not comprehension by a learner.

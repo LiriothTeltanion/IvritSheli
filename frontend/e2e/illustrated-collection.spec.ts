@@ -108,3 +108,23 @@ test('the home lesson defers its artwork until selected and preserves Hebrew', a
   await page.locator('summary').first().click();
   await expect(page.locator('details p').first()).toBeVisible();
 });
+
+test('the drawn collection keeps its finite scroll gesture and a distinct keyboard gesture', async ({ page }) => {
+  await page.goto(collection + 'es&art=drawn');
+  const scene = page.locator('[data-visual-id="weather.sun"]');
+  await expect(page.locator('.word-collection button.atelier-trigger')).toHaveCount(14);
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveAttribute('data-exploring', '');
+  await expect(scene.locator('.atelier-rays')).toHaveCSS('animation-name', 'atelierTurn');
+  const button = page
+    .locator('button.atelier-trigger')
+    .filter({ has: page.locator('[data-visual-id="weather.sun"]') });
+  await button.press('Enter');
+  await expect(scene).toHaveAttribute('data-activated', '');
+  await expect(scene.locator('.atelier-rays')).toHaveCSS('animation-name', 'atelierSpin');
+  await button.press('Space');
+  await expect(scene).not.toHaveAttribute('data-activated', '', { timeout: 3000 });
+  await expect
+    .poll(() => scene.evaluate((el) => el.getAnimations({ subtree: true }).length), { timeout: 6000 })
+    .toBe(0);
+});

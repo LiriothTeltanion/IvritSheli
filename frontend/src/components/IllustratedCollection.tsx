@@ -129,7 +129,9 @@ export default function IllustratedCollection() {
   // Keep direct links to the original lesson stable, including on language changes.
   const selected = new URLSearchParams(window.location.search).get('volume');
   const volume = selected === '3' || selected === '2' ? selected : '1';
-  const chapter = volume === '1' ? '' : '&volume=' + volume;
+  const drawn = new URLSearchParams(window.location.search).get('art') === 'drawn';
+  const art = drawn ? '&art=drawn' : '';
+  const chapter = (volume === '1' ? '' : '&volume=' + volume) + art;
   const still = usePrefersReducedMotion();
   const [theme, setTheme] = useState(() =>
     document.documentElement.dataset.theme === 'light' ? 'light' : 'dark',
@@ -220,13 +222,13 @@ export default function IllustratedCollection() {
               ? text.heading.replace('14', String(SECOND_VOLUME.length))
               : text.heading}
         </h1>
-        <a href={`/?collection=illustrated&lang=${locale}${volume !== '1' ? '' : '&volume=2'}`}>
+        <a href={`/?collection=illustrated&lang=${locale}${volume !== '1' ? '' : '&volume=2'}${art}`}>
           {volume !== '1' ? text.previous : text.next}
         </a>
       </div>
       <p>{still ? SCENE_PLAYBACK_COPY[locale].still : text.tip}</p>
       <div className="collection-shelf">
-        <a href={`/?collection=illustrated&lang=${locale}&volume=${volume === '3' ? '2' : '3'}`}>
+        <a href={`/?collection=illustrated&lang=${locale}&volume=${volume === '3' ? '2' : '3'}${art}`}>
           {volume === '3' ? text.next : text.domestic}
         </a>
       </div>
@@ -255,7 +257,8 @@ export default function IllustratedCollection() {
                     <bdi dir="ltr">{romanization}</bdi>
                   </span>
                 </div>
-                <DictionaryVisualCue visual={visual} locale={locale} size="card" />
+                {/* The hand-drawn scroll and keyboard gestures stay one link away: ?art=drawn */}
+                <DictionaryVisualCue visual={visual} locale={locale} size="card" drawn={drawn} />
                 <details>
                   <summary>{text.example}</summary>
                   <p dir="rtl" lang="he">
