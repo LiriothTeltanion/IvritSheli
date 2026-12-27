@@ -261,6 +261,7 @@ class ProfilePayload(StrictModel):
     # "" takes the frame or the phrase off again.
     avatar_frame_id: str | None = Field(default=None, pattern=r"^(frame-\d{2})?$")
     profile_phrase_id: str | None = Field(default=None, pattern=r"^(phrase-\d{2})?$")
+    profile_scene_id: str | None = Field(default=None, pattern=r"^(scene-\d{2})?$")
     # "" means not chosen, so the device keeps its own default theme.
     theme: Literal["", "light", "dark"] | None = None
     goals: list[dict[str, Any]] | None = None

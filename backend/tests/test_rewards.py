@@ -12,10 +12,16 @@ from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.database import Database
 from ivrit_sheli.demo_journey import DemoJourneyStore
 from ivrit_sheli.dictionary import DictionaryStore
-from ivrit_sheli.gamification import daily_tasks
+from ivrit_sheli.gamification import daily_tasks, xp_threshold_for_level
 from ivrit_sheli.practice_catalog import reviewed_concept, word_progress
 from ivrit_sheli.repository import LearningRepository
-from ivrit_sheli.rewards import FRAME_COUNT, PHRASE_COUNT, reward_shelf, reward_threshold
+from ivrit_sheli.rewards import (
+    FRAME_COUNT,
+    PHRASE_COUNT,
+    SCENE_COUNT,
+    reward_shelf,
+    reward_threshold,
+)
 
 
 @pytest.fixture(scope="module")
@@ -56,10 +62,28 @@ def test_a_reward_opens_exactly_at_its_price() -> None:
     assert is_open(price) is True
 
 
-@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "hat-01", "frame-1"])
+@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "hat-01", "frame-1"])
 def test_an_unknown_reward_has_no_price(reward_id: str) -> None:
     with pytest.raises(ValueError):
         reward_threshold(reward_id)
+
+
+def test_a_scene_arrives_every_five_levels_up_to_the_last_one() -> None:
+    scenes = reward_shelf(xp_threshold_for_level(22))["scenes"]
+
+    assert len(scenes) == SCENE_COUNT == 22
+    assert sum(bool(scene["unlocked"]) for scene in scenes) == 2 + 4
+    assert reward_threshold("scene-03") == xp_threshold_for_level(5)
+    assert reward_threshold("scene-22") == xp_threshold_for_level(100)
+
+
+def test_a_scene_is_kept_only_when_its_level_was_reached(repository: LearningRepository) -> None:
+    assert repository.update_profile({"profile_scene_id": "scene-02"})["profile_scene_id"] == "scene-02"
+    with pytest.raises(ValueError):
+        repository.update_profile({"profile_scene_id": "scene-03"})
+    with pytest.raises(ValueError):
+        repository.update_profile({"profile_scene_id": "frame-01"})
+    assert repository.get_profile()["profile_scene_id"] == "scene-02"
 
 
 def test_a_learner_wears_what_they_earned_and_nothing_else(repository: LearningRepository) -> None:

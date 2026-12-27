@@ -107,6 +107,10 @@
 .learner-rewards__notice:empty { display: none; }
 .frame-shelf { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
 .phrase-shelf { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.scene-shelf { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 190px), 1fr)); }
+.reward-tile.scene-tile { padding: 0 0 12px; overflow: hidden; align-content: start; }
+.scene-tile img { inline-size: 100%; block-size: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+.scene-tile.is-locked img { filter: grayscale(.8) brightness(.8); }
 .frame-shelf li, .phrase-shelf li { content-visibility: auto; contain-intrinsic-size: 140px 190px; }
 .reward-tile { display: grid; gap: 6px; justify-items: center; align-content: center; inline-size: 100%; block-size: 100%; padding: 14px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-soft); color: var(--text); text-align: center; cursor: pointer; }
 .reward-tile:hover { border-color: var(--border-strong); background: var(--surface-hover); }
@@ -160,6 +164,7 @@
   .reward-tile:is(:hover, :focus-visible) .avatar-frame__orbit { animation-play-state: running; }
   .avatar-frame__level { animation: medal-in .5s var(--ease) backwards; }
   @keyframes medal-in { 0% { transform: scale(.4); opacity: 0; } 65% { transform: scale(1.15); opacity: 1; } }
+  .scene-tile img { transition: transform .8s var(--ease); } .scene-tile:not(.is-locked):is(:hover, :focus-visible) img { transform: scale(1.07); }
   .phrase-badge:hover::after, .reward-tile:is(:hover, :focus-visible) .phrase-badge::after, .learner-hero .phrase-badge::after { animation: phrase-sheen 1.5s ease-out 1; }
   .topic-card, .topic-word, .reward-tile { transition: transform .25s var(--ease), border-color .2s, background-color .2s; }
   .topic-card:hover, .topic-word:hover, .reward-tile:not(.is-locked):hover { transform: translateY(-3px); }

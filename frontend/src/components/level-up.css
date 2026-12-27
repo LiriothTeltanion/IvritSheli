@@ -1,0 +1,24 @@
+/* Level-up card: a glass panel in the corner that celebrates without covering the exercise. */
+.level-up { position: fixed; z-index: 60; inset-block-end: 24px; inset-inline-end: 24px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px 18px; align-items: center; inline-size: min(430px, calc(100vw - 32px)); padding: 20px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--surface-solid) 82%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.3); backdrop-filter: blur(20px) saturate(1.3); color: var(--text); box-shadow: 0 24px 60px rgba(0, 0, 0, .42), inset 0 1px 0 rgba(255, 255, 255, .24); }
+.level-up > :not(.level-up__rays) { position: relative; }
+.level-up__rays { position: absolute; inset-block-start: 68px; inset-inline-start: 68px; inline-size: 0; block-size: 0; }
+.level-up__rays::before { content: ''; position: absolute; inset: -240px; background: repeating-conic-gradient(color-mix(in srgb, var(--gold) 26%, transparent) 0 9deg, transparent 9deg 24deg); -webkit-mask-image: radial-gradient(circle, #000 8%, transparent 66%); mask-image: radial-gradient(circle, #000 8%, transparent 66%); }
+.level-up__avatar { font-size: 1.5rem; }
+.level-up h2 { margin: 0; font-size: 1.7rem; color: var(--gold); }
+.level-up p { margin: 4px 0 0; color: var(--text-soft); }
+.level-up__gifts, .level-up__actions { grid-column: 1 / -1; }
+.level-up h3 { margin: 0 0 8px; font-size: var(--text-sm); }
+.level-up ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.level-up li { display: grid; flex: 1 1 84px; gap: 6px; justify-items: center; align-content: center; padding: 8px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-soft); font-size: var(--text-xs); text-align: center; }
+.level-up li img { inline-size: 100%; block-size: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.level-up li .avatar-frame { max-inline-size: 74px; }
+.level-up__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 720px) { .level-up { inset-inline: 16px; inset-block-end: calc(96px + env(safe-area-inset-bottom)); inline-size: auto; } }
+@media (prefers-reduced-transparency: reduce) { .level-up { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .level-up { animation: level-up-in .6s cubic-bezier(.2, 1.3, .4, 1) both; }
+  .level-up__rays::before { animation: level-up-rays 40s linear infinite; }
+  .level-up li { animation: level-up-in .5s cubic-bezier(.2, 1.2, .4, 1) .35s both; }
+}
+@keyframes level-up-in { from { opacity: 0; transform: translateY(26px) scale(.94); } }
+@keyframes level-up-rays { to { transform: rotate(1turn); } }

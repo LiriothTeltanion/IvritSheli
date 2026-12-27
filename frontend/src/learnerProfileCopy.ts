@@ -39,6 +39,9 @@ const en = {
   rewardsNote: 'Your experience unlocks them and they are yours for good. Nothing here costs money.',
   frames: 'Photo frames',
   phrases: 'Hebrew phrases',
+  scenes: 'Profile scenes',
+  atLevel: (level: number) => `Unlocks at level ${level}`,
+  nextScene: (level: number) => `a new scene at level ${level}`,
   unlockedOf: (count: number, total: number) => `${count} of ${total}`,
   wear: 'Wear',
   wearing: 'Wearing',
@@ -81,6 +84,11 @@ const en = {
     'Voice of Hebrew',
   ],
   newFrame: 'New frame unlocked! See it in your profile.',
+  levelUp: (level: number) => `Level ${level}!`,
+  levelUpNote: 'Your Hebrew keeps growing. Well done.',
+  levelUpGifts: 'New for your profile',
+  seeRewards: 'See my rewards',
+  keepGoing: 'Keep going',
 };
 
 export type LearnerProfileCopy = typeof en;
@@ -121,6 +129,9 @@ const es: LearnerProfileCopy = {
   rewardsNote: 'Se desbloquean con tu experiencia y son tuyos para siempre. Aquí nada cuesta dinero.',
   frames: 'Marcos de foto',
   phrases: 'Frases en hebreo',
+  scenes: 'Paisajes',
+  atLevel: (level) => `Se desbloquea en el nivel ${level}`,
+  nextScene: (level) => `paisaje nuevo en el nivel ${level}`,
   unlockedOf: (count, total) => `${count} de ${total}`,
   wear: 'Poner',
   wearing: 'Puesto',
@@ -163,6 +174,11 @@ const es: LearnerProfileCopy = {
     'La voz del hebreo',
   ],
   newFrame: '¡Nuevo marco desbloqueado! Míralo en tu perfil.',
+  levelUp: (level) => `¡Nivel ${level}!`,
+  levelUpNote: 'Tu hebreo sigue creciendo. Bien hecho.',
+  levelUpGifts: 'Nuevo para tu perfil',
+  seeRewards: 'Ver mis premios',
+  keepGoing: 'Seguir',
 };
 
 const he: LearnerProfileCopy = {
@@ -201,6 +217,9 @@ const he: LearnerProfileCopy = {
   rewardsNote: 'הניסיון שלך פותח אותם והם נשארים שלך. שום דבר כאן לא עולה כסף.',
   frames: 'מסגרות לתמונה',
   phrases: 'משפטים בעברית',
+  scenes: 'נופים',
+  atLevel: (level) => `נפתח ברמה ${level}`,
+  nextScene: (level) => `נוף חדש ברמה ${level}`,
   unlockedOf: (count, total) => `${count} מתוך ${total}`,
   wear: 'בחירה',
   wearing: 'נבחר',
@@ -243,6 +262,11 @@ const he: LearnerProfileCopy = {
     'הקול של העברית',
   ],
   newFrame: 'נפתחה מסגרת חדשה! היא מחכה בפרופיל.',
+  levelUp: (level) => `רמה ${level}!`,
+  levelUpNote: 'העברית שלך ממשיכה לצמוח. כל הכבוד.',
+  levelUpGifts: 'חדש בפרופיל שלך',
+  seeRewards: 'לפרסים שלי',
+  keepGoing: 'להמשיך',
 };
 
 const COPY: Record<Locale, LearnerProfileCopy> = { en, es, he };
