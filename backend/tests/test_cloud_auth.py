@@ -1113,3 +1113,30 @@ def test_a_shared_snapshot_never_hides_a_write() -> None:
     before = len(repository.list_items())
     repository.create_item({"hebrew_text": "שלום", "translation_en": "hello"})
     assert len(repository.list_items()) == before + 1
+
+
+def test_only_data_routes_resolve_the_session(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A signed-in page loads dozens of files, and none of them needs the database."""
+    store = MemoryCloudStore()
+    with TestClient(
+        create_app(cloud_settings(tmp_path), cloud_store=store, oauth_client=FakeGitHubOAuth())
+    ) as client:
+        client.post("/api/v1/auth/demo", headers={"Content-Type": "application/json"})
+        resolved: list[str] = []
+        resolve_session = store.resolve_session
+
+        def counted(token: str) -> Any:
+            resolved.append(token)
+            return resolve_session(token)
+
+        monkeypatch.setattr(store, "resolve_session", counted)
+        for path in ("/", "/art-direction/words/food.coffee.webp", "/version", "/health"):
+            client.get(path)
+        assert resolved == []
+        assert client.get("/api/v1/auth/me").json()["authenticated"] is True
+        assert client.get("/api/v1/dashboard").status_code == 200
+        assert len(resolved) == 2
+        client.cookies.clear()
+        assert client.get("/api/v1/dashboard").status_code == 401

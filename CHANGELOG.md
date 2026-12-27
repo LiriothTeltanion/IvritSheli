@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Opened the signed-in dashboard with far fewer database trips. Public pages, pictures and clips no longer check the
+  session, one page reads the learner state once, and the first three requests run together. A busy answer is asked
+  again once.
 - Painted the word collection on 2026-12-27: all 240 reviewed words now open on a detailed painting of
   everyday life in Israel.
   `places.israel` now shows the flag above hills, sea and desert instead of a map outline.
