@@ -8,7 +8,7 @@ import { api } from '../api';
 import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
-import { frameName, profilePhrase } from '../profileRewards';
+import { frameName, profilePhrase, profileScene } from '../profileRewards';
 import type {
   CefrBand, CurriculumTrack, GamificationStatus, LearnerMode, Profile, ProgressData, Reward,
 } from '../types';
@@ -20,6 +20,7 @@ import { RoomScene } from './WordPicture';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 import { useWordProgress, WordTopics } from './WordTopics';
 import { XPBar } from './XPBar';
+import { paintedSource } from '../visuals/paintedWords';
 import './learner-profile.css';
 
 interface ProfilePanelProps {
@@ -37,13 +38,18 @@ interface ProfilePanelProps {
   onOpenSettings: () => void;
 }
 
-type Look = Pick<Profile, 'avatar_frame_id' | 'profile_phrase_id'>;
+type Look = Pick<Profile, 'avatar_frame_id' | 'profile_phrase_id' | 'profile_scene_id'>;
 
 const CALENDAR_DAYS = 35;
 const LEVELS: readonly CefrBand[] = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 const MINUTES = [5, 10, 15, 20, 30, 45] as const;
 const TRACKS: readonly CurriculumTrack[] = ['modern_conversation', 'pointed_reading', 'formal_professional'];
 const GUIDES: readonly LearnerMode[] = ['guided', 'explorer', 'experienced'];
+
+/** Scenes three to twenty-two arrive every five levels. The server holds the same rule and has the last word. */
+function sceneLevel(id: string): number {
+  return Math.max(1, (Number(id.slice(-2)) - 2) * 5);
+}
 
 /** The days the calendar shows, oldest first and ending today. */
 function calendarDays(today: Date): string[] {
@@ -60,7 +66,7 @@ export function ProfilePanel({
   const avatarUrl = useAvatarUrl(avatarId, photoUrl);
   const copy = learnerProfileCopy(locale);
   const { words, failed: wordsFailed, load: loadWords } = useWordProgress();
-  const [shelf, setShelf] = useState<'frames' | 'phrases'>('frames');
+  const [shelf, setShelf] = useState<'frames' | 'scenes' | 'phrases'>('frames');
   const [showLocked, setShowLocked] = useState(true);
   // What the learner sees at once. The saved profile replaces it, or a failed save takes it back.
   const [trying, setTrying] = useState<Look>({});
@@ -70,7 +76,9 @@ export function ProfilePanel({
 
   const frameId = trying.avatar_frame_id ?? profile.avatar_frame_id;
   const phraseId = trying.profile_phrase_id ?? profile.profile_phrase_id;
-  const { frames = [], phrases = [] } = gamification.rewards ?? {};
+  const sceneId = trying.profile_scene_id ?? profile.profile_scene_id;
+  const { frames = [], phrases = [], scenes = [] } = gamification.rewards ?? {};
+  const nextScene = scenes.find((scene) => !scene.unlocked);
   const totalXp = gamification.xp.total;
   const nextFrame = frames.find((frame) => !frame.unlocked);
   const unlockedMilestones = gamification.achievements.filter((item) => item.unlocked).length;
@@ -108,7 +116,7 @@ export function ProfilePanel({
   return (
     <div className="learner-profile stagger-in">
       <section className="learner-hero card room" aria-labelledby="learner-profile-title">
-        <RoomScene picture="nature.desert" />
+        <RoomScene picture={profileScene(sceneId)?.picture ?? 'nature.desert'} />
         <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} level={gamification.xp.level} />
         <div className="learner-hero__who">
           <span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.eyebrow}</span>
@@ -125,6 +133,7 @@ export function ProfilePanel({
             {gamification.xp.next_threshold > totalXp ? copy.toNextLevel(gamification.xp.next_threshold - totalXp, gamification.xp.level + 1) : copy.topLevel}
             {' · '}
             {nextFrame ? copy.nextFrame(nextFrame.required_xp - totalXp) : copy.allFrames}
+            {nextScene && <>{' · '}{copy.nextScene(sceneLevel(nextScene.id))}</>}
           </p>
           <div className="learner-hero__actions">
             <button type="button" className="primary-button" onClick={() => avatarRef.current?.scrollIntoView?.({ behavior: 'smooth' })}>
@@ -200,7 +209,7 @@ export function ProfilePanel({
             value={shelf}
             onChange={setShelf}
             label={copy.rewardsTitle}
-            options={([['frames', frames], ['phrases', phrases]] as const).map(([value, items]) => ({
+            options={([['frames', frames], ['scenes', scenes], ['phrases', phrases]] as const).filter(([, items]) => items.length > 0).map(([value, items]) => ({
               value,
               label: <>{copy[value]} <small>{copy.unlockedOf(items.filter((item) => item.unlocked).length, items.length)}</small></>,
             }))}
@@ -210,7 +219,30 @@ export function ProfilePanel({
           </button>
         </div>
         <p className="learner-rewards__notice" role="status">{notice === 'saved' ? copy.saved : notice === 'error' ? copy.saveError : ''}</p>
-        {shelf === 'frames' ? (
+        {shelf === 'scenes' && (
+          <ul className="scene-shelf">
+            {visible(scenes).map((scene) => {
+              const design = profileScene(scene.id);
+              const worn = sceneId ? sceneId === scene.id : scene.id === 'scene-01';
+              return design && (
+                <li key={scene.id}>
+                  <button
+                    type="button"
+                    className={`reward-tile scene-tile ${scene.unlocked ? '' : 'is-locked'} ${worn ? 'is-worn' : ''}`}
+                    aria-pressed={worn}
+                    aria-disabled={!scene.unlocked}
+                    onClick={() => { if (scene.unlocked) wear({ profile_scene_id: scene.id }); }}
+                  >
+                    <img src={paintedSource(design.picture, 'small')} alt="" width={360} height={270} loading="lazy" decoding="async" draggable={false} />
+                    <strong>{design.name[locale]}</strong>
+                    <small>{scene.unlocked ? worn ? copy.wearing : copy.wear : copy.atLevel(sceneLevel(scene.id))}</small>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {shelf === 'frames' && (
           <ul className="frame-shelf">
             <li>
               <button type="button" className={`reward-tile ${frameId ? '' : 'is-worn'}`} aria-pressed={!frameId} onClick={() => wear({ avatar_frame_id: '' })}>
@@ -234,7 +266,8 @@ export function ProfilePanel({
               </li>
             ))}
           </ul>
-        ) : (
+        )}
+        {shelf === 'phrases' && (
           <ul className="phrase-shelf">
             <li>
               <button type="button" className={`reward-tile ${phraseId ? '' : 'is-worn'}`} aria-pressed={!phraseId} onClick={() => wear({ profile_phrase_id: '' })}>

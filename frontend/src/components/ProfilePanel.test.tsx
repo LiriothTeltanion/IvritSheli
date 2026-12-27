@@ -14,7 +14,7 @@ const shelf = (kind: string, amount: number, open: number) => Array.from({ lengt
 const GAMIFICATION: GamificationStatus = {
   xp: { total: 25, level: 1, current_threshold: 0, next_threshold: 100, xp_in_level: 25, percent: 25 },
   streak_days: 3, achievements: [], recent_ledger: [],
-  rewards: { frames: shelf('frame', 90, 3), phrases: shelf('phrase', 40, 2) },
+  rewards: { frames: shelf('frame', 90, 3), phrases: shelf('phrase', 40, 2), scenes: shelf('scene', 22, 2) },
 };
 const PROGRESS: ProgressData = { modalities: [], mistakes: [], activity: [], mastery: [], streak_days: 3 };
 const PROFILE = {
@@ -61,6 +61,17 @@ describe('ProfilePanel', () => {
     fireEvent.click(tile('frame-02'));
     expect(tile('frame-02')).toHaveAttribute('aria-pressed', 'true');
     expect(update).not.toHaveBeenCalled();
+  });
+
+  it('changes the painting behind the profile, and only to one already reached', () => {
+    const { update } = open();
+    fireEvent.click(screen.getByText('Profile scenes').closest('button')!);
+    fireEvent.click(screen.getByText('Morning sun').closest('button')!);
+    expect(update).not.toHaveBeenCalled();
+    expect(screen.getByText('Unlocks at level 5')).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Mediterranean waves').closest('button')!);
+    expect(update).toHaveBeenCalledWith({ profile_scene_id: 'scene-02' });
+    expect(document.querySelector('.room__scene img')).toHaveAttribute('src', expect.stringContaining('places.sea'));
   });
 
   it('opens a topic and then one of its words', async () => {

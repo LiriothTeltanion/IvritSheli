@@ -2832,6 +2832,7 @@ class LearningRepository:
             "avatar_preset_id",
             "avatar_frame_id",
             "profile_phrase_id",
+            "profile_scene_id",
             "theme",
         }
         clean: dict[str, Any] = {
@@ -2877,7 +2878,11 @@ class LearningRepository:
                     "avatar_preset_id must be up to 64 lowercase letters, digits or hyphens"
                 )
             clean["avatar_preset_id"] = preset
-        for field, kind in (("avatar_frame_id", "frame-"), ("profile_phrase_id", "phrase-")):
+        for field, kind in (
+            ("avatar_frame_id", "frame-"),
+            ("profile_phrase_id", "phrase-"),
+            ("profile_scene_id", "scene-"),
+        ):
             if clean.get(field):
                 clean[field] = str(clean[field])
                 if not clean[field].startswith(kind):

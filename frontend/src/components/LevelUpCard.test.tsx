@@ -1,0 +1,50 @@
+// Purpose: A new level shows only what it truly unlocked, and never takes the learner out of the exercise.
+
+import { fireEvent, render, screen } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
+import { I18nProvider } from '../i18n';
+import { profileScene, SCENE_TOTAL } from '../profileRewards';
+import type { GamificationStatus } from '../types';
+import { PAINTED_WORD_KEYS } from '../visuals/paintedWords';
+import { LevelUpCard, newRewards } from './LevelUpCard';
+
+const status = (level: number, frames: number, scenes: number): GamificationStatus => ({
+  xp: { level, total: level * 100, current_threshold: 0, next_threshold: 100, xp_in_level: 0, percent: 0 },
+  streak_days: 1, achievements: [], recent_ledger: [],
+  rewards: {
+    frames: ['frame-01', 'frame-02', 'frame-03'].map((id, index) => ({ id, required_xp: 0, unlocked: index < frames })),
+    phrases: [],
+    scenes: ['scene-02', 'scene-03'].map((id, index) => ({ id, required_xp: 0, unlocked: index < scenes })),
+  },
+});
+
+describe('LevelUpCard', () => {
+  it('lists only the rewards that this level opened', () => {
+    expect(newRewards(status(4, 1, 1), status(5, 2, 2))).toEqual(['scene-03', 'frame-02']);
+    expect(newRewards(status(4, 2, 1), status(5, 2, 1))).toEqual([]);
+  });
+
+  it('announces the level, shows the gift and leaves the focus where it was', () => {
+    const onSeeRewards = vi.fn();
+    const answer = document.body.appendChild(document.createElement('input'));
+    answer.focus();
+    render(<I18nProvider><LevelUpCard level={5} gifts={['scene-03']} initial="D" onSeeRewards={onSeeRewards} onClose={vi.fn()} /></I18nProvider>);
+    expect(screen.getByRole('status')).toHaveTextContent('Level 5!');
+    expect(screen.getByText('Morning sun')).toBeInTheDocument();
+    expect(document.activeElement).toBe(answer);
+    fireEvent.click(screen.getByRole('button', { name: /rewards/i }));
+    expect(onSeeRewards).toHaveBeenCalledOnce();
+    answer.remove();
+  });
+});
+
+describe('profile scenes', () => {
+  it('has twenty-two painted scenes, each named once in every language', () => {
+    const scenes = Array.from({ length: SCENE_TOTAL }, (_, index) => profileScene(`scene-${String(index + 1).padStart(2, '0')}`)!);
+    expect(SCENE_TOTAL).toBe(22);
+    expect(new Set(scenes.map((scene) => scene.picture)).size).toBe(22);
+    for (const scene of scenes) expect(PAINTED_WORD_KEYS).toContain(scene.picture);
+    for (const locale of ['en', 'es', 'he'] as const) expect(new Set(scenes.map((scene) => scene.name[locale])).size).toBe(22);
+    expect(profileScene('scene-23')).toBeUndefined();
+  });
+});

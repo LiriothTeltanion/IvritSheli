@@ -1,5 +1,5 @@
 // Module: profile rewards catalogue
-// Purpose: Name every avatar frame and Hebrew phrase. What each one costs is decided by the server.
+// Purpose: Name every avatar frame, Hebrew phrase and profile scene. What each one costs is decided by the server.
 // Notes: Frames are fifteen families in six materials. The first fifteen show every family in the plainest one, so
 //        a beginner sees variety early and each later round comes back richer.
 
@@ -124,4 +124,45 @@ export function profilePhrase(id: string | undefined): (ProfilePhrase & { style:
   if (!entry) return undefined;
   const [hebrew, romanization, en, es] = entry;
   return { hebrew, romanization, en, es, style: index % PHRASE_STYLES };
+}
+
+export interface ProfileScene {
+  /** Key of the word painting it shows. */
+  picture: string;
+  name: Record<Locale, string>;
+}
+
+type SceneEntry = readonly [picture: string, en: string, es: string, he: string];
+
+/** Two to start with, then one for every five levels. The last one waits at level 100. */
+const SCENES: readonly SceneEntry[] = [
+  ['nature.desert', 'Negev dunes', 'Dunas del Néguev', 'דיונות הנגב'],
+  ['places.sea', 'Mediterranean waves', 'Olas del Mediterráneo', 'גלי הים התיכון'],
+  ['weather.sun', 'Morning sun', 'Sol de la mañana', 'שמש הבוקר'],
+  ['nature.stream', 'Oleander stream', 'Arroyo de adelfas', 'נחל הרדופים'],
+  ['transport.street', 'Quiet street', 'Calle tranquila', 'רחוב שקט'],
+  ['nature.nature', 'Anemone fields', 'Campos de anémonas', 'שדות כלניות'],
+  ['places.beach', 'A day at the beach', 'Un día de playa', 'יום בחוף'],
+  ['nature.forest', 'Pine forest', 'Bosque de pinos', 'יער אורנים'],
+  ['places.city', 'City café', 'Café de la ciudad', 'בית קפה בעיר'],
+  ['weather.rain', 'Rain on the window', 'Lluvia en la ventana', 'גשם על החלון'],
+  ['places.tel_aviv', 'Tel Aviv promenade', 'Paseo de Tel Aviv', 'הטיילת בתל אביב'],
+  ['services.library', 'The library', 'La biblioteca', 'הספרייה'],
+  ['nature.mountain', 'Mountain path', 'Sendero de montaña', 'שביל בהר'],
+  ['transport.train', 'The next train', 'El próximo tren', 'הרכבת הבאה'],
+  ['weather.sky', 'Storks in the sky', 'Cigüeñas en el cielo', 'חסידות בשמיים'],
+  ['places.haifa', 'Haifa bay', 'Bahía de Haifa', 'מפרץ חיפה'],
+  ['time.morning', 'First coffee', 'Primer café', 'הקפה הראשון'],
+  ['weather.winter', 'Winter at the door', 'El invierno en la puerta', 'חורף בפתח'],
+  ['time.evening', 'Lights at dusk', 'Luces al anochecer', 'אורות בין ערביים'],
+  ['places.beer_sheva', 'Be’er Sheva sunset', 'Atardecer en Beer Sheva', 'שקיעה בבאר שבע'],
+  ['nature.tree', 'The old olive tree', 'El viejo olivo', 'עץ הזית העתיק'],
+  ['places.jerusalem', 'Jerusalem stairs', 'Escaleras de Jerusalén', 'מדרגות ירושלים'],
+];
+
+export const SCENE_TOTAL = SCENES.length;
+
+export function profileScene(id: string | undefined): ProfileScene | undefined {
+  const entry = SCENES[Number(/^scene-(\d{2})$/.exec(id ?? '')?.[1]) - 1];
+  return entry && { picture: entry[0], name: { en: entry[1], es: entry[2], he: entry[3] } };
 }

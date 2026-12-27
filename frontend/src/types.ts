@@ -180,6 +180,7 @@ export interface Profile {
   /** The reward frame and Hebrew phrase the learner wears; '' or missing means none. */
   avatar_frame_id?: string;
   profile_phrase_id?: string;
+  profile_scene_id?: string;
   /** The theme the learner picked; '' or missing means not chosen yet (2026-11-02). */
   theme?: '' | 'light' | 'dark';
   interface_language: Locale;
@@ -1054,7 +1055,7 @@ export interface GamificationStatus {
     created_at: string;
   }>;
   /** Missing from a server that predates the rewards. */
-  rewards?: { frames: Reward[]; phrases: Reward[] };
+  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[] };
   /** Missing from a server that predates the daily goals. */
   daily_tasks?: { bonus: number; tasks: DailyTask[] };
 }

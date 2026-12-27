@@ -40,6 +40,7 @@ const AICoach = lazy(async () => ({ default: (await import('./components/AICoach
 const ConnectorPanel = lazy(async () => ({ default: (await import('./components/ConnectorPanel')).ConnectorPanel }));
 const DictionaryDrawer = lazy(async () => ({ default: (await import('./components/DictionaryDrawer')).DictionaryDrawer }));
 const LearnPanel = lazy(async () => ({ default: (await import('./components/LearnPanel')).LearnPanel }));
+const LevelUpCard = lazy(async () => ({ default: (await import('./components/LevelUpCard')).LevelUpCard }));
 const ProfilePanel = lazy(async () => ({ default: (await import('./components/ProfilePanel')).ProfilePanel }));
 const ProgressPanel = lazy(async () => ({ default: (await import('./components/ProgressPanel')).ProgressPanel }));
 const QuickCapture = lazy(async () => ({ default: (await import('./components/QuickCapture')).QuickCapture }));
@@ -652,9 +653,20 @@ export default function App(): React.JSX.Element {
 
   // A frame earned while practising is worth a word, but only for frames won during this visit.
   const framesEarned = useRef<number | null>(null);
+  const lastStatus = useRef<GamificationStatus | null>(null);
+  const [levelUp, setLevelUp] = useState<{ level: number; gifts: string[] } | null>(null);
   useEffect(() => {
+    const before = lastStatus.current;
+    lastStatus.current = gamification;
     if (!gamification) {
       framesEarned.current = null;
+      setLevelUp(null);
+      return;
+    }
+    if (before && gamification.xp.level > before.xp.level) {
+      framesEarned.current = gamification.rewards?.frames.filter((frame) => frame.unlocked).length ?? 0;
+      void import('./components/LevelUpCard').then(({ newRewards }) =>
+        setLevelUp({ level: gamification.xp.level, gifts: newRewards(before, gamification) }));
       return;
     }
     const earned = gamification.rewards?.frames.filter((frame) => frame.unlocked).length ?? 0;
@@ -1406,6 +1418,20 @@ export default function App(): React.JSX.Element {
           />
         )}
       </Suspense>
+      {levelUp && (
+        <Suspense fallback={null}>
+          <LevelUpCard
+            level={levelUp.level}
+            gifts={levelUp.gifts}
+            frameId={profile.avatar_frame_id}
+            photoUrl={auth?.user?.avatar_url}
+            avatarId={identityAvatarPresetId}
+            initial={(identityProfile.displayName ?? profile.display_name).slice(0, 1).toUpperCase()}
+            onSeeRewards={() => { setLevelUp(null); setView('profile'); }}
+            onClose={() => setLevelUp(null)}
+          />
+        </Suspense>
+      )}
       {toast && <div className="toast" role="status"><Icon name="check" size={17} /> {toast}</div>}
     </div>
     </ReadingAidsProvider>

@@ -598,6 +598,16 @@ MIGRATIONS = (
             CHECK (length(profile_phrase_id) <= 16);
         """,
     ),
+    Migration(
+        version=14,
+        name="profile_scenes",
+        sql="""
+        -- The painting behind the profile (2026-12-27), earned by level. Empty
+        -- means the default one.
+        ALTER TABLE profiles ADD COLUMN profile_scene_id TEXT NOT NULL DEFAULT ''
+            CHECK (length(profile_scene_id) <= 16);
+        """,
+    ),
 )
 SCHEMA_VERSION = MIGRATIONS[-1].version
 
