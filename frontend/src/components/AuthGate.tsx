@@ -15,8 +15,11 @@ import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
 import { markIntroLessonSeen } from './PreAccountLesson';
 import { PreAccountLesson } from './PreAccountLesson';
 import { AVATAR_PRESETS } from '../profileAvatarPresets';
+import { HERO_SITUATIONS, SHOWCASE_WORDS, type HeroSituation } from '../landingWords';
 import { VERSION_HISTORY_COPY } from '../versionHistory';
+import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LanguageSwitch } from './LanguageSwitch';
+import './auth-landing.css';
 
 
 type AuthGateSavedAccount = {
@@ -69,70 +72,6 @@ const HERO_BG_IMAGES = [
   '/illustrations/regions/jerusalem.webp',
   '/illustrations/regions/negev.webp',
   '/illustrations/regions/tel-aviv-jaffa.webp',
-];
-
-interface HeroSituation {
-  id: string;
-  icon: string;
-  labelEn: string;
-  labelEs: string;
-  labelHe: string;
-  hebrew: string;
-  transliteration: string;
-  meaningEn: string;
-  meaningEs: string;
-  meaningHe: string;
-}
-
-const HERO_SITUATIONS: HeroSituation[] = [
-  {
-    id: 'way',
-    icon: '✨',
-    labelEn: 'Living Hebrew',
-    labelEs: 'Hebreo Vivo',
-    labelHe: 'עברית חיה',
-    hebrew: 'הַדֶּרֶךְ שֶׁלְּךָ לְעִבְרִית',
-    transliteration: 'ha-derekh shelkha le-ivrit',
-    meaningEn: 'Your way to Hebrew',
-    meaningEs: 'Tu camino hacia el hebreo',
-    meaningHe: 'הדרך שלך לעברית',
-  },
-  {
-    id: 'cafe',
-    icon: '☕',
-    labelEn: 'Tel Aviv Café',
-    labelEs: 'Café en Tel Aviv',
-    labelHe: 'קפה בתל אביב',
-    hebrew: 'קָפֶה בְּבַקָּשָׁה',
-    transliteration: 'kafe bevakasha',
-    meaningEn: 'Coffee, please',
-    meaningEs: 'Un café, por favor',
-    meaningHe: 'קפה, בבקשה',
-  },
-  {
-    id: 'beach',
-    icon: '🌊',
-    labelEn: 'Haifa Beach',
-    labelEs: 'Playa de Haifa',
-    labelHe: 'חוף חיפה',
-    hebrew: 'שָׁלוֹם, מַה נִּשְׁמַע?',
-    transliteration: 'shalom, ma nishma?',
-    meaningEn: 'Hello, what’s up?',
-    meaningEs: 'Hola, ¿qué tal?',
-    meaningHe: 'שלום, מה נשמע?',
-  },
-  {
-    id: 'market',
-    icon: '🏛️',
-    labelEn: 'Jerusalem Market',
-    labelEs: 'Mercado de Jerusalén',
-    labelHe: 'שוק מחנה יהודה',
-    hebrew: 'אֵיפֹה הַשּׁוּק?',
-    transliteration: 'eifo ha-shuk?',
-    meaningEn: 'Where is the market?',
-    meaningEs: '¿Dónde está el mercado?',
-    meaningHe: 'איפה השוק?',
-  },
 ];
 
 const HERO_REGIONS = [
@@ -394,28 +333,8 @@ export function AuthGate({
       {/* Main Hero Stage (Above the fold) */}
       <section className="auth-stage">
         <article className="auth-copy">
-          <span className="auth-eyebrow">
-            <i aria-hidden="true" /> {t('authEyebrow')}
-          </span>
-
           <h1>{t('authTitle')}</h1>
           <p className="auth-lead">{t('authSubtitle')}</p>
-
-          {/* High-Impact Feature Pill Badges */}
-          <div className="auth-feature-pills" aria-label={t('workspaceCapabilities')}>
-            <span className="auth-feature-pill">
-              <Icon name="volume" size={15} />
-              {t('audio')} &amp; {t('pronunciation')}
-            </span>
-            <span className="auth-feature-pill">
-              <Icon name="sparkles" size={15} />
-              {t('guidedMode')} · {t('explorerMode')} · {t('experiencedMode')}
-            </span>
-            <span className="auth-feature-pill">
-              <Icon name="shield" size={15} />
-              {t('secureSessions')}
-            </span>
-          </div>
 
           {/* Primary Action Cluster (Always prominently displayed from the start) */}
           <div className="auth-hero-actions">
@@ -527,67 +446,6 @@ export function AuthGate({
             </div>
           </div>
 
-          {/* Real-life Instant Audio Micro-Demostration Selector */}
-          <div className="auth-situations-bar">
-            <span className="auth-situations-label">
-              <Icon name="volume" size={14} />
-              <span>{t('heroSituationsLabel')}</span>
-            </span>
-            <div className="auth-situations-pills">
-              {HERO_SITUATIONS.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  className={`auth-situation-pill ${situationIndex === idx ? 'is-active' : ''}`}
-                  onClick={() => handleSelectSituation(idx)}
-                >
-                  <span className="auth-situation-emoji">{s.icon}</span>
-                  <span>{locale === 'he' ? s.labelHe : locale === 'es' ? s.labelEs : s.labelEn}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Beginner Onboarding Preview */}
-          <PreAccountLesson onReady={() => {
-            markIntroLessonSeen();
-            setShowAccessChoices(true);
-          }} />
-
-          {showAccessChoices && (
-            <>
-              {/* Community Avatar Stack (Showcasing all 15 vector avatars) */}
-              <div className="auth-community-stack">
-                {/* 2026-08-24: this used to read `.slice(0, 4)`, a hardcoded
-                    `+11` and a hardcoded `15 Avatars` — three numbers coupled
-                    by hand to one array. Adding a sixteenth avatar would have
-                    left two of them lying, silently and on the front door. */}
-                <div className="auth-avatar-group">
-                  {AVATAR_PRESETS.slice(0, AVATAR_FACES_SHOWN).map((p) => (
-                    <img
-                      key={p.id}
-                      src={p.imageUrl}
-                      alt=""
-                      className="auth-avatar-pill"
-                      width={34}
-                      height={34}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ))}
-                  <span className="auth-avatar-count">
-                    +{AVATAR_PRESETS.length - AVATAR_FACES_SHOWN}
-                  </span>
-                </div>
-                <span className="auth-community-label">
-                  <strong>{t('heroAvatarCount', { count: String(AVATAR_PRESETS.length) })}</strong>
-                  {' · '}
-                  {t('appTagline')}
-                </span>
-              </div>
-            </>
-          )}
-
           {notice && (
             <div className="auth-notice" role="status">
               <Icon name="shield" size={19} />
@@ -635,115 +493,156 @@ export function AuthGate({
             </div>
           )}
 
-          {/* Israel Living Atlas Interactive Background Switcher */}
-          <div className="auth-region-switcher" aria-label={t('heroRegionSwitcher')}>
-            <span className="auth-region-label">
-              <Icon name="target" size={13} />
-              <span>{t('heroLandscapeLabel')}</span>
-            </span>
-            <div className="auth-region-pills">
-              {HERO_REGIONS.map((r) => (
-                <button
-                  key={r.id}
-                  type="button"
-                  className={`auth-region-pill ${bgIndex === r.id ? 'is-active' : ''}`}
-                  aria-pressed={bgIndex === r.id}
-                  onClick={() => {
-                    mountBackground(r.id);
-                    setBgIndex(r.id);
-                    setRegionPinned(true);
-                  }}
-                >
-                  {locale === 'he' ? r.labelHe : locale === 'es' ? r.labelEs : r.labelEn}
-                </button>
-              ))}
-            </div>
-          </div>
         </article>
 
-        {/* 3D Interactive Holographic Visual Stage (Elevated Glassmorphism) */}
+        {/* The first picture a visitor meets is a real scene from the dictionary, matched to the phrase beside it. */}
         <aside
           className="auth-visual"
           aria-label={t('learningWorkspacePreview')}
           onMouseMove={handleMouseMoveVisual}
           onMouseLeave={handleMouseLeaveVisual}
         >
-          <img
-            className="auth-visual__journey-art"
-            src="/assets/illustrations/israel-living-atlas-field-notes.webp"
-            alt=""
-            aria-hidden="true"
-            decoding="async"
-            /* 2026-08-24: was fetchPriority="high". 302 kB of decoration was
-               competing with the text and controls she actually needs. It is
-               aria-hidden; it can wait its turn. */
-          />
-          <div className="auth-visual__halo" aria-hidden="true" />
-          
           <div
             className="auth-preview-card auth-preview-card--main auth-preview-card--3d"
             style={{
-              transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg) translateY(-4px)`,
+              transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
             }}
           >
-            <header>
-              <IvritSheliWordmark compact label={t('appName')} />
-              <span className="auth-preview-live">{t('secure')}</span>
-            </header>
-
-            <div className="auth-preview-hebrew-interactive">
-              <div className="auth-preview-word" lang="he" dir="rtl">
-                {currentSituation.hebrew}
-              </div>
-              <div className="auth-preview-audio-cluster">
-                <button
-                  type="button"
-                  className={`auth-audio-btn ${isPlayingAudio ? 'is-playing' : ''}`}
-                  onClick={handlePlayHeroAudio}
-                  title={isPlayingAudio ? t('stopAudio') : t('hearWord')}
-                  aria-label={isPlayingAudio ? t('stopAudio') : t('hearWord')}
-                >
-                  <Icon name={isPlayingAudio ? 'stop' : 'volume'} size={17} />
-                  <span>{isPlayingAudio ? t('stopAudio') : currentSituation.transliteration}</span>
-                </button>
-                <div className={`auth-audio-equalizer ${isPlayingAudio ? 'is-active' : ''}`} aria-hidden="true">
-                  <span className="eq-bar eq-bar--1" />
-                  <span className="eq-bar eq-bar--2" />
-                  <span className="eq-bar eq-bar--3" />
-                  <span className="eq-bar eq-bar--4" />
-                  <span className="eq-bar eq-bar--5" />
-                </div>
-              </div>
+            <div className="auth-preview-scene">
+              {currentSituation.visual ? (
+                <DictionaryVisualCue key={currentSituation.id} visual={currentSituation.visual} locale={locale} size="card" />
+              ) : (
+                <img src="/assets/illustrations/israel-living-atlas-field-notes.webp" alt="" decoding="async" />
+              )}
             </div>
-
-            <p>{currentSituation.id === 'way' ? t('yourWayToHebrew') : (locale === 'he' ? currentSituation.meaningHe : locale === 'es' ? currentSituation.meaningEs : currentSituation.meaningEn)}</p>
-            <div className="auth-preview-progress"><i /></div>
-            <footer>
-              <span>{t('previewToday')}</span>
-              <strong>{t('previewMinutes', { count: 12 })}</strong>
-            </footer>
+            <div className="auth-preview-phrase">
+              <p className="auth-preview-word" lang="he" dir="rtl">{currentSituation.hebrew}</p>
+              <p className="auth-preview-meaning">
+                <bdi dir="ltr">{currentSituation.transliteration}</bdi>
+                {locale !== 'he' && <span>{currentSituation.meaning[locale]}</span>}
+              </p>
+              <button
+                type="button"
+                className={`auth-audio-btn ${isPlayingAudio ? 'is-playing' : ''}`}
+                onClick={handlePlayHeroAudio}
+                title={isPlayingAudio ? t('stopAudio') : t('hearWord')}
+                aria-label={isPlayingAudio ? t('stopAudio') : t('hearWord')}
+              >
+                <Icon name={isPlayingAudio ? 'stop' : 'volume'} size={20} />
+              </button>
+            </div>
           </div>
 
-          <div className="auth-preview-card auth-preview-card--privacy">
-            <Icon name="sparkles" size={21} />
-            <span>
-              <strong>{t('appTagline')}</strong>
-              <small>{t('trilingualInterface')}</small>
-            </span>
+          <div className="auth-situations-pills" role="group" aria-label={t('heroSituationsLabel')}>
+            {HERO_SITUATIONS.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                className={`auth-situation-pill ${situationIndex === idx ? 'is-active' : ''}`}
+                aria-pressed={situationIndex === idx}
+                onClick={() => handleSelectSituation(idx)}
+              >
+                {s.label[locale]}
+              </button>
+            ))}
           </div>
-
-          <div className="auth-preview-card auth-preview-card--rtl">
-            <strong>עִבְ</strong>
-            <span>{t('rtlNative')}</span>
-          </div>
-
-          <span className="auth-spark auth-spark--one" aria-hidden="true">✦</span>
-          <span className="auth-spark auth-spark--two" aria-hidden="true">✦</span>
         </aside>
+      </section>
+
+      {/* The lesson has the full width, so its picture can be large enough to teach. */}
+      <section className="auth-lesson-deck">
+        {/* Beginner Onboarding Preview */}
+        <PreAccountLesson onReady={() => {
+          markIntroLessonSeen();
+          setShowAccessChoices(true);
+        }} />
+
+        {showAccessChoices && (
+          <>
+            {/* Community Avatar Stack (Showcasing all 15 vector avatars) */}
+            <div className="auth-community-stack">
+              {/* 2026-08-24: this used to read `.slice(0, 4)`, a hardcoded
+                  `+11` and a hardcoded `15 Avatars` — three numbers coupled
+                  by hand to one array. Adding a sixteenth avatar would have
+                  left two of them lying, silently and on the front door. */}
+              <div className="auth-avatar-group">
+                {AVATAR_PRESETS.slice(0, AVATAR_FACES_SHOWN).map((p) => (
+                  <img
+                    key={p.id}
+                    src={p.imageUrl}
+                    alt=""
+                    className="auth-avatar-pill"
+                    width={34}
+                    height={34}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ))}
+                <span className="auth-avatar-count">
+                  +{AVATAR_PRESETS.length - AVATAR_FACES_SHOWN}
+                </span>
+              </div>
+              <span className="auth-community-label">
+                <strong>{t('heroAvatarCount', { count: String(AVATAR_PRESETS.length) })}</strong>
+                {' · '}
+                {t('appTagline')}
+              </span>
+            </div>
+          </>
+        )}
+      </section>
+
+      <section className="auth-showcase" aria-labelledby="auth-showcase-title">
+        <header>
+          <h2 id="auth-showcase-title">{t('showcaseTitle')}</h2>
+          <a className="auth-showcase__all" href={`/?collection=illustrated&lang=${locale}`}>
+            {t('showcaseOpen')}
+            <Icon name="chevron" size={17} />
+          </a>
+        </header>
+        <ul>
+          {SHOWCASE_WORDS.map((word) => (
+            <li key={word.visual.key}>
+              <a href={`/?collection=illustrated&lang=${locale}${word.volume === 1 ? '' : `&volume=${word.volume}`}`}>
+                <DictionaryVisualCue visual={word.visual} locale={locale} size="card" decorative />
+                <strong lang="he" dir="rtl">{word.hebrew}</strong>
+                <span>
+                  <bdi dir="ltr">{word.transliteration}</bdi>
+                  {locale !== 'he' && ` · ${word.meaning[locale]}`}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* Secondary Explorer Section (Below the fold) */}
       <section className="auth-lower-deck">
+        {/* Israel Living Atlas Interactive Background Switcher */}
+        <div className="auth-region-switcher" aria-label={t('heroRegionSwitcher')}>
+          <span className="auth-region-label">
+            <Icon name="target" size={13} />
+            <span>{t('heroLandscapeLabel')}</span>
+          </span>
+          <div className="auth-region-pills">
+            {HERO_REGIONS.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                className={`auth-region-pill ${bgIndex === r.id ? 'is-active' : ''}`}
+                aria-pressed={bgIndex === r.id}
+                onClick={() => {
+                  mountBackground(r.id);
+                  setBgIndex(r.id);
+                  setRegionPinned(true);
+                }}
+              >
+                {locale === 'he' ? r.labelHe : locale === 'es' ? r.labelEs : r.labelEn}
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div className="auth-links-row">
           {!localCompanionUrl && (
             <>

@@ -159,10 +159,12 @@ export function PreAccountLesson({ onReady }: PreAccountLessonProps): React.JSX.
         </div>
       </div>
 
+      <div className="pre-account-lesson__stage">
+      <div className="pre-account-word__visual">
+        <DictionaryVisualCue key={current.id} visual={starterWordVisual(current)} locale={locale} size="hero" />
+      </div>
+      <div className="pre-account-lesson__body">
       <article className="pre-account-word">
-        <div className="pre-account-word__visual">
-          <DictionaryVisualCue visual={starterWordVisual(current)} locale={locale} size="hero" />
-        </div>
         <div className="pre-account-word__content">
           <strong lang="he" dir="rtl">{current.word}</strong>
           <span dir="ltr">{current.transliteration}</span>
@@ -240,6 +242,8 @@ export function PreAccountLesson({ onReady }: PreAccountLessonProps): React.JSX.
       >
           {t('preAccountSkip')}
         </button>
+      </div>
+      </div>
       </div>
     </section>
   );

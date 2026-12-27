@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -385,7 +385,7 @@ describe('AuthGate beginner preview', () => {
   });
 
   it('shows a post-deletion local cleanup warning separately from authentication errors', () => {
-    const { container } = render(
+    render(
       <I18nProvider>
         <AuthGate
           busy={false}
@@ -403,10 +403,44 @@ describe('AuthGate beginner preview', () => {
         .closest('[role="status"]'),
     ).toBeInTheDocument();
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    expect(container.querySelector('.auth-visual__journey-art')).toHaveAttribute(
-      'src',
-      '/assets/illustrations/israel-living-atlas-field-notes.webp',
+  });
+
+  it('shows the picture that belongs to the phrase, and swaps both together', async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <I18nProvider>
+        <AuthGate busy={false} error="" providers={['google']} onDemo={vi.fn()} onRetry={vi.fn()} />
+      </I18nProvider>,
     );
+    const card = container.querySelector('.auth-preview-card--main')!;
+    const picture = (): string | null | undefined => card.querySelector('[data-visual-id]')?.getAttribute('data-visual-id');
+
+    await waitFor(() => expect(picture()).toBe('food.coffee'));
+    expect(card).toHaveTextContent('kafe bevakasha');
+
+    const station = screen.getByRole('button', { name: 'At the station' });
+    expect(station).toHaveAttribute('aria-pressed', 'false');
+    await user.click(station);
+    expect(station).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(() => expect(picture()).toBe('transport.train'));
+    expect(card).toHaveTextContent('Where is the train?');
+
+    await user.click(screen.getByRole('button', { name: 'Living Hebrew' }));
+    expect(card.querySelector('img')).toHaveAttribute('src', '/assets/illustrations/israel-living-atlas-field-notes.webp');
+  });
+
+  it('opens the illustrated collection from the landing in the current language', () => {
+    window.history.replaceState({}, '', '/?lang=es');
+    render(
+      <I18nProvider>
+        <AuthGate busy={false} error="" providers={['google']} onDemo={vi.fn()} onRetry={vi.fn()} />
+      </I18nProvider>,
+    );
+
+    expect(screen.getByRole('link', { name: 'Ver la colección ilustrada' }))
+      .toHaveAttribute('href', '/?collection=illustrated&lang=es');
+    expect(screen.getByRole('link', { name: /llave/ }))
+      .toHaveAttribute('href', '/?collection=illustrated&lang=es&volume=2');
   });
 
   it('starts sign-in the same way from the primary button as from a saved learner', async () => {
