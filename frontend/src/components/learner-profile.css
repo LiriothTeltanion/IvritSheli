@@ -8,8 +8,8 @@
 .avatar-frame__face b { font-size: 1.4em; }
 .avatar-frame__art { grid-area: 1 / 1; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
 .avatar-frame__ring, .avatar-frame__beads, .avatar-frame__orbit, .avatar-frame__glow { transform-origin: 0 0; }
-.avatar-frame .avatar-frame__level { position: absolute; z-index: 1; inset-block-end: -4%; inset-inline: 0; inline-size: fit-content; min-inline-size: 1.75em; block-size: auto; margin-inline: auto; display: block; padding: 0 .42em; border: .1em solid #1b1408; border-radius: 99px; background: linear-gradient(145deg, var(--medal-light), var(--medal)); color: #1b1408; font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 1px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .7); }
-.profile-menu__who-face .avatar-frame .avatar-frame__level { font-size: 13px; }
+.avatar-frame .avatar-frame__level { position: absolute; z-index: 1; inset-block-end: -4%; inset-inline: 0; inline-size: fit-content; min-inline-size: 1.75em; block-size: auto; margin-inline: auto; display: block; padding: 0 .42em; border: .1em solid #1b1408; border-radius: 99px; background: linear-gradient(145deg, var(--medal-light), var(--medal)); color: #1b1408; font-size: .75rem; font-weight: 800; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 1px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.profile-menu__who-face .avatar-frame .avatar-frame__level { font-size: .8125rem; }
 .avatar-frame.learner-hero__avatar .avatar-frame__level { inset-block-end: 0; font-size: 1.35rem; }
 
 .learner-profile { display: grid; gap: 22px; min-inline-size: 0; }
