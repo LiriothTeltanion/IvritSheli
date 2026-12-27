@@ -19,13 +19,15 @@ from typing import Any
 from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.cloud_store import StateResult
 from ivrit_sheli.database import Database
-from ivrit_sheli.gamification import streak_bonus
+from ivrit_sheli.gamification import chest_bonus, streak_bonus
 from ivrit_sheli.hebrew_alphabet import HEBREW_ALPHABET
 from ivrit_sheli.repository import LearningRepository, utc_now
 from ivrit_sheli.seed import STARTER_ITEMS
 
 DEMO_NAME = "Ivrit Sheli Demo"
 JOURNEY_DAYS = 35
+# Days ago on which the three goals were done. With today still open, the next chest is the one before the big one.
+CHEST_DAYS = (9, 7, 5, 2)
 # How far this sample learner has gone in each topic: words started, and how many of those are mastered.
 TOPIC_PROGRESS: Mapping[str, tuple[int, int]] = {
     "greetings": (12, 10),
@@ -215,6 +217,13 @@ def build_demo_journey(
                     successes * 3, stamp(30), stamp(position % 8), stamp(-7), successes * 3, stamp(position % 8),
                 ),
             )
+        connection.executemany(
+            """
+            INSERT INTO xp_ledger(action, amount, source_type, source_id, metadata_json, created_at)
+            VALUES('daily_tasks', ?, 'daily_tasks', ?, '{}', ?)
+            """,
+            [(chest_bonus(1), stamp(day)[:10], stamp(day, 40)) for day in CHEST_DAYS],
+        )
         repository._unlock_achievements(connection, stamp(3))
         connection.execute(
             """

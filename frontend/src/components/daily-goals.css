@@ -2,12 +2,12 @@
 .daily-goals { padding: clamp(18px, 2.4vw, 28px); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: clamp(18px, 2.4vw, 28px); }
 .daily-goals__list { min-inline-size: 0; display: grid; align-content: start; gap: 14px; }
 .daily-goals ul { margin: 0; padding: 0; display: grid; gap: 10px; list-style: none; }
-.daily-goals li { padding: 10px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 58%, transparent); transition: border-color .25s, transform .25s var(--ease); }
-.daily-goals li:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-.daily-goals li.is-done { border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 11%, var(--surface-solid)); }
+.daily-goals ul li { padding: 10px; display: grid; grid-template-columns: 84px minmax(0, 1fr) auto; align-items: center; gap: 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 58%, transparent); transition: border-color .25s, transform .25s var(--ease); }
+.daily-goals ul li:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+.daily-goals ul li.is-done { border-color: color-mix(in srgb, var(--teal) 55%, transparent); background: color-mix(in srgb, var(--teal) 11%, var(--surface-solid)); }
 .daily-goals__art.semantic-art { inline-size: 84px; block-size: 63px; border-radius: 12px; }
-.daily-goals li > div { min-inline-size: 0; display: grid; gap: 5px; }
-.daily-goals li small { color: var(--text-soft); font-size: .85rem; }
+.daily-goals ul li > div { min-inline-size: 0; display: grid; gap: 5px; }
+.daily-goals ul li small { color: var(--text-soft); font-size: .85rem; }
 .daily-goals progress { inline-size: 100%; block-size: 8px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--surface-hover); }
 .daily-goals progress::-webkit-progress-bar { background: var(--surface-hover); }
 .daily-goals progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: inline-size .6s var(--ease); }
@@ -24,9 +24,9 @@
 
 @media (max-width: 480px) {
   .daily-idea { min-block-size: 400px; }
-  .daily-goals li { grid-template-columns: 64px minmax(0, 1fr); }
+  .daily-goals ul li { grid-template-columns: 64px minmax(0, 1fr); }
   .daily-goals__art.semantic-art { inline-size: 64px; block-size: 48px; }
-  .daily-goals li > button { grid-column: 1 / -1; }
+  .daily-goals ul li > button { grid-column: 1 / -1; }
   .daily-goals__check { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {

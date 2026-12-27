@@ -6,9 +6,10 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
-  avatarLevel, AVATAR_LOOKS, AVATAR_PARTS, composeAvatar, decodeAvatar, encodeAvatar, optionLevel, paintAvatar, PART_COLORS, randomAvatar,
+  avatarLevel, AVATAR_LOOKS, AVATAR_PARTS, composeAvatar, decodeAvatar, encodeAvatar, optionLevel, optionSteps, paintAvatar, PART_COLORS, randomAvatar,
   type AvatarLayer, type AvatarPart, type AvatarRecipe,
 } from '../avatarMaker';
+import { prizeName } from '../avatarPrizes';
 import { avatarStudioCopy, PART_GROUPS, type PartGroup } from '../avatarStudioCopy';
 import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
@@ -24,11 +25,18 @@ interface AvatarStudioProps {
   photoUrl?: string | null | undefined;
   frameId?: string | undefined;
   level?: number | undefined;
+  /** Levels gained by all the learner's words together. They win the trophies. */
+  wordSteps?: number | undefined;
   initial: string;
   onChange: (avatarId: string | undefined) => void;
 }
 
 const OPTIONS = Object.fromEntries(AVATAR_PARTS) as Record<AvatarPart, number>;
+
+/** The draft with one option changed. A painted place covers the background, so choosing a background takes it away. */
+function withOption(recipe: AvatarRecipe, part: AvatarPart, index: number): AvatarRecipe {
+  return { ...recipe, ...(part === 'scene' ? { place: 0 } : {}), [part]: index };
+}
 
 /** One still option, painted at the size it is shown. */
 function AvatarTile({ recipeId, label, pressed, lockedUntil, onPick }: { recipeId: string; label: string; pressed: boolean; lockedUntil?: string | undefined; onPick: () => void }): React.JSX.Element {
@@ -48,9 +56,9 @@ function AvatarTile({ recipeId, label, pressed, lockedUntil, onPick }: { recipeI
   );
 }
 
-const STAGE_LAYERS: readonly AvatarLayer[] = ['scene', 'aura', 'figure', 'sticker'];
+const STAGE_LAYERS: readonly AvatarLayer[] = ['scene', 'aura', 'garland', 'figure', 'trophy', 'sticker'];
 
-/** The draft as a living picture: place, light, person and sticker are separate layers that move apart. */
+/** The draft as a living picture: place, light, garland, person and prizes are separate layers that move apart. */
 function AvatarStage({ recipe }: { recipe: AvatarRecipe }): React.JSX.Element {
   const [layers, setLayers] = useState<string[]>([]);
   useEffect(() => {
@@ -69,13 +77,13 @@ function AvatarStage({ recipe }: { recipe: AvatarRecipe }): React.JSX.Element {
   return (
     <div className="avatar-stage" aria-hidden="true" onPointerMove={look} onPointerLeave={rest}>
       {layers.map((url, index) => (
-        <img key={index === 0 ? 'scene' : url} className={`avatar-stage__${STAGE_LAYERS[index]!}`} src={url} alt="" draggable={false} />
+        <img key={index === 0 ? 'scene' : `${STAGE_LAYERS[index]}${url}`} className={`avatar-stage__${STAGE_LAYERS[index]!}`} src={url} alt="" draggable={false} />
       ))}
     </div>
   );
 }
 
-export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, initial, onChange }: AvatarStudioProps): React.JSX.Element {
+export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, wordSteps = 0, initial, onChange }: AvatarStudioProps): React.JSX.Element {
   const { locale } = useI18n();
   const copy = avatarStudioCopy(locale);
   // An avatar saved before the newest parts existed has a shorter code. Both are compared in today's form.
@@ -89,6 +97,8 @@ export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, initi
   const draftId = encodeAvatar(recipe);
   const making = tab === 'maker';
   const needed = avatarLevel(recipe);
+  const neededSteps = optionSteps('trophy', recipe.trophy);
+  const tooSoon = needed > level || neededSteps > wordSteps;
   const shown = useAvatarUrl(making ? draftId : value, making ? undefined : photoUrl);
 
   const change = (next: AvatarRecipe): void => {
@@ -107,15 +117,17 @@ export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, initi
     options: Array.from({ length: OPTIONS[part] }, (_, index) => ({
       index,
       opens: optionLevel(part, index),
+      steps: optionSteps(part, index),
       color: PART_COLORS[part]?.[index],
-      recipeId: encodeAvatar({ ...recipe, [part]: index }),
-    })),
+      recipeId: encodeAvatar(withOption(recipe, part, index)),
+    })).sort((a, b) => a.opens - b.opens || a.index - b.index),
   })), [group, recipe]);
   /** "None" is a choice, not a prize, so it is not counted. */
-  const prizes = (part: AvatarPart, options: Array<{ index: number; opens: number }>): string | undefined => {
-    if (!options.some(({ opens }) => opens > 1)) return undefined;
+  const prizes = (part: AvatarPart, options: Array<{ index: number; opens: number; steps: number }>): string | undefined => {
+    if (!options.some(({ opens, steps }) => opens > 1 || steps > 0)) return undefined;
     const real = options.filter(({ index }) => part === 'scene' || index > 0);
-    return copy.prizes(real.filter(({ opens }) => opens <= level).length, real.length);
+    const open = real.filter(({ opens, steps }) => opens <= level && steps <= wordSteps).length;
+    return part === 'trophy' ? copy.trophyPrizes(open, real.length) : copy.prizes(open, real.length);
   };
 
   return (
@@ -125,8 +137,8 @@ export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, initi
         <AvatarFrame key={making ? 'draft' : shown} className={`avatar-studio__face ${making ? 'avatar-studio__face--worn' : ''}`} frameId={frameId} imageUrl={shown} initial={initial} level={level} />
         {making ? (
           <>
-            <button type="button" className="primary-button" disabled={draftId === value || needed > level} onClick={() => onChange(draftId)}>
-              <Icon name={needed > level ? 'trophy' : 'check'} size={18} /> {draftId === value ? copy.wearing : needed > level ? copy.opensAt(needed) : copy.use}
+            <button type="button" className="primary-button" disabled={draftId === value || tooSoon} onClick={() => onChange(draftId)}>
+              <Icon name={tooSoon ? 'trophy' : 'check'} size={18} /> {draftId === value ? copy.wearing : needed > level ? copy.opensAt(needed) : tooSoon ? copy.opensAtSteps(neededSteps) : copy.use}
             </button>
             <div className="avatar-studio__tools">
               <button type="button" className="secondary-button" onClick={() => change(randomAvatar(Math.random, level))}><Icon name="sparkles" size={17} /> {copy.surprise}</button>
@@ -176,13 +188,14 @@ export function AvatarStudio({ value: saved, photoUrl, frameId, level = 1, initi
                 <legend>{copy.part[part]}</legend>
                 {prizes(part, options) && <p className="avatar-studio__prizes">{prizes(part, options)}</p>}
                 <div className={PART_COLORS[part] ? 'avatar-studio__swatches' : 'avatar-studio__tiles'}>
-                  {options.map(({ index, color, opens, recipeId }) => {
-                    const label = `${copy.part[part]} ${index + 1}`;
+                  {options.map(({ index, color, opens, steps, recipeId }) => {
+                    const name = (part === 'trophy' || part === 'garland') && prizeName(part, index, locale);
+                    const label = name || `${copy.part[part]} ${index + 1}`;
                     const pressed = recipe[part] === index;
-                    const pick = (): void => { if (!pressed) change({ ...recipe, [part]: index }); };
+                    const pick = (): void => { if (!pressed) change(withOption(recipe, part, index)); };
                     return color
                       ? <button key={index} type="button" className="avatar-swatch" aria-label={label} aria-pressed={pressed} style={{ background: color }} onClick={pick} />
-                      : <AvatarTile key={index} recipeId={recipeId} label={label} pressed={pressed} lockedUntil={opens > level ? copy.atLevel(opens) : undefined} onPick={pick} />;
+                      : <AvatarTile key={index} recipeId={recipeId} label={label} pressed={pressed} lockedUntil={opens > level ? copy.atLevel(opens) : steps > wordSteps ? copy.atSteps(steps) : undefined} onPick={pick} />;
                   })}
                 </div>
               </fieldset>

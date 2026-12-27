@@ -1059,10 +1059,12 @@ export interface GamificationStatus {
     amount: number;
     created_at: string;
   }>;
+  /** Levels gained by all the learner's words together. Missing from a server that predates the trophies. */
+  word_steps?: number;
   /** Missing from a server that predates the rewards. */
-  rewards?: { frames: Reward[]; phrases: Reward[]; scenes?: Reward[]; stickers?: Reward[]; auras?: Reward[]; backdrops?: Reward[]; emblems?: Reward[]; names?: Reward[]; medals?: Reward[]; parties?: Reward[] };
+  rewards?: { frames: Reward[]; phrases: Reward[] } & Partial<Record<RewardShelf, Reward[]>>;
   /** Missing from a server that predates the daily goals. */
-  daily_tasks?: { bonus: number; tasks: DailyTask[] };
+  daily_tasks?: { bonus: number; tasks: DailyTask[]; opened?: boolean; chest?: number; chests?: number };
 }
 
 export interface DailyTask {
@@ -1071,13 +1073,18 @@ export interface DailyTask {
   done: number;
 }
 
+/** Collections that came after the first two. An older server leaves some of them out. */
+export type RewardShelf = 'scenes' | 'emblems' | 'names' | 'medals' | 'parties' | 'hats' | 'glasses' | 'earrings' | 'stickers' | 'auras' | 'garlands' | 'backdrops' | 'places' | 'trophies';
+
 /** One item of the profile's reward shelf. The server decides whether it is unlocked. */
 export interface Reward {
   id: string;
   required_xp: number;
   unlocked: boolean;
-  /** Sent with the styles that open at a level. */
+  /** Sent with what opens at a level. */
   level?: number;
+  /** Sent with the trophies, which word steps win. */
+  required_steps?: number;
 }
 
 export type WordStatus = 'new' | 'active' | 'needs_review' | 'mastered';

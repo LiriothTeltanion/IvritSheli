@@ -6,6 +6,7 @@ import { useState } from 'react';
 import { dailyGoalsCopy, STUDY_IDEAS } from '../dailyGoalsCopy';
 import { useI18n } from '../i18n';
 import type { DailyTask, GamificationStatus } from '../types';
+import { DailyChest } from './DailyChest';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { Icon } from './Icon';
 import './daily-goals.css';
@@ -33,7 +34,7 @@ export function DailyGoals({ goals, onPractise, onSpeak, onOpenWord }: {
         <div className="daily-goals__list">
           <header className="section-heading">
             <div><span className="eyebrow"><Icon name="target" size={16} /> {copy.eyebrow}</span><h2>{copy.title}</h2></div>
-            <span className={`daily-goals__bonus ${complete ? 'is-earned' : ''}`}><Icon name="trophy" size={16} /> {complete ? copy.earned(goals.bonus) : copy.bonus(goals.bonus)}</span>
+            {!goals.chest && <span className={`daily-goals__bonus ${complete ? 'is-earned' : ''}`}><Icon name="trophy" size={16} /> {complete ? copy.earned(goals.bonus) : copy.bonus(goals.bonus)}</span>}
           </header>
           <ul>
             {goals.tasks.map((task) => {
@@ -53,6 +54,7 @@ export function DailyGoals({ goals, onPractise, onSpeak, onOpenWord }: {
               );
             })}
           </ul>
+          {goals.chest && goals.chests && <DailyChest chest={goals.chest} chests={goals.chests} opened={goals.opened ?? false} bonus={goals.bonus} locale={locale} />}
         </div>
       )}
       <article className="daily-idea">

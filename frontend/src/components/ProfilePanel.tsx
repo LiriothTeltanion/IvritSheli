@@ -20,6 +20,7 @@ import { ProfileEmblem, StyledName } from './ProfileEmblem';
 import { RoomScene } from './WordPicture';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 import { StyleShelf } from './StyleShelf';
+import { TrophyRoom } from './TrophyRoom';
 import { useWordProgress, WordTopics } from './WordTopics';
 import { XPBar } from './XPBar';
 import { paintedSource } from '../visuals/paintedWords';
@@ -201,6 +202,10 @@ export function ProfilePanel({
         <WordTopics words={words} failed={wordsFailed} onRetry={loadWords} onOpenWord={onOpenWord} onPractise={onPractise} />
       </section>
 
+      {gamification.rewards?.trophies && (
+        <TrophyRoom trophies={gamification.rewards.trophies} steps={gamification.word_steps ?? 0} locale={locale} onUse={() => avatarRef.current?.scrollIntoView?.({ behavior: 'smooth' })} />
+      )}
+
       <section className="card learner-avatar" ref={avatarRef} aria-labelledby="learner-avatar-title">
         <header className="section-heading">
           <div><span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.avatarEyebrow}</span><h2 id="learner-avatar-title">{copy.avatarTitle}</h2></div>
@@ -211,6 +216,7 @@ export function ProfilePanel({
           photoUrl={photoUrl}
           frameId={frameId}
           level={gamification.xp.level}
+          wordSteps={gamification.word_steps}
           initial={learnerName.slice(0, 1).toUpperCase()}
           onChange={(next) => onAvatarChange?.(next)}
         />

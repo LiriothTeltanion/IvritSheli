@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- A trophy room with 24 painted trophies that are won word by word. Each time any word goes up a level the learner takes one
+  step, and 3 to 2,400 steps win them. The profile shows the steps, the next trophy and how far it is.
+- A chest for the day: finishing the three goals opens it and pays 25 XP, and every seventh chest is a big one with 100 XP.
+  A missed day takes nothing away. A card celebrates a chest or a trophy, and a short note says when a word goes up a level.
+- Much more to wear on a made avatar: 24 hats and headpieces, 12 pairs of glasses, 7 kinds of earrings, 12 garlands that hang
+  behind the person, a trophy on the shoulder, 35 stickers, 24 lights and 24 more painted places. With them there are 407
+  rewards. Avatars saved before this change keep their look.
+- Hair no longer leaves a thin line of background above the forehead on some avatars. A celebration now plays behind its card.
+- Twenty-five more words move in a short clip: rooms, cities and services. 190 of the 240 words now have one.
 - A hundred new profile styles, so there are now 300 rewards and every level from 2 to 100 opens something: 30 emblems, each
   a Hebrew word with its painting, its sound and what it stands for; 24 name colours; 24 medals for the level number; and 22
   celebrations that play on a new level. A celebration can be watched before it is earned, and none plays when the learner

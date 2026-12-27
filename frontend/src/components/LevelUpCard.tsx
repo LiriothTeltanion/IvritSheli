@@ -1,19 +1,21 @@
 // Module: level-up card
-// Purpose: Celebrate a new level and show exactly what it unlocked.
+// Purpose: Celebrate a new level, a trophy or the chest of the day, and show exactly what it unlocked.
 // Notes: It never takes the focus or covers the exercise, so a learner in the middle of an answer can finish it. The
 //        gifts are the difference between two answers from the server, so nothing is promised that is not already theirs.
 
 import { AVATAR_LOOKS, decodeAvatar, encodeAvatar, extraReward, type AvatarPart, type AvatarRecipe } from '../avatarMaker';
+import { prizeName, trophyPicture } from '../avatarPrizes';
 import { avatarStudioCopy } from '../avatarStudioCopy';
 import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { useI18n } from '../i18n';
 import { learnerProfileCopy } from '../learnerProfileCopy';
 import { frameName, profilePhrase, profileScene } from '../profileRewards';
 import { levelMedal, nameStyle, party, profileEmblem, styleName } from '../profileStyles';
-import type { GamificationStatus } from '../types';
+import type { GamificationStatus, RewardShelf } from '../types';
 import { paintedSource } from '../visuals/paintedWords';
 import { AvatarFrame } from './AvatarFrame';
 import { Celebration, CelebrationTile } from './Celebration';
+import { ChestPicture } from './DailyChest';
 import { Icon } from './Icon';
 import { ProfileEmblem, StyledName } from './ProfileEmblem';
 import { ProfilePhraseBadge } from './ProfilePhraseBadge';
@@ -21,11 +23,15 @@ import './level-up.css';
 
 const MAX_GIFTS = 3;
 
-/** Ids of the rewards that are open now and were not before. What only a level brings comes first. */
+/** What to show first when a level opens more than fits on the card: the rarest and the most visible. */
+const SHOWN_FIRST: ReadonlyArray<RewardShelf | 'frames' | 'phrases'> = [
+  'trophies', 'garlands', 'scenes', 'hats', 'glasses', 'earrings', 'emblems', 'parties', 'medals', 'names', 'stickers', 'auras', 'places', 'backdrops', 'frames', 'phrases',
+];
+
+/** Ids of the rewards that are open now and were not before. */
 export function newRewards(before: GamificationStatus, after: GamificationStatus): string[] {
   const open = (status: GamificationStatus): string[] =>
-    [status.rewards?.scenes, status.rewards?.emblems, status.rewards?.parties, status.rewards?.medals, status.rewards?.names, status.rewards?.stickers, status.rewards?.auras, status.rewards?.backdrops, status.rewards?.frames, status.rewards?.phrases]
-      .flatMap((items) => items ?? []).filter((item) => item.unlocked).map((item) => item.id);
+    SHOWN_FIRST.flatMap((shelf) => status.rewards?.[shelf] ?? []).filter((item) => item.unlocked).map((item) => item.id);
   const known = new Set(open(before));
   return open(after).filter((id) => !known.has(id));
 }
@@ -34,8 +40,9 @@ export function newRewards(before: GamificationStatus, after: GamificationStatus
 function ExtraGift({ part, option, avatarId }: { part: AvatarPart; option: number; avatarId?: string | undefined }): React.JSX.Element {
   const { locale } = useI18n();
   const base: AvatarRecipe = decodeAvatar(avatarId) ?? AVATAR_LOOKS[0]!;
-  const picture = useAvatarUrl(encodeAvatar({ ...base, [part]: option }));
-  return <>{picture && <img className="level-up__extra" src={picture} alt="" width={160} height={160} />}<span>{avatarStudioCopy(locale).part[part]}</span></>;
+  const picture = useAvatarUrl(encodeAvatar({ ...base, ...(part === 'scene' ? { place: 0 } : {}), [part]: option }));
+  if (part === 'trophy') return <><img className="level-up__extra" src={trophyPicture(option)} alt="" width={160} height={160} /><span>{prizeName('trophy', option, locale)}</span></>;
+  return <>{picture && <img className="level-up__extra" src={picture} alt="" width={160} height={160} />}<span>{part === 'garland' ? prizeName('garland', option, locale) : avatarStudioCopy(locale).part[part]}</span></>;
 }
 
 /** An emblem, name colour, medal or celebration, drawn the way it will look on the profile. */
@@ -58,11 +65,16 @@ interface LevelUpCardProps {
   /** What plays over the page. Without a choice, confetti does. */
   celebrationId?: string | undefined;
   initial: string;
+  /** What happened. A new level, unless told otherwise. */
+  occasion?: 'level' | 'trophy' | 'chest';
+  /** XP inside the chest, and whether it was the big one. */
+  bonus?: number;
+  bigChest?: boolean;
   onSeeRewards: () => void;
   onClose: () => void;
 }
 
-export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId, celebrationId, initial, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
+export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId, celebrationId, initial, occasion = 'level', bonus = 0, bigChest = false, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
   const { locale } = useI18n();
   const copy = learnerProfileCopy(locale);
   const avatarUrl = useAvatarUrl(avatarId, photoUrl);
@@ -70,10 +82,12 @@ export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId
     <section className="level-up" role="status" aria-live="polite">
       <Celebration partyId={celebrationId} />
       <span className="level-up__rays" aria-hidden="true" />
-      <AvatarFrame className="level-up__avatar" frameId={frameId} imageUrl={avatarUrl} initial={initial} level={level} medalId={medalId} />
+      {occasion === 'chest'
+        ? <ChestPicture className="level-up__chest" open big={bigChest} />
+        : <AvatarFrame className="level-up__avatar" frameId={frameId} imageUrl={avatarUrl} initial={initial} level={level} medalId={medalId} />}
       <div className="level-up__words">
-        <h2>{copy.levelUp(level)}</h2>
-        <p>{copy.levelUpNote}</p>
+        <h2>{occasion === 'chest' ? copy.chestWon : occasion === 'trophy' ? copy.trophyWon : copy.levelUp(level)}</h2>
+        <p>{occasion === 'chest' ? copy.chestWonNote(bonus) : occasion === 'trophy' ? copy.trophyWonNote : copy.levelUpNote}</p>
       </div>
       {gifts.length > 0 && (
         <div className="level-up__gifts">

@@ -1,0 +1,58 @@
+/* Trophy room and daily chest. Painted objects on glass; what is still to win stays a dark shape. */
+.trophy-room { display: grid; gap: 14px; padding: 26px; justify-items: start; }
+.trophy-room > * { inline-size: 100%; }
+.trophy-room > .secondary-button { inline-size: auto; }
+.trophy-room > p { margin: 0; max-inline-size: 72ch; color: var(--text-soft); }
+.trophy-room__next { padding: 14px 18px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 8px 14px; border: 1px solid color-mix(in srgb, var(--gold) 46%, var(--border)); border-radius: var(--radius-md); background: linear-gradient(100deg, color-mix(in srgb, var(--gold) 16%, transparent), transparent 70%), color-mix(in srgb, var(--surface-solid) 60%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.trophy-room__next strong { font-size: var(--text-lg); font-variant-numeric: tabular-nums; }
+.trophy-room__next span { color: var(--text-soft); }
+.trophy-room__next progress { grid-column: 1 / -1; inline-size: 100%; block-size: 10px; appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--surface-hover); }
+.trophy-room__next progress::-webkit-progress-bar { background: var(--surface-hover); }
+.trophy-room__next progress::-webkit-progress-value { border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); transition: inline-size .6s var(--ease); }
+.trophy-room__next progress::-moz-progress-bar { border-radius: 99px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+.trophy-room__shelf { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; list-style: none; }
+.trophy { position: relative; padding: 14px 10px 12px; display: grid; align-content: start; justify-items: center; gap: 4px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 40%, transparent); text-align: center; }
+.trophy img { inline-size: min(100%, 112px); block-size: auto; aspect-ratio: 1; filter: brightness(0) opacity(.34); transition: transform .45s var(--ease), filter .45s; }
+[data-theme='dark'] .trophy:not(.is-won) img { filter: brightness(0) invert(.62) opacity(.34); }
+.trophy small { display: inline-flex; align-items: center; gap: 4px; color: var(--text-soft); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.trophy.is-won { border-style: solid; border-color: color-mix(in srgb, var(--gold) 55%, var(--border)); background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--gold) 26%, transparent), transparent 68%), color-mix(in srgb, var(--surface-solid) 66%, transparent); }
+.trophy.is-won img, [data-theme='dark'] .trophy.is-won img { filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .34)); }
+.trophy.is-next { border-color: var(--teal); }
+.trophy.is-next img, [data-theme='dark'] .trophy.is-next:not(.is-won) img { filter: grayscale(.55) brightness(.62); }
+
+.chest { position: relative; display: inline-block; inline-size: 132px; aspect-ratio: 1; }
+.chest img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: contain; transition: opacity .45s var(--ease); filter: drop-shadow(0 12px 16px rgba(0, 0, 0, .34)); }
+.chest__open, .chest.is-open .chest__closed { opacity: 0; }
+.chest.is-open .chest__open { opacity: 1; }
+.daily-chest { padding: 10px 16px 14px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 16px; border: 1px solid color-mix(in srgb, var(--gold) 42%, var(--border)); border-radius: var(--radius-md); background: radial-gradient(circle at 12% 60%, color-mix(in srgb, var(--gold) 24%, transparent), transparent 58%), color-mix(in srgb, var(--surface-solid) 58%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.daily-chest > div { min-inline-size: 0; display: grid; gap: 5px; }
+.daily-chest > div > span { color: var(--text-soft); font-size: var(--text-sm); }
+/* The goals above are list items too, so the gems name their list to stay plain. */
+.daily-chest .daily-chest__gems { margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; list-style: none; }
+.daily-chest__gems img { display: block; inline-size: 32px; block-size: 32px; }
+.daily-chest__gems li:last-child img { inline-size: 38px; block-size: 38px; margin-block: -3px; }
+.daily-chest__gems .is-filled img { filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .4)); }
+
+@media (max-width: 480px) {
+  .trophy-room__shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .trophy { padding: 10px 5px; }
+  .trophy strong { font-size: var(--text-sm); line-height: 1.25; }
+  .trophy-room__next { grid-template-columns: minmax(0, 1fr); }
+  .chest { inline-size: 92px; }
+  .daily-chest { padding-inline: 10px; gap: 10px; }
+  .daily-chest__gems { gap: 3px; }
+  .daily-chest__gems img { inline-size: 26px; block-size: 26px; }
+  .daily-chest__gems li:last-child img { inline-size: 31px; block-size: 31px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trophy.is-won:hover img { transform: translateY(-6px) scale(1.09) rotate(-2deg); filter: brightness(1.14) drop-shadow(0 14px 20px color-mix(in srgb, var(--gold) 55%, transparent)); }
+  .daily-chest:not(.is-open) .chest { animation: chest-hum 5s ease-in-out infinite; transform-origin: 50% 90%; }
+  .chest.is-open .chest__open { animation: chest-open .8s var(--ease); }
+  .daily-chest__gems .is-filled img { animation: gem-shine 6s ease-in-out infinite; }
+  .daily-chest__gems li:nth-child(2n) img { animation-delay: .9s; }
+  .daily-chest__gems li:nth-child(3n) img { animation-delay: 1.7s; }
+  @keyframes chest-hum { 0%, 78%, 100% { rotate: 0deg; } 82% { rotate: -2.4deg; } 86% { rotate: 2.4deg; } 90% { rotate: -1.4deg; } 94% { rotate: 1deg; } }
+  @keyframes chest-open { 0% { scale: .86 .8; } 45% { scale: 1.09 1.14; } }
+  @keyframes gem-shine { 0%, 84%, 100% { scale: 1; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .4)); } 92% { scale: 1.14; filter: brightness(1.4) drop-shadow(0 0 7px rgba(255, 255, 255, .7)); } }
+}
+@media (prefers-reduced-transparency: reduce) { .trophy-room__next, .daily-chest { background: var(--surface-solid); -webkit-backdrop-filter: none; backdrop-filter: none; } }

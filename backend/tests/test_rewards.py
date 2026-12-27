@@ -12,13 +12,15 @@ from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.database import Database
 from ivrit_sheli.demo_journey import DemoJourneyStore
 from ivrit_sheli.dictionary import DictionaryStore
-from ivrit_sheli.gamification import daily_tasks, xp_threshold_for_level
+from ivrit_sheli.gamification import chest_bonus, daily_tasks, xp_threshold_for_level
 from ivrit_sheli.practice_catalog import reviewed_concept, word_progress
 from ivrit_sheli.repository import LearningRepository
 from ivrit_sheli.rewards import (
     FRAME_COUNT,
     PHRASE_COUNT,
     SCENE_COUNT,
+    TROPHY_STEPS,
+    avatar_steps,
     avatar_threshold,
     extra_level,
     reward_shelf,
@@ -50,8 +52,9 @@ def test_the_shelf_holds_ninety_frames_and_forty_phrases_that_never_get_cheaper(
     for name, rewards in shelf.items():
         prices = [reward["required_xp"] for reward in rewards]
         assert prices == sorted(prices)  # type: ignore[type-var]
-        # Every collection but the earned backgrounds has something for the first day.
-        assert (prices[0] == 0) is (name != "backdrops")
+        # The first collections have something for the first day. What came later is all earned.
+        earned = {"backdrops", "places", "garlands", "hats", "glasses", "earrings"}
+        assert (prices[0] == 0) is (name not in earned)
 
 
 def test_a_reward_opens_exactly_at_its_price() -> None:
@@ -65,7 +68,7 @@ def test_a_reward_opens_exactly_at_its_price() -> None:
     assert is_open(price) is True
 
 
-@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "sticker-25", "aura-13", "backdrop-13", "emblem-31", "name-25", "medal-25", "party-23", "hat-01", "frame-1"])
+@pytest.mark.parametrize("reward_id", ["frame-00", "frame-91", "phrase-41", "scene-23", "sticker-36", "aura-25", "backdrop-13", "emblem-31", "name-25", "medal-25", "party-23", "hat-13", "garland-13", "trophy-01", "frame-1"])
 def test_an_unknown_reward_has_no_price(reward_id: str) -> None:
     with pytest.raises(ValueError):
         reward_threshold(reward_id)
@@ -89,12 +92,37 @@ def test_a_scene_is_kept_only_when_its_level_was_reached(repository: LearningRep
     assert repository.get_profile()["profile_scene_id"] == "scene-02"
 
 
-def test_the_shelf_offers_three_hundred_rewards_and_the_last_arrives_near_the_top() -> None:
-    shelf = reward_shelf(xp_threshold_for_level(100))
+def test_the_shelf_offers_over_four_hundred_rewards_and_the_last_arrives_near_the_top() -> None:
+    shelf = reward_shelf(xp_threshold_for_level(100), 2400)
 
-    assert sum(len(rewards) for rewards in shelf.values()) == 300
-    assert all(reward["unlocked"] for name in ("stickers", "auras", "backdrops") for reward in shelf[name])
+    assert sum(len(rewards) for rewards in shelf.values()) == 407
+    assert all(reward["unlocked"] for rewards in shelf.values() for reward in rewards)
+    # The same milestones are checked in frontend/src/avatarMaker.test.ts.
     assert (extra_level("sticker", 24), extra_level("aura", 12), extra_level("backdrop", 12)) == (88, 99, 96)
+    assert (extra_level("sticker", 25), extra_level("sticker", 35), extra_level("aura", 13)) == (6, 94, 5)
+    assert (extra_level("hat", 1), extra_level("glasses", 1), extra_level("earring", 1)) == (3, 7, 15)
+    assert (extra_level("garland", 12), extra_level("place", 24)) == (90, 96)
+
+
+def test_trophies_ask_for_word_steps_and_not_for_experience() -> None:
+    assert list(TROPHY_STEPS) == sorted(set(TROPHY_STEPS))
+    assert not any(trophy["unlocked"] for trophy in reward_shelf(xp_threshold_for_level(100))["trophies"])
+    assert sum(bool(trophy["unlocked"]) for trophy in reward_shelf(0, 20)["trophies"]) == 3
+
+
+def test_a_trophy_is_worn_only_after_the_words_have_grown(repository: LearningRepository) -> None:
+    holding = "me-" + "0" * 14 + "10"
+    assert (avatar_steps(holding), avatar_steps("me-0000000000000"), avatar_steps("art-people-01")) == (3, 0, 0)
+    with pytest.raises(ValueError, match="3 word steps"):
+        repository.update_profile({"avatar_preset_id": holding})
+
+    for word in ("שלום", "מים", "לחם"):
+        item = repository.create_item({"hebrew_text": word, "translation_en": word})
+        repository.submit_review(int(item["id"]), {"is_correct": True, "modality": "recognition"})
+    status = repository.gamification_status()
+    assert status["word_steps"] == repository.word_steps() >= 3
+    assert status["rewards"]["trophies"][0]["unlocked"] is True
+    assert repository.update_profile({"avatar_preset_id": holding})["avatar_preset_id"] == holding
 
 
 def test_every_level_opens_something_new() -> None:
@@ -146,8 +174,11 @@ def test_an_avatar_costs_as_much_as_its_most_valuable_extra() -> None:
     assert avatar_threshold(plain + "o") == xp_threshold_for_level(8)
     assert avatar_threshold(plain + "z10") == xp_threshold_for_level(96)
     assert avatar_threshold(plain + "03c") == xp_threshold_for_level(99)
+    assert avatar_threshold(plain + "0z0") == xp_threshold_for_level(94)
+    assert avatar_threshold(plain + "00000o") == xp_threshold_for_level(96)
+    assert avatar_threshold("me-0000000d00000000") == xp_threshold_for_level(3)
     with pytest.raises(ValueError):
-        avatar_threshold(plain + "0z0")
+        avatar_threshold(plain + "00z")
 
 
 def test_a_locked_avatar_extra_is_refused_and_the_old_avatar_stays(repository: LearningRepository) -> None:
@@ -232,6 +263,21 @@ def test_the_daily_goals_pay_once_and_only_when_all_three_are_done(
     assert paid() == 1
     answer(items[0], "speaking")
     assert paid() == 1
+
+
+def test_every_seventh_chest_is_the_big_one_and_a_missed_day_costs_nothing(repository: LearningRepository) -> None:
+    assert [chest_bonus(number) for number in (1, 6, 7, 8, 14)] == [25, 25, 100, 25, 100]
+    waiting = repository.gamification_status()["daily_tasks"]
+    assert (waiting["chest"], waiting["chests"], waiting["opened"], waiting["bonus"]) == (1, 7, False, 25)
+
+    connection = repository.database.connect()
+    connection.executemany(
+        "INSERT INTO xp_ledger(action, amount, source_type, source_id, metadata_json, created_at)"
+        " VALUES('daily_tasks', 25, 'daily_tasks', ?, '{}', ?)",
+        [(day, f"{day}T10:00:00+00:00") for day in ("2026-01-02", "2026-01-03", "2026-02-10", "2026-03-01", "2026-03-20", "2026-05-05")],
+    )
+    waiting = repository.gamification_status()["daily_tasks"]
+    assert (waiting["chest"], waiting["opened"], waiting["bonus"]) == (7, False, 100)
 
 
 def test_goals_follow_the_planned_minutes_and_change_the_skill_each_day() -> None:

@@ -25,12 +25,14 @@ from ivrit_sheli.database import Database
 from ivrit_sheli.fsrs_scheduler import FsrsMemory, PolicyDecision, schedule_with_policy
 from ivrit_sheli.gamification import (
     ACHIEVEMENTS,
-    DAILY_TASKS_BONUS,
+    CHESTS_TO_BIG_ONE,
     XPAction,
+    chest_bonus,
     daily_tasks,
     evaluate_achievement_keys,
     level_progress,
     streak_bonus,
+    word_level,
     xp_for_action,
 )
 from ivrit_sheli.hebrew_alphabet import (
@@ -78,7 +80,12 @@ from ivrit_sheli.local_learning_engine import (
 from ivrit_sheli.normalization import normalize_hebrew
 from ivrit_sheli.personalization import MasteryState, focus_summary, update_mastery
 from ivrit_sheli.recommendation import RecommendationCandidate, rank_candidates
-from ivrit_sheli.rewards import avatar_threshold, reward_shelf, reward_threshold
+from ivrit_sheli.rewards import (
+    avatar_steps,
+    avatar_threshold,
+    reward_shelf,
+    reward_threshold,
+)
 from ivrit_sheli.scheduler import ReviewPolicy, ReviewState, review_urgency
 
 PRONUNCIATION_MASTERY_THRESHOLD = 70
@@ -2884,6 +2891,9 @@ class LearningRepository:
             needed = avatar_threshold(preset)
             if self.total_xp() < needed:
                 raise ValueError(f"This avatar has an extra that unlocks at {needed} XP")
+            steps = avatar_steps(preset)
+            if steps and self.word_steps() < steps:
+                raise ValueError(f"This avatar holds a trophy that is won at {steps} word steps")
             clean["avatar_preset_id"] = preset
         for field, kind in (
             ("avatar_frame_id", "frame-"),
@@ -3625,6 +3635,25 @@ class LearningRepository:
             if should_close:
                 connection.close()
 
+    def word_steps(self) -> int:
+        """Return how many levels the learner's words have gained together, which is what wins trophies.
+
+        Returns:
+            Sum of every word's level.
+
+        Example:
+            >>> db = Database(Path(":memory:")); db.initialize(); repo = LearningRepository(db)
+            >>> repo.word_steps()
+            0
+        """
+        connection = self.database.connect()
+        should_close = str(self.database.path) != ":memory:"
+        try:
+            return self._word_steps(connection)
+        finally:
+            if should_close:
+                connection.close()
+
     def gamification_status(self) -> dict[str, Any]:
         """Return XP, achievement definitions, unlock state, and streak.
 
@@ -3640,6 +3669,8 @@ class LearningRepository:
         should_close = str(self.database.path) != ":memory:"
         try:
             total_xp = self._total_xp(connection)
+            word_steps = self._word_steps(connection)
+            today = utc_now().date()
             metrics = self._metrics(connection)
             unlocked = {
                 row["achievement_key"]: dict(row)
@@ -3686,10 +3717,11 @@ class LearningRepository:
                     for definition in ACHIEVEMENTS
                 ],
                 "recent_ledger": ledger,
-                "rewards": reward_shelf(total_xp),
+                "word_steps": word_steps,
+                "rewards": reward_shelf(total_xp, word_steps),
                 "daily_tasks": {
-                    "bonus": DAILY_TASKS_BONUS,
-                    "tasks": self._daily_tasks(connection, utc_now().date()),
+                    **self._daily_chest(connection, today),
+                    "tasks": self._daily_tasks(connection, today),
                 },
             }
         finally:
@@ -4979,6 +5011,36 @@ class LearningRepository:
         profile = connection.execute("SELECT daily_minutes FROM profiles WHERE id = 1").fetchone()
         return daily_tasks(day, int(profile["daily_minutes"]) if profile else 10, dict(counts))
 
+    @staticmethod
+    def _daily_chest(connection: Any, day: date) -> dict[str, Any]:
+        """Describe the chest of one day.
+
+        Args:
+            connection: Active SQLite connection.
+            day: UTC day, the same one the goals use.
+
+        Returns:
+            Whether it is open, the XP inside, its place on the way to the big chest, and how many places there are.
+
+        Example:
+            Used by `gamification_status` and `_award_daily_tasks`.
+        """
+        row = connection.execute(
+            """
+            SELECT COUNT(*) AS opened, COALESCE(SUM(source_id = ?), 0) AS today
+            FROM xp_ledger WHERE source_type = 'daily_tasks'
+            """,
+            (day.isoformat(),),
+        ).fetchone()
+        is_open = bool(row["today"])
+        number = int(row["opened"]) + (0 if is_open else 1)
+        return {
+            "bonus": chest_bonus(number),
+            "opened": is_open,
+            "chest": (number - 1) % CHESTS_TO_BIG_ONE + 1,
+            "chests": CHESTS_TO_BIG_ONE,
+        }
+
     def _award_daily_tasks(self, connection: Any, now: str) -> None:
         """Pay the bonus once, when the last of the day's three goals is reached.
 
@@ -4993,17 +5055,16 @@ class LearningRepository:
             Called by `_unlock_achievements` after every activity.
         """
         today = now[:10]
+        chest = self._daily_chest(connection, date.fromisoformat(today))
         tasks = self._daily_tasks(connection, date.fromisoformat(today))
-        if any(int(task["done"]) < int(task["target"]) for task in tasks) or connection.execute(
-            "SELECT 1 FROM xp_ledger WHERE source_type = 'daily_tasks' AND source_id = ?", (today,)
-        ).fetchone():
+        if chest["opened"] or any(int(task["done"]) < int(task["target"]) for task in tasks):
             return
         connection.execute(
             """
             INSERT INTO xp_ledger(action, amount, source_type, source_id, metadata_json, created_at)
             VALUES('daily_tasks', ?, 'daily_tasks', ?, '{}', ?)
             """,
-            (DAILY_TASKS_BONUS, today, now),
+            (chest["bonus"], today, now),
         )
 
     def _award_xp(
@@ -5071,6 +5132,21 @@ class LearningRepository:
         return int(
             connection.execute("SELECT COALESCE(SUM(amount), 0) FROM xp_ledger").fetchone()[0]
         )
+
+    @staticmethod
+    def _word_steps(connection: Any) -> int:
+        """Add up the levels of every word from an active connection.
+
+        Example:
+            Used by `gamification_status` and by the avatar check.
+        """
+        rows = connection.execute(
+            """
+            SELECT SUM(amount) AS earned FROM xp_ledger
+            WHERE source_type IN ('attempt', 'learning_item') GROUP BY source_id
+            """
+        ).fetchall()
+        return sum(word_level(int(row["earned"])) for row in rows)
 
     def _metrics(self, connection: Any) -> dict[str, int]:
         """Build achievement metrics inside an active transaction.

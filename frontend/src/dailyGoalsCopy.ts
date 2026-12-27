@@ -9,6 +9,7 @@ interface DailyGoalsCopy {
   bonus: (xp: number) => string; earned: (xp: number) => string;
   tasks: Record<DailyTask['key'], (target: number) => string>;
   start: string; speak: string;
+  chestWaiting: (xp: number) => string; chestOpen: (xp: number) => string; bigChestIn: (left: number) => string; bigChestToday: string; gems: (filled: number, total: number) => string;
   ideaEyebrow: string; another: string; openWord: string;
 }
 
@@ -20,6 +21,8 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
       answers: (target) => `Answer ${target} exercises`, words: (target) => `Get ${target} different words right`,
       speaking: (target) => `Say ${target} words out loud`, production: (target) => `Build ${target} sentences`,
     },
+    chestWaiting: (xp) => `Finish the three goals to open it: +${xp} XP`, chestOpen: (xp) => `Open! +${xp} XP`, bigChestToday: 'This is the big chest.',
+    bigChestIn: (left) => left === 1 ? 'The big chest is next.' : `The big chest is ${left} chests away. A rest day never sets you back.`, gems: (filled, total) => `${filled} of ${total} gems`,
     start: 'Practise', speak: 'Speak', ideaEyebrow: 'Try it in real life', another: 'Another idea', openWord: 'See the word',
   },
   es: {
@@ -29,6 +32,8 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
       answers: (target) => `Responde ${target} ejercicios`, words: (target) => `Acierta ${target} palabras distintas`,
       speaking: (target) => `Di ${target} palabras en voz alta`, production: (target) => `Forma ${target} frases`,
     },
+    chestWaiting: (xp) => `Completa los tres objetivos y ábrelo: +${xp} XP`, chestOpen: (xp) => `¡Abierto! +${xp} XP`, bigChestToday: 'Este es el cofre grande.',
+    bigChestIn: (left) => left === 1 ? 'El siguiente es el cofre grande.' : `Faltan ${left} cofres para el grande. Descansar un día no te hace retroceder.`, gems: (filled, total) => `${filled} de ${total} gemas`,
     start: 'Practicar', speak: 'Hablar', ideaEyebrow: 'Pruébalo en la vida real', another: 'Otra idea', openWord: 'Ver la palabra',
   },
   he: {
@@ -38,6 +43,8 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
       answers: (target) => `לענות על ${target} תרגילים`, words: (target) => `לענות נכון על ${target} מילים שונות`,
       speaking: (target) => `לומר ${target} מילים בקול`, production: (target) => `לבנות ${target} משפטים`,
     },
+    chestWaiting: (xp) => `שלושת היעדים פותחים את התיבה: +${xp} XP`, chestOpen: (xp) => `נפתחה! +${xp} XP`, bigChestToday: 'זאת התיבה הגדולה.',
+    bigChestIn: (left) => left === 1 ? 'הבאה בתור היא התיבה הגדולה.' : `עוד ${left} תיבות עד התיבה הגדולה. יום מנוחה לא מחזיר אחורה.`, gems: (filled, total) => `${filled} מתוך ${total} אבני חן`,
     start: 'לתרגול', speak: 'לדבר', ideaEyebrow: 'לנסות בחיים האמיתיים', another: 'רעיון אחר', openWord: 'לראות את המילה',
   },
 };
