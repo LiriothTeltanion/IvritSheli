@@ -124,3 +124,21 @@ reference remains preserved under `docs/art-direction/`.
 6. Dark/light, RTL/LTR, reduced motion and 200% reflow pass in the real UI.
 7. Hash, dimensions, generator provenance and human-review boundary are added
    here before the asset is accepted.
+
+## Painted words — 2026-12-27
+
+`frontend/public/art-direction/words/` holds one painting per reviewed word, in two WebP sizes: 720 x 540 for cards
+and heroes, 264 x 198 for thumbnails. Some words add a silent MP4 clip of about four seconds. The list of words, the
+position of each subject and its small effect live in `frontend/src/visuals/paintedWords.ts`.
+
+- **Origin.** Kevin Cusnir directed the style. The paintings are generated images (OpenAI image generation), made in
+  sheets of four, then cropped and compressed locally with FFmpeg. The clips are generated from those paintings with
+  Wan 2.2 TI2V-5B (Apache-2.0) on a local computer. No person, brand or artwork was used as a reference.
+- **Shared style.** Painterly realism, late-afternoon light, limestone, olive and bougainvillea, everyday people of
+  different ages and backgrounds. No logos or readable text; the only
+  flag is the one that illustrates `places.israel`; digits appear only where the word is a number.
+- **Meaning.** Each picture was compared with the word and its existing alternative text, including counts, clock
+  hands, arrows, and the feminine and masculine pairs. Only one alternative text changed:
+  `places.israel` was a map outline and is now the flag above hills, sea and desert, in all three languages.
+- **Fallback.** The drawn scene replaces a painting that cannot load.
+- **Still open.** A native speaker has not reviewed the Hebrew, and no learner study has measured recognition.

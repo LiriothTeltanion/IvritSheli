@@ -87,3 +87,10 @@ Each strip shows one scene in five versions, left to right: 2.8.3 (2026-07-26), 
 - A private visual companion (timeline, 10-word deep dive, gallery of all 240 scenes in five versions, interface screenshots) was built on 2026-11-04/05 outside this repo. It is not published, so agents should not expect to open it.
 - How its scene images were made, so the method can be repeated: each scene was rendered with `react-dom/server` from the source of commits `7adc204`, `3078fc2`, `41b75d2`, `ea8aff8` and tag `v2.13.0`, with that commit's CSS, light theme, card size 240×180, no animation, then rasterized with headless Chromium. They are renders, not screenshots of the app at the time.
 - Change percentages were measured with ImageMagick (`compare -metric AE -fuzz 2%`) against the previous version.
+
+## Painted words — 2026-12-27
+
+The drawn figures were exact but not convincing, so the words now open on paintings. One component decides which
+picture a word gets, so the dictionary, lessons, practice and atlas changed together without new data. The painting
+is a normal image: it can be described, cached and replaced. Movement is a separate layer that starts and ends on the
+still picture. The earlier scenes remain as the fallback and in the review studio.
