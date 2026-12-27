@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import queue
 import threading
-from contextlib import ExitStack
+from contextlib import AbstractContextManager, ExitStack, nullcontext
 from pathlib import Path
 from typing import Any
 
@@ -64,6 +64,10 @@ class FakeConnection:
         self.commits = 0
         self.rollbacks = 0
         self.close_calls = 0
+        self.autocommit = False
+
+    def pipeline(self) -> AbstractContextManager[None]:
+        return nullcontext()
 
     def execute(self, statement: str, params: Any = None) -> Any:
         self.statements.append(statement)
@@ -91,6 +95,7 @@ def _store(
     *,
     max_connections: int = DEFAULT_MAX_CONNECTIONS,
     timeout: float = DEFAULT_CONNECTION_ACQUIRE_TIMEOUT,
+    background_release: bool = False,
 ) -> PostgresCloudStore:
     """Build a store that never opens a socket.
 
@@ -107,6 +112,7 @@ def _store(
         SESSION_SECRET,
         max_connections=max_connections,
         connection_acquire_timeout=timeout,
+        background_release=background_release,
     )
 
     def _fake_create() -> FakeConnection:
@@ -449,6 +455,40 @@ def test_the_tenant_predicate_is_still_set_under_the_ceiling(
 
     with store._connection():
         pass  # the tenant path returns its permit like every other path
+
+
+def test_a_connection_that_just_answered_is_not_asked_again(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The reset is itself a probe, and each probe crosses an ocean."""
+    created: list[FakeConnection] = []
+    store = _store(monkeypatch, created, max_connections=1)
+    with store._connection():
+        pass
+    with store._connection() as connection:
+        assert "SELECT 1" not in connection.statements
+        assert connection.autocommit is False, "a borrower must get real transactions"
+
+    monkeypatch.setattr("ivrit_sheli.cloud_store.FRESH_CONNECTION_SECONDS", 0.0)
+    with store._connection() as connection:
+        assert connection.statements[-1] == "SELECT 1", "an old answer proves nothing"
+
+
+def test_a_background_release_still_resets_before_the_next_borrower(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The learner stops waiting for the reset; the next learner still gets a clean one."""
+    created: list[FakeConnection] = []
+    store = _store(monkeypatch, created, max_connections=1, background_release=True)
+
+    for turn in range(1, 6):
+        with store._connection() as connection:
+            assert connection.statements.count("DISCARD TEMP; RESET ALL;") == turn - 1
+
+    store.close()
+    assert len(created) == 1, "the ceiling also holds while a reset is in flight"
+    assert created[0].statements.count("DISCARD TEMP; RESET ALL;") == 5
+    assert created[0].close_calls == 1
 
 
 def test_the_ceiling_refuses_a_configuration_that_would_disable_it(
