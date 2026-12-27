@@ -761,12 +761,14 @@ def test_blocking_session_lookup_does_not_starve_liveness(tmp_path: Path) -> Non
                     transport=transport, base_url="http://127.0.0.1:8000"
                 ) as probe,
             ):
-                assert (
-                    await learner.post(
-                        "/api/v1/auth/demo",
-                        headers={"Content-Type": "application/json"},
-                    )
-                ).status_code == 200
+                started = await learner.get(
+                    "/api/v1/auth/github/start", headers={"Accept": "application/json"}
+                )
+                state = parse_qs(urlparse(started.json()["authorize_url"]).query)["state"][0]
+                signed_in = await learner.get(
+                    "/api/v1/auth/github/callback", params={"code": "gated", "state": state}
+                )
+                assert signed_in.status_code == 303
                 blocked_request = asyncio.create_task(learner.get("/api/v1/dashboard"))
                 entered = await asyncio.to_thread(store.entered.wait, 0.5)
                 assert entered is True

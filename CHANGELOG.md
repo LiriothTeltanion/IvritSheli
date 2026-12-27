@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
+
+Every one of the 240 words has its own painting (240/240). The latest published source release is v2.13.0.
+
 - Added a profile page. It shows the day streak on a five-week calendar, all 240 words by topic with the learner's
   progress in each, and a plan that can be adjusted by level, minutes, focus and amount of guidance.
 - Practice now unlocks ninety picture frames and forty everyday Hebrew phrases to wear on the profile. They depend on
@@ -20,6 +24,7 @@
   avatar is saved as a short code and drawn in the browser, so no photo is ever uploaded. Portraits chosen before keep working.
 - Reasons and review dates on the learning card now follow the interface language, and long phrases no longer break into
   one word per line in the practice preview.
+- Opening the demo and signing in now store the session in one trip to the database instead of seven.
 - Phones show one row of five named tabs instead of two rows of unnamed icons. The other rooms stay in the side menu.
 - The dictionary now opens on the painted words by topic, so a beginner can browse before knowing what to search for.
 - A visitor's demo session is checked once and then remembered for five minutes. Learner sessions are still checked on

@@ -175,7 +175,7 @@ function Wait-ForIvritServer {
 try {
     Write-Host "" 
     Write-Host "  ╔══════════════════════════════════════╗" -ForegroundColor DarkCyan
-    Write-Host "  ║       Ivrit · שלי · v2.13.0          ║" -ForegroundColor Cyan
+    Write-Host "  ║       Ivrit · שלי · v2.14.0          ║" -ForegroundColor Cyan
     Write-Host "  ╚══════════════════════════════════════╝" -ForegroundColor DarkCyan
 
     if (

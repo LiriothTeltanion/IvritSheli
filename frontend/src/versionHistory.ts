@@ -12,6 +12,17 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     summary: 'Chronological timeline of all major engine and visual milestones.',
     versions: [
       {
+        name: '2.14.0 — A Painted World',
+        date: '2026-12-27',
+        highlights: [
+          'Status: private candidate. The latest published source release is v2.13.0.',
+          'All 240 words open on a detailed painting of everyday life in Israel, and each one moves when you touch it.',
+          'A profile with 100 levels, a level for every word, 90 picture frames and 40 Hebrew phrases to unlock.',
+          'An avatar studio with 48 painted portraits and a maker built from painted faces, hair, clothes and places.',
+          'Daily lessons chosen for you, three goals for the day, and ideas for using Hebrew away from the screen.',
+        ],
+      },
+      {
         name: '2.13.0 — Living Painted Scenes',
         date: '2026-11-02',
         highlights: [
@@ -156,6 +167,17 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     summary: 'Cronología completa y ordenada de todos los hitos visuales y de ingeniería.',
     versions: [
       {
+        name: '2.14.0 — Un mundo pintado',
+        date: '2026-12-27',
+        highlights: [
+          'Estado: candidata privada. La última versión publicada es la v2.13.0.',
+          'Las 240 palabras se abren con una pintura detallada de la vida diaria en Israel, y cada una se mueve al tocarla.',
+          'Un perfil con 100 niveles, un nivel para cada palabra, 90 marcos y 40 frases en hebreo por desbloquear.',
+          'Un estudio de avatares con 48 retratos pintados y un creador con caras, peinados, ropa y lugares pintados.',
+          'Lecciones diarias elegidas para ti, tres objetivos para el día e ideas para usar el hebreo fuera de la pantalla.',
+        ],
+      },
+      {
         name: '2.13.0 — Escenas pintadas vivas',
         date: '2026-11-02',
         highlights: [
@@ -299,6 +321,17 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     title: 'יומן גרסאות',
     summary: 'ציר זמן כרונולוגי מלא ומסודר של כל אבני הדרך.',
     versions: [
+      {
+        name: '2.14.0 — עולם מצויר',
+        date: '2026-12-27',
+        highlights: [
+          'סטטוס: מועמדת פרטית. הגרסה האחרונה שפורסמה היא v2.13.0.',
+          'כל 240 המילים נפתחות בציור מפורט מחיי היומיום בישראל, וכל אחת זזה במגע.',
+          'פרופיל עם 100 רמות, רמה לכל מילה, 90 מסגרות ו-40 ביטויים בעברית לפתוח.',
+          'סטודיו לדמויות עם 48 דיוקנאות מצוירים ואפשרות להרכיב דמות מפנים, שיער, בגדים ומקומות מצוירים.',
+          'שיעורים יומיים שנבחרו בשבילך, שלוש מטרות ליום ורעיונות לשימוש בעברית מחוץ למסך.',
+        ],
+      },
       {
         name: '2.13.0 — סצנות מצוירות חיות',
         date: '2026-11-02',

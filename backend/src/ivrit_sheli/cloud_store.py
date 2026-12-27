@@ -1026,49 +1026,52 @@ class PostgresCloudStore:
         expires_at = utc_now() + timedelta(seconds=ttl_seconds)
         csrf_hash = self.hash_bearer(csrf_token)
         with self._connection() as connection:
-            connection.execute("DELETE FROM oauth_states WHERE expires_at <= NOW()")
-            connection.execute(
-                """
-                DELETE FROM sessions
-                WHERE expires_at <= NOW() - (%s * INTERVAL '1 second')
-                   OR (
-                       revoked_at IS NOT NULL
-                       AND revoked_at <= NOW() - (%s * INTERVAL '1 second')
-                   )
-                """,
-                (max(0, retention_seconds), max(0, retention_seconds)),
-            )
-            if max_live_sessions is not None:
-                connection.execute(
-                    "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
-                    (user_id,),
-                )
+            # One batch: opening the demo or signing in used to wait for seven trips to a distant database.
+            with connection.pipeline():
+                connection.execute("DELETE FROM oauth_states WHERE expires_at <= NOW()")
                 connection.execute(
                     """
                     DELETE FROM sessions
-                    WHERE token_hash IN (
-                        SELECT token_hash
-                        FROM sessions
-                        WHERE user_id = %s
-                          AND revoked_at IS NULL
-                          AND expires_at > NOW()
-                        ORDER BY created_at DESC, token_hash DESC
-                        OFFSET %s
-                    )
+                    WHERE expires_at <= NOW() - (%s * INTERVAL '1 second')
+                       OR (
+                           revoked_at IS NOT NULL
+                           AND revoked_at <= NOW() - (%s * INTERVAL '1 second')
+                       )
                     """,
-                    (user_id, max(0, max_live_sessions - 1)),
+                    (max(0, retention_seconds), max(0, retention_seconds)),
                 )
-            row = connection.execute(
-                """
-                INSERT INTO sessions(token_hash, user_id, csrf_hash, expires_at)
-                VALUES(%s, %s, %s, %s)
-                RETURNING expires_at
-                """,
-                (self.hash_bearer(token), user_id, csrf_hash, expires_at),
-            ).fetchone()
-            user_row = connection.execute(
-                "SELECT * FROM users WHERE id = %s", (user_id,)
-            ).fetchone()
+                if max_live_sessions is not None:
+                    connection.execute(
+                        "SELECT pg_advisory_xact_lock(hashtextextended(%s, 0))",
+                        (user_id,),
+                    )
+                    connection.execute(
+                        """
+                        DELETE FROM sessions
+                        WHERE token_hash IN (
+                            SELECT token_hash
+                            FROM sessions
+                            WHERE user_id = %s
+                              AND revoked_at IS NULL
+                              AND expires_at > NOW()
+                            ORDER BY created_at DESC, token_hash DESC
+                            OFFSET %s
+                        )
+                        """,
+                        (user_id, max(0, max_live_sessions - 1)),
+                    )
+                session_cursor = connection.execute(
+                    """
+                    INSERT INTO sessions(token_hash, user_id, csrf_hash, expires_at)
+                    VALUES(%s, %s, %s, %s)
+                    RETURNING expires_at
+                    """,
+                    (self.hash_bearer(token), user_id, csrf_hash, expires_at),
+                )
+                user_cursor = connection.execute("SELECT * FROM users WHERE id = %s", (user_id,))
+                connection.commit()
+            row = session_cursor.fetchone()
+            user_row = user_cursor.fetchone()
         if row is None or user_row is None:
             raise RuntimeError("Session creation did not return an identity")
         return SessionIdentity(self._user(user_row), csrf_hash, row["expires_at"])

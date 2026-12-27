@@ -339,7 +339,9 @@ class AuthService:
         """Issue a session for the deterministic non-admin read-only demo user."""
         if self._demo_user is None:
             self._demo_user = self.store.ensure_demo_user()
-        return self._grant(self._demo_user)
+        grant = self._grant(self._demo_user)
+        self._remember_demo(hashlib.sha256(grant.token.encode()).digest(), grant.identity)
+        return grant
 
     def logout(self, token: str | None) -> None:
         """Revoke the current session when present; the operation is idempotent."""

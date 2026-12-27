@@ -104,7 +104,7 @@
   <!-- Header -->
   <g transform="translate(500, 60)">
     <text class="title" text-anchor="middle" filter="url(#glow-blue)">SYSTEMS ARCHITECTURE &amp; DATA FLOW</text>
-    <text y="28" class="subtitle" text-anchor="middle">v2.12.3 // LOCAL-FIRST PWA &amp; IMMUTABLE STATE</text>
+    <text y="28" class="subtitle" text-anchor="middle">LOCAL-FIRST PWA &amp; IMMUTABLE STATE</text>
   </g>
 
   <!-- Flow Lines (Drawn behind the tiers) -->

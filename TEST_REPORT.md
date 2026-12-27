@@ -1,6 +1,23 @@
+# Ivrit Sheli 2.14.0 — A Painted World
+
+- **Current private candidate:** `2.14.0`. No tag or GitHub Release exists for it.
+- Latest published source release: `2.13.0` / annotated tag `v2.13.0`, 2026-11-03.
+- Hosted staging: Render Free in Frankfurt, redeployed by hand from `main` at `d0b4242` on 2026-12-27.
+- Still open: review of the Hebrew text by a native speaker, the first real learner, a real microphone, a screen reader
+  and an iPhone.
+
+## Executed local gate — 2026-12-27 (painted words, profile, avatar studio)
+
+- Frontend: `npx tsc -b` 0 errors; `npx vitest run` 1,288 passed across 71 files; Playwright against the served build
+  with CSP active: 75 passed / 46 intentional scoped skips / 0 failures on phone, tablet and desktop.
+- Backend: 482 passed, 1 skipped (PostgreSQL integration needs credentials and runs in CI); Ruff and strict MyPy passed.
+- Pictures: the 240 paintings and 134 clips were reviewed on contact sheets; clips that changed a digit or lost an object were
+  left out, and those words move inside the picture instead.
+- README images were captured from a clean commit with the synthetic demo learner and viewed at full size.
+
 # Ivrit Sheli 2.13.0 — Living Painted Scenes
 
-- **Current published source release:** `2.13.0` / annotated tag `v2.13.0` and GitHub Release, 2026-11-03.
+- Published source release at that date: `2.13.0` / annotated tag `v2.13.0` and GitHub Release, 2026-11-03.
 - Hosted staging: Render Free in Frankfurt runs `9d64fc7`, the same 2.13.0 product; the release commit changes
   documentation and release labels only.
 - Current scoped evidence: `docs/LIVING_SCENES_PILOT.md` and the gates below.

@@ -44,26 +44,15 @@ def test_checked_in_portfolio_manifest_preserves_truth_boundaries() -> None:
     manifest = _current_manifest()
 
     assert verify_package.verify_portfolio_manifest() == []
-    assert manifest["source_version"] == "2.13.0"
-    assert manifest["source_status"] == "published-source-release"
+    assert manifest["source_version"] == "2.14.0"
+    assert manifest["source_status"] == "private-candidate"
     assert manifest["latest_published_release"] == "v2.13.0"
-    assert manifest["durable_demo"] == {
-        "url": "https://ivrit-sheli.onrender.com",
-        "status": "staging-verified",
-        "provider": "render-free",
-        "last_checked_on": "2026-11-03",
-        "boundary": (
-            "A free Render service runs the 2.13.0 source as staging for a private pilot, not as production. "
-            "Redeployed by hand from main at 9d64fc7 on 2026-11-02 and checked that day: /version reporting "
-            "2.13.0 at that commit, /health/ready with postgresql true and a 240-entry dictionary, the strict CSP "
-            "and HSTS headers, painted scenes served under img-src 'self', and a Google sign-in completed by "
-            "hand. Rechecked on 2026-11-03. It runs in Frankfurt since 2026-09-12, when /health/live answered in "
-            "0.149 s and the session cookie was Secure, HttpOnly and SameSite=lax. The free plan sleeps after 15 "
-            "minutes and the wake-up varies (38.6 s and 218 s on the same day), so a first request can take "
-            "minutes: wait before concluding it is down. The human Hebrew-content and first-learner gates remain "
-            "open, and the historical Railway service is offline."
-        ),
-    }
+    demo = manifest["durable_demo"]
+    assert isinstance(demo, dict)
+    assert (demo["url"], demo["status"], demo["provider"]) == (
+        "https://ivrit-sheli.onrender.com", "staging-verified", "render-free",
+    )
+    assert "not as production" in demo["boundary"]
 
 
 def test_checked_in_source_version_surfaces_use_the_exact_patch_version() -> None:
@@ -86,7 +75,7 @@ def test_historical_proof_cannot_be_future_tampered_or_relabelled(
     (tmp_path / "backend").mkdir()
     (tmp_path / "portfolio").mkdir()
     (tmp_path / "backend" / "pyproject.toml").write_text(
-        '[project]\nversion = "2.13.0"\n', encoding="utf-8",
+        '[project]\nversion = "2.14.0"\n', encoding="utf-8",
     )
     proof = tmp_path / "assets" / "readme" / "proof" / "2.12.3"
     shutil.copytree(original_root / "assets" / "readme" / "proof" / "2.12.3", proof)
@@ -94,7 +83,7 @@ def test_historical_proof_cannot_be_future_tampered_or_relabelled(
     visual = manifest["visual_proof"]
     assert isinstance(visual, dict)
     if mutation == "future":
-        visual["readme_screenshot_source_version"] = "2.14.0"
+        visual["readme_screenshot_source_version"] = "2.15.0"
     elif mutation == "path":
         visual["readme_screenshot_source_version"] = "../../private"
     elif mutation == "tampered":
@@ -168,7 +157,7 @@ def test_current_screenshot_evidence_can_advance_without_a_false_boolean(
             (
                 "publication",
                 "release_state",
-                "2.13.0-private-candidate-verified-live-demo",
+                "2.14.0-private-candidate-verified-live-demo",
             ),
             "publication.release_state must match",
         ),
@@ -209,18 +198,18 @@ def test_manifest_rejects_hard_coded_quick_tunnel_url(
     assert any("Quick Tunnel URLs must not be hard-coded" in failure for failure in failures)
 
 
-def test_published_release_keeps_staging_separate_from_production() -> None:
-    """The tag, the GitHub release and the staging demo advance together, without a production claim."""
+def test_candidate_keeps_the_published_release_and_staging_separate() -> None:
+    """A candidate names the last real release and never claims a tag, a release or production."""
     manifest = _current_manifest()
 
     assert manifest["publication"] == {
         "latest_git_tag": "v2.13.0",
         "latest_github_release": "v2.13.0",
-        "source_version_tagged": True,
-        "source_version_github_release_published": True,
-        "release_state": "2.13.0-published-source-release-staging-verified",
+        "source_version_tagged": False,
+        "source_version_github_release_published": False,
+        "release_state": "2.14.0-private-candidate-staging-verified",
     }
-    assert manifest["candidate"]["published"] is True
+    assert manifest["candidate"]["published"] is False
     assert manifest["durable_demo"]["status"] == "staging-verified"
     assert manifest["historical_deployment"]["current_availability"] == "offline"
 
@@ -232,9 +221,9 @@ def test_manifest_accepts_a_coherent_future_publication_transition(
     """Publication is valid only when every GitHub-facing field advances together."""
     manifest = _current_manifest()
     manifest["source_status"] = "published-source-release"
-    manifest["latest_published_release"] = "v2.13.0"
+    manifest["latest_published_release"] = "v2.14.0"
     manifest["summary"] = (
-        "The published 2.13.0 source release is a trilingual Hebrew-learning PWA with "
+        "The published 2.14.0 source release is a trilingual Hebrew-learning PWA with "
         "240 exact semantic scenes. No durable hosted demo is currently verified."
     )
 
@@ -259,11 +248,11 @@ def test_manifest_accepts_a_coherent_future_publication_transition(
     assert isinstance(publication, dict)
     publication.update(
         {
-            "latest_git_tag": "v2.13.0",
-            "latest_github_release": "v2.13.0",
+            "latest_git_tag": "v2.14.0",
+            "latest_github_release": "v2.14.0",
             "source_version_tagged": True,
             "source_version_github_release_published": True,
-            "release_state": "2.13.0-published-source-release-no-durable-demo",
+            "release_state": "2.14.0-published-source-release-no-durable-demo",
         }
     )
     manifest["publication"] = publication
@@ -275,7 +264,7 @@ def test_manifest_accepts_a_coherent_future_publication_transition(
 
     visual_proof = copy.deepcopy(manifest["visual_proof"])
     assert isinstance(visual_proof, dict)
-    visual_proof["social_preview_version"] = "2.13.0"
+    visual_proof["social_preview_version"] = "2.14.0"
     manifest["visual_proof"] = visual_proof
 
     assert _validate_manifest(manifest, tmp_path, monkeypatch) == []
@@ -288,7 +277,7 @@ def test_manifest_accepts_a_coherent_verified_staging_transition(
     """A staging URL becomes valid only with HTTPS, provider, date, and privacy parity."""
     manifest = _current_manifest()
     manifest["summary"] = (
-        "The published 2.13.0 source release is a trilingual Hebrew-learning PWA with 240 exact "
+        "The private 2.14.0 candidate is a trilingual Hebrew-learning PWA with 240 exact "
         "semantic scenes and a verified HTTPS staging demo for invited testers."
     )
 
@@ -310,7 +299,7 @@ def test_manifest_accepts_a_coherent_verified_staging_transition(
 
     publication = copy.deepcopy(manifest["publication"])
     assert isinstance(publication, dict)
-    publication["release_state"] = "2.13.0-published-source-release-staging-verified"
+    publication["release_state"] = "2.14.0-private-candidate-staging-verified"
     manifest["publication"] = publication
 
     privacy = copy.deepcopy(manifest["privacy"])

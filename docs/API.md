@@ -1,4 +1,4 @@
-<!-- Source release: 2.13.0, 2026-11-03. API behavior unchanged. -->
+<!-- Source candidate: 2.14.0, 2026-12-27. Latest published source release: 2.13.0, 2026-11-03. -->
 
 # 2.12.3 private-candidate API contract — 2026-08-27
 
