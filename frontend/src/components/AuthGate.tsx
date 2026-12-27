@@ -419,7 +419,7 @@ export function AuthGate({
           {/* Trust & Capability Stats Strip (Industry standard social proof) */}
           <div className="auth-stats-strip" aria-label={t('heroMetricsLabel')}>
             <div className="auth-stat-item">
-              <span className="auth-stat-value">{OFFLINE_STARTER_ENTRY_COUNT}+</span>
+              <span className="auth-stat-value">{OFFLINE_STARTER_ENTRY_COUNT}</span>
               <span className="auth-stat-label">{t('heroStatScenes')}</span>
             </div>
             <div className="auth-stat-divider" aria-hidden="true" />

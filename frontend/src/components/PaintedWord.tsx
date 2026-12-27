@@ -26,6 +26,8 @@ interface PaintedWordProps {
 
 /** One pass of the camera and the effect. Under the five seconds of WCAG 2.2.2, so no pause control is needed. */
 const PLAY_MS = 4600;
+/** How long the mouse rests on a card before it plays. */
+const HOVER_INTENT_MS = 90;
 /** On a slow connection the still picture waits this long for its clip before giving up. */
 const CLIP_WAIT_MS = 12000;
 
@@ -41,7 +43,7 @@ export function PaintedWord({
 }: PaintedWordProps): React.JSX.Element {
   const title = visual.alt[locale] || visual.alt.en || visual.alt.es || visual.alt.he;
   const reducedMotion = usePrefersReducedMotion();
-  const still = reducedMotion || size === 'thumbnail';
+  const still = reducedMotion;
   const frameRef = useRef<HTMLSpanElement>(null);
   // Each run gets a number: a new number remounts the moving parts, which restarts them cleanly.
   const [run, setRun] = useState(0);
@@ -50,6 +52,10 @@ export function PaintedWord({
   // alone cannot stop the shared renderer or prevent an early hint reveal.
   const canMove = !still && hintStage === 2;
   const playing = requested && canMove;
+  const playingRef = useRef(false);
+  playingRef.current = playing;
+  // A page shows dozens of thumbnails, so they never start by themselves: only the pointer or the keyboard wakes them.
+  const quiet = !canMove || size === 'thumbnail';
   // A clip that cannot load leaves the painting to move on its own.
   const [clipFailed, setClipFailed] = useState(false);
   const [clipReady, setClipReady] = useState(false);
@@ -99,10 +105,42 @@ export function PaintedWord({
     };
   }, [playing, run, clip, hintStage, scene.x, scene.y, visual.key]);
 
-  // A card plays once each time at least half of it comes into view. Thumbnails stay still: a page shows dozens.
+  // Mouse and keyboard wake the scene through whatever control holds it; a touch uses the press itself.
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || !canMove) return undefined;
+    const host = frame.closest<HTMLElement>('button, a') ?? frame;
+    let intent = 0;
+    const wake = (): void => {
+      setClipReady(false);
+      setRun((previous) => previous + 1);
+      setPlaying(true);
+    };
+    const enter = (event: PointerEvent): void => {
+      if (event.pointerType !== 'mouse' || playingRef.current) return;
+      // A pointer that only crosses the card does not start it.
+      window.clearTimeout(intent);
+      intent = window.setTimeout(wake, HOVER_INTENT_MS);
+    };
+    const leave = (): void => window.clearTimeout(intent);
+    const focus = (): void => {
+      if (host.matches(':focus-visible') && !playingRef.current) wake();
+    };
+    host.addEventListener('pointerenter', enter);
+    host.addEventListener('pointerleave', leave);
+    host.addEventListener('focus', focus);
+    return () => {
+      window.clearTimeout(intent);
+      host.removeEventListener('pointerenter', enter);
+      host.removeEventListener('pointerleave', leave);
+      host.removeEventListener('focus', focus);
+    };
+  }, [canMove, visual.key]);
+
+  // A card plays once each time at least half of it comes into view.
   useEffect(() => {
     const node = frameRef.current;
-    if (!node || !canMove || typeof IntersectionObserver === 'undefined') return undefined;
+    if (!node || quiet || typeof IntersectionObserver === 'undefined') return undefined;
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry || entry.intersectionRatio < 0.5) return;
       setRun((previous) => previous + 1);
@@ -111,9 +149,9 @@ export function PaintedWord({
     }, { threshold: 0.5 });
     observer.observe(node);
     return () => observer.disconnect();
-  }, [canMove, visual.key]);
+  }, [quiet, visual.key]);
 
-  const interactive = !decorative && canMove;
+  const interactive = !decorative && !quiet;
   const artwork = (
     <span
       ref={frameRef}
@@ -126,7 +164,7 @@ export function PaintedWord({
       data-effect={scene.effect}
       data-playing={playing ? '' : undefined}
       data-clip={clip ? (clipReady ? 'ready' : 'waiting') : undefined}
-      onPointerDown={decorative && canMove ? play : undefined}
+      onPointerDown={interactive || !canMove ? undefined : play}
     >
       <span className="painted-word__camera" key={`camera-${run}`}>
         <img

@@ -350,7 +350,7 @@ describe('AuthGate beginner preview', () => {
     );
 
     // The catalogue size sits in the always-visible hero.
-    expect(screen.getByText(String(OFFLINE_STARTER_ENTRY_COUNT) + '+')).toBeInTheDocument();
+    expect(screen.getByText(String(OFFLINE_STARTER_ENTRY_COUNT))).toBeInTheDocument();
 
     // The community strip still waits for the lesson to resolve.
     await user.click(screen.getByRole('button', { name: 'Skip lesson and choose how to continue' }));

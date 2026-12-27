@@ -1,7 +1,7 @@
 // Module: server-owned daily practice tests
 // Purpose: Protect resume, replay safety, manual fallback, preview, and honest summaries.
 
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '../api';
@@ -163,6 +163,26 @@ describe('DailyPracticeSession', () => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
     window.localStorage.clear();
+  });
+
+  it('keeps the answer when the connection drops and saves it once it is back', async () => {
+    const online = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+    vi.spyOn(api, 'practiceToday').mockResolvedValue({ session: makeSession(3) });
+    const save = vi.spyOn(api, 'submitPracticeStep').mockResolvedValue(responseFor(makeSession(4)));
+    const user = userEvent.setup();
+    renderSession();
+    const field = await screen.findByRole('textbox');
+    await user.type(field, 'שלום');
+    online.mockReturnValue(false);
+    fireEvent(window, new Event('offline'));
+    expect(await screen.findByText('Reconnect to save and continue this practice.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Check answer' }));
+    expect(save).not.toHaveBeenCalled();
+    expect(field).toHaveValue('שלום');
+    online.mockReturnValue(true);
+    fireEvent(window, new Event('online'));
+    await user.click(screen.getByRole('button', { name: 'Check answer' }));
+    expect(save).toHaveBeenCalledOnce();
   });
 
   it('resumes the exact server-owned current step', async () => {

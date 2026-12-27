@@ -27,6 +27,7 @@ import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
 import { MetricRing } from './MetricRing';
 import './practice-motivation.css';
+import './daily-practice.css';
 
 interface DailyPracticeSessionProps {
   dashboard: Dashboard;
@@ -101,6 +102,8 @@ const copy = {
     letterRight: 'belongs',
     letterWrong: 'check it',
     letterCount: 'The word has {count} letters.',
+    confidenceLow: 'Not yet',
+    confidenceHigh: 'Very confident',
   },
   es: {
     loading: 'Preparando la práctica de hoy…',
@@ -167,6 +170,8 @@ const copy = {
     letterRight: 'está bien',
     letterWrong: 'revísala',
     letterCount: 'La palabra tiene {count} letras.',
+    confidenceLow: 'Todavía poca',
+    confidenceHigh: 'Mucha',
   },
   he: {
     loading: 'מכינים את התרגול של היום…',
@@ -233,6 +238,8 @@ const copy = {
     letterRight: 'נכונה',
     letterWrong: 'כדאי לבדוק',
     letterCount: 'במילה יש {count} אותיות.',
+    confidenceLow: 'עדיין לא',
+    confidenceHigh: 'בטוח מאוד',
   },
 } satisfies Record<Locale, Record<string, string>>;
 
@@ -737,7 +744,7 @@ export function DailyPracticeSession({
               size="card"
             />
           )}
-          <div className="daily-practice__actions">
+          <div className="daily-practice__actions daily-practice__choices">
             {(currentStep.choices ?? wordChoices).map((word) => (
               <button
                 key={word}
@@ -830,7 +837,7 @@ export function DailyPracticeSession({
         !triedAloud && !manualFallback ? (
           <div className="card daily-practice__exercise">
             {currentVisual && (
-              <DictionaryVisualCue visual={currentVisual} locale={locale} className="daily-practice__hint-art" size="card" />
+              <DictionaryVisualCue visual={currentVisual} locale={locale} className="daily-practice__concept-art" size="card" />
             )}
             <p><strong>{expectedTranslation}</strong></p>
             <p>{strings.tryFirst}</p>
@@ -875,7 +882,8 @@ export function DailyPracticeSession({
       {currentStep?.kind === 'reflection' && (
         <div className="card daily-practice__exercise">
           <p>{strings.reflection}</p>
-          <div className="daily-practice__actions" role="group" aria-label={strings.reflection}>
+          <div className="daily-practice__scale">
+          <div role="group" aria-label={strings.reflection}>
             {[1, 2, 3, 4, 5].map((value) => (
               <button
                 key={value}
@@ -887,6 +895,8 @@ export function DailyPracticeSession({
                 {value}
               </button>
             ))}
+          </div>
+          <p aria-hidden="true"><span>{strings.confidenceLow}</span><span>{strings.confidenceHigh}</span></p>
           </div>
           <button type="button" className="primary-button" disabled={busy} onClick={() => { void submit('completed', { confidence }); }}>
             {strings.saveReflection}

@@ -81,6 +81,17 @@ describe('painted words', () => {
     expect(container.querySelector('.painted-word__effect')).not.toBeInTheDocument();
   });
 
+  it('plays the clip of the word silently and shows it only once it runs', () => {
+    const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
+    fireEvent.click(screen.getByRole('button', { name: /Una imagen/ }));
+    const clip = container.querySelector('video')!;
+    expect(clip.muted).toBe(true);
+    expect(clip).toHaveAttribute('src', expect.stringContaining('food.food.mp4'));
+    expect(container.querySelector('[data-clip="waiting"]')).toBeInTheDocument();
+    fireEvent.playing(clip);
+    expect(container.querySelector('[data-clip="ready"]')).toBeInTheDocument();
+  });
+
   it('stays still in a list and under reduced motion', () => {
     const { container, unmount } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" size="thumbnail" />);
     expect(container.querySelector('button')).not.toBeInTheDocument();
@@ -90,6 +101,35 @@ describe('painted words', () => {
     const still = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" size="hero" />);
     fireEvent.pointerDown(still.container.querySelector('[data-visual-id]')!);
     expect(still.container.querySelector('[data-playing], button')).not.toBeInTheDocument();
+  });
+
+  it('wakes with a resting mouse, not with one passing by or a finger scrolling', () => {
+    vi.useFakeTimers();
+    const { container } = render(<DictionaryVisualCue visual={visual('food.food')} locale="es" />);
+    const button = container.querySelector('button')!;
+    fireEvent(button, new MouseEvent('pointerenter'));
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    const mouse = (type: string): Event => Object.assign(new MouseEvent(type), { pointerType: 'mouse' });
+    fireEvent(button, mouse('pointerenter'));
+    act(() => { vi.advanceTimersByTime(40); });
+    fireEvent(button, mouse('pointerleave'));
+    act(() => { vi.advanceTimersByTime(500); });
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    fireEvent(button, mouse('pointerenter'));
+    act(() => { vi.advanceTimersByTime(120); });
+    expect(container.querySelector('[data-playing]')).toBeInTheDocument();
+  });
+
+  it('lets the control around a thumbnail wake it from the mouse', () => {
+    vi.useFakeTimers();
+    const { container } = render(
+      <button type="button"><DictionaryVisualCue visual={visual('food.food')} locale="es" size="thumbnail" /></button>,
+    );
+    expect(container.querySelector('[data-playing]')).not.toBeInTheDocument();
+    fireEvent(container.querySelector('button')!, Object.assign(new MouseEvent('pointerenter'), { pointerType: 'mouse' }));
+    act(() => { vi.advanceTimersByTime(120); });
+    expect(container.querySelector('[data-playing]')).toBeInTheDocument();
   });
 
   it('uncovers the picture step by step and plays only the last one', () => {

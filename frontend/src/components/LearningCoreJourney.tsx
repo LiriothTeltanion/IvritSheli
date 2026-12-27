@@ -330,7 +330,7 @@ export function LearningCoreJourney({
         <strong>{copy.phaseOf(currentIndex + 1, phases.length)}</strong>
       </div>
 
-      <ol className="learning-phase-rail" aria-label={copy.journeyLabel}>
+      <ol className="learning-phase-rail" aria-label={copy.journeyLabel} tabIndex={0}>
         {phases.map((phase, index) => (
           <li key={phase} className={index < currentIndex ? 'is-complete' : index === currentIndex ? 'is-current' : ''} aria-current={index === currentIndex ? 'step' : undefined}>
             <span aria-hidden="true">{index < currentIndex ? <Icon name="check" size={15} /> : index + 1}</span>

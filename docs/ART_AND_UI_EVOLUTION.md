@@ -97,8 +97,8 @@ still picture. The earlier scenes remain as the fallback and in the review studi
 
 ### Interaction check · 2026-12-27
 
-The separate public illustrated collection still uses the drawn layers. Its two volumes and household
-lesson teach through individual scroll and keyboard gestures that a single image cannot reproduce.
+The public illustrated collection opens on the paintings, like the rest of the app. Its drawn layers remain at
+`?collection=illustrated&art=drawn`, with the scroll and keyboard gestures that a single image cannot reproduce.
 The painted first lesson uses a silent greeting clip. A failed movie leaves its picture available.
 Changing the motion preference during playback stops the renderer, including its video and canvas.
 The Spanish error and retry flow retained the correct answer through Hebrew and English at 360, 390,

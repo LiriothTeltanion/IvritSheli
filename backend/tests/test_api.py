@@ -443,6 +443,23 @@ def test_transcript_analysis_resolves_phrase_tokens_without_inventing_meanings(
     assert client.get("/api/v1/gamification/status").json()["xp"]["total"] == xp_before
 
 
+def test_transcript_analysis_understands_every_reviewed_expression(client: TestClient) -> None:
+    cards = client.app.state.services.dictionary.reviewed_cards()
+    expressions = [card for card in cards if " " in card["word"]]
+    assert len(expressions) >= 30
+    for card in expressions:
+        payload = client.post(
+            "/api/v1/audio/transcript-analysis", json={"transcript": card["word"]}
+        ).json()
+        assert payload["mode"] == "word", card["word"]
+        assert card["id"] in [entry["id"] for entry in payload["dictionary_matches"]]
+
+    sentence = client.post(
+        "/api/v1/audio/transcript-analysis", json={"transcript": "שלום, לילה טוב"}
+    ).json()
+    assert [token["token"] for token in sentence["tokens"]] == ["שלום", "לילה טוב"]
+
+
 def test_transcript_analysis_one_word_is_word_analysis_compatible(
     client: TestClient,
 ) -> None:

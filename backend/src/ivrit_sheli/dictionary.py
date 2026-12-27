@@ -11,7 +11,7 @@ from __future__ import annotations
 import json
 import logging
 import sqlite3
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -20,7 +20,7 @@ from urllib.parse import urlparse
 import requests
 
 from ivrit_sheli import __version__
-from ivrit_sheli.normalization import normalize_hebrew
+from ivrit_sheli.normalization import hebrew_tokens, normalize_hebrew
 from ivrit_sheli.starter_lexicon_v2 import EXPANDED_STARTER_ENTRIES
 from ivrit_sheli.starter_lexicon_v3 import LEARNING_EXPANSION_ENTRIES
 from ivrit_sheli.starter_lexicon_v4 import A2_EXPANSION_ENTRIES
@@ -1672,6 +1672,33 @@ class DictionaryStore:
         finally:
             if should_close:
                 connection.close()
+
+    def join_expressions(self, tokens: Sequence[str]) -> list[str]:
+        """Keep reviewed expressions such as לילה טוב together, longest first.
+
+        A learner who says an expression is asking about it, not about its separate words.
+        """
+        expressions = {
+            parts
+            for card in self.reviewed_cards()
+            if len(parts := tuple(hebrew_tokens(normalize_hebrew(str(card["word"]))))) > 1
+        }
+        longest = max(map(len, expressions), default=1)
+        normalized = [normalize_hebrew(token) for token in tokens]
+        joined: list[str] = []
+        position = 0
+        while position < len(tokens):
+            size = next(
+                (
+                    size
+                    for size in range(min(longest, len(tokens) - position), 1, -1)
+                    if tuple(normalized[position : position + size]) in expressions
+                ),
+                1,
+            )
+            joined.append(" ".join(tokens[position : position + size]))
+            position += size
+        return joined
 
     def lookup_exact(self, word: str, limit: int = 12) -> list[dict[str, Any]]:
         """Resolve only a registered Hebrew headword or inflected form.

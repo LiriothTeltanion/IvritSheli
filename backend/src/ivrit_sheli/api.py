@@ -2176,7 +2176,9 @@ def register_routes(app: FastAPI) -> None:
         payload: TranscriptAnalysisPayload,
     ) -> dict[str, Any]:
         """Explain Hebrew transcript tokens using exact sourced dictionary data only."""
-        extracted_tokens = hebrew_tokens(payload.transcript)
+        extracted_tokens = services(request).dictionary.join_expressions(
+            hebrew_tokens(payload.transcript)
+        )
         ordered_tokens: list[dict[str, Any]] = []
         token_by_normalized: dict[str, dict[str, Any]] = {}
         valid_token_count = 0

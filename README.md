@@ -43,9 +43,11 @@ The layout changes direction while the lesson keeps your answer. No account is r
 
 <a href="https://ivrit-sheli.onrender.com/?lang=es"><img src="assets/readme/first-lesson-painted.jpg" width="100%" alt="A Spanish-speaking learner selects the meaning of shalom and sees a short Hebrew example alongside two neighbours greeting each other."></a>
 
-The current source pairs **240 words** with paintings at two resolutions. The **61 short animations** include greetings, a cup of coffee, a bus, a trip to the pharmacy and a walk under the summer sun. They play once, in silence, only in a revealed scene. The other words use a shared WebGL renderer. With reduced motion, the image stays still. If a painting cannot load, the original drawing takes
-its place. The [illustrated collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en)
-keeps its hand-drawn scroll and keyboard gestures.
+The current source pairs **240 words** with paintings at two resolutions. Many of them add a short, silent animation;
+the others move inside the picture. Movement answers the mouse, a touch or the keyboard and stops under reduced motion.
+The [illustrated collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en) shows a selection, and its
+[hand-drawn edition](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en&art=drawn) keeps the original
+scroll and keyboard gestures.
 
 Daily practice now mixes due reviews with new vocabulary. Learners can use an on-screen Hebrew keyboard,
 compare similar letters and choose when to show vowel points or transliteration.

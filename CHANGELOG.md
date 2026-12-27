@@ -6,9 +6,14 @@
   everyday life in Israel.
   `places.israel` now shows the flag above hills, sea and desert instead of a map outline.
   The drawn scenes stay in the app and return by themselves if a painting cannot load.
-- Brought the paintings to life. Words on the first screens play a short clip; the others move inside the picture
-  (leaves sway, water ripples, the subject comes closer). Movement ends within five seconds, can be replayed with
-  a click, a touch or the keyboard, and never starts under reduced motion or in thumbnails.
+- Brought the paintings to life. Many words play a short silent clip; the others move inside the picture
+  (leaves sway, water ripples, the subject comes closer). Movement ends within five seconds and answers the mouse,
+  a touch or the keyboard. Thumbnails wait for one of them, and reduced motion keeps every picture still.
+- Daily practice shows one exercise at a time, with the whole picture, larger choices and progress in a single line.
+- Recognised reviewed expressions such as לילה טוב as one unit when they are spoken or typed in Pronunciation.
+- Translated the remaining letter names, progress labels and recording controls in English, Spanish and Hebrew.
+- Fixed coach feedback that was refused after a learner changed her answer, two contrast and focus gaps on phones,
+  and a welcome figure that promised more than the 240 reviewed words.
 - Daily practice now draws on all 240 reviewed words. Each day brings back the words that are due and adds new ones
   from different themes, chosen by level, goals and daily minutes. Practised words join the collection and get a review
   date; before, a new account met the same three words every day and its answers never reached the schedule.
