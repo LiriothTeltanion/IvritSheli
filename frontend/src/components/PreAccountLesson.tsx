@@ -1,7 +1,7 @@
 // Module: pre-account Hebrew lesson
 // Purpose: Let a complete beginner learn three reviewed words before choosing an access mode.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { localizedText, starterWords, starterWordVisual, type StarterWord } from '../starterWords';
 import { createHebrewUtterance } from '../voicePreference';
@@ -59,6 +59,12 @@ export function PreAccountLesson({ onReady }: PreAccountLessonProps): React.JSX.
   const [status, setStatus] = useState<'active' | 'completed' | 'skipped'>('active');
   const [audioFailed, setAudioFailed] = useState(false);
   const current = lessonWords[index];
+  const outcomeRef = useRef<HTMLHeadingElement>(null);
+
+  // The button that ended the lesson is gone; hand focus to the result instead of the top of the page.
+  useEffect(() => {
+    if (status !== 'active') outcomeRef.current?.focus();
+  }, [status]);
   const options = useMemo(() => optionsFor(index), [index]);
   const correct = Boolean(current && selectedId === current.id);
   const speechAvailable = browserSpeechAvailable() && !audioFailed;
@@ -113,7 +119,7 @@ export function PreAccountLesson({ onReady }: PreAccountLessonProps): React.JSX.
     return (
       <section className="pre-account-lesson pre-account-lesson--complete" aria-labelledby="auth-first-words-title">
         <span className="warm-kicker">🌱 {t('learnBeforeAccount')}</span>
-        <h2 id="auth-first-words-title">{t('preAccountComplete')}</h2>
+        <h2 id="auth-first-words-title" ref={outcomeRef} tabIndex={-1}>{t('preAccountComplete')}</h2>
         <p>{t('preAccountCompleteDetail')}</p>
         <div className="pre-account-lesson__learned" aria-label={t('wordsPracticed', { count: lessonWords.length })}>
           {lessonWords.map((word) => <span key={word.id} lang="he" dir="rtl">{word.word}</span>)}
@@ -130,7 +136,7 @@ export function PreAccountLesson({ onReady }: PreAccountLessonProps): React.JSX.
     return (
       <section className="pre-account-lesson pre-account-lesson--skipped" aria-labelledby="auth-first-words-title">
         <span className="warm-kicker">🌱 {t('learnBeforeAccount')}</span>
-        <h2 id="auth-first-words-title">{t('tryThreeWords')}</h2>
+        <h2 id="auth-first-words-title" ref={outcomeRef} tabIndex={-1}>{t('tryThreeWords')}</h2>
         <p role="status">{t('preAccountSkipped')}</p>
       </section>
     );

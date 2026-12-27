@@ -12,6 +12,12 @@
   .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-moon {
     animation: atelierGreetingMoon 1.2s ease-in-out;
   }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-step {
+    animation: atelierGreetingStep 1.1s ease-out;
+  }
+  .semantic-art[data-atelier]:is([data-exploring], [data-activated]) .atelier-greeting-shake {
+    animation: atelierGreetingShake 1.1s ease-in-out;
+  }
   .semantic-art[data-atelier][data-awake] .atelier-greeting-sleeper {
     animation: atelierGreetingBreath 3.6s ease-in-out;
   }
@@ -28,6 +34,13 @@
   }
   @keyframes atelierGreetingMoon {
     50% { transform: translateY(-2px) scale(1.04); }
+  }
+  @keyframes atelierGreetingStep {
+    0% { transform: translateX(-7px); }
+  }
+  @keyframes atelierGreetingShake {
+    20%, 60% { transform: translateY(-2px); }
+    40%, 80% { transform: translateY(1.5px); }
   }
   @keyframes atelierGreetingBreath {
     50% { transform: translateY(-1px); }

@@ -84,7 +84,7 @@ describe('PersonalCoachCard', () => {
     render(
       <I18nProvider>
         <PersonalCoachCard
-          card={{ ...card, reason: { ...card.reason, es: 'Ajustado a tu nivel A0 y objetivos (daily_life, workplace).' } }}
+          card={{ ...card, reason: { ...card.reason, es: 'Ajustado a tu nivel A0 y objetivos (daily_life, constructor).' } }}
           locale="es"
           readOnly
           onPractice={vi.fn()}
@@ -93,7 +93,7 @@ describe('PersonalCoachCard', () => {
       </I18nProvider>,
     );
 
-    expect(screen.getByText(/objetivos \(vida diaria, trabajo\)/)).toBeInTheDocument();
+    expect(screen.getByText(/objetivos \(vida diaria, constructor\)/)).toBeInTheDocument();
   });
 
   it('reuses a stable dimension key when a feedback response is lost', async () => {

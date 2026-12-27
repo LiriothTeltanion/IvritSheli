@@ -45,6 +45,17 @@
   height: 100%;
   margin: 0;
 }
+/* The frame clips its content, so the ring is drawn inside it: white over a dark band, visible on any scene. */
+.auth-gate .auth-preview-scene { position: relative; }
+.auth-gate .auth-preview-scene:has(button.atelier-trigger:focus-visible)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px solid #fff;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 4px #0b1e2c;
+  pointer-events: none;
+}
 .auth-gate .auth-preview-scene img { object-fit: cover; object-position: 70% center; }
 .auth-gate .auth-preview-phrase {
   display: grid;

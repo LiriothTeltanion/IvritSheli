@@ -94,10 +94,16 @@ function feedbackKey(targetKey: string, dimension: FeedbackDimension): string {
   return `coach:${safeTarget}:${dimension}`;
 }
 
+/** A goal is free text on the server, so only the labels we wrote ourselves count as a match. */
+function goalInWords(code: string, locale: Locale): string {
+  const label = Object.hasOwn(codeLabels[locale], code) ? codeLabels[locale][code] : undefined;
+  return (label ?? code.replaceAll('_', ' ')).toLocaleLowerCase(locale);
+}
+
 /** The server lists goals as codes in parentheses; show the learner the same goals in her own language. */
 function reasonInWords(reason: string, locale: Locale): string {
   return reason.replace(/\(([a-z_]+(?:, [a-z_]+)*)\)/g, (_match, codes: string) => (
-    `(${codes.split(', ').map((code) => (codeLabels[locale][code] ?? code.replaceAll('_', ' ')).toLocaleLowerCase(locale)).join(', ')})`
+    `(${codes.split(', ').map((code) => goalInWords(code, locale)).join(', ')})`
   ));
 }
 
