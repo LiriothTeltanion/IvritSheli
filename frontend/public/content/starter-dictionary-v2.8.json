@@ -17563,7 +17563,4555 @@
         "key": "services.opening_hours"
       },
       "word": "שעות פתיחה"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "ראש",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "כואב לי הראש.",
+          "id": 24101,
+          "romanization": "Ko'ev li ha-rosh.",
+          "translation_en": "My head hurts.",
+          "translation_es": "Me duele la cabeza."
+        }
+      ],
+      "forms": [
+        {
+          "form": "רֹאשׁ",
+          "id": 24101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 241,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "ראש",
+      "pos": "noun",
+      "romanization": "rosh",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "head",
+          "gloss_es": "cabeza",
+          "id": 241,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a woman touching the top of her head",
+              "es": "Ilustración de una mujer que se toca la cabeza",
+              "he": "איור של אישה נוגעת בראש שלה"
+            },
+            "emoji": "🙆",
+            "key": "body.head"
+          },
+          "visual_alt_en": "Illustration of a woman touching the top of her head",
+          "visual_alt_es": "Ilustración de una mujer que se toca la cabeza",
+          "visual_alt_he": "איור של אישה נוגעת בראש שלה",
+          "visual_emoji": "🙆",
+          "visual_key": "body.head"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a woman touching the top of her head",
+          "es": "Ilustración de una mujer que se toca la cabeza",
+          "he": "איור של אישה נוגעת בראש שלה"
+        },
+        "emoji": "🙆",
+        "key": "body.head"
+      },
+      "word": "ראש"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "עין",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "כואבת לי העין.",
+          "id": 24201,
+          "romanization": "Ko'evet li ha-ayin.",
+          "translation_en": "My eye hurts.",
+          "translation_es": "Me duele el ojo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "עַיִן",
+          "id": 24201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 242,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "עין",
+      "pos": "noun",
+      "romanization": "ayin",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "eye",
+          "gloss_es": "ojo",
+          "id": 242,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of one green eye seen from very close",
+              "es": "Ilustración de un ojo verde visto muy de cerca",
+              "he": "איור של עין ירוקה מקרוב"
+            },
+            "emoji": "👁️",
+            "key": "body.eye"
+          },
+          "visual_alt_en": "Illustration of one green eye seen from very close",
+          "visual_alt_es": "Ilustración de un ojo verde visto muy de cerca",
+          "visual_alt_he": "איור של עין ירוקה מקרוב",
+          "visual_emoji": "👁️",
+          "visual_key": "body.eye"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of one green eye seen from very close",
+          "es": "Ilustración de un ojo verde visto muy de cerca",
+          "he": "איור של עין ירוקה מקרוב"
+        },
+        "emoji": "👁️",
+        "key": "body.eye"
+      },
+      "word": "עין"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "אוזן",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "האוזן שלי כואבת.",
+          "id": 24301,
+          "romanization": "Ha-ozen sheli ko'evet.",
+          "translation_en": "My ear hurts.",
+          "translation_es": "Me duele el oído."
+        }
+      ],
+      "forms": [
+        {
+          "form": "אֹזֶן",
+          "id": 24301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 243,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "אוזן",
+      "pos": "noun",
+      "romanization": "ozen",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "ear",
+          "gloss_es": "oreja; oído",
+          "id": 243,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of an older man cupping a hand behind his ear",
+              "es": "Ilustración de un hombre mayor con la mano detrás de la oreja",
+              "he": "איור של איש מבוגר מצמיד יד לאוזן"
+            },
+            "emoji": "👂",
+            "key": "body.ear"
+          },
+          "visual_alt_en": "Illustration of an older man cupping a hand behind his ear",
+          "visual_alt_es": "Ilustración de un hombre mayor con la mano detrás de la oreja",
+          "visual_alt_he": "איור של איש מבוגר מצמיד יד לאוזן",
+          "visual_emoji": "👂",
+          "visual_key": "body.ear"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of an older man cupping a hand behind his ear",
+          "es": "Ilustración de un hombre mayor con la mano detrás de la oreja",
+          "he": "איור של איש מבוגר מצמיד יד לאוזן"
+        },
+        "emoji": "👂",
+        "key": "body.ear"
+      },
+      "word": "אוזן"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "אף",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "האף שלי סתום.",
+          "id": 24401,
+          "romanization": "Ha-af sheli satum.",
+          "translation_en": "My nose is blocked.",
+          "translation_es": "Tengo la nariz tapada."
+        }
+      ],
+      "forms": [
+        {
+          "form": "אַף",
+          "id": 24401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 244,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "אף",
+      "pos": "noun",
+      "romanization": "af",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "nose",
+          "gloss_es": "nariz",
+          "id": 244,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a young woman pointing at her nose",
+              "es": "Ilustración de una joven que se señala la nariz",
+              "he": "איור של צעירה מצביעה על האף שלה"
+            },
+            "emoji": "👃",
+            "key": "body.nose"
+          },
+          "visual_alt_en": "Illustration of a young woman pointing at her nose",
+          "visual_alt_es": "Ilustración de una joven que se señala la nariz",
+          "visual_alt_he": "איור של צעירה מצביעה על האף שלה",
+          "visual_emoji": "👃",
+          "visual_key": "body.nose"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a young woman pointing at her nose",
+          "es": "Ilustración de una joven que se señala la nariz",
+          "he": "איור של צעירה מצביעה על האף שלה"
+        },
+        "emoji": "👃",
+        "key": "body.nose"
+      },
+      "word": "אף"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "פה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "תפתח את הפה, בבקשה.",
+          "id": 24501,
+          "romanization": "Tiftakh et ha-pe, bevakasha.",
+          "translation_en": "Open your mouth, please.",
+          "translation_es": "Abre la boca, por favor."
+        }
+      ],
+      "forms": [
+        {
+          "form": "פֶּה",
+          "id": 24501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 245,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "פה",
+      "pos": "noun",
+      "romanization": "pe",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "mouth",
+          "gloss_es": "boca",
+          "id": 245,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man with a wide open smile",
+              "es": "Ilustración de un hombre con la boca abierta en una sonrisa",
+              "he": "איור של איש עם פה פתוח בחיוך"
+            },
+            "emoji": "👄",
+            "key": "body.mouth"
+          },
+          "visual_alt_en": "Illustration of a man with a wide open smile",
+          "visual_alt_es": "Ilustración de un hombre con la boca abierta en una sonrisa",
+          "visual_alt_he": "איור של איש עם פה פתוח בחיוך",
+          "visual_emoji": "👄",
+          "visual_key": "body.mouth"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man with a wide open smile",
+          "es": "Ilustración de un hombre con la boca abierta en una sonrisa",
+          "he": "איור של איש עם פה פתוח בחיוך"
+        },
+        "emoji": "👄",
+        "key": "body.mouth"
+      },
+      "word": "פה"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "יד",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "תן לי יד.",
+          "id": 24601,
+          "romanization": "Ten li yad.",
+          "translation_en": "Give me your hand.",
+          "translation_es": "Dame la mano."
+        }
+      ],
+      "forms": [
+        {
+          "form": "יָד",
+          "id": 24601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 246,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "יד",
+      "pos": "noun",
+      "romanization": "yad",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "hand; arm",
+          "gloss_es": "mano; brazo",
+          "id": 246,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of an open hand with five fingers",
+              "es": "Ilustración de una mano abierta con cinco dedos",
+              "he": "איור של יד פתוחה עם חמש אצבעות"
+            },
+            "emoji": "🖐️",
+            "key": "body.hand"
+          },
+          "visual_alt_en": "Illustration of an open hand with five fingers",
+          "visual_alt_es": "Ilustración de una mano abierta con cinco dedos",
+          "visual_alt_he": "איור של יד פתוחה עם חמש אצבעות",
+          "visual_emoji": "🖐️",
+          "visual_key": "body.hand"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of an open hand with five fingers",
+          "es": "Ilustración de una mano abierta con cinco dedos",
+          "he": "איור של יד פתוחה עם חמש אצבעות"
+        },
+        "emoji": "🖐️",
+        "key": "body.hand"
+      },
+      "word": "יד"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "רגל",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "כואבת לי הרגל.",
+          "id": 24701,
+          "romanization": "Ko'evet li ha-regel.",
+          "translation_en": "My leg hurts.",
+          "translation_es": "Me duele la pierna."
+        }
+      ],
+      "forms": [
+        {
+          "form": "רֶגֶל",
+          "id": 24701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 247,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "רגל",
+      "pos": "noun",
+      "romanization": "regel",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "leg; foot",
+          "gloss_es": "pierna; pie",
+          "id": 247,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a runner stretching one leg on a bench",
+              "es": "Ilustración de una corredora que estira una pierna en un banco",
+              "he": "איור של רצה מותחת רגל על ספסל"
+            },
+            "emoji": "🦵",
+            "key": "body.leg"
+          },
+          "visual_alt_en": "Illustration of a runner stretching one leg on a bench",
+          "visual_alt_es": "Ilustración de una corredora que estira una pierna en un banco",
+          "visual_alt_he": "איור של רצה מותחת רגל על ספסל",
+          "visual_emoji": "🦵",
+          "visual_key": "body.leg"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a runner stretching one leg on a bench",
+          "es": "Ilustración de una corredora que estira una pierna en un banco",
+          "he": "איור של רצה מותחת רגל על ספסל"
+        },
+        "emoji": "🦵",
+        "key": "body.leg"
+      },
+      "word": "רגל"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "גב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "כואב לי הגב.",
+          "id": 24801,
+          "romanization": "Ko'ev li ha-gav.",
+          "translation_en": "My back hurts.",
+          "translation_es": "Me duele la espalda."
+        }
+      ],
+      "forms": [
+        {
+          "form": "גַּב",
+          "id": 24801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 248,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "גב",
+      "pos": "noun",
+      "romanization": "gav",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "back",
+          "gloss_es": "espalda",
+          "id": 248,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man seen from behind with a hand on his lower back",
+              "es": "Ilustración de un hombre de espaldas con la mano en la zona lumbar",
+              "he": "איור של איש מאחור עם יד על הגב"
+            },
+            "emoji": "🧍",
+            "key": "body.back"
+          },
+          "visual_alt_en": "Illustration of a man seen from behind with a hand on his lower back",
+          "visual_alt_es": "Ilustración de un hombre de espaldas con la mano en la zona lumbar",
+          "visual_alt_he": "איור של איש מאחור עם יד על הגב",
+          "visual_emoji": "🧍",
+          "visual_key": "body.back"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man seen from behind with a hand on his lower back",
+          "es": "Ilustración de un hombre de espaldas con la mano en la zona lumbar",
+          "he": "איור של איש מאחור עם יד על הגב"
+        },
+        "emoji": "🧍",
+        "key": "body.back"
+      },
+      "word": "גב"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "לב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הלב שלי דופק מהר.",
+          "id": 24901,
+          "romanization": "Ha-lev sheli dofek maher.",
+          "translation_en": "My heart is beating fast.",
+          "translation_es": "El corazón me late rápido."
+        }
+      ],
+      "forms": [
+        {
+          "form": "לֵב",
+          "id": 24901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 249,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "לב",
+      "pos": "noun",
+      "romanization": "lev",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "heart",
+          "gloss_es": "corazón",
+          "id": 249,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a woman with her hands on a glowing heart",
+              "es": "Ilustración de una mujer con las manos sobre un corazón que brilla",
+              "he": "איור של אישה עם ידיים על לב זוהר"
+            },
+            "emoji": "❤️",
+            "key": "body.heart"
+          },
+          "visual_alt_en": "Illustration of a woman with her hands on a glowing heart",
+          "visual_alt_es": "Ilustración de una mujer con las manos sobre un corazón que brilla",
+          "visual_alt_he": "איור של אישה עם ידיים על לב זוהר",
+          "visual_emoji": "❤️",
+          "visual_key": "body.heart"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a woman with her hands on a glowing heart",
+          "es": "Ilustración de una mujer con las manos sobre un corazón que brilla",
+          "he": "איור של אישה עם ידיים על לב זוהר"
+        },
+        "emoji": "❤️",
+        "key": "body.heart"
+      },
+      "word": "לב"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "בטן",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "כואבת לי הבטן.",
+          "id": 25001,
+          "romanization": "Ko'evet li ha-beten.",
+          "translation_en": "My stomach hurts.",
+          "translation_es": "Me duele la barriga."
+        }
+      ],
+      "forms": [
+        {
+          "form": "בֶּטֶן",
+          "id": 25001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 250,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "בטן",
+      "pos": "noun",
+      "romanization": "beten",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "stomach; belly",
+          "gloss_es": "barriga; vientre",
+          "id": 250,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a young man holding his belly",
+              "es": "Ilustración de un joven que se sujeta la barriga",
+              "he": "איור של צעיר מחזיק את הבטן"
+            },
+            "emoji": "🩹",
+            "key": "body.stomach"
+          },
+          "visual_alt_en": "Illustration of a young man holding his belly",
+          "visual_alt_es": "Ilustración de un joven que se sujeta la barriga",
+          "visual_alt_he": "איור של צעיר מחזיק את הבטן",
+          "visual_emoji": "🩹",
+          "visual_key": "body.stomach"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a young man holding his belly",
+          "es": "Ilustración de un joven que se sujeta la barriga",
+          "he": "איור של צעיר מחזיק את הבטן"
+        },
+        "emoji": "🩹",
+        "key": "body.stomach"
+      },
+      "word": "בטן"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "שן",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "השן הזאת כואבת.",
+          "id": 25101,
+          "romanization": "Ha-shen ha-zot ko'evet.",
+          "translation_en": "This tooth hurts.",
+          "translation_es": "Me duele esta muela."
+        }
+      ],
+      "forms": [
+        {
+          "form": "שֵׁן",
+          "id": 25101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 251,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "שן",
+      "pos": "noun",
+      "romanization": "shen",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "tooth",
+          "gloss_es": "diente; muela",
+          "id": 251,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a clean white tooth beside a toothbrush",
+              "es": "Ilustración de una muela blanca y limpia junto a un cepillo",
+              "he": "איור של שן לבנה ונקייה ליד מברשת שיניים"
+            },
+            "emoji": "🦷",
+            "key": "body.tooth"
+          },
+          "visual_alt_en": "Illustration of a clean white tooth beside a toothbrush",
+          "visual_alt_es": "Ilustración de una muela blanca y limpia junto a un cepillo",
+          "visual_alt_he": "איור של שן לבנה ונקייה ליד מברשת שיניים",
+          "visual_emoji": "🦷",
+          "visual_key": "body.tooth"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a clean white tooth beside a toothbrush",
+          "es": "Ilustración de una muela blanca y limpia junto a un cepillo",
+          "he": "איור של שן לבנה ונקייה ליד מברשת שיניים"
+        },
+        "emoji": "🦷",
+        "key": "body.tooth"
+      },
+      "word": "שן"
+    },
+    {
+      "binyan": null,
+      "category": "body",
+      "display_niqqud": "שיער",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "יש לו שיער קצר.",
+          "id": 25201,
+          "romanization": "Yesh lo se'ar katsar.",
+          "translation_en": "He has short hair.",
+          "translation_es": "Tiene el pelo corto."
+        }
+      ],
+      "forms": [
+        {
+          "form": "שֵׂעָר",
+          "id": 25201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 252,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "שיער",
+      "pos": "noun",
+      "romanization": "se'ar",
+      "root": null,
+      "senses": [
+        {
+          "category": "body",
+          "gloss_en": "hair",
+          "gloss_es": "pelo",
+          "id": 252,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a woman running her fingers through long hair",
+              "es": "Ilustración de una mujer que se pasa los dedos por el pelo largo",
+              "he": "איור של אישה מעבירה אצבעות בשיער ארוך"
+            },
+            "emoji": "💇",
+            "key": "body.hair"
+          },
+          "visual_alt_en": "Illustration of a woman running her fingers through long hair",
+          "visual_alt_es": "Ilustración de una mujer que se pasa los dedos por el pelo largo",
+          "visual_alt_he": "איור של אישה מעבירה אצבעות בשיער ארוך",
+          "visual_emoji": "💇",
+          "visual_key": "body.hair"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a woman running her fingers through long hair",
+          "es": "Ilustración de una mujer que se pasa los dedos por el pelo largo",
+          "he": "איור של אישה מעבירה אצבעות בשיער ארוך"
+        },
+        "emoji": "💇",
+        "key": "body.hair"
+      },
+      "word": "שיער"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "חולצה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "החולצה הזאת יפה.",
+          "id": 25301,
+          "romanization": "Ha-khultsa ha-zot yafa.",
+          "translation_en": "This shirt is nice.",
+          "translation_es": "Esta camisa es bonita."
+        }
+      ],
+      "forms": [
+        {
+          "form": "חֻלְצָה",
+          "id": 25301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 253,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "חולצה",
+      "pos": "noun",
+      "romanization": "khultsa",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "shirt",
+          "gloss_es": "camisa; camiseta",
+          "id": 253,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a light blue shirt on a hanger",
+              "es": "Ilustración de una camisa celeste en una percha",
+              "he": "איור של חולצה תכולה על קולב"
+            },
+            "emoji": "👕",
+            "key": "clothes.shirt"
+          },
+          "visual_alt_en": "Illustration of a light blue shirt on a hanger",
+          "visual_alt_es": "Ilustración de una camisa celeste en una percha",
+          "visual_alt_he": "איור של חולצה תכולה על קולב",
+          "visual_emoji": "👕",
+          "visual_key": "clothes.shirt"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a light blue shirt on a hanger",
+          "es": "Ilustración de una camisa celeste en una percha",
+          "he": "איור של חולצה תכולה על קולב"
+        },
+        "emoji": "👕",
+        "key": "clothes.shirt"
+      },
+      "word": "חולצה"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "מכנסיים",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "המכנסיים ארוכים מדי.",
+          "id": 25401,
+          "romanization": "Ha-mikhnasayim arukim midai.",
+          "translation_en": "The trousers are too long.",
+          "translation_es": "Los pantalones son demasiado largos."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מִכְנָסַיִם",
+          "id": 25401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine plural",
+      "id": 254,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מכנסיים",
+      "pos": "noun",
+      "romanization": "mikhnasayim",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "trousers; pants",
+          "gloss_es": "pantalones",
+          "id": 254,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of beige trousers on a clothes line",
+              "es": "Ilustración de unos pantalones beige en un tendedero",
+              "he": "איור של מכנסיים בצבע בז׳ על חבל כביסה"
+            },
+            "emoji": "👖",
+            "key": "clothes.trousers"
+          },
+          "visual_alt_en": "Illustration of beige trousers on a clothes line",
+          "visual_alt_es": "Ilustración de unos pantalones beige en un tendedero",
+          "visual_alt_he": "איור של מכנסיים בצבע בז׳ על חבל כביסה",
+          "visual_emoji": "👖",
+          "visual_key": "clothes.trousers"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of beige trousers on a clothes line",
+          "es": "Ilustración de unos pantalones beige en un tendedero",
+          "he": "איור של מכנסיים בצבע בז׳ על חבל כביסה"
+        },
+        "emoji": "👖",
+        "key": "clothes.trousers"
+      },
+      "word": "מכנסיים"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "שמלה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "היא לובשת שמלה.",
+          "id": 25501,
+          "romanization": "Hi loveshet simla.",
+          "translation_en": "She is wearing a dress.",
+          "translation_es": "Lleva un vestido."
+        }
+      ],
+      "forms": [
+        {
+          "form": "שִׂמְלָה",
+          "id": 25501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 255,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "שמלה",
+      "pos": "noun",
+      "romanization": "simla",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "dress",
+          "gloss_es": "vestido",
+          "id": 255,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a woman twirling in a yellow dress",
+              "es": "Ilustración de una mujer que gira con un vestido amarillo",
+              "he": "איור של אישה מסתובבת בשמלה צהובה"
+            },
+            "emoji": "👗",
+            "key": "clothes.dress"
+          },
+          "visual_alt_en": "Illustration of a woman twirling in a yellow dress",
+          "visual_alt_es": "Ilustración de una mujer que gira con un vestido amarillo",
+          "visual_alt_he": "איור של אישה מסתובבת בשמלה צהובה",
+          "visual_emoji": "👗",
+          "visual_key": "clothes.dress"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a woman twirling in a yellow dress",
+          "es": "Ilustración de una mujer que gira con un vestido amarillo",
+          "he": "איור של אישה מסתובבת בשמלה צהובה"
+        },
+        "emoji": "👗",
+        "key": "clothes.dress"
+      },
+      "word": "שמלה"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "נעליים",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הנעליים האלה נוחות.",
+          "id": 25601,
+          "romanization": "Ha-na'alayim ha-ele nokhot.",
+          "translation_en": "These shoes are comfortable.",
+          "translation_es": "Estos zapatos son cómodos."
+        }
+      ],
+      "forms": [
+        {
+          "form": "נַעֲלַיִם",
+          "id": 25601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine plural",
+      "id": 256,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "נעליים",
+      "pos": "noun",
+      "romanization": "na'alayim",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "shoes",
+          "gloss_es": "zapatos",
+          "id": 256,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a pair of brown leather shoes by a door",
+              "es": "Ilustración de un par de zapatos marrones junto a una puerta",
+              "he": "איור של זוג נעלי עור חומות ליד דלת"
+            },
+            "emoji": "👞",
+            "key": "clothes.shoes"
+          },
+          "visual_alt_en": "Illustration of a pair of brown leather shoes by a door",
+          "visual_alt_es": "Ilustración de un par de zapatos marrones junto a una puerta",
+          "visual_alt_he": "איור של זוג נעלי עור חומות ליד דלת",
+          "visual_emoji": "👞",
+          "visual_key": "clothes.shoes"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a pair of brown leather shoes by a door",
+          "es": "Ilustración de un par de zapatos marrones junto a una puerta",
+          "he": "איור של זוג נעלי עור חומות ליד דלת"
+        },
+        "emoji": "👞",
+        "key": "clothes.shoes"
+      },
+      "word": "נעליים"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "מעיל",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "קח מעיל, קר בחוץ.",
+          "id": 25701,
+          "romanization": "Kakh me'il, kar ba-khuts.",
+          "translation_en": "Take a coat, it is cold outside.",
+          "translation_es": "Coge un abrigo, hace frío fuera."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מְעִיל",
+          "id": 25701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 257,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מעיל",
+      "pos": "noun",
+      "romanization": "me'il",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "coat",
+          "gloss_es": "abrigo",
+          "id": 257,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man buttoning a long green coat in the wind",
+              "es": "Ilustración de un hombre que se abrocha un abrigo verde con viento",
+              "he": "איור של איש רוכס מעיל ירוק ארוך ברוח"
+            },
+            "emoji": "🧥",
+            "key": "clothes.coat"
+          },
+          "visual_alt_en": "Illustration of a man buttoning a long green coat in the wind",
+          "visual_alt_es": "Ilustración de un hombre que se abrocha un abrigo verde con viento",
+          "visual_alt_he": "איור של איש רוכס מעיל ירוק ארוך ברוח",
+          "visual_emoji": "🧥",
+          "visual_key": "clothes.coat"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man buttoning a long green coat in the wind",
+          "es": "Ilustración de un hombre que se abrocha un abrigo verde con viento",
+          "he": "איור של איש רוכס מעיל ירוק ארוך ברוח"
+        },
+        "emoji": "🧥",
+        "key": "clothes.coat"
+      },
+      "word": "מעיל"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "כובע",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "שים כובע, יש שמש.",
+          "id": 25801,
+          "romanization": "Sim kova, yesh shemesh.",
+          "translation_en": "Put on a hat, it is sunny.",
+          "translation_es": "Ponte un sombrero, hace sol."
+        }
+      ],
+      "forms": [
+        {
+          "form": "כּוֹבַע",
+          "id": 25801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 258,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "כובע",
+      "pos": "noun",
+      "romanization": "kova",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "hat",
+          "gloss_es": "sombrero; gorro",
+          "id": 258,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a straw sun hat on a wooden chair",
+              "es": "Ilustración de un sombrero de paja en una silla de madera",
+              "he": "איור של כובע קש על כיסא עץ"
+            },
+            "emoji": "👒",
+            "key": "clothes.hat"
+          },
+          "visual_alt_en": "Illustration of a straw sun hat on a wooden chair",
+          "visual_alt_es": "Ilustración de un sombrero de paja en una silla de madera",
+          "visual_alt_he": "איור של כובע קש על כיסא עץ",
+          "visual_emoji": "👒",
+          "visual_key": "clothes.hat"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a straw sun hat on a wooden chair",
+          "es": "Ilustración de un sombrero de paja en una silla de madera",
+          "he": "איור של כובע קש על כיסא עץ"
+        },
+        "emoji": "👒",
+        "key": "clothes.hat"
+      },
+      "word": "כובע"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "גרביים",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "איפה הגרביים שלי?",
+          "id": 25901,
+          "romanization": "Eifo ha-garbayim sheli?",
+          "translation_en": "Where are my socks?",
+          "translation_es": "¿Dónde están mis calcetines?"
+        }
+      ],
+      "forms": [
+        {
+          "form": "גַּרְבַּיִם",
+          "id": 25901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine plural",
+      "id": 259,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "גרביים",
+      "pos": "noun",
+      "romanization": "garbayim",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "socks",
+          "gloss_es": "calcetines",
+          "id": 259,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of two feet in striped wool socks",
+              "es": "Ilustración de dos pies con calcetines de lana a rayas",
+              "he": "איור של שתי רגליים בגרבי צמר עם פסים"
+            },
+            "emoji": "🧦",
+            "key": "clothes.socks"
+          },
+          "visual_alt_en": "Illustration of two feet in striped wool socks",
+          "visual_alt_es": "Ilustración de dos pies con calcetines de lana a rayas",
+          "visual_alt_he": "איור של שתי רגליים בגרבי צמר עם פסים",
+          "visual_emoji": "🧦",
+          "visual_key": "clothes.socks"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of two feet in striped wool socks",
+          "es": "Ilustración de dos pies con calcetines de lana a rayas",
+          "he": "איור של שתי רגליים בגרבי צמר עם פסים"
+        },
+        "emoji": "🧦",
+        "key": "clothes.socks"
+      },
+      "word": "גרביים"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "חצאית",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "החצאית במידה שלי.",
+          "id": 26001,
+          "romanization": "Ha-khatsa'it ba-mida sheli.",
+          "translation_en": "The skirt is my size.",
+          "translation_es": "La falda es de mi talla."
+        }
+      ],
+      "forms": [
+        {
+          "form": "חֲצָאִית",
+          "id": 26001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 260,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "חצאית",
+      "pos": "noun",
+      "romanization": "khatsa'it",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "skirt",
+          "gloss_es": "falda",
+          "id": 260,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a burgundy skirt swinging on a stone path",
+              "es": "Ilustración de una falda granate en movimiento sobre un camino de piedra",
+              "he": "איור של חצאית בורדו מתנופפת על שביל אבן"
+            },
+            "emoji": "👚",
+            "key": "clothes.skirt"
+          },
+          "visual_alt_en": "Illustration of a burgundy skirt swinging on a stone path",
+          "visual_alt_es": "Ilustración de una falda granate en movimiento sobre un camino de piedra",
+          "visual_alt_he": "איור של חצאית בורדו מתנופפת על שביל אבן",
+          "visual_emoji": "👚",
+          "visual_key": "clothes.skirt"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a burgundy skirt swinging on a stone path",
+          "es": "Ilustración de una falda granate en movimiento sobre un camino de piedra",
+          "he": "איור של חצאית בורדו מתנופפת על שביל אבן"
+        },
+        "emoji": "👚",
+        "key": "clothes.skirt"
+      },
+      "word": "חצאית"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "סוודר",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הסוודר הזה חם.",
+          "id": 26101,
+          "romanization": "Ha-sveder ha-ze kham.",
+          "translation_en": "This sweater is warm.",
+          "translation_es": "Este jersey abriga."
+        }
+      ],
+      "forms": [
+        {
+          "form": "סְוֶדֶר",
+          "id": 26101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 261,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "סוודר",
+      "pos": "noun",
+      "romanization": "sveder",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "sweater",
+          "gloss_es": "jersey; suéter",
+          "id": 261,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of an older woman putting on a cream sweater",
+              "es": "Ilustración de una mujer mayor que se pone un jersey crema",
+              "he": "איור של אישה מבוגרת לובשת סוודר בצבע שמנת"
+            },
+            "emoji": "🧶",
+            "key": "clothes.sweater"
+          },
+          "visual_alt_en": "Illustration of an older woman putting on a cream sweater",
+          "visual_alt_es": "Ilustración de una mujer mayor que se pone un jersey crema",
+          "visual_alt_he": "איור של אישה מבוגרת לובשת סוודר בצבע שמנת",
+          "visual_emoji": "🧶",
+          "visual_key": "clothes.sweater"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of an older woman putting on a cream sweater",
+          "es": "Ilustración de una mujer mayor que se pone un jersey crema",
+          "he": "איור של אישה מבוגרת לובשת סוודר בצבע שמנת"
+        },
+        "emoji": "🧶",
+        "key": "clothes.sweater"
+      },
+      "word": "סוודר"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "חגורה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני צריך חגורה.",
+          "id": 26201,
+          "romanization": "Ani tsarikh khagora.",
+          "translation_en": "I need a belt.",
+          "translation_es": "Necesito un cinturón."
+        }
+      ],
+      "forms": [
+        {
+          "form": "חֲגוֹרָה",
+          "id": 26201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 262,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "חגורה",
+      "pos": "noun",
+      "romanization": "khagora",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "belt",
+          "gloss_es": "cinturón",
+          "id": 262,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a brown leather belt with a brass buckle",
+              "es": "Ilustración de un cinturón de cuero marrón con hebilla de latón",
+              "he": "איור של חגורת עור חומה עם אבזם פליז"
+            },
+            "emoji": "🪢",
+            "key": "clothes.belt"
+          },
+          "visual_alt_en": "Illustration of a brown leather belt with a brass buckle",
+          "visual_alt_es": "Ilustración de un cinturón de cuero marrón con hebilla de latón",
+          "visual_alt_he": "איור של חגורת עור חומה עם אבזם פליז",
+          "visual_emoji": "🪢",
+          "visual_key": "clothes.belt"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a brown leather belt with a brass buckle",
+          "es": "Ilustración de un cinturón de cuero marrón con hebilla de latón",
+          "he": "איור של חגורת עור חומה עם אבזם פליז"
+        },
+        "emoji": "🪢",
+        "key": "clothes.belt"
+      },
+      "word": "חגורה"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "משקפיים",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "איפה המשקפיים שלי?",
+          "id": 26301,
+          "romanization": "Eifo ha-mishkafayim sheli?",
+          "translation_en": "Where are my glasses?",
+          "translation_es": "¿Dónde están mis gafas?"
+        }
+      ],
+      "forms": [
+        {
+          "form": "מִשְׁקָפַיִם",
+          "id": 26301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine plural",
+      "id": 263,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "משקפיים",
+      "pos": "noun",
+      "romanization": "mishkafayim",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "glasses",
+          "gloss_es": "gafas",
+          "id": 263,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of round glasses on an open book",
+              "es": "Ilustración de unas gafas redondas sobre un libro abierto",
+              "he": "איור של משקפיים עגולים על ספר פתוח"
+            },
+            "emoji": "👓",
+            "key": "clothes.glasses"
+          },
+          "visual_alt_en": "Illustration of round glasses on an open book",
+          "visual_alt_es": "Ilustración de unas gafas redondas sobre un libro abierto",
+          "visual_alt_he": "איור של משקפיים עגולים על ספר פתוח",
+          "visual_emoji": "👓",
+          "visual_key": "clothes.glasses"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of round glasses on an open book",
+          "es": "Ilustración de unas gafas redondas sobre un libro abierto",
+          "he": "איור של משקפיים עגולים על ספר פתוח"
+        },
+        "emoji": "👓",
+        "key": "clothes.glasses"
+      },
+      "word": "משקפיים"
+    },
+    {
+      "binyan": null,
+      "category": "clothes",
+      "display_niqqud": "תיק",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "התיק שלי כבד.",
+          "id": 26401,
+          "romanization": "Ha-tik sheli kaved.",
+          "translation_en": "My bag is heavy.",
+          "translation_es": "Mi bolso pesa mucho."
+        }
+      ],
+      "forms": [
+        {
+          "form": "תִּיק",
+          "id": 26401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 264,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "תיק",
+      "pos": "noun",
+      "romanization": "tik",
+      "root": null,
+      "senses": [
+        {
+          "category": "clothes",
+          "gloss_en": "bag",
+          "gloss_es": "bolso; mochila",
+          "id": 264,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a shoulder bag hanging by the front door",
+              "es": "Ilustración de un bolso colgado junto a la puerta de casa",
+              "he": "איור של תיק צד תלוי ליד דלת הכניסה"
+            },
+            "emoji": "👜",
+            "key": "clothes.bag"
+          },
+          "visual_alt_en": "Illustration of a shoulder bag hanging by the front door",
+          "visual_alt_es": "Ilustración de un bolso colgado junto a la puerta de casa",
+          "visual_alt_he": "איור של תיק צד תלוי ליד דלת הכניסה",
+          "visual_emoji": "👜",
+          "visual_key": "clothes.bag"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a shoulder bag hanging by the front door",
+          "es": "Ilustración de un bolso colgado junto a la puerta de casa",
+          "he": "איור של תיק צד תלוי ליד דלת הכניסה"
+        },
+        "emoji": "👜",
+        "key": "clothes.bag"
+      },
+      "word": "תיק"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "שמח",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני שמח לראות אותך.",
+          "id": 26501,
+          "romanization": "Ani same'akh lir'ot otkha.",
+          "translation_en": "I am happy to see you.",
+          "translation_es": "Me alegra verte."
+        }
+      ],
+      "forms": [
+        {
+          "form": "שָׂמֵחַ",
+          "id": 26501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 265,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "שמח",
+      "pos": "adjective",
+      "romanization": "same'akh",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "happy",
+          "gloss_es": "contento; feliz",
+          "id": 265,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "שְׂמֵחָה",
+              "note_en": "Feminine: smekha.",
+              "note_es": "En femenino: smeja.",
+              "note_he": "בנקבה: שְׂמֵחָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man laughing with raised arms in a park",
+              "es": "Ilustración de un hombre que ríe con los brazos en alto en un parque",
+              "he": "איור של איש צוחק עם ידיים מורמות בפארק"
+            },
+            "emoji": "😄",
+            "key": "feelings.happy"
+          },
+          "visual_alt_en": "Illustration of a man laughing with raised arms in a park",
+          "visual_alt_es": "Ilustración de un hombre que ríe con los brazos en alto en un parque",
+          "visual_alt_he": "איור של איש צוחק עם ידיים מורמות בפארק",
+          "visual_emoji": "😄",
+          "visual_key": "feelings.happy"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man laughing with raised arms in a park",
+          "es": "Ilustración de un hombre que ríe con los brazos en alto en un parque",
+          "he": "איור של איש צוחק עם ידיים מורמות בפארק"
+        },
+        "emoji": "😄",
+        "key": "feelings.happy"
+      },
+      "word": "שמח"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "עצוב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "למה אתה עצוב?",
+          "id": 26601,
+          "romanization": "Lama ata atsuv?",
+          "translation_en": "Why are you sad?",
+          "translation_es": "¿Por qué estás triste?"
+        }
+      ],
+      "forms": [
+        {
+          "form": "עָצוּב",
+          "id": 26601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 266,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "עצוב",
+      "pos": "adjective",
+      "romanization": "atsuv",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "sad",
+          "gloss_es": "triste",
+          "id": 266,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "עֲצוּבָה",
+              "note_en": "Feminine: atsuva.",
+              "note_es": "En femenino: atsuva.",
+              "note_he": "בנקבה: עֲצוּבָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a young man with a tear by a rainy window",
+              "es": "Ilustración de un joven con una lágrima junto a una ventana con lluvia",
+              "he": "איור של צעיר עם דמעה ליד חלון גשום"
+            },
+            "emoji": "😢",
+            "key": "feelings.sad"
+          },
+          "visual_alt_en": "Illustration of a young man with a tear by a rainy window",
+          "visual_alt_es": "Ilustración de un joven con una lágrima junto a una ventana con lluvia",
+          "visual_alt_he": "איור של צעיר עם דמעה ליד חלון גשום",
+          "visual_emoji": "😢",
+          "visual_key": "feelings.sad"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a young man with a tear by a rainy window",
+          "es": "Ilustración de un joven con una lágrima junto a una ventana con lluvia",
+          "he": "איור של צעיר עם דמעה ליד חלון גשום"
+        },
+        "emoji": "😢",
+        "key": "feelings.sad"
+      },
+      "word": "עצוב"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "עייף",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני עייף היום.",
+          "id": 26701,
+          "romanization": "Ani ayef ha-yom.",
+          "translation_en": "I am tired today.",
+          "translation_es": "Hoy estoy cansado."
+        }
+      ],
+      "forms": [
+        {
+          "form": "עָיֵף",
+          "id": 26701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 267,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "עייף",
+      "pos": "adjective",
+      "romanization": "ayef",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "tired",
+          "gloss_es": "cansado",
+          "id": 267,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "עֲיֵפָה",
+              "note_en": "Feminine: ayefa.",
+              "note_es": "En femenino: ayefa.",
+              "note_he": "בנקבה: עֲיֵפָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man yawning at a kitchen table at night",
+              "es": "Ilustración de un hombre que bosteza de noche en la mesa de la cocina",
+              "he": "איור של איש מפהק ליד שולחן המטבח בלילה"
+            },
+            "emoji": "🥱",
+            "key": "feelings.tired"
+          },
+          "visual_alt_en": "Illustration of a man yawning at a kitchen table at night",
+          "visual_alt_es": "Ilustración de un hombre que bosteza de noche en la mesa de la cocina",
+          "visual_alt_he": "איור של איש מפהק ליד שולחן המטבח בלילה",
+          "visual_emoji": "🥱",
+          "visual_key": "feelings.tired"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man yawning at a kitchen table at night",
+          "es": "Ilustración de un hombre que bosteza de noche en la mesa de la cocina",
+          "he": "איור של איש מפהק ליד שולחן המטבח בלילה"
+        },
+        "emoji": "🥱",
+        "key": "feelings.tired"
+      },
+      "word": "עייף"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "כועס",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הוא כועס עליי.",
+          "id": 26801,
+          "romanization": "Hu ko'es alai.",
+          "translation_en": "He is angry with me.",
+          "translation_es": "Está enfadado conmigo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "כּוֹעֵס",
+          "id": 26801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 268,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "כועס",
+      "pos": "adjective",
+      "romanization": "ko'es",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "angry",
+          "gloss_es": "enfadado",
+          "id": 268,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "כּוֹעֶסֶת",
+              "note_en": "Feminine: ko'eset.",
+              "note_es": "En femenino: ko'eset.",
+              "note_he": "בנקבה: כּוֹעֶסֶת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a frowning man with crossed arms",
+              "es": "Ilustración de un hombre con el ceño fruncido y los brazos cruzados",
+              "he": "איור של איש זועף עם ידיים שלובות"
+            },
+            "emoji": "😠",
+            "key": "feelings.angry"
+          },
+          "visual_alt_en": "Illustration of a frowning man with crossed arms",
+          "visual_alt_es": "Ilustración de un hombre con el ceño fruncido y los brazos cruzados",
+          "visual_alt_he": "איור של איש זועף עם ידיים שלובות",
+          "visual_emoji": "😠",
+          "visual_key": "feelings.angry"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a frowning man with crossed arms",
+          "es": "Ilustración de un hombre con el ceño fruncido y los brazos cruzados",
+          "he": "איור של איש זועף עם ידיים שלובות"
+        },
+        "emoji": "😠",
+        "key": "feelings.angry"
+      },
+      "word": "כועס"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "מפחד",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הוא מפחד מכלבים.",
+          "id": 26901,
+          "romanization": "Hu mefakhed mi-klavim.",
+          "translation_en": "He is afraid of dogs.",
+          "translation_es": "Le dan miedo los perros."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מְפַחֵד",
+          "id": 26901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 269,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מפחד",
+      "pos": "adjective",
+      "romanization": "mefakhed",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "afraid",
+          "gloss_es": "asustado; con miedo",
+          "id": 269,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "מְפַחֶדֶת",
+              "note_en": "Feminine: mefakhedet.",
+              "note_es": "En femenino: mefajedet.",
+              "note_he": "בנקבה: מְפַחֶדֶת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man startled in a dark corridor",
+              "es": "Ilustración de un hombre asustado en un pasillo oscuro",
+              "he": "איור של איש נבהל במסדרון חשוך"
+            },
+            "emoji": "😨",
+            "key": "feelings.afraid"
+          },
+          "visual_alt_en": "Illustration of a man startled in a dark corridor",
+          "visual_alt_es": "Ilustración de un hombre asustado en un pasillo oscuro",
+          "visual_alt_he": "איור של איש נבהל במסדרון חשוך",
+          "visual_emoji": "😨",
+          "visual_key": "feelings.afraid"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man startled in a dark corridor",
+          "es": "Ilustración de un hombre asustado en un pasillo oscuro",
+          "he": "איור של איש נבהל במסדרון חשוך"
+        },
+        "emoji": "😨",
+        "key": "feelings.afraid"
+      },
+      "word": "מפחד"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "רגוע",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני רגוע ליד הים.",
+          "id": 27001,
+          "romanization": "Ani ragu'a le-yad ha-yam.",
+          "translation_en": "I feel calm by the sea.",
+          "translation_es": "Junto al mar estoy tranquilo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "רָגוּעַ",
+          "id": 27001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 270,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "רגוע",
+      "pos": "adjective",
+      "romanization": "ragu'a",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "calm",
+          "gloss_es": "tranquilo",
+          "id": 270,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "רְגוּעָה",
+              "note_en": "Feminine: regu'a.",
+              "note_es": "En femenino: regu'a.",
+              "note_he": "בנקבה: רְגוּעָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man breathing slowly on a quiet beach",
+              "es": "Ilustración de un hombre que respira despacio en una playa tranquila",
+              "he": "איור של איש נושם לאט בחוף שקט"
+            },
+            "emoji": "😌",
+            "key": "feelings.calm"
+          },
+          "visual_alt_en": "Illustration of a man breathing slowly on a quiet beach",
+          "visual_alt_es": "Ilustración de un hombre que respira despacio en una playa tranquila",
+          "visual_alt_he": "איור של איש נושם לאט בחוף שקט",
+          "visual_emoji": "😌",
+          "visual_key": "feelings.calm"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man breathing slowly on a quiet beach",
+          "es": "Ilustración de un hombre que respira despacio en una playa tranquila",
+          "he": "איור של איש נושם לאט בחוף שקט"
+        },
+        "emoji": "😌",
+        "key": "feelings.calm"
+      },
+      "word": "רגוע"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "מתרגש",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני מתרגש לפני הפגישה.",
+          "id": 27101,
+          "romanization": "Ani mitragesh lifnei ha-pgisha.",
+          "translation_en": "I am excited before the meeting.",
+          "translation_es": "Estoy emocionado antes de la reunión."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מִתְרַגֵּשׁ",
+          "id": 27101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 271,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מתרגש",
+      "pos": "adjective",
+      "romanization": "mitragesh",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "excited",
+          "gloss_es": "emocionado",
+          "id": 271,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "מִתְרַגֶּשֶׁת",
+              "note_en": "Feminine: mitrageshet.",
+              "note_es": "En femenino: mitrageshet.",
+              "note_he": "בנקבה: מִתְרַגֶּשֶׁת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a young man with sparkling eyes before a stage curtain",
+              "es": "Ilustración de un joven con los ojos brillantes ante un telón",
+              "he": "איור של צעיר עם עיניים נוצצות מול מסך במה"
+            },
+            "emoji": "🤩",
+            "key": "feelings.excited"
+          },
+          "visual_alt_en": "Illustration of a young man with sparkling eyes before a stage curtain",
+          "visual_alt_es": "Ilustración de un joven con los ojos brillantes ante un telón",
+          "visual_alt_he": "איור של צעיר עם עיניים נוצצות מול מסך במה",
+          "visual_emoji": "🤩",
+          "visual_key": "feelings.excited"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a young man with sparkling eyes before a stage curtain",
+          "es": "Ilustración de un joven con los ojos brillantes ante un telón",
+          "he": "איור של צעיר עם עיניים נוצצות מול מסך במה"
+        },
+        "emoji": "🤩",
+        "key": "feelings.excited"
+      },
+      "word": "מתרגש"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "מופתע",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הוא היה מופתע מהמתנה.",
+          "id": 27201,
+          "romanization": "Hu haya mufta me-ha-matana.",
+          "translation_en": "He was surprised by the gift.",
+          "translation_es": "El regalo lo sorprendió."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מֻפְתָּע",
+          "id": 27201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 272,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מופתע",
+      "pos": "adjective",
+      "romanization": "mufta",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "surprised",
+          "gloss_es": "sorprendido",
+          "id": 272,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "מֻפְתַּעַת",
+              "note_en": "Feminine: mufta'at.",
+              "note_es": "En femenino: mufta'at.",
+              "note_he": "בנקבה: מֻפְתַּעַת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man opening a gift with his mouth open",
+              "es": "Ilustración de un hombre que abre un regalo con la boca abierta",
+              "he": "איור של איש פותח מתנה בפה פתוח"
+            },
+            "emoji": "😲",
+            "key": "feelings.surprised"
+          },
+          "visual_alt_en": "Illustration of a man opening a gift with his mouth open",
+          "visual_alt_es": "Ilustración de un hombre que abre un regalo con la boca abierta",
+          "visual_alt_he": "איור של איש פותח מתנה בפה פתוח",
+          "visual_emoji": "😲",
+          "visual_key": "feelings.surprised"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man opening a gift with his mouth open",
+          "es": "Ilustración de un hombre que abre un regalo con la boca abierta",
+          "he": "איור של איש פותח מתנה בפה פתוח"
+        },
+        "emoji": "😲",
+        "key": "feelings.surprised"
+      },
+      "word": "מופתע"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "משועמם",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הילד משועמם.",
+          "id": 27301,
+          "romanization": "Ha-yeled meshu'amam.",
+          "translation_en": "The boy is bored.",
+          "translation_es": "El niño está aburrido."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מְשֻׁעֲמָם",
+          "id": 27301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 273,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "משועמם",
+      "pos": "adjective",
+      "romanization": "meshu'amam",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "bored",
+          "gloss_es": "aburrido",
+          "id": 273,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "מְשֻׁעֲמֶמֶת",
+              "note_en": "Feminine: meshu'amemet.",
+              "note_es": "En femenino: meshu'amemet.",
+              "note_he": "בנקבה: מְשֻׁעֲמֶמֶת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a teenage boy slumped over a table",
+              "es": "Ilustración de un adolescente desplomado sobre una mesa",
+              "he": "איור של נער שרוע על שולחן"
+            },
+            "emoji": "😑",
+            "key": "feelings.bored"
+          },
+          "visual_alt_en": "Illustration of a teenage boy slumped over a table",
+          "visual_alt_es": "Ilustración de un adolescente desplomado sobre una mesa",
+          "visual_alt_he": "איור של נער שרוע על שולחן",
+          "visual_emoji": "😑",
+          "visual_key": "feelings.bored"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a teenage boy slumped over a table",
+          "es": "Ilustración de un adolescente desplomado sobre una mesa",
+          "he": "איור של נער שרוע על שולחן"
+        },
+        "emoji": "😑",
+        "key": "feelings.bored"
+      },
+      "word": "משועמם"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "מאוהב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הוא מאוהב בה.",
+          "id": 27401,
+          "romanization": "Hu me'ohav ba.",
+          "translation_en": "He is in love with her.",
+          "translation_es": "Está enamorado de ella."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מְאֹהָב",
+          "id": 27401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 274,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מאוהב",
+      "pos": "adjective",
+      "romanization": "me'ohav",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "in love",
+          "gloss_es": "enamorado",
+          "id": 274,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "מְאֹהֶבֶת",
+              "note_en": "Feminine: me'ohevet.",
+              "note_es": "En femenino: me'ohevet.",
+              "note_he": "בנקבה: מְאֹהֶבֶת."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man looking tenderly at a woman across a table",
+              "es": "Ilustración de un hombre que mira con ternura a una mujer en una mesa",
+              "he": "איור של איש מביט באהבה באישה מעבר לשולחן"
+            },
+            "emoji": "😍",
+            "key": "feelings.in_love"
+          },
+          "visual_alt_en": "Illustration of a man looking tenderly at a woman across a table",
+          "visual_alt_es": "Ilustración de un hombre que mira con ternura a una mujer en una mesa",
+          "visual_alt_he": "איור של איש מביט באהבה באישה מעבר לשולחן",
+          "visual_emoji": "😍",
+          "visual_key": "feelings.in_love"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man looking tenderly at a woman across a table",
+          "es": "Ilustración de un hombre que mira con ternura a una mujer en una mesa",
+          "he": "איור של איש מביט באהבה באישה מעבר לשולחן"
+        },
+        "emoji": "😍",
+        "key": "feelings.in_love"
+      },
+      "word": "מאוהב"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "גאה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני גאה בך.",
+          "id": 27501,
+          "romanization": "Ani ge'e bekha.",
+          "translation_en": "I am proud of you.",
+          "translation_es": "Estoy orgulloso de ti."
+        }
+      ],
+      "forms": [
+        {
+          "form": "גֵּאֶה",
+          "id": 27501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 275,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "גאה",
+      "pos": "adjective",
+      "romanization": "ge'e",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "proud",
+          "gloss_es": "orgulloso",
+          "id": 275,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "גֵּאָה",
+              "note_en": "Feminine: ge'a.",
+              "note_es": "En femenino: ge'a.",
+              "note_he": "בנקבה: גֵּאָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a father beside his daughter, who holds a medal",
+              "es": "Ilustración de un padre junto a su hija, que sostiene una medalla",
+              "he": "איור של אבא ליד הבת שלו שמחזיקה מדליה"
+            },
+            "emoji": "🏅",
+            "key": "feelings.proud"
+          },
+          "visual_alt_en": "Illustration of a father beside his daughter, who holds a medal",
+          "visual_alt_es": "Ilustración de un padre junto a su hija, que sostiene una medalla",
+          "visual_alt_he": "איור של אבא ליד הבת שלו שמחזיקה מדליה",
+          "visual_emoji": "🏅",
+          "visual_key": "feelings.proud"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a father beside his daughter, who holds a medal",
+          "es": "Ilustración de un padre junto a su hija, que sostiene una medalla",
+          "he": "איור של אבא ליד הבת שלו שמחזיקה מדליה"
+        },
+        "emoji": "🏅",
+        "key": "feelings.proud"
+      },
+      "word": "גאה"
+    },
+    {
+      "binyan": null,
+      "category": "feelings",
+      "display_niqqud": "בודד",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "לפעמים אני מרגיש בודד.",
+          "id": 27601,
+          "romanization": "Lif'amim ani margish boded.",
+          "translation_en": "Sometimes I feel lonely.",
+          "translation_es": "A veces me siento solo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "בּוֹדֵד",
+          "id": 27601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 276,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "בודד",
+      "pos": "adjective",
+      "romanization": "boded",
+      "root": null,
+      "senses": [
+        {
+          "category": "feelings",
+          "gloss_en": "lonely",
+          "gloss_es": "solo; solitario",
+          "id": 276,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "בּוֹדֵדָה",
+              "note_en": "Feminine: bodeda.",
+              "note_es": "En femenino: bodeda.",
+              "note_he": "בנקבה: בּוֹדֵדָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a man alone at the end of a long bench",
+              "es": "Ilustración de un hombre solo al final de un banco largo",
+              "he": "איור של איש לבד בקצה ספסל ארוך"
+            },
+            "emoji": "🪑",
+            "key": "feelings.lonely"
+          },
+          "visual_alt_en": "Illustration of a man alone at the end of a long bench",
+          "visual_alt_es": "Ilustración de un hombre solo al final de un banco largo",
+          "visual_alt_he": "איור של איש לבד בקצה ספסל ארוך",
+          "visual_emoji": "🪑",
+          "visual_key": "feelings.lonely"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a man alone at the end of a long bench",
+          "es": "Ilustración de un hombre solo al final de un banco largo",
+          "he": "איור של איש לבד בקצה ספסל ארוך"
+        },
+        "emoji": "🪑",
+        "key": "feelings.lonely"
+      },
+      "word": "בודד"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "אדום",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הרמזור אדום.",
+          "id": 27701,
+          "romanization": "Ha-ramzor adom.",
+          "translation_en": "The traffic light is red.",
+          "translation_es": "El semáforo está en rojo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "אָדֹם",
+          "id": 27701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 277,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "אדום",
+      "pos": "adjective",
+      "romanization": "adom",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "red",
+          "gloss_es": "rojo",
+          "id": 277,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "אֲדֻמָּה",
+              "note_en": "Feminine: aduma.",
+              "note_es": "En femenino: aduma.",
+              "note_he": "בנקבה: אֲדֻמָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of red pomegranates and a red bowl on red cloth",
+              "es": "Ilustración de granadas rojas y un cuenco rojo sobre tela roja",
+              "he": "איור של רימונים אדומים וקערה אדומה על בד אדום"
+            },
+            "emoji": "🔴",
+            "key": "colors.red"
+          },
+          "visual_alt_en": "Illustration of red pomegranates and a red bowl on red cloth",
+          "visual_alt_es": "Ilustración de granadas rojas y un cuenco rojo sobre tela roja",
+          "visual_alt_he": "איור של רימונים אדומים וקערה אדומה על בד אדום",
+          "visual_emoji": "🔴",
+          "visual_key": "colors.red"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of red pomegranates and a red bowl on red cloth",
+          "es": "Ilustración de granadas rojas y un cuenco rojo sobre tela roja",
+          "he": "איור של רימונים אדומים וקערה אדומה על בד אדום"
+        },
+        "emoji": "🔴",
+        "key": "colors.red"
+      },
+      "word": "אדום"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "כחול",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "העט כחול.",
+          "id": 27801,
+          "romanization": "Ha-et kakhol.",
+          "translation_en": "The pen is blue.",
+          "translation_es": "El bolígrafo es azul."
+        }
+      ],
+      "forms": [
+        {
+          "form": "כָּחֹל",
+          "id": 27801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 278,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "כחול",
+      "pos": "adjective",
+      "romanization": "kakhol",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "blue",
+          "gloss_es": "azul",
+          "id": 278,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "כְּחֻלָּה",
+              "note_en": "Feminine: kekhula.",
+              "note_es": "En femenino: kejula.",
+              "note_he": "בנקבה: כְּחֻלָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a bright blue door in a stone wall",
+              "es": "Ilustración de una puerta azul intenso en un muro de piedra",
+              "he": "איור של דלת כחולה בקיר אבן"
+            },
+            "emoji": "🔵",
+            "key": "colors.blue"
+          },
+          "visual_alt_en": "Illustration of a bright blue door in a stone wall",
+          "visual_alt_es": "Ilustración de una puerta azul intenso en un muro de piedra",
+          "visual_alt_he": "איור של דלת כחולה בקיר אבן",
+          "visual_emoji": "🔵",
+          "visual_key": "colors.blue"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a bright blue door in a stone wall",
+          "es": "Ilustración de una puerta azul intenso en un muro de piedra",
+          "he": "איור של דלת כחולה בקיר אבן"
+        },
+        "emoji": "🔵",
+        "key": "colors.blue"
+      },
+      "word": "כחול"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "ירוק",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "התפוח ירוק.",
+          "id": 27901,
+          "romanization": "Ha-tapu'akh yarok.",
+          "translation_en": "The apple is green.",
+          "translation_es": "La manzana es verde."
+        }
+      ],
+      "forms": [
+        {
+          "form": "יָרֹק",
+          "id": 27901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 279,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "ירוק",
+      "pos": "adjective",
+      "romanization": "yarok",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "green",
+          "gloss_es": "verde",
+          "id": 279,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "יְרֻקָּה",
+              "note_en": "Feminine: yeruka.",
+              "note_es": "En femenino: yeruka.",
+              "note_he": "בנקבה: יְרֻקָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of green vine leaves and green grapes",
+              "es": "Ilustración de hojas de parra y uvas verdes",
+              "he": "איור של עלי גפן וענבים ירוקים"
+            },
+            "emoji": "🟢",
+            "key": "colors.green"
+          },
+          "visual_alt_en": "Illustration of green vine leaves and green grapes",
+          "visual_alt_es": "Ilustración de hojas de parra y uvas verdes",
+          "visual_alt_he": "איור של עלי גפן וענבים ירוקים",
+          "visual_emoji": "🟢",
+          "visual_key": "colors.green"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of green vine leaves and green grapes",
+          "es": "Ilustración de hojas de parra y uvas verdes",
+          "he": "איור של עלי גפן וענבים ירוקים"
+        },
+        "emoji": "🟢",
+        "key": "colors.green"
+      },
+      "word": "ירוק"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "צהוב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הלימון צהוב.",
+          "id": 28001,
+          "romanization": "Ha-limon tsahov.",
+          "translation_en": "The lemon is yellow.",
+          "translation_es": "El limón es amarillo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "צָהֹב",
+          "id": 28001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 280,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "צהוב",
+      "pos": "adjective",
+      "romanization": "tsahov",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "yellow",
+          "gloss_es": "amarillo",
+          "id": 280,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "צְהֻבָּה",
+              "note_en": "Feminine: tsehuba.",
+              "note_es": "En femenino: tsehuba.",
+              "note_he": "בנקבה: צְהֻבָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a field of yellow sunflowers",
+              "es": "Ilustración de un campo de girasoles amarillos",
+              "he": "איור של שדה חמניות צהובות"
+            },
+            "emoji": "🟡",
+            "key": "colors.yellow"
+          },
+          "visual_alt_en": "Illustration of a field of yellow sunflowers",
+          "visual_alt_es": "Ilustración de un campo de girasoles amarillos",
+          "visual_alt_he": "איור של שדה חמניות צהובות",
+          "visual_emoji": "🟡",
+          "visual_key": "colors.yellow"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a field of yellow sunflowers",
+          "es": "Ilustración de un campo de girasoles amarillos",
+          "he": "איור של שדה חמניות צהובות"
+        },
+        "emoji": "🟡",
+        "key": "colors.yellow"
+      },
+      "word": "צהוב"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "כתום",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הכובע שלי כתום.",
+          "id": 28101,
+          "romanization": "Ha-kova sheli katom.",
+          "translation_en": "My hat is orange.",
+          "translation_es": "Mi sombrero es naranja."
+        }
+      ],
+      "forms": [
+        {
+          "form": "כָּתֹם",
+          "id": 28101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 281,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "כתום",
+      "pos": "adjective",
+      "romanization": "katom",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "orange",
+          "gloss_es": "naranja (color)",
+          "id": 281,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "כְּתֻמָּה",
+              "note_en": "Feminine: ktuma.",
+              "note_es": "En femenino: ktuma.",
+              "note_he": "בנקבה: כְּתֻמָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of orange pumpkins on orange cloth",
+              "es": "Ilustración de calabazas naranjas sobre tela naranja",
+              "he": "איור של דלעות כתומות על בד כתום"
+            },
+            "emoji": "🟠",
+            "key": "colors.orange"
+          },
+          "visual_alt_en": "Illustration of orange pumpkins on orange cloth",
+          "visual_alt_es": "Ilustración de calabazas naranjas sobre tela naranja",
+          "visual_alt_he": "איור של דלעות כתומות על בד כתום",
+          "visual_emoji": "🟠",
+          "visual_key": "colors.orange"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of orange pumpkins on orange cloth",
+          "es": "Ilustración de calabazas naranjas sobre tela naranja",
+          "he": "איור של דלעות כתומות על בד כתום"
+        },
+        "emoji": "🟠",
+        "key": "colors.orange"
+      },
+      "word": "כתום"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "סגול",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הפרח סגול.",
+          "id": 28201,
+          "romanization": "Ha-perakh sagol.",
+          "translation_en": "The flower is purple.",
+          "translation_es": "La flor es morada."
+        }
+      ],
+      "forms": [
+        {
+          "form": "סָגֹל",
+          "id": 28201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 282,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "סגול",
+      "pos": "adjective",
+      "romanization": "sagol",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "purple",
+          "gloss_es": "morado",
+          "id": 282,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "סְגֻלָּה",
+              "note_en": "Feminine: sgula.",
+              "note_es": "En femenino: sgula.",
+              "note_he": "בנקבה: סְגֻלָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of rows of purple lavender with a butterfly",
+              "es": "Ilustración de hileras de lavanda morada con una mariposa",
+              "he": "איור של שורות לבנדר סגולות עם פרפר"
+            },
+            "emoji": "🟣",
+            "key": "colors.purple"
+          },
+          "visual_alt_en": "Illustration of rows of purple lavender with a butterfly",
+          "visual_alt_es": "Ilustración de hileras de lavanda morada con una mariposa",
+          "visual_alt_he": "איור של שורות לבנדר סגולות עם פרפר",
+          "visual_emoji": "🟣",
+          "visual_key": "colors.purple"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of rows of purple lavender with a butterfly",
+          "es": "Ilustración de hileras de lavanda morada con una mariposa",
+          "he": "איור של שורות לבנדר סגולות עם פרפר"
+        },
+        "emoji": "🟣",
+        "key": "colors.purple"
+      },
+      "word": "סגול"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "ורוד",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הקיר ורוד.",
+          "id": 28301,
+          "romanization": "Ha-kir varod.",
+          "translation_en": "The wall is pink.",
+          "translation_es": "La pared es rosa."
+        }
+      ],
+      "forms": [
+        {
+          "form": "וָרֹד",
+          "id": 28301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 283,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "ורוד",
+      "pos": "adjective",
+      "romanization": "varod",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "pink",
+          "gloss_es": "rosa",
+          "id": 283,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "וְרֻדָּה",
+              "note_en": "Feminine: vruda.",
+              "note_es": "En femenino: vruda.",
+              "note_he": "בנקבה: וְרֻדָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of pink bougainvillea over a pink wall",
+              "es": "Ilustración de buganvilla rosa sobre una pared rosa",
+              "he": "איור של בוגנוויליה ורודה על קיר ורוד"
+            },
+            "emoji": "🌸",
+            "key": "colors.pink"
+          },
+          "visual_alt_en": "Illustration of pink bougainvillea over a pink wall",
+          "visual_alt_es": "Ilustración de buganvilla rosa sobre una pared rosa",
+          "visual_alt_he": "איור של בוגנוויליה ורודה על קיר ורוד",
+          "visual_emoji": "🌸",
+          "visual_key": "colors.pink"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of pink bougainvillea over a pink wall",
+          "es": "Ilustración de buganvilla rosa sobre una pared rosa",
+          "he": "איור של בוגנוויליה ורודה על קיר ורוד"
+        },
+        "emoji": "🌸",
+        "key": "colors.pink"
+      },
+      "word": "ורוד"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "לבן",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הבית לבן.",
+          "id": 28401,
+          "romanization": "Ha-bayit lavan.",
+          "translation_en": "The house is white.",
+          "translation_es": "La casa es blanca."
+        }
+      ],
+      "forms": [
+        {
+          "form": "לָבָן",
+          "id": 28401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 284,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "לבן",
+      "pos": "adjective",
+      "romanization": "lavan",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "white",
+          "gloss_es": "blanco",
+          "id": 284,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "לְבָנָה",
+              "note_en": "Feminine: levana.",
+              "note_es": "En femenino: levana.",
+              "note_he": "בנקבה: לְבָנָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a white cat asleep on white linen",
+              "es": "Ilustración de un gato blanco dormido sobre lino blanco",
+              "he": "איור של חתול לבן ישן על בד לבן"
+            },
+            "emoji": "⚪",
+            "key": "colors.white"
+          },
+          "visual_alt_en": "Illustration of a white cat asleep on white linen",
+          "visual_alt_es": "Ilustración de un gato blanco dormido sobre lino blanco",
+          "visual_alt_he": "איור של חתול לבן ישן על בד לבן",
+          "visual_emoji": "⚪",
+          "visual_key": "colors.white"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a white cat asleep on white linen",
+          "es": "Ilustración de un gato blanco dormido sobre lino blanco",
+          "he": "איור של חתול לבן ישן על בד לבן"
+        },
+        "emoji": "⚪",
+        "key": "colors.white"
+      },
+      "word": "לבן"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "שחור",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "החתול שחור.",
+          "id": 28501,
+          "romanization": "Ha-khatul shakhor.",
+          "translation_en": "The cat is black.",
+          "translation_es": "El gato es negro."
+        }
+      ],
+      "forms": [
+        {
+          "form": "שָׁחֹר",
+          "id": 28501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 285,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "שחור",
+      "pos": "adjective",
+      "romanization": "shakhor",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "black",
+          "gloss_es": "negro",
+          "id": 285,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "שְׁחוֹרָה",
+              "note_en": "Feminine: shkhora.",
+              "note_es": "En femenino: shjora.",
+              "note_he": "בנקבה: שְׁחוֹרָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a black cat on a black piano",
+              "es": "Ilustración de un gato negro sobre un piano negro",
+              "he": "איור של חתול שחור על פסנתר שחור"
+            },
+            "emoji": "⚫",
+            "key": "colors.black"
+          },
+          "visual_alt_en": "Illustration of a black cat on a black piano",
+          "visual_alt_es": "Ilustración de un gato negro sobre un piano negro",
+          "visual_alt_he": "איור של חתול שחור על פסנתר שחור",
+          "visual_emoji": "⚫",
+          "visual_key": "colors.black"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a black cat on a black piano",
+          "es": "Ilustración de un gato negro sobre un piano negro",
+          "he": "איור של חתול שחור על פסנתר שחור"
+        },
+        "emoji": "⚫",
+        "key": "colors.black"
+      },
+      "word": "שחור"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "אפור",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הענן אפור.",
+          "id": 28601,
+          "romanization": "Ha-anan afor.",
+          "translation_en": "The cloud is gray.",
+          "translation_es": "La nube es gris."
+        }
+      ],
+      "forms": [
+        {
+          "form": "אָפֹר",
+          "id": 28601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 286,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "אפור",
+      "pos": "adjective",
+      "romanization": "afor",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "gray",
+          "gloss_es": "gris",
+          "id": 286,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "אֲפֹרָה",
+              "note_en": "Feminine: afora.",
+              "note_es": "En femenino: afora.",
+              "note_he": "בנקבה: אֲפֹרָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of smooth gray stones under gray clouds",
+              "es": "Ilustración de piedras grises y lisas bajo nubes grises",
+              "he": "איור של אבנים אפורות וחלקות מתחת לעננים אפורים"
+            },
+            "emoji": "🪨",
+            "key": "colors.gray"
+          },
+          "visual_alt_en": "Illustration of smooth gray stones under gray clouds",
+          "visual_alt_es": "Ilustración de piedras grises y lisas bajo nubes grises",
+          "visual_alt_he": "איור של אבנים אפורות וחלקות מתחת לעננים אפורים",
+          "visual_emoji": "🪨",
+          "visual_key": "colors.gray"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of smooth gray stones under gray clouds",
+          "es": "Ilustración de piedras grises y lisas bajo nubes grises",
+          "he": "איור של אבנים אפורות וחלקות מתחת לעננים אפורים"
+        },
+        "emoji": "🪨",
+        "key": "colors.gray"
+      },
+      "word": "אפור"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "חום",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הכלב חום.",
+          "id": 28701,
+          "romanization": "Ha-kelev khum.",
+          "translation_en": "The dog is brown.",
+          "translation_es": "El perro es marrón."
+        }
+      ],
+      "forms": [
+        {
+          "form": "חוּם",
+          "id": 28701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 287,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "חום",
+      "pos": "adjective",
+      "romanization": "khum",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "brown",
+          "gloss_es": "marrón",
+          "id": 287,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "חוּמָה",
+              "note_en": "Feminine: khuma.",
+              "note_es": "En femenino: juma.",
+              "note_he": "בנקבה: חוּמָה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a brown puppy among brown leaves",
+              "es": "Ilustración de un cachorro marrón entre hojas marrones",
+              "he": "איור של גור חום בין עלים חומים"
+            },
+            "emoji": "🟤",
+            "key": "colors.brown"
+          },
+          "visual_alt_en": "Illustration of a brown puppy among brown leaves",
+          "visual_alt_es": "Ilustración de un cachorro marrón entre hojas marrones",
+          "visual_alt_he": "איור של גור חום בין עלים חומים",
+          "visual_emoji": "🟤",
+          "visual_key": "colors.brown"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a brown puppy among brown leaves",
+          "es": "Ilustración de un cachorro marrón entre hojas marrones",
+          "he": "איור של גור חום בין עלים חומים"
+        },
+        "emoji": "🟤",
+        "key": "colors.brown"
+      },
+      "word": "חום"
+    },
+    {
+      "binyan": null,
+      "category": "colors",
+      "display_niqqud": "זהוב",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "האור זהוב בערב.",
+          "id": 28801,
+          "romanization": "Ha-or zahov ba-erev.",
+          "translation_en": "The light is golden in the evening.",
+          "translation_es": "Al atardecer la luz es dorada."
+        }
+      ],
+      "forms": [
+        {
+          "form": "זָהֹב",
+          "id": 28801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 288,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "זהוב",
+      "pos": "adjective",
+      "romanization": "zahov",
+      "root": null,
+      "senses": [
+        {
+          "category": "colors",
+          "gloss_en": "golden",
+          "gloss_es": "dorado",
+          "id": 288,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [
+            {
+              "display": "זְהֻבָּה",
+              "note_en": "Feminine: zehuba.",
+              "note_es": "En femenino: zehuba.",
+              "note_he": "בנקבה: זְהֻבָּה."
+            }
+          ],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of golden wheat in the last sunlight",
+              "es": "Ilustración de trigo dorado con la última luz del sol",
+              "he": "איור של חיטה זהובה באור השמש האחרון"
+            },
+            "emoji": "🌾",
+            "key": "colors.golden"
+          },
+          "visual_alt_en": "Illustration of golden wheat in the last sunlight",
+          "visual_alt_es": "Ilustración de trigo dorado con la última luz del sol",
+          "visual_alt_he": "איור של חיטה זהובה באור השמש האחרון",
+          "visual_emoji": "🌾",
+          "visual_key": "colors.golden"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of golden wheat in the last sunlight",
+          "es": "Ilustración de trigo dorado con la última luz del sol",
+          "he": "איור של חיטה זהובה באור השמש האחרון"
+        },
+        "emoji": "🌾",
+        "key": "colors.golden"
+      },
+      "word": "זהוב"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "עגבנייה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני רוצה עגבנייה אחת.",
+          "id": 28901,
+          "romanization": "Ani rotse agvaniya akhat.",
+          "translation_en": "I want one tomato.",
+          "translation_es": "Quiero un tomate."
+        }
+      ],
+      "forms": [
+        {
+          "form": "עַגְבָנִיָּה",
+          "id": 28901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 289,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "עגבנייה",
+      "pos": "noun",
+      "romanization": "agvaniya",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "tomato",
+          "gloss_es": "tomate",
+          "id": 289,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of ripe tomatoes, one cut in half",
+              "es": "Ilustración de tomates maduros, uno cortado por la mitad",
+              "he": "איור של עגבניות בשלות, אחת חצויה"
+            },
+            "emoji": "🍅",
+            "key": "market.tomato"
+          },
+          "visual_alt_en": "Illustration of ripe tomatoes, one cut in half",
+          "visual_alt_es": "Ilustración de tomates maduros, uno cortado por la mitad",
+          "visual_alt_he": "איור של עגבניות בשלות, אחת חצויה",
+          "visual_emoji": "🍅",
+          "visual_key": "market.tomato"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of ripe tomatoes, one cut in half",
+          "es": "Ilustración de tomates maduros, uno cortado por la mitad",
+          "he": "איור של עגבניות בשלות, אחת חצויה"
+        },
+        "emoji": "🍅",
+        "key": "market.tomato"
+      },
+      "word": "עגבנייה"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "מלפפון",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "המלפפון טרי.",
+          "id": 29001,
+          "romanization": "Ha-melafefon tari.",
+          "translation_en": "The cucumber is fresh.",
+          "translation_es": "El pepino está fresco."
+        }
+      ],
+      "forms": [
+        {
+          "form": "מְלָפְפוֹן",
+          "id": 29001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 290,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מלפפון",
+      "pos": "noun",
+      "romanization": "melafefon",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "cucumber",
+          "gloss_es": "pepino",
+          "id": 290,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of fresh cucumbers, one sliced into rounds",
+              "es": "Ilustración de pepinos frescos, uno cortado en rodajas",
+              "he": "איור של מלפפונים טריים, אחד פרוס"
+            },
+            "emoji": "🥒",
+            "key": "market.cucumber"
+          },
+          "visual_alt_en": "Illustration of fresh cucumbers, one sliced into rounds",
+          "visual_alt_es": "Ilustración de pepinos frescos, uno cortado en rodajas",
+          "visual_alt_he": "איור של מלפפונים טריים, אחד פרוס",
+          "visual_emoji": "🥒",
+          "visual_key": "market.cucumber"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of fresh cucumbers, one sliced into rounds",
+          "es": "Ilustración de pepinos frescos, uno cortado en rodajas",
+          "he": "איור של מלפפונים טריים, אחד פרוס"
+        },
+        "emoji": "🥒",
+        "key": "market.cucumber"
+      },
+      "word": "מלפפון"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "תפוז",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "התפוז מתוק.",
+          "id": 29101,
+          "romanization": "Ha-tapuz matok.",
+          "translation_en": "The orange is sweet.",
+          "translation_es": "La naranja está dulce."
+        }
+      ],
+      "forms": [
+        {
+          "form": "תַּפּוּז",
+          "id": 29101,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 291,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "תפוז",
+      "pos": "noun",
+      "romanization": "tapuz",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "orange (fruit)",
+          "gloss_es": "naranja (fruta)",
+          "id": 291,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of oranges on a branch, one cut in half",
+              "es": "Ilustración de naranjas en una rama, una cortada por la mitad",
+              "he": "איור של תפוזים על ענף, אחד חצוי"
+            },
+            "emoji": "🍊",
+            "key": "market.orange"
+          },
+          "visual_alt_en": "Illustration of oranges on a branch, one cut in half",
+          "visual_alt_es": "Ilustración de naranjas en una rama, una cortada por la mitad",
+          "visual_alt_he": "איור של תפוזים על ענף, אחד חצוי",
+          "visual_emoji": "🍊",
+          "visual_key": "market.orange"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of oranges on a branch, one cut in half",
+          "es": "Ilustración de naranjas en una rama, una cortada por la mitad",
+          "he": "איור של תפוזים על ענף, אחד חצוי"
+        },
+        "emoji": "🍊",
+        "key": "market.orange"
+      },
+      "word": "תפוז"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "בננה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "בננה אחת, בבקשה.",
+          "id": 29201,
+          "romanization": "Banana akhat, bevakasha.",
+          "translation_en": "One banana, please.",
+          "translation_es": "Un plátano, por favor."
+        }
+      ],
+      "forms": [
+        {
+          "form": "בָּנָנָה",
+          "id": 29201,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "feminine",
+      "id": 292,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "בננה",
+      "pos": "noun",
+      "romanization": "banana",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "banana",
+          "gloss_es": "plátano; banana",
+          "id": 292,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a bunch of bananas, one half peeled",
+              "es": "Ilustración de un racimo de plátanos, uno a medio pelar",
+              "he": "איור של אשכול בננות, אחת חצי קלופה"
+            },
+            "emoji": "🍌",
+            "key": "market.banana"
+          },
+          "visual_alt_en": "Illustration of a bunch of bananas, one half peeled",
+          "visual_alt_es": "Ilustración de un racimo de plátanos, uno a medio pelar",
+          "visual_alt_he": "איור של אשכול בננות, אחת חצי קלופה",
+          "visual_emoji": "🍌",
+          "visual_key": "market.banana"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a bunch of bananas, one half peeled",
+          "es": "Ilustración de un racimo de plátanos, uno a medio pelar",
+          "he": "איור של אשכול בננות, אחת חצי קלופה"
+        },
+        "emoji": "🍌",
+        "key": "market.banana"
+      },
+      "word": "בננה"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "לימון",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "תה עם לימון, בבקשה.",
+          "id": 29301,
+          "romanization": "Te im limon, bevakasha.",
+          "translation_en": "Tea with lemon, please.",
+          "translation_es": "Un té con limón, por favor."
+        }
+      ],
+      "forms": [
+        {
+          "form": "לִימוֹן",
+          "id": 29301,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 293,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "לימון",
+      "pos": "noun",
+      "romanization": "limon",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "lemon",
+          "gloss_es": "limón",
+          "id": 293,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of bright lemons beside a glass of water",
+              "es": "Ilustración de limones brillantes junto a un vaso de agua",
+              "he": "איור של לימונים ליד כוס מים"
+            },
+            "emoji": "🍋",
+            "key": "market.lemon"
+          },
+          "visual_alt_en": "Illustration of bright lemons beside a glass of water",
+          "visual_alt_es": "Ilustración de limones brillantes junto a un vaso de agua",
+          "visual_alt_he": "איור של לימונים ליד כוס מים",
+          "visual_emoji": "🍋",
+          "visual_key": "market.lemon"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of bright lemons beside a glass of water",
+          "es": "Ilustración de limones brillantes junto a un vaso de agua",
+          "he": "איור של לימונים ליד כוס מים"
+        },
+        "emoji": "🍋",
+        "key": "market.lemon"
+      },
+      "word": "לימון"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "תפוח אדמה",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני מקלף תפוח אדמה.",
+          "id": 29401,
+          "romanization": "Ani mekalef tapu'akh adama.",
+          "translation_en": "I am peeling a potato.",
+          "translation_es": "Estoy pelando una patata."
+        }
+      ],
+      "forms": [
+        {
+          "form": "תַּפּוּחַ אֲדָמָה",
+          "id": 29401,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 294,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "תפוח אדמה",
+      "pos": "noun",
+      "romanization": "tapu'akh adama",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "potato",
+          "gloss_es": "patata; papa",
+          "id": 294,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of potatoes in a sack, one half peeled",
+              "es": "Ilustración de patatas en un saco, una a medio pelar",
+              "he": "איור של תפוחי אדמה בשק, אחד חצי קלוף"
+            },
+            "emoji": "🥔",
+            "key": "market.potato"
+          },
+          "visual_alt_en": "Illustration of potatoes in a sack, one half peeled",
+          "visual_alt_es": "Ilustración de patatas en un saco, una a medio pelar",
+          "visual_alt_he": "איור של תפוחי אדמה בשק, אחד חצי קלוף",
+          "visual_emoji": "🥔",
+          "visual_key": "market.potato"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of potatoes in a sack, one half peeled",
+          "es": "Ilustración de patatas en un saco, una a medio pelar",
+          "he": "איור של תפוחי אדמה בשק, אחד חצי קלוף"
+        },
+        "emoji": "🥔",
+        "key": "market.potato"
+      },
+      "word": "תפוח אדמה"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "בצל",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "בלי בצל, בבקשה.",
+          "id": 29501,
+          "romanization": "Bli batsal, bevakasha.",
+          "translation_en": "No onion, please.",
+          "translation_es": "Sin cebolla, por favor."
+        }
+      ],
+      "forms": [
+        {
+          "form": "בָּצָל",
+          "id": 29501,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 295,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "בצל",
+      "pos": "noun",
+      "romanization": "batsal",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "onion",
+          "gloss_es": "cebolla",
+          "id": 295,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of onions, one cut in half to show its rings",
+              "es": "Ilustración de cebollas, una cortada para ver sus aros",
+              "he": "איור של בצלים, אחד חצוי ורואים את הטבעות"
+            },
+            "emoji": "🧅",
+            "key": "market.onion"
+          },
+          "visual_alt_en": "Illustration of onions, one cut in half to show its rings",
+          "visual_alt_es": "Ilustración de cebollas, una cortada para ver sus aros",
+          "visual_alt_he": "איור של בצלים, אחד חצוי ורואים את הטבעות",
+          "visual_emoji": "🧅",
+          "visual_key": "market.onion"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of onions, one cut in half to show its rings",
+          "es": "Ilustración de cebollas, una cortada para ver sus aros",
+          "he": "איור של בצלים, אחד חצוי ורואים את הטבעות"
+        },
+        "emoji": "🧅",
+        "key": "market.onion"
+      },
+      "word": "בצל"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "עוף",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אני אוכל עוף.",
+          "id": 29601,
+          "romanization": "Ani okhel of.",
+          "translation_en": "I eat chicken.",
+          "translation_es": "Como pollo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "עוֹף",
+          "id": 29601,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 296,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "עוף",
+      "pos": "noun",
+      "romanization": "of",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "chicken",
+          "gloss_es": "pollo",
+          "id": 296,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a golden roast chicken with herbs",
+              "es": "Ilustración de un pollo asado dorado con hierbas",
+              "he": "איור של עוף צלוי וזהוב עם עשבי תיבול"
+            },
+            "emoji": "🍗",
+            "key": "market.chicken"
+          },
+          "visual_alt_en": "Illustration of a golden roast chicken with herbs",
+          "visual_alt_es": "Ilustración de un pollo asado dorado con hierbas",
+          "visual_alt_he": "איור של עוף צלוי וזהוב עם עשבי תיבול",
+          "visual_emoji": "🍗",
+          "visual_key": "market.chicken"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a golden roast chicken with herbs",
+          "es": "Ilustración de un pollo asado dorado con hierbas",
+          "he": "איור של עוף צלוי וזהוב עם עשבי תיבול"
+        },
+        "emoji": "🍗",
+        "key": "market.chicken"
+      },
+      "word": "עוף"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "דג",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הדג טרי.",
+          "id": 29701,
+          "romanization": "Ha-dag tari.",
+          "translation_en": "The fish is fresh.",
+          "translation_es": "El pescado está fresco."
+        }
+      ],
+      "forms": [
+        {
+          "form": "דָּג",
+          "id": 29701,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 297,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "דג",
+      "pos": "noun",
+      "romanization": "dag",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "fish",
+          "gloss_es": "pescado; pez",
+          "id": 297,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a fresh silver fish on ice with lemon",
+              "es": "Ilustración de un pescado plateado y fresco sobre hielo con limón",
+              "he": "איור של דג כסוף וטרי על קרח עם לימון"
+            },
+            "emoji": "🐟",
+            "key": "market.fish"
+          },
+          "visual_alt_en": "Illustration of a fresh silver fish on ice with lemon",
+          "visual_alt_es": "Ilustración de un pescado plateado y fresco sobre hielo con limón",
+          "visual_alt_he": "איור של דג כסוף וטרי על קרח עם לימון",
+          "visual_emoji": "🐟",
+          "visual_key": "market.fish"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a fresh silver fish on ice with lemon",
+          "es": "Ilustración de un pescado plateado y fresco sobre hielo con limón",
+          "he": "איור של דג כסוף וטרי על קרח עם לימון"
+        },
+        "emoji": "🐟",
+        "key": "market.fish"
+      },
+      "word": "דג"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "אורז",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "האורז מוכן.",
+          "id": 29801,
+          "romanization": "Ha-orez mukhan.",
+          "translation_en": "The rice is ready.",
+          "translation_es": "El arroz está listo."
+        }
+      ],
+      "forms": [
+        {
+          "form": "אֹרֶז",
+          "id": 29801,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 298,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "אורז",
+      "pos": "noun",
+      "romanization": "orez",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "rice",
+          "gloss_es": "arroz",
+          "id": 298,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a steaming bowl of white rice",
+              "es": "Ilustración de un cuenco humeante de arroz blanco",
+              "he": "איור של קערת אורז לבן ומהביל"
+            },
+            "emoji": "🍚",
+            "key": "market.rice"
+          },
+          "visual_alt_en": "Illustration of a steaming bowl of white rice",
+          "visual_alt_es": "Ilustración de un cuenco humeante de arroz blanco",
+          "visual_alt_he": "איור של קערת אורז לבן ומהביל",
+          "visual_emoji": "🍚",
+          "visual_key": "market.rice"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a steaming bowl of white rice",
+          "es": "Ilustración de un cuenco humeante de arroz blanco",
+          "he": "איור של קערת אורז לבן ומהביל"
+        },
+        "emoji": "🍚",
+        "key": "market.rice"
+      },
+      "word": "אורז"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "מלח",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "אפשר מלח, בבקשה?",
+          "id": 29901,
+          "romanization": "Efshar melakh, bevakasha?",
+          "translation_en": "Can I have some salt, please?",
+          "translation_es": "¿Me pasas la sal, por favor?"
+        }
+      ],
+      "forms": [
+        {
+          "form": "מֶלַח",
+          "id": 29901,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 299,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "מלח",
+      "pos": "noun",
+      "romanization": "melakh",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "salt",
+          "gloss_es": "sal",
+          "id": 299,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of a hand sprinkling salt over a glass bowl",
+              "es": "Ilustración de una mano que espolvorea sal sobre un cuenco de cristal",
+              "he": "איור של יד מפזרת מלח מעל קערת זכוכית"
+            },
+            "emoji": "🧂",
+            "key": "market.salt"
+          },
+          "visual_alt_en": "Illustration of a hand sprinkling salt over a glass bowl",
+          "visual_alt_es": "Ilustración de una mano que espolvorea sal sobre un cuenco de cristal",
+          "visual_alt_he": "איור של יד מפזרת מלח מעל קערת זכוכית",
+          "visual_emoji": "🧂",
+          "visual_key": "market.salt"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of a hand sprinkling salt over a glass bowl",
+          "es": "Ilustración de una mano que espolvorea sal sobre un cuenco de cristal",
+          "he": "איור של יד מפזרת מלח מעל קערת זכוכית"
+        },
+        "emoji": "🧂",
+        "key": "market.salt"
+      },
+      "word": "מלח"
+    },
+    {
+      "binyan": null,
+      "category": "market",
+      "display_niqqud": "דבש",
+      "etymology": null,
+      "examples": [
+        {
+          "hebrew_text": "הדבש מתוק.",
+          "id": 30001,
+          "romanization": "Ha-dvash matok.",
+          "translation_en": "The honey is sweet.",
+          "translation_es": "La miel está dulce."
+        }
+      ],
+      "forms": [
+        {
+          "form": "דְּבַשׁ",
+          "id": 30001,
+          "romanization": null,
+          "tags": [
+            "with-niqqud"
+          ]
+        }
+      ],
+      "gender": "masculine",
+      "id": 300,
+      "level": "A1",
+      "license_name": "MIT application sample data",
+      "normalized_word": "דבש",
+      "pos": "noun",
+      "romanization": "dvash",
+      "root": null,
+      "senses": [
+        {
+          "category": "market",
+          "gloss_en": "honey",
+          "gloss_es": "miel",
+          "id": 300,
+          "level": "A1",
+          "provenance": "Ivrit Sheli editorial review; A1 everyday words sense v2.9",
+          "reading_hints": [],
+          "tags": [],
+          "topics": [],
+          "visual": {
+            "alt": {
+              "en": "Illustration of honey dripping from a wooden dipper",
+              "es": "Ilustración de miel que cae de un cucharón de madera",
+              "he": "איור של דבש נוטף ממקל עץ"
+            },
+            "emoji": "🍯",
+            "key": "market.honey"
+          },
+          "visual_alt_en": "Illustration of honey dripping from a wooden dipper",
+          "visual_alt_es": "Ilustración de miel que cae de un cucharón de madera",
+          "visual_alt_he": "איור של דבש נוטף ממקל עץ",
+          "visual_emoji": "🍯",
+          "visual_key": "market.honey"
+        }
+      ],
+      "sounds": [],
+      "source_name": "Ivrit Sheli reviewed starter vocabulary",
+      "source_url": "https://github.com/LiriothTeltanion/IvritSheli",
+      "visual": {
+        "alt": {
+          "en": "Illustration of honey dripping from a wooden dipper",
+          "es": "Ilustración de miel que cae de un cucharón de madera",
+          "he": "איור של דבש נוטף ממקל עץ"
+        },
+        "emoji": "🍯",
+        "key": "market.honey"
+      },
+      "word": "דבש"
     }
   ],
-  "entry_count": 240
+  "entry_count": 300
 }

@@ -29,6 +29,11 @@ const categoryAliases: Record<string, string> = {
   housing: 'home',
   register: 'greetings',
   services: 'shopping',
+  body: 'health',
+  clothes: 'shopping',
+  feelings: 'family',
+  colors: 'nature',
+  market: 'food',
 };
 
 function stableVariant(key: string): number {

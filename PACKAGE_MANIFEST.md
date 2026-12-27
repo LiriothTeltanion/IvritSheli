@@ -27,7 +27,7 @@
 - Latest published source release: `v2.12.2`
 - Durable hosted state: **unavailable**; the former Railway service is offline
   and there is no current live URL for testers
-- Visual catalog: **240 reviewed concepts / 240 exact semantic scenes / 0
+- Visual catalog: **300 painted words, 60 of them painted only; 240 exact semantic scenes / 0
   reviewed category fallbacks**
 - Counting correction: the public Today proof now begins with `שתיים` /
   `shtayim` / `dos` and two coffee cups. The underlying `אחת` scene uses one

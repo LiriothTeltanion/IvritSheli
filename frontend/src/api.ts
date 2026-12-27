@@ -50,7 +50,7 @@ const API_PREFIX = '/api/v1';
    writing the number down a second time. It is the same figure the offline
    dictionary is validated against below, so the claim on the front door and
    the contract the app enforces cannot drift apart. */
-export const OFFLINE_STARTER_ENTRY_COUNT = 240;
+export const OFFLINE_STARTER_ENTRY_COUNT = 300;
 
 /* 2026-08-25: the sign-in screen stated `27` as a bare literal while the app
    already knew the number authoritatively — the backend derives it from the

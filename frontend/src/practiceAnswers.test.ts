@@ -38,8 +38,8 @@ describe('written practice answers', () => {
     expect(hebrewMatches('תודה', peace)).toBe(false);
   });
 
-  it('accepts the plain answer for all 240 reviewed words', () => {
-    expect(entries).toHaveLength(240);
+  it('accepts the plain answer for all 300 reviewed words', () => {
+    expect(entries).toHaveLength(300);
     for (const entry of entries) {
       const sense = entry.senses[0]!;
       const card = concept({

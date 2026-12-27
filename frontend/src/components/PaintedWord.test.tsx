@@ -3,7 +3,7 @@
 
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PAINTED_WORD_KEYS, paintedClip, paintedScene, paintedSource } from '../visuals/paintedWords';
+import { hasWater, PAINTED_WORD_KEYS, paintedClip, paintedScene, paintedSource } from '../visuals/paintedWords';
 import { A0_SEMANTIC_VISUAL_KEYS } from '../visuals/a0VisualRecipes';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 
@@ -23,8 +23,9 @@ afterEach(() => {
 });
 
 describe('painted words', () => {
-  it('paints all 240 reviewed words', () => {
+  it('paints all 300 reviewed words: the 240 with a drawn scene and the 60 everyday ones', () => {
     expect(A0_SEMANTIC_VISUAL_KEYS).toHaveLength(240);
+    expect(PAINTED_WORD_KEYS).toHaveLength(300);
     expect(A0_SEMANTIC_VISUAL_KEYS.filter((key) => !paintedScene(key))).toEqual([]);
   });
 
@@ -33,6 +34,18 @@ describe('painted words', () => {
       paintedSource(key, 'large'), paintedSource(key, 'small'), ...(paintedClip(key) ? [paintedClip(key)!] : []),
     ].map((source) => source.split('/').pop()!));
     expect(files.sort()).toEqual(expected.sort());
+  });
+
+  it('ripples only the pictures that show water, whatever words have a clip', () => {
+    expect(PAINTED_WORD_KEYS.filter(hasWater)).toHaveLength(11);
+    expect(hasWater('places.sea')).toBe(true);
+    expect(hasWater('food.bread')).toBe(false);
+  });
+
+  it('falls back to the drawing of the theme when a painted-only picture cannot load', () => {
+    const { container } = render(<DictionaryVisualCue visual={visual('market.fish')} locale="es" />);
+    fireEvent.error(container.querySelector('img')!);
+    expect(container.querySelector('.category-art')).toBeInTheDocument();
   });
 
   it('keeps every subject inside the picture', () => {

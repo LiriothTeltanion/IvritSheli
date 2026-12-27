@@ -29,6 +29,9 @@ _LESSON_BY_THEME: dict[tuple[str, str], str] = {
     ("A1", "places"): "a1.people_places",
     ("A1", "nature"): "a1.people_places",
     ("A1", "transport"): "a1.people_places",
+    ("A1", "feelings"): "a1.agreement",
+    ("A1", "colors"): "a1.agreement",
+    ("A1", "market"): "a1.questions",
     ("A2", "actions"): "a2.common_verbs",
     ("A2", "communication"): "a2.conversation",
     ("A2", "register"): "a2.conversation",
@@ -41,9 +44,9 @@ _LESSON_BY_LEVEL = {
 
 # Learner goals that make a theme more relevant. Goals outside this table do not reorder.
 _GOAL_THEMES: dict[str, frozenset[str]] = {
-    "daily_life": frozenset({"greetings", "food", "home", "shopping", "time", "transport"}),
+    "daily_life": frozenset({"greetings", "food", "home", "shopping", "time", "transport", "market", "clothes"}),
     "workplace": frozenset({"work", "bureaucracy", "services"}),
-    "speaking": frozenset({"greetings", "communication", "autonomy", "register"}),
+    "speaking": frozenset({"greetings", "communication", "autonomy", "register", "feelings"}),
 }
 
 

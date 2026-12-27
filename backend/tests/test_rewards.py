@@ -212,9 +212,9 @@ def test_word_progress_counts_every_reviewed_word_once(
 
     progress: dict[str, Any] = word_progress(cards, states)
 
-    assert progress["total"] == sum(topic["total"] for topic in progress["categories"]) == 240
+    assert progress["total"] == sum(topic["total"] for topic in progress["categories"]) == 300
     assert progress["started"] == 1
-    assert len({word["entry_id"] for topic in progress["categories"] for word in topic["words"]}) == 240
+    assert len({word["entry_id"] for topic in progress["categories"] for word in topic["words"]}) == 300
 
 
 def test_the_demo_shows_a_journey_and_forgets_every_change(dictionary: DictionaryStore) -> None:

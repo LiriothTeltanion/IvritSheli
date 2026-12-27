@@ -27,6 +27,11 @@ except ModuleNotFoundError:  # pragma: no cover - Python 3.10 CI uses the pinned
     import tomli as tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Every reviewed word has a painting. The first 240 also have a drawn scene; the everyday themes are painted only.
+REVIEWED_WORDS = 300
+DRAWN_WORDS = 240
+PAINTED_ONLY_THEMES = frozenset({"body", "clothes", "feelings", "colors", "market"})
 SEMANTIC_VERSION_PATTERN = re.compile(r"\d+\.\d+\.\d+")
 SOURCE_STATUSES = frozenset({"private-candidate", "published-source-release"})
 DURABLE_DEMO_STATUSES = frozenset({"unavailable", "staging-verified", "verified-live"})
@@ -839,7 +844,7 @@ def verify_portfolio_manifest() -> list[str]:
             "version": current_version,
             "published": source_status == "published-source-release",
             "coverage": "Structured A0-A2 with an explicitly experimental B1/B2 Lab",
-            "reviewed_concepts": 240,
+            "reviewed_concepts": REVIEWED_WORDS,
             "learner_experiences": ["Guided", "Explorer", "Experienced"],
             "learning_engine": "Deterministic LocalLearningEngine",
             "personal_coach": "Reviewed deterministic LocalPersonalCoach with bounded feedback",
@@ -848,7 +853,7 @@ def verify_portfolio_manifest() -> list[str]:
                 "transcription with a 20-second private pilot limit"
             ),
             "reminders": "Optional standards-based Web Push with one reminder per learner/local day",
-            "semantic_visual_recipes": 240,
+            "semantic_visual_recipes": DRAWN_WORDS,
             "category_visual_fallbacks": 0,
             "visual_journey_regions": 6,
             "alphabet_base_letters": 22,
@@ -879,8 +884,8 @@ def verify_portfolio_manifest() -> list[str]:
     failures.extend(nested)
     if visual_proof is not None:
         visual_state = str(visual_proof.get("state", ""))
-        if "240" not in visual_state:
-            failures.append("portfolio/project.json: visual_proof.state must record 240 exact semantic scenes")
+        if str(REVIEWED_WORDS) not in visual_state:
+            failures.append(f"portfolio/project.json: visual_proof.state must record {REVIEWED_WORDS} painted words")
         if current_version not in visual_state:
             failures.append("portfolio/project.json: visual_proof.state must identify the current source version")
         expected_social_preview_version = (
@@ -991,7 +996,7 @@ def _verify_readme_release_truth(
 ) -> list[str]:
     """Validate README wording against explicit source-publication and hosting states."""
     failures: list[str] = []
-    for fragment in (f"Ivrit Sheli {current_version}", "240"):
+    for fragment in (f"Ivrit Sheli {current_version}", str(REVIEWED_WORDS)):
         if fragment not in readme:
             failures.append(f"README.md: missing release-truth fragment {fragment!r}")
 
@@ -1371,14 +1376,14 @@ def verify_public_learning_assets() -> list[str]:
         if payload.get("contract_version") != "2.8":
             failures.append("offline starter dictionary contract_version must be '2.8'")
         entries = payload.get("entries")
-        if payload.get("entry_count") != 240 or not isinstance(entries, list) or len(entries) != 240:
-            failures.append("offline starter dictionary must contain exactly 240 entries")
+        if payload.get("entry_count") != REVIEWED_WORDS or not isinstance(entries, list) or len(entries) != REVIEWED_WORDS:
+            failures.append(f"offline starter dictionary must contain exactly {REVIEWED_WORDS} entries")
         elif all(isinstance(entry, dict) for entry in entries):
             entry_ids = [entry.get("id") for entry in entries]
             words = [entry.get("word") for entry in entries]
-            if len(set(entry_ids)) != 240:
+            if len(set(entry_ids)) != REVIEWED_WORDS:
                 failures.append("offline starter dictionary entry IDs must be unique")
-            if len(set(words)) != 240 or not all(
+            if len(set(words)) != REVIEWED_WORDS or not all(
                 isinstance(word, str) and word.strip() for word in words
             ):
                 failures.append(
@@ -1435,7 +1440,7 @@ def verify_public_learning_assets() -> list[str]:
 
 
 def verify_visual_catalog_contract() -> list[str]:
-    """Prove the reviewed 240-entry visual catalog has exact source coverage."""
+    """Prove that every reviewed word has a painting, and a drawn scene unless its theme is painted only."""
     failures: list[str] = []
     try:
         payload = json.loads(
@@ -1443,6 +1448,7 @@ def verify_visual_catalog_contract() -> list[str]:
         )
         recipes = (ROOT / "frontend" / "src" / "visuals" / "a0VisualRecipes.ts").read_text(encoding="utf-8")
         spotlight = (ROOT / "backend" / "src" / "ivrit_sheli" / "visual_spotlight.py").read_text(encoding="utf-8")
+        paintings = (ROOT / "frontend" / "src" / "visuals" / "paintedWords.ts").read_text(encoding="utf-8")
     except (OSError, json.JSONDecodeError) as error:
         return [f"visual catalog cannot be read: {error}"]
 
@@ -1456,11 +1462,19 @@ def verify_visual_catalog_contract() -> list[str]:
         if isinstance(visual, dict) and isinstance(visual.get("key"), str)
     }
     recipe_keys = set(re.findall(r"^\s{2}'([^']+)': \{\s*$", recipes, flags=re.MULTILINE))
-    if len(catalog_keys) != 240:
-        failures.append(f"visual catalog: expected 240 unique keys, got {len(catalog_keys)}")
-    if len(recipe_keys) != 240:
-        failures.append(f"visual recipes: expected 240 exact keys, got {len(recipe_keys)}")
-    missing = sorted(catalog_keys - recipe_keys)
+    painted_only = {key for key in catalog_keys if str(key).split(".")[0] in PAINTED_ONLY_THEMES}
+    painted_keys = set(re.findall(r"^\s{2}'([^']+)': \['", paintings, flags=re.MULTILINE))
+    picture_folder = ROOT / "frontend" / "public" / "art-direction" / "words"
+    if len(catalog_keys) != REVIEWED_WORDS:
+        failures.append(f"visual catalog: expected {REVIEWED_WORDS} unique keys, got {len(catalog_keys)}")
+    if len(recipe_keys) != DRAWN_WORDS:
+        failures.append(f"visual recipes: expected {DRAWN_WORDS} exact keys, got {len(recipe_keys)}")
+    if painted_keys != catalog_keys:
+        failures.append(f"painted words: differ from the catalog: {', '.join(sorted(map(str, painted_keys ^ catalog_keys)))}")
+    for key in sorted(map(str, catalog_keys)):
+        if not all((picture_folder / f"{key}{size}.webp").is_file() for size in ("", "-small")):
+            failures.append(f"painted words: {key} has no picture on disk")
+    missing = sorted(catalog_keys - painted_only - recipe_keys)
     extra = sorted(recipe_keys - catalog_keys)
     if missing:
         failures.append(f"visual recipes: missing reviewed exact keys: {', '.join(missing)}")
@@ -1480,9 +1494,9 @@ def verify_visual_catalog_contract() -> list[str]:
     except (SyntaxError, ValueError) as error:
         failures.append(f"visual spotlight: cannot parse rotations: {error}")
     else:
-        if len(words) != 240 or len(set(words)) != 240:
+        if len(words) != REVIEWED_WORDS or len(set(words)) != REVIEWED_WORDS:
             failures.append(
-                f"visual spotlight: expected 240 unique reviewed words, got {len(words)} / {len(set(words))} unique"
+                f"visual spotlight: expected {REVIEWED_WORDS} unique reviewed words, got {len(words)} / {len(set(words))} unique"
             )
     return failures
 

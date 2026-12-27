@@ -29,6 +29,11 @@ EXPECTED_STARTER_CATEGORY_COUNTS: dict[str, int] = {
     "housing": 12,
     "register": 12,
     "services": 12,
+    "body": 12,
+    "clothes": 12,
+    "feelings": 12,
+    "colors": 12,
+    "market": 12,
 }
 EXPECTED_STARTER_ENTRY_COUNT = sum(EXPECTED_STARTER_CATEGORY_COUNTS.values())
 HEBREW_START = "\u0590"

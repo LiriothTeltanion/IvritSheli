@@ -51,7 +51,7 @@ def test_ambient_number_spotlight_leads_with_two_cups_not_a_hand_gesture() -> No
 
     spotlight = build_visual_spotlight(
         dictionary,
-        seed="2026-08-27|A0|guided|0",
+        seed="2027-01-10|A0|guided|0",
     )
 
     assert spotlight[0]["word"] == "שתיים"

@@ -79,7 +79,10 @@ KNOWN_SCENE_ALTS = {
 }
 
 
-def test_visual_catalog_has_240_exact_scenes_and_no_reviewed_fallbacks() -> None:
+PAINTED_ONLY_THEMES = {"body", "clothes", "feelings", "colors", "market"}
+
+
+def test_every_reviewed_word_is_drawn_or_belongs_to_a_painted_theme() -> None:
     recipe_source = RECIPES_PATH.read_text(encoding="utf-8")
     exact_keys = set(re.findall(r"^  '([^']+)': \{$", recipe_source, flags=re.MULTILINE))
     payload: dict[str, Any] = json.loads(
@@ -92,18 +95,19 @@ def test_visual_catalog_has_240_exact_scenes_and_no_reviewed_fallbacks() -> None
         if entry.get("visual") is not None
     }
 
-    assert len(catalog_by_visual) == 240
+    painted_only = {key for key in catalog_by_visual if key.split(".")[0] in PAINTED_ONLY_THEMES}
+    assert len(catalog_by_visual) == 300
+    assert len(painted_only) == 60
     assert len(exact_keys) == 240
-    assert len(EXACT_VISUAL_WORDS) == 240
+    assert len(EXACT_VISUAL_WORDS) == 300
     assert exact_keys <= catalog_by_visual.keys()
-    assert catalog_by_visual.keys() - exact_keys == set()
+    assert catalog_by_visual.keys() - exact_keys == painted_only
     exact_words_in_catalog = {
         str(entry["word"])
-        for visual_key, entry in catalog_by_visual.items()
-        if visual_key in exact_keys
+        for entry in catalog_by_visual.values()
     }
     assert EXACT_VISUAL_WORDS == exact_words_in_catalog
-    for visual_key in exact_keys:
+    for visual_key in catalog_by_visual:
         visual = catalog_by_visual[visual_key]["visual"]
         assert visual["key"] == visual_key
         assert all(visual["alt"][locale].strip() for locale in ("en", "es", "he"))
@@ -117,7 +121,7 @@ def test_visual_catalog_has_240_exact_scenes_and_no_reviewed_fallbacks() -> None
     }
     assert {
         visual_key: catalog_by_visual[visual_key]["visual"]["alt"]
-        for visual_key in exact_keys
+        for visual_key in catalog_by_visual
     } == source_alts
     for visual_key, expected_alt in KNOWN_SCENE_ALTS.items():
         assert catalog_by_visual[visual_key]["visual"]["alt"] == expected_alt

@@ -402,7 +402,7 @@ def test_catalog_api_keeps_legacy_22_entry_track_and_adds_real_progress(
     assert sounds["progress"]["units_practiced"] == 0
     assert sounds["progress"]["units_mastered"] == 0
     assert sounds["progress"]["unit_target"] == 27
-    assert path["coverage"]["concept_target"] == 240
+    assert path["coverage"]["concept_target"] == 300
     assert sum(
         int(lesson["concept_target"]) for lesson in path["lessons"]
     ) == path["coverage"]["concept_target"]

@@ -4,7 +4,7 @@
 // Date: 2026-07-15 | TZ: Asia/Jerusalem
 // Notes: API responses and user data are deliberately never cached by the service worker.
 
-const CACHE_NAME = 'ivrit-sheli-shell-v2.14.0-painted-world';
+const CACHE_NAME = 'ivrit-sheli-shell-v2.14.0-everyday-words';
 const CORE_ASSETS = [
   '/',
   '/manifest.webmanifest',

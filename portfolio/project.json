@@ -14,7 +14,7 @@
     "last_checked_on": "2026-12-27",
     "boundary": "A free Render service runs the source as staging for a private pilot, not as production. Redeployed by hand from main at d0b4242 on 2026-12-27 and checked that day: /version reporting that commit, /health/ready with postgresql true and a 240-entry dictionary, and the read-only demo opened in English, Spanish and Hebrew on desktop and phone sizes. The version label of a deploy can trail this source. It runs in Frankfurt; the free plan sleeps after 15 minutes, so a first request can take a minute or more. The human Hebrew-content and first-learner gates remain open, and the historical Railway service is offline."
   },
-  "summary": "Private 2.14.0 candidate: 240 painted words that move, personalised daily lessons, a profile with 100 levels, rewards and an avatar studio, in English, Spanish and Hebrew. Verified free Render staging for a private pilot.",
+  "summary": "Private 2.14.0 candidate: 300 painted words that move, personalised daily lessons, a profile with 100 levels, rewards and an avatar studio, in English, Spanish and Hebrew. Verified free Render staging for a private pilot.",
   "languages": [
     "en",
     "es",
@@ -38,9 +38,9 @@
     "version": "2.14.0",
     "scope": "private-candidate-local-verification",
     "backend_unique": 509,
-    "frontend": 1319,
+    "frontend": 1325,
     "frontend_files": 73,
-    "total_unique": 1828,
+    "total_unique": 1834,
     "ordinary_backend_passed": 509,
     "ordinary_backend_skipped": 1,
     "postgresql_gate_passed": 0,
@@ -78,7 +78,7 @@
     "version": "2.14.0",
     "published": false,
     "coverage": "Structured A0-A2 with an explicitly experimental B1/B2 Lab",
-    "reviewed_concepts": 240,
+    "reviewed_concepts": 300,
     "learner_experiences": [
       "Guided",
       "Explorer",
@@ -100,7 +100,7 @@
     "release_gate": "The 2.14.0 source has no tag or GitHub Release. Native-speaker review of the Hebrew text and the first-learner pilot remain open. Staging is a private pilot, not production."
   },
   "visual_proof": {
-    "state": "Private 2.14.0 candidate: 240 painted words, 190 of them with a short clip and the rest moving inside the picture. README proof (five WebP captures and a non-looping tour GIF) captured locally from a clean commit on 2026-12-27.",
+    "state": "Private 2.14.0 candidate: 300 painted words, 190 of them with a short clip and the rest moving inside the picture. README proof (five WebP captures and a non-looping tour GIF) captured locally from a clean commit on 2026-12-27.",
     "social_preview_version": "2.13.0",
     "readme_screenshot_source_version": "2.14.0",
     "readme_screenshot_status": "verified-current",

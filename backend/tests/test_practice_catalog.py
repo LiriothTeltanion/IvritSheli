@@ -101,8 +101,8 @@ def _words(session: dict[str, Any]) -> list[str]:
 def test_every_reviewed_word_is_a_complete_practice_concept(catalog: list[dict[str, Any]]) -> None:
     lessons = {lesson.key for lesson in CURRICULUM_LESSONS}
 
-    assert len(catalog) == len(DEMO_ENTRIES) == 240
-    assert len({concept["concept_key"] for concept in catalog}) == 240
+    assert len(catalog) == len(DEMO_ENTRIES) == 300
+    assert len({concept["concept_key"] for concept in catalog}) == 300
     for concept in catalog:
         assert concept["lesson_key"] in lessons
         for field in (
@@ -119,7 +119,7 @@ def test_every_reviewed_word_is_a_complete_practice_concept(catalog: list[dict[s
 @pytest.mark.parametrize("band", ["A0", "A1", "A2", "B1"])
 def test_every_level_can_reach_all_words(catalog: list[dict[str, Any]], band: str) -> None:
     known: set[str] = set()
-    for _day in range(80):
+    for _day in range(100):
         known |= {word["hebrew_text"] for word in new_words(catalog, known, band=band, count=3)}
 
     assert known == {concept["hebrew_text"] for concept in catalog}
