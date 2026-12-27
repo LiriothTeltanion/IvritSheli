@@ -102,7 +102,7 @@ export function ProfilePanel({
   return (
     <div className="learner-profile stagger-in">
       <section className="learner-hero card" aria-labelledby="learner-profile-title">
-        <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} />
+        <AvatarFrame className="learner-hero__avatar" frameId={frameId} imageUrl={avatarUrl} initial={learnerName.slice(0, 1).toUpperCase()} level={gamification.xp.level} />
         <div className="learner-hero__who">
           <span className="eyebrow"><Icon name="sparkles" size={16} /> {copy.eyebrow}</span>
           <h1 id="learner-profile-title">{learnerName}</h1>

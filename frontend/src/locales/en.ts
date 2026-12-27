@@ -70,7 +70,7 @@ export const enMessages = {
     clearFilters: 'Clear filters',
     achievements: 'Achievements',
     level: 'Level',
-    streak: 'day flow',
+    streak: 'day streak',
     accuracy: 'Recent accuracy',
     phoneticAccuracy: 'Phonetic accuracy',
     vocabulary: 'Personal phrases',

@@ -156,7 +156,7 @@ export function ProfileMenu({
   };
 
   const activePresetImageUrl = AVATAR_PRESETS.find((preset) => preset.id === identityAvatarPresetId)?.imageUrl;
-  const profileButtonLabel = `${t('openProfileMenu')}: ${identityName}`;
+  const profileButtonLabel = `${t('openProfileMenu')}: ${identityName}${progress ? `. ${t('level')} ${progress.level}` : ''}`;
   const hasIdentityChanges = identityDraftName.trim() !== identityName || identityDraftPreset !== identityAvatarPresetId;
   const canSaveIdentity = hasIdentityChanges && identityDraftName.trim().length > 0;
 
@@ -175,7 +175,7 @@ export function ProfileMenu({
         {/* The preset comes first because the learner picked it. avatarUrl is
             the provider's photo, refreshed from Google on every login, so
             testing it first made the picker below have no visible effect. */}
-        <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} />
+        <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
         <i className={online ? '' : 'is-offline'} />
       </button>
 
@@ -196,7 +196,7 @@ export function ProfileMenu({
               grid moved to Settings, where a picture she changes once belongs. */}
           <header className="profile-menu__who">
             <span className="profile-menu__who-face" aria-hidden="true">
-              <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} />
+              <AvatarFrame frameId={frameId} imageUrl={activePresetImageUrl ?? avatarUrl} initial={identityName.slice(0, 1).toUpperCase()} level={progress?.level} />
             </span>
             <span className="profile-menu__who-text">
               <strong>{identityName}</strong>

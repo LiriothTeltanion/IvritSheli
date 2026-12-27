@@ -70,7 +70,7 @@ export const esMessages = {
     clearFilters: 'Limpiar filtros',
     achievements: 'Logros',
     level: 'Nivel',
-    streak: 'días de flujo',
+    streak: 'días de racha',
     accuracy: 'Precisión reciente',
     phoneticAccuracy: 'Precisión fonética',
     vocabulary: 'Frases personales',

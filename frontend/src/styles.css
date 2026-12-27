@@ -278,7 +278,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 
 .sidebar-toggle {
   position: fixed;
-  inset-block-start: 14px;
+  inset-block-start: 11px;
   inset-inline-start: 14px;
   width: 46px;
   height: 46px;
@@ -976,7 +976,7 @@ legend {
   .topbar-context { display: none; }
   .sidebar-footer { padding-bottom: 16px; }
   .content { padding: 24px 18px 94px; }
-  .bottom-nav { position: fixed; z-index: 40; inset: auto 10px 10px; height: 66px; padding: 6px; display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); gap: 6px; border: 1px solid var(--border); border-radius: 20px; background: color-mix(in srgb, var(--surface-solid) 92%, transparent); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
+  .bottom-nav { position: fixed; z-index: 40; inset: auto 10px 10px; height: 66px; padding: 6px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; border: 1px solid var(--border); border-radius: 20px; background: color-mix(in srgb, var(--surface-solid) 92%, transparent); backdrop-filter: blur(20px); box-shadow: var(--shadow); }
   .bottom-nav button { border: 0; border-radius: 14px; background: transparent; color: var(--text-muted); display: grid; place-items: center; gap: 2px; font-size: var(--text-2xs); cursor: pointer; }
   .bottom-nav button.active { color: var(--teal); background: color-mix(in srgb, var(--teal) 9%, transparent); }
   .hero-dashboard { grid-template-columns: 1fr; }
@@ -1509,6 +1509,7 @@ button:disabled, input:disabled, textarea:disabled, select:disabled { cursor: no
   .auth-footer { align-items: flex-start; flex-direction: column; justify-content: center; gap: 4px; padding-block: 13px; }
   /* On a phone the notice scrolls away with the page: pinned, it covered a fifth of the screen. */
   .demo-banner { position: static; padding-inline: 14px; }
+  .demo-banner > span { flex: 1 1 240px; }
   /* 2026-08-24: this used to be `display: none`. The learner most likely to
      need the explanation -- someone on a phone, meeting the app for the first
      time -- was the one guaranteed not to get it. It wraps to as many lines as
@@ -4101,6 +4102,21 @@ body { line-height: 1.5; }
   align-items: center;
 }
 
+.profile-menu__identity-save,
+.profile-menu__avatar-link {
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+.profile-menu__identity-save:disabled { color: var(--text-muted); cursor: not-allowed; }
+
 .profile-menu__avatar-link {
   width: 100%;
   justify-content: flex-start;
@@ -4645,7 +4661,6 @@ body { line-height: 1.5; }
   .guided-how > summary { align-items: flex-start; flex-direction: column; gap: 4px; }
   .guided-help__actions { flex-direction: column; }
   .guided-help__actions > button { width: 100%; }
-  .learner-mode--guided .bottom-nav { grid-template-columns: repeat(3, 1fr); }
   .finish-visit-dialog { grid-template-columns: 1fr; text-align: center; }
   .finish-visit-dialog__icon { margin: 0 auto; }
   .finish-visit-dialog__actions { flex-direction: column-reverse; }
@@ -4751,7 +4766,6 @@ body { line-height: 1.5; }
   .guided-how > summary { align-items: flex-start; flex-direction: column; gap: 4px; }
   .guided-help__actions { flex-direction: column; }
   .guided-help__actions > button { width: 100%; }
-  .learner-mode--guided .bottom-nav { grid-template-columns: repeat(3, 1fr); }
   .finish-visit-dialog { grid-template-columns: 1fr; text-align: center; }
   .finish-visit-dialog__icon { margin: 0 auto; }
   .finish-visit-dialog__actions { flex-direction: column-reverse; }

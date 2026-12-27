@@ -68,7 +68,7 @@ const MENU_SECTIONS: NavigationSection[] = [
     items: [
       { key: 'coach', icon: 'sparkles', labelKey: 'coach', modes: ['explorer', 'experienced'] },
       { key: 'progress', icon: 'chart', labelKey: 'progress', modes: ['explorer', 'experienced'] },
-      { key: 'dictionary', icon: 'book', labelKey: 'dictionary', modes: ['explorer', 'experienced'] },
+      { key: 'dictionary', icon: 'search', labelKey: 'dictionary', modes: ['explorer', 'experienced'] },
       { key: 'audio', icon: 'volume', labelKey: 'audio', modes: ['explorer', 'experienced'] },
     ],
   },
@@ -112,6 +112,9 @@ interface LocalIdentityProfile {
   displayName?: string;
   avatarPresetId?: string | undefined;
 }
+
+// A thumb reaches five tabs that can still show their names. Every other room stays in the side menu.
+const PHONE_TABS = new Set<ViewKey>(['today', 'learn', 'dictionary', 'audio', 'profile', 'help']);
 
 interface NavigationItem {
   key: ViewKey;
@@ -617,7 +620,7 @@ export default function App(): React.JSX.Element {
     [activeLearnerMode, visibleNavigation],
   );
   const bottomNavigation = useMemo(
-    () => flatNavigation.filter((item) => item.key !== 'settings'),
+    () => flatNavigation.filter((item) => PHONE_TABS.has(item.key)),
     [flatNavigation],
   );
   useEffect(() => {

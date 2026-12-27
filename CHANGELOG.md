@@ -10,6 +10,8 @@
   milestones mark 14 to 365 days. The new curve never asks for more than the old one, so no learner loses a level.
 - The public demo opens on a sample learner with five weeks of practice. It lives in memory, so a visitor does not wait
   for the learner database and nothing they try is kept.
+- The level now sits on a small medal at the foot of the profile frame, in the header, the menu and the profile.
+- Phones show one row of five named tabs instead of two rows of unnamed icons. The other rooms stay in the side menu.
 - The dictionary now opens on the painted words by topic, so a beginner can browse before knowing what to search for.
 - A visitor's demo session is checked once and then remembered for five minutes. Learner sessions are still checked on
   every request, so signing out ends them at once.

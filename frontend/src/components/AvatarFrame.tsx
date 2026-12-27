@@ -220,10 +220,18 @@ export interface AvatarFrameProps {
   /** The learner's picture, or their initial when there is none. */
   imageUrl?: string | null | undefined;
   initial: string;
+  /** Shown on a small medal at the foot of the frame. Its metal gets richer every seventeen levels. */
+  level?: number | undefined;
   className?: string;
 }
 
-export function AvatarFrame({ frameId, imageUrl, initial, className = '' }: AvatarFrameProps): React.JSX.Element {
+function levelMetal(level: number): React.CSSProperties {
+  const names = Object.keys(METALS) as FrameMaterial[];
+  const [light, middle] = METALS[names[Math.min(names.length - 1, Math.floor((level - 1) / 17))]!];
+  return { '--medal-light': light, '--medal': middle } as React.CSSProperties;
+}
+
+export function AvatarFrame({ frameId, imageUrl, initial, level, className = '' }: AvatarFrameProps): React.JSX.Element {
   const framed = Boolean(frameDesign(frameId));
   return (
     <span className={`avatar-frame ${framed ? 'is-framed' : ''} ${className}`} aria-hidden="true">
@@ -231,6 +239,7 @@ export function AvatarFrame({ frameId, imageUrl, initial, className = '' }: Avat
         {imageUrl ? <img src={imageUrl} alt="" referrerPolicy="no-referrer" /> : <b>{initial}</b>}
       </span>
       {framed && <MemoFrameArt frameId={frameId!} />}
+      {level !== undefined && <span key={level} className="avatar-frame__level" style={levelMetal(level)}>{level}</span>}
     </span>
   );
 }

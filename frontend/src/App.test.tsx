@@ -474,6 +474,8 @@ describe('App cloud session flow', () => {
     expect(mobileNav).toBeInTheDocument();
     expect(within(mobileNav).getByRole('button', { name: /Today\. Your daily starting point\./ })).toBeInTheDocument();
     expect(within(mobileNav).getByRole('button', { name: /Words\. Review today's core words and open your first lesson\./ })).toBeInTheDocument();
+    // More than five tabs would wrap onto a second row and lose their names.
+    expect(within(mobileNav).getAllByRole('button').length).toBeLessThanOrEqual(5);
     for (const button of within(mobileNav).getAllByRole('button')) {
       expect(labelContainsVisibleText(button), describeLabelMismatch(button)).toBe(true);
     }

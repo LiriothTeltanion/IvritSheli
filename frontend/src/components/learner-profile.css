@@ -8,6 +8,9 @@
 .avatar-frame__face b { font-size: 1.4em; }
 .avatar-frame__art { grid-area: 1 / 1; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
 .avatar-frame__ring, .avatar-frame__beads, .avatar-frame__orbit, .avatar-frame__glow { transform-origin: 0 0; }
+.avatar-frame .avatar-frame__level { position: absolute; z-index: 1; inset-block-end: -4%; inset-inline: 0; inline-size: fit-content; min-inline-size: 1.75em; block-size: auto; margin-inline: auto; display: block; padding: 0 .42em; border: .1em solid #1b1408; border-radius: 99px; background: linear-gradient(145deg, var(--medal-light), var(--medal)); color: #1b1408; font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; box-shadow: 0 1px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .7); }
+.profile-menu__who-face .avatar-frame .avatar-frame__level { font-size: 13px; }
+.avatar-frame.learner-hero__avatar .avatar-frame__level { inset-block-end: 0; font-size: 1.35rem; }
 
 .learner-profile { display: grid; gap: 22px; min-inline-size: 0; }
 .learner-profile .card { min-inline-size: 0; }
@@ -153,6 +156,8 @@
   :is(.learner-hero__avatar, .reward-tile:hover) .avatar-frame__glow { animation: frame-breathe 3.6s ease-in-out infinite; }
   .reward-tile .avatar-frame__orbit { animation-play-state: paused; }
   .reward-tile:is(:hover, :focus-visible) .avatar-frame__orbit { animation-play-state: running; }
+  .avatar-frame__level { animation: medal-in .5s var(--ease) backwards; }
+  @keyframes medal-in { 0% { transform: scale(.4); opacity: 0; } 65% { transform: scale(1.15); opacity: 1; } }
   .phrase-badge:hover::after, .reward-tile:is(:hover, :focus-visible) .phrase-badge::after, .learner-hero .phrase-badge::after { animation: phrase-sheen 1.5s ease-out 1; }
   .topic-card, .topic-word, .reward-tile { transition: transform .25s var(--ease), border-color .2s, background-color .2s; }
   .topic-card:hover, .topic-word:hover, .reward-tile:not(.is-locked):hover { transform: translateY(-3px); }
