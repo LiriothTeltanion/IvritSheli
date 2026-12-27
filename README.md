@@ -43,8 +43,7 @@ The layout changes direction while the lesson keeps your answer. No account is r
 
 <a href="https://ivrit-sheli.onrender.com/?lang=es"><img src="assets/readme/first-lesson-painted.jpg" width="100%" alt="A Spanish-speaking learner selects the meaning of shalom and sees a short Hebrew example alongside two neighbours greeting each other."></a>
 
-The current source pairs **240 words** with paintings at two resolutions. A muted greeting clip rests after
-one pass. With reduced motion, the image stays still. If a painting cannot load, the original drawing takes
+The current source pairs **240 words** with paintings at two resolutions. The first **31 short animations** include everyday greetings, a cup of coffee, a train and a rainy street. They play once, in silence, only in a revealed scene. The other words use a shared WebGL renderer. With reduced motion, the image stays still. If a painting cannot load, the original drawing takes
 its place. The [illustrated collection](https://ivrit-sheli.onrender.com/?collection=illustrated&lang=en)
 keeps its hand-drawn scroll and keyboard gestures.
 
