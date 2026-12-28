@@ -214,6 +214,29 @@ def test_invalid_portable_import_rolls_back_without_partial_deletion(
     assert repository.get_item(int(original["id"]))["hebrew_text"] == "שלום"
 
 
+def test_an_import_with_an_unreadable_date_changes_nothing(
+    repository: LearningRepository,
+    tmp_path: Path,
+) -> None:
+    repository.create_item({"hebrew_text": "שלום", "translation_en": "hello"})
+    payload = json.loads(repository.export_json(tmp_path / "valid.json").read_text("utf-8"))
+    payload["tables"]["review_state"][0]["due_at"] = "zzz"
+    invalid = tmp_path / "invalid.json"
+    invalid.write_text(json.dumps(payload), encoding="utf-8")
+
+    with pytest.raises(ValueError, match="unreadable date in due_at"):
+        repository.import_json(invalid)
+
+    assert repository.dashboard()
+
+
+def test_a_row_number_too_large_for_the_database_is_invalid_input(client: TestClient) -> None:
+    for path in ("items", "dictionary/entries"):
+        response = client.get(f"/api/v1/{path}/{10**24}")
+        assert response.status_code == 422
+        assert response.headers["X-Content-Type-Options"] == "nosniff"
+
+
 def test_notification_preferences_are_opt_in_and_strictly_validated(
     repository: LearningRepository,
 ) -> None:

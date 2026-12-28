@@ -209,7 +209,7 @@ class Settings:
     session_cookie_secure: bool = False
     session_ttl_seconds: int = 604_800
     session_retention_seconds: int = 604_800
-    demo_session_limit: int = 64
+    demo_session_limit: int = 1024
     user_session_limit: int = 8
     oauth_state_limit: int = 1_024
     trusted_proxy_mode: str = "direct"
@@ -442,7 +442,7 @@ class Settings:
             session_retention_seconds=int(
                 value("SESSION_RETENTION_SECONDS", "604800")
             ),
-            demo_session_limit=int(value("DEMO_SESSION_LIMIT", "64")),
+            demo_session_limit=int(value("DEMO_SESSION_LIMIT", "1024")),
             user_session_limit=int(value("USER_SESSION_LIMIT", "8")),
             oauth_state_limit=int(value("OAUTH_STATE_LIMIT", "1024")),
             trusted_proxy_mode=value("TRUSTED_PROXY_MODE", "direct").strip().lower(),

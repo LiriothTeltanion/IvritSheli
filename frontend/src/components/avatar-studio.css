@@ -18,10 +18,19 @@
 .avatar-studio__groups, .avatar-studio__tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .avatar-studio__part { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .avatar-studio__part legend { margin-block-end: 8px; padding: 0; font-weight: 750; }
-.avatar-studio__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); grid-auto-rows: max-content; gap: 10px; max-block-size: 580px; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
+.avatar-studio__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(108px, 1fr)); grid-auto-rows: max-content; gap: 10px; max-block-size: 580px; padding: 6px; overflow-y: auto; overscroll-behavior: contain; }
 .avatar-studio__gallery { max-block-size: 520px; padding: 6px; display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); grid-auto-rows: max-content; gap: 12px; overflow-y: auto; overscroll-behavior: contain; }
 .avatar-studio__part--clothes canvas { transform: scale(1.5); transform-origin: 50% 100%; }
 .avatar-studio__part--clothes .avatar-tile:hover canvas { transform: scale(1.6); }
+/* Small pieces are shown close up, or every tile would look like the same face. */
+.avatar-studio__part--glasses canvas { transform: scale(1.7); transform-origin: 50% 47%; }
+.avatar-studio__part--glasses .avatar-tile:hover canvas { transform: scale(1.8); }
+.avatar-studio__part--earrings canvas { transform: scale(1.62); transform-origin: 50% 66%; }
+.avatar-studio__part--earrings .avatar-tile:hover canvas { transform: scale(1.72); }
+.avatar-studio__part--beard canvas { transform: scale(1.5); transform-origin: 50% 74%; }
+.avatar-studio__part--beard .avatar-tile:hover canvas { transform: scale(1.6); }
+.avatar-studio__part--hat canvas, .avatar-studio__part--hair canvas { transform: scale(1.16); transform-origin: 50% 0; }
+.avatar-studio__part--hat .avatar-tile:hover canvas, .avatar-studio__part--hair .avatar-tile:hover canvas { transform: scale(1.24); }
 .avatar-studio__part--sticker canvas { transform: scale(1.75); transform-origin: 88% 84%; }
 .avatar-studio__part--sticker .avatar-tile:hover canvas { transform: scale(1.9); }
 .avatar-studio__part--sticker .avatar-tile__lock { inset-block: 5px auto; }
@@ -29,8 +38,8 @@
 .avatar-studio__part--trophy canvas { transform: scale(1.75); transform-origin: 9% 82%; }
 .avatar-studio__part--trophy .avatar-tile:hover canvas { transform: scale(1.9); }
 .avatar-studio__prizes { margin: 0 0 10px; color: var(--text-muted); font-size: var(--text-sm); }
-.avatar-tile__lock { position: absolute; inset-block-end: 5px; inset-inline: 5px; padding: 3px 4px; border: 1px solid rgba(255, 255, 255, .34); border-radius: 999px; background: rgba(6, 18, 28, .82); color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.avatar-tile.is-locked canvas { filter: saturate(.55) brightness(.86); }
+.avatar-tile__lock { position: absolute; inset-block-end: 5px; inset-inline: 5px; inline-size: fit-content; max-inline-size: calc(100% - 10px); margin-inline: auto; padding: 2px 9px; border: 1px solid color-mix(in srgb, var(--gold) 62%, transparent); border-radius: 999px; background: rgba(6, 18, 28, .82); color: #fff; font-size: .75rem; font-weight: 750; line-height: 1.2; text-align: center; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.avatar-tile.is-locked canvas { filter: saturate(.82) brightness(.9); }
 .avatar-tile.is-locked:hover canvas, .avatar-tile.is-locked[aria-pressed="true"] canvas { filter: none; }
 .avatar-tile.is-locked[aria-pressed="true"]::after { inset-block: 5px auto; }
 .avatar-studio__swatches { display: flex; flex-wrap: wrap; gap: 10px; }

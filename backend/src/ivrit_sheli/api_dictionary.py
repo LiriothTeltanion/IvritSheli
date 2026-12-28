@@ -10,13 +10,16 @@ application shell.
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import Annotated, Any
 
-from fastapi import FastAPI, Query, Request
+from fastapi import FastAPI, Path, Query, Request
 
 from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.dictionary import DictionaryStore
 from ivrit_sheli.repository import LearningRepository
+
+#: A row number in a path. Anything larger than the database can hold is refused as invalid input.
+RowId = Annotated[int, Path(le=2**63 - 1)]
 
 Repository = LearningRepository | CloudLearningRepository
 RepositoryGetter = Callable[[Request], Repository]
@@ -73,7 +76,7 @@ def register_dictionary_routes(
         return {"word": word, "results": results}
 
     @app.get(f"{api_prefix}/dictionary/entries/{{entry_id}}")
-    def dictionary_entry(request: Request, entry_id: int) -> dict[str, Any]:
+    def dictionary_entry(request: Request, entry_id: RowId) -> dict[str, Any]:
         entry = dictionary_for(request).get(entry_id)
         return decorate_entries(repository_for(request), [entry])[0]
 
@@ -82,7 +85,7 @@ def register_dictionary_routes(
         return dictionary_for(request).stats()
 
     @app.post(f"{api_prefix}/dictionary/{{entry_id}}/learn", status_code=201)
-    def learn_dictionary_entry(request: Request, entry_id: int) -> dict[str, Any]:
+    def learn_dictionary_entry(request: Request, entry_id: RowId) -> dict[str, Any]:
         card = dictionary_for(request).get(entry_id)
         repository = repository_for(request)
         first_sense = card["senses"][0] if card["senses"] else {}

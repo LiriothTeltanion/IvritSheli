@@ -228,7 +228,7 @@ Each provider is optional as a set, but partial credentials fail startup. When a
 | `LOG_LEVEL` | `INFO` |
 | `SESSION_TTL_SECONDS` | `604800` (seven days) |
 | `SESSION_RETENTION_SECONDS` | `604800`; expired/revoked session rows are then deleted opportunistically |
-| `DEMO_SESSION_LIMIT` | `64`; caps only the shared read-only demo, not authenticated learners |
+| `DEMO_SESSION_LIMIT` | `1024`; caps only the shared read-only demo, not authenticated learners |
 | `USER_SESSION_LIMIT` | `8`; a new sign-in removes the oldest live session beyond this per-user ceiling |
 | `OAUTH_STATE_LIMIT` | `1024`; global PostgreSQL cap on live, unconsumed OAuth attempts across replicas |
 | `AUTH_CLIENT_RATE_LIMIT_REQUESTS` | `20`; per public auth endpoint, resolved client and application process |

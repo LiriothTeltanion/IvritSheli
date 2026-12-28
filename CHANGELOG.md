@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Made avatars now look like one painting. Hair, hats, glasses, earrings and collars cast soft shadows on the person, a
+  kippah rests on the hair, short hair shows under a hat, wide faces get wider hair, and dark skin keeps its features.
+  Small pieces are shown close up in the maker, and prizes not yet earned are easier to see.
+- A mission pays its experience once. An imported backup with an unreadable date is refused before anything changes, and
+  a row number too large for the database is answered as invalid input. Up to 1,024 demo visits can be open at once,
+  up from 64, so a busy day no longer closes the oldest one.
 - Sixty new words, so there are now 300: the body, clothes, feelings, colors and the market. Each has its own painting, a
   sentence, vowel points, a transliteration and English and Spanish meanings, and is taught in the daily lessons. Feelings
   and colors also show their feminine form. Earlier words keep their number, so no learner loses progress.
