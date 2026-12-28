@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d" font-family="Segoe UI, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+<title id="t">Ivrit Sheli architecture</title>
+<desc id="d">The browser app sends answers to a FastAPI server and receives lessons and progress. The server stores progress in SQLite on a computer or PostgreSQL in the cloud.</desc>
+<rect width="1200" height="430" rx="22" fill="#07131f"/>
+<rect x="30" y="40" width="340" height="350" rx="18" fill="#0d2030" stroke="#22d3ee" stroke-width="2"/>
+<text x="56" y="84" fill="#22d3ee" font-size="19" font-weight="600">In the browser</text><text x="56" y="124" fill="#ffffff" font-size="26" font-weight="700">React 19 + TypeScript</text><path d="M56 148H344" stroke="#22d3ee" stroke-opacity=".35"/>
+<circle cx="62" cy="186" r="4.5" fill="#22d3ee"/><text x="78" y="193" fill="#d7e6f0" font-size="19">One app, phone and computer</text>
+<circle cx="62" cy="236" r="4.5" fill="#22d3ee"/><text x="78" y="243" fill="#d7e6f0" font-size="19">English, Spanish, Hebrew (RTL)</text>
+<circle cx="62" cy="286" r="4.5" fill="#22d3ee"/><text x="78" y="293" fill="#d7e6f0" font-size="19">300 painted words with clips</text>
+<circle cx="62" cy="336" r="4.5" fill="#22d3ee"/><text x="78" y="343" fill="#d7e6f0" font-size="19">Installable, with a service worker</text>
+<rect x="430" y="40" width="340" height="350" rx="18" fill="#0d2030" stroke="#a78bfa" stroke-width="2"/>
+<text x="456" y="84" fill="#a78bfa" font-size="19" font-weight="600">On the server</text><text x="456" y="124" fill="#ffffff" font-size="26" font-weight="700">FastAPI + Python</text><path d="M456 148H744" stroke="#a78bfa" stroke-opacity=".35"/>
+<circle cx="462" cy="186" r="4.5" fill="#a78bfa"/><text x="478" y="193" fill="#d7e6f0" font-size="19">Builds the daily lesson</text>
+<circle cx="462" cy="236" r="4.5" fill="#a78bfa"/><text x="478" y="243" fill="#d7e6f0" font-size="19">Schedules the next review</text>
+<circle cx="462" cy="286" r="4.5" fill="#a78bfa"/><text x="478" y="293" fill="#d7e6f0" font-size="19">Levels, goals and trophies</text>
+<circle cx="462" cy="336" r="4.5" fill="#a78bfa"/><text x="478" y="343" fill="#d7e6f0" font-size="19">Pydantic validates every request</text>
+<rect x="830" y="40" width="340" height="350" rx="18" fill="#0d2030" stroke="#38bdf8" stroke-width="2"/>
+<text x="856" y="84" fill="#38bdf8" font-size="19" font-weight="600">Where progress lives</text><text x="856" y="124" fill="#ffffff" font-size="26" font-weight="700">SQLite or PostgreSQL 17</text><path d="M856 148H1144" stroke="#38bdf8" stroke-opacity=".35"/>
+<circle cx="862" cy="186" r="4.5" fill="#38bdf8"/><text x="878" y="193" fill="#d7e6f0" font-size="19">SQLite on the learner's computer</text>
+<circle cx="862" cy="236" r="4.5" fill="#38bdf8"/><text x="878" y="243" fill="#d7e6f0" font-size="19">PostgreSQL in the cloud</text>
+<circle cx="862" cy="286" r="4.5" fill="#38bdf8"/><text x="878" y="293" fill="#d7e6f0" font-size="19">Row-level security per learner</text>
+<circle cx="862" cy="336" r="4.5" fill="#38bdf8"/><text x="878" y="343" fill="#d7e6f0" font-size="19">Export or delete everything</text>
+<g stroke="#8fb3c7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M378 200H420M411 191l9 9-9 9"/><path d="M420 236H378M387 227l-9 9 9 9"/></g>
+<g stroke="#8fb3c7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M778 200H820M811 191l9 9-9 9"/><path d="M820 236H778M787 227l-9 9 9 9"/></g>
+</svg>

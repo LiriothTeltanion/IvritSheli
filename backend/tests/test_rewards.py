@@ -155,6 +155,14 @@ def test_a_profile_style_is_kept_only_when_its_level_was_reached(
     assert repository.update_profile({field: ""})[field] == ""
 
 
+def test_the_demo_shows_a_finished_day_with_its_chest_open(dictionary: DictionaryStore) -> None:
+    store = DemoJourneyStore(lambda: [reviewed_concept(card) for card in dictionary.reviewed_cards()])
+    demo = CloudLearningRepository(store, "demo", "Ivrit Sheli Demo", seed_demo=True)
+    today = demo.gamification_status()["daily_tasks"]
+    assert all(task["done"] == task["target"] for task in today["tasks"])
+    assert (today["chest"], today["opened"]) == (6, True)
+
+
 def test_the_demo_wears_only_what_its_level_opened(dictionary: DictionaryStore) -> None:
     store = DemoJourneyStore(lambda: [reviewed_concept(card) for card in dictionary.reviewed_cards()])
     demo = CloudLearningRepository(store, "demo", "Ivrit Sheli Demo", seed_demo=True)
@@ -292,7 +300,8 @@ def test_the_daily_goals_pay_once_and_only_when_all_three_are_done(
     for turn in range(4):
         answer(items[2], ("speaking", "production")[turn % 2])
     tasks = repository.gamification_status()["daily_tasks"]["tasks"]
-    assert [(task["done"], task["target"]) for task in tasks] == [(5, 5), (3, 3), (2, 2)]
+    assert [task["target"] for task in tasks] == [4, 2, 1]
+    assert all(task["done"] == task["target"] for task in tasks)
     assert paid() == 1
     answer(items[0], "speaking")
     assert paid() == 1
@@ -317,18 +326,18 @@ def test_goals_follow_the_planned_minutes_and_change_the_skill_each_day() -> Non
     first = daily_tasks(date(2026, 1, 1), 5, {"answers": 99})
     second = daily_tasks(date(2026, 1, 2), 45, {})
 
-    assert [task["target"] for task in first] == [5, 3, 2]
-    assert first[0]["done"] == 5
-    assert [task["target"] for task in second] == [30, 15, 2]
-    assert {first[2]["key"], second[2]["key"]} == {"speaking", "production"}
+    assert [task["target"] for task in first] == [4, 2, 1]
+    assert first[0]["done"] == 4
+    assert [task["target"] for task in second] == [7, 5, 1]
+    assert {(goals[2]["key"], goals[2]["target"]) for goals in (first, second)} == {("speaking", 1), ("production", 1)}
 
 
 def test_a_speaking_day_can_be_finished_in_writing() -> None:
     speaking_day = next(
         date(2026, 1, day) for day in (1, 2) if date(2026, 1, day).toordinal() % 2
     )
-    goal = daily_tasks(speaking_day, 10, {"production": 2})[2]
-    assert goal == {"key": "speaking", "target": 2, "done": 2}
+    goal = daily_tasks(speaking_day, 10, {"production": 1})[2]
+    assert goal == {"key": "speaking", "target": 1, "done": 1}
 
 
 def test_the_streak_waits_until_the_day_ends() -> None:

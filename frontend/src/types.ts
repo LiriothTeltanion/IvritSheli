@@ -1134,6 +1134,8 @@ export interface ProgressData {
   }>;
   activity_log?: ActivityLogEntry[];
   mastery: Array<Record<string, unknown>>;
+  /** Saved words by state, counted with the registry's rules. Missing on older servers. */
+  memory?: { active: number; mastered: number; needs_review: number };
   streak_days: number;
   alphabet?: AlphabetDashboardSummary;
   retention_checkpoints?: RetentionCheckpoint[];

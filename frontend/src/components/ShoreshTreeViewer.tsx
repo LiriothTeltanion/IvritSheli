@@ -33,9 +33,9 @@ export const SHORESH_DATABASE: Record<string, ShoreshFamily> = {
       { hebrew: 'לִכְתּוֹב', transliteration: 'likhtov', meaning: { en: 'to write', es: 'escribir', he: 'לכתוב' }, category: 'verb', binyan: "Pa'al" },
       { hebrew: 'מִכְתָּב', transliteration: 'mikhtav', meaning: { en: 'letter (mail)', es: 'carta', he: 'מכתב' }, category: 'noun' },
       { hebrew: 'כַּתָּב', transliteration: 'katav', meaning: { en: 'reporter / journalist', es: 'periodista / reportero', he: 'עיתונאי' }, category: 'profession' },
-      { hebrew: 'מִכְתָּבָה', transliteration: 'mikhtava', meaning: { en: 'writing desk', es: 'escritorio', he: 'שולחן כתיבה' }, category: 'place' },
+      { hebrew: 'מַכְתֵּבָה', transliteration: 'makhteva', meaning: { en: 'writing desk', es: 'escritorio', he: 'שולחן כתיבה' }, category: 'place' },
       { hebrew: 'כְּתוֹבֶת', transliteration: 'ktovet', meaning: { en: 'address / inscription', es: 'dirección / inscripción', he: 'כתובת' }, category: 'noun' },
-      { hebrew: 'הִתְכַּתֵּב', transliteration: 'hitkatev', meaning: { en: 'to correspond (exchange messages)', es: 'mantener correspondencia', he: 'להתכתב' }, category: 'verb', binyan: "Hitpa'el" },
+      { hebrew: 'לְהִתְכַּתֵּב', transliteration: 'lehitkatev', meaning: { en: 'to correspond (exchange messages)', es: 'mantener correspondencia', he: 'להתכתב' }, category: 'verb', binyan: "Hitpa'el" },
     ],
   },
   'ל-מ-ד': {
@@ -57,9 +57,9 @@ export const SHORESH_DATABASE: Record<string, ShoreshFamily> = {
     words: [
       { hebrew: 'לְדַבֵּר', transliteration: 'ledaber', meaning: { en: 'to speak / talk', es: 'hablar', he: 'לדבר' }, category: 'verb', binyan: "Pi'el" },
       { hebrew: 'דָּבָר', transliteration: 'davar', meaning: { en: 'thing / matter', es: 'cosa / asunto', he: 'דבר' }, category: 'noun' },
-      { hebrew: 'דִּבּוּר', transliteration: 'dibur', meaning: { en: 'speech / dialect', es: 'habla / discurso', he: 'דיבור' }, category: 'noun' },
-      { hebrew: 'מִדְבָּר', transliteration: 'midbar', meaning: { en: 'desert (where nomads speak/lead)', es: 'desierto', he: 'מדבר' }, category: 'place' },
-      { hebrew: 'דַּבְּרָן', transliteration: 'dabran', meaning: { en: 'talkative / spokesperson', es: 'charlatán / orador', he: 'דובר' }, category: 'profession' },
+      { hebrew: 'דִּבּוּר', transliteration: 'dibur', meaning: { en: 'speech / talking', es: 'habla / discurso', he: 'דיבור' }, category: 'noun' },
+      { hebrew: 'מִדְבָּר', transliteration: 'midbar', meaning: { en: 'desert', es: 'desierto', he: 'מדבר' }, category: 'place' },
+      { hebrew: 'דַּבְּרָן', transliteration: 'dabran', meaning: { en: 'talkative person', es: 'persona habladora', he: 'אדם שמדבר הרבה' }, category: 'noun' },
     ],
   },
   'ש-מ-ע': {
@@ -171,7 +171,7 @@ export function ShoreshTreeViewer({
       example: 'מילים רבות בעברית צומחות משורש של שלוש אותיות. המשפחות כאן הן דוגמאות, לא השורש של המילה הזאת.',
       rootLabel: 'שורש',
       treeTab: '🌿 עץ מילים',
-      binyanTab: '🏛️ שבעת הבניינים',
+      binyanTab: '🏛️ הבניינים',
       category: 'קטגוריה',
       verb: 'פועל',
       noun: 'שם עצם',

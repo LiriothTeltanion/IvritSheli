@@ -287,3 +287,26 @@ def test_json_convenience_boundaries_are_integration_ready() -> None:
 def test_feedback_contract_rejects_invalid_payloads(payload: dict[str, object]) -> None:
     with pytest.raises(ValueError):
         LearningFeedback.from_mapping(payload)
+
+
+@pytest.mark.parametrize(
+    ("pattern_id", "category", "word", "expected"),
+    [
+        ("noun.request.polite", "food", "מים", True),
+        ("noun.request.polite", "market", "לחם", True),
+        ("noun.request.polite", "food", "מסעדה", False),
+        ("noun.request.polite", "shopping", "חנות", False),
+        ("noun.request.polite", "services", "משטרה", False),
+        ("noun.presence.here", "health", "כאב", False),
+        ("noun.find.daily", "health", "אלרגיה", False),
+        ("noun.find.daily", "health", "רופא", True),
+    ],
+)
+def test_a_pattern_never_hosts_a_word_that_makes_it_absurd(
+    pattern_id: str, category: str, word: str, expected: bool
+) -> None:
+    pattern = next(item for item in REVIEWED_PATTERNS if item.pattern_id == pattern_id)
+    assert (
+        pattern.is_compatible(level="A2", part_of_speech="noun", category=category, word=word)
+        is expected
+    )

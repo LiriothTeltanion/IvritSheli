@@ -24,6 +24,28 @@ export function normalizeAnswer(value: string): string {
     .trim();
 }
 
+/** Other everyday translations of a word, which are just as right as the one the dictionary shows. */
+const ALSO_RIGHT: Record<string, string> = {
+  שלום: 'hi; peace; buenas; paz', תודה: 'thanks; muchas gracias', בבקשה: 'you are welcome; here you go; de nada',
+  סליחה: 'sorry; perdón; perdona; lo siento; disculpa', להתראות: 'bye; see you; hasta luego; chao; nos vemos',
+  'בוקר טוב': 'buen día', 'ערב טוב': 'buenas noches', 'מה נשמע': 'what is up; how are you; ¿cómo estás?; ¿qué pasa?',
+  'נעים מאוד': 'encantado; encantada; un placer', אמא: 'mom; mum; mamá', אבא: 'dad; papá', סבתא: 'grandma; yaya', סבא: 'grandpa',
+  בית: 'home; hogar', חדר: 'cuarto', רכבת: 'ferrocarril', תחנה: 'stop; parada', כרטיס: 'card; boleto; tarjeta; entrada; pasaje',
+  חנות: 'shop; negocio', זול: 'económico', רופא: 'doctor; physician', תרופה: 'medication; medicamento; remedio',
+  חולה: 'ill', בריא: 'sano', ילד: 'child; kid; niño', ילדה: 'nena', שירותים: 'toilet; restroom; servicios; aseo',
+  מקרר: 'fridge; nevera; frigorífico; heladera', טעים: 'delicious; rico; delicioso; sabrosa', אופניים: 'bike; bici',
+  רכב: 'car; coche; carro; auto', נהג: 'chofer; chófer', קבלה: 'recepción; reception', תור: 'queue; line; turn; turno; cola; fila',
+  חם: 'warm; calor; cálido', 'מזג אוויר': 'tiempo', ציפור: 'ave', נחל: 'río; creek',
+  יער: 'woods', ללכת: 'andar', להבין: 'comprender', לענות: 'to reply; contestar', לשלוח: 'mandar', לחזור: 'to come back; regresar',
+  משימה: 'mission; misión', צוות: 'crew', מנהל: 'boss; director; jefe', 'דואר אלקטרוני': 'e-mail; correo; mail',
+  משכורת: 'wage; sueldo', דירה: 'flat; piso; departamento', 'שכר דירה': 'renta', תיקון: 'arreglo', שכונה: 'vecindario',
+  קומה: 'level', מעלית: 'lift; elevador', 'תודה רבה': 'many thanks', 'אין בעיה': 'sin problema', אולי: 'perhaps; quizás; a lo mejor',
+  בטן: 'tummy; panza; estómago', שיער: 'cabello', מכנסיים: 'pantalón', נעליים: 'calzado', כובע: 'cap; gorra', גרביים: 'medias',
+  חצאית: 'pollera', סוודר: 'chompa; buzo; pulóver', משקפיים: 'anteojos; lentes', כועס: 'mad; enojado', מפחד: 'scared',
+  סגול: 'violeta', ורוד: 'rosado', חום: 'café', תפוז: 'naranja', בננה: 'cambur; guineo',
+  עגבנייה: 'jitomate',
+};
+
 /** Every acceptable reading of a gloss such as "hot; (weather) warm" or "hello / peace". */
 export function meaningVariants(gloss: string): string[] {
   const parts = [gloss, ...gloss.split(/[;/]/)];
@@ -38,7 +60,7 @@ export function meaningVariants(gloss: string): string[] {
 export function meaningMatches(answer: string, concept: PracticeConcept): boolean {
   const typed = normalizeAnswer(answer);
   if (!typed) return false;
-  const accepted = [concept.translation_en, concept.translation_es]
+  const accepted = [concept.translation_en, concept.translation_es, ALSO_RIGHT[stripNiqqud(concept.hebrew_text).trim()]]
     .filter((gloss): gloss is string => Boolean(gloss))
     .flatMap(meaningVariants);
   return accepted.includes(typed) || accepted.includes(typed.replace(ARTICLES, ''));

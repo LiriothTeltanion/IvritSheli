@@ -408,16 +408,18 @@ def daily_tasks(day: date, daily_minutes: int, counts: Mapping[str, int]) -> lis
 
     Example:
         >>> [task["target"] for task in daily_tasks(date(2026, 1, 1), 10, {})]
-        [10, 5, 2]
+        [4, 2, 1]
     """
-    answers = max(5, min(30, daily_minutes))
+    # One daily practice must be enough to open the chest. It asks three words, one more for every
+    # extra ten minutes, plus a listening and a speaking step; a slip or a missing microphone fits too.
+    extra = max(0, min(3, (daily_minutes - 10) // 10))
     # Writing counts on speaking days too, so a learner without a microphone can still open the chest.
     produced = int(counts.get("speaking", 0)) + int(counts.get("production", 0))
     counts = {**counts, "speaking": produced}
     goals = (
-        ("answers", answers),
-        ("words", max(3, answers // 2)),
-        ("speaking" if day.toordinal() % 2 else "production", 2),
+        ("answers", 4 + extra),
+        ("words", 2 + extra),
+        ("speaking" if day.toordinal() % 2 else "production", 1),
     )
     return [
         {"key": key, "target": target, "done": min(target, int(counts.get(key, 0)))}

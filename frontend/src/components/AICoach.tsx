@@ -7,15 +7,20 @@ import { AudioWaveformVisualizer } from './AudioWaveformVisualizer';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
+import { OfflineCoachResult, type ScenarioId } from './OfflineCoachResult';
 
 type CoachTask = 'analyze' | 'correct' | 'exercises' | 'dialogue';
 
-const SCENARIOS = [
+const SCENARIOS: { id: ScenarioId; icon: string; label: Record<'en' | 'es' | 'he', string>; prompt: string }[] = [
   { id: 'cafe', icon: '☕', label: { en: 'Tel Aviv Cafe', es: 'Café en Tel Aviv', he: 'בית קפה בתל אביב' }, prompt: 'אפשר בבקשה קפה קר עם חלב שיבולת שועל?' },
   { id: 'market', icon: '🛍️', label: { en: 'Shuk HaCarmel', es: 'Mercado Shuk HaCarmel', he: 'שוק הכרמל' }, prompt: 'כמה עולים התותים? תעשה לי מחיר טוב!' },
   { id: 'bus', icon: '🚌', label: { en: 'Bus & Rav-Kav', es: 'Autobús y Rav-Kav', he: 'אוטובוס ורב-קו' }, prompt: 'שלום, האוטובוס הזה מגיע לתחנה מרכזית?' },
   { id: 'tech', icon: '💼', label: { en: 'Tech Office', es: 'Oficina Tech', he: 'משרד הייטק' }, prompt: 'שלחתי לך את העדכון בסלאק, בוא נעשה סינק קצר.' },
 ];
+
+const SCENARIO_NAMES: Record<ScenarioId, string> = {
+  cafe: 'ordering in a cafe', market: 'buying at the market', bus: 'taking the bus', tech: 'workplace conversation',
+};
 
 export function AICoach({
   cloudAvailable = true,
@@ -28,6 +33,9 @@ export function AICoach({
   const { readOnly, readOnlyReason } = useSessionAccess();
   const [task, setTask] = useState<CoachTask>('correct');
   const [text, setText] = useState('אני עדיין לומד עברית');
+  const [scenario, setScenario] = useState<ScenarioId>('cafe');
+  /** The text and scene the shown result belongs to, so editing the box does not change an old answer. */
+  const [asked, setAsked] = useState<{ text: string; scenario: ScenarioId }>({ text: '', scenario: 'cafe' });
   const [cloud, setCloud] = useState(false);
   const [loading, setLoading] = useState(false);
   const [recording, setRecording] = useState(false);
@@ -51,9 +59,10 @@ export function AICoach({
     setError('');
     try {
       const payload: Record<string, unknown> = task === 'dialogue'
-        ? { text, scenario: 'workplace conversation' }
+        ? { text, scenario: SCENARIO_NAMES[scenario] }
         : { text };
       const response = await api.ai<Record<string, unknown>>(task, payload, cloud);
+      setAsked({ text, scenario });
       setResult(response);
     } catch (reason) {
       setError(errorText(reason));
@@ -104,9 +113,10 @@ export function AICoach({
       setText(newText);
       if (newText.trim()) {
         const payload: Record<string, unknown> = task === 'dialogue'
-          ? { text: newText, scenario: 'workplace conversation' }
+          ? { text: newText, scenario: SCENARIO_NAMES[scenario] }
           : { text: newText };
         const aiResponse = await api.ai<Record<string, unknown>>(task, payload, cloud);
+        setAsked({ text: newText, scenario });
         setResult(aiResponse);
       }
     } catch (reason) {
@@ -157,8 +167,9 @@ export function AICoach({
               <button
                 key={sc.id}
                 type="button"
-                className="coach-scenario-pill"
-                onClick={() => setText(sc.prompt)}
+                className={`coach-scenario-pill ${scenario === sc.id ? 'is-active' : ''}`}
+                aria-pressed={scenario === sc.id}
+                onClick={() => { setScenario(sc.id); setText(sc.prompt); }}
               >
                 <span>{sc.icon}</span>
                 <small>{sc.label[locale] || sc.label.en}</small>
@@ -227,13 +238,17 @@ export function AICoach({
           </div>
         )}
         {loading && <div className="coach-empty"><span className="spinner spinner--large" /><p>{t('analyzingHebrew')}</p></div>}
-        {result && !loading && <CoachResult result={result} onWordClick={onWordClick} />}
+        {result && !loading && <CoachResult result={result} asked={asked} onWordClick={onWordClick} />}
       </article>
     </section>
   );
 }
 
-function CoachResult({ result, onWordClick }: { result: AIResponse; onWordClick: (word: string) => void }): React.JSX.Element {
+function CoachResult({ result, asked, onWordClick }: {
+  result: AIResponse;
+  asked: { text: string; scenario: ScenarioId };
+  onWordClick: (word: string) => void;
+}): React.JSX.Element {
   const { label, t } = useI18n();
   const data = result.data as Record<string, unknown>;
   const prominent = String(data.corrected ?? data.hebrew ?? data.hebrew_text ?? data.reply_hebrew ?? '');
@@ -243,6 +258,14 @@ function CoachResult({ result, onWordClick }: { result: AIResponse; onWordClick:
     exercises: t('exercises'),
     dialogue: t('dialogue'),
   } as Record<string, string>)[result.task] ?? label(result.task);
+  if (result.provider === 'offline') {
+    return (
+      <div className="coach-result stagger-in">
+        <header><h3>{taskLabel}</h3></header>
+        <OfflineCoachResult result={result} text={asked.text} scenario={asked.scenario} onWordClick={onWordClick} />
+      </div>
+    );
+  }
   return (
     <div className="coach-result stagger-in">
       <header>
@@ -301,7 +324,7 @@ function StructuredValue({ value, onWordClick, depth }: { value: unknown; onWord
     return (
       <dl className="structured-grid">
         {Object.entries(value as Record<string, unknown>)
-          .filter(([key]) => !['corrected', 'hebrew', 'hebrew_text', 'reply_hebrew', 'naturalness_score'].includes(key))
+          .filter(([key]) => depth > 0 || !['corrected', 'hebrew', 'hebrew_text', 'reply_hebrew', 'naturalness_score'].includes(key))
           .map(([key, child]) => (
             <div key={key}>
               <dt>{label(key)}</dt>

@@ -25,6 +25,14 @@ describe('written practice answers', () => {
     expect(meaningMatches(answer, concept({ translation_en: 'hot', translation_es: 'caliente; (clima) caluroso' }))).toBe(expected);
   });
 
+  it.each([
+    ['אַבָּא', 'padre', 'papá', true], ['אִמָּא', 'madre', 'mamá', true], ['סְלִיחָה', 'disculpe', 'perdón', true],
+    ['לְהִתְרָאוֹת', 'adiós', 'hasta luego', true], ['רֶכֶב', 'vehículo', 'coche', true], ['בְּבַקָּשָׁה', 'por favor', 'de nada', true],
+    ['אַבָּא', 'padre', 'mamá', false], ['רֶכֶב', 'vehículo', 'tren', false],
+  ])('knows the other everyday words for %s (%s): "%s"', (hebrew_text, translation_es, answer, expected) => {
+    expect(meaningMatches(answer, concept({ hebrew_text, translation_es }))).toBe(expected);
+  });
+
   it('forgives accents, articles, capitals and question marks', () => {
     expect(meaningMatches('cuanto cuesta esto', concept({ translation_es: '¿cuánto cuesta esto?' }))).toBe(true);
     expect(meaningMatches('la casa', concept({ translation_es: 'casa' }))).toBe(true);

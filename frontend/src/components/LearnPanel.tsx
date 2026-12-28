@@ -184,7 +184,7 @@ export function LearnPanel({
           onRefresh={onRefresh}
         />
       )}
-      {tab === 'review' && <ReviewCard active={tab === 'review'} onWordClick={onWordClick} onReviewed={onRefresh} onStartPractice={() => setTab('practice')} />}
+      {tab === 'review' && <ReviewCard active={tab === 'review'} onWordClick={onWordClick} onReviewed={onRefresh} hasWords={dashboard.stats.total_items > 0} onStartPractice={() => setTab('practice')} />}
       {tab === 'audio' && (
         <div className="audio-workspace">
           <AudioPractice
