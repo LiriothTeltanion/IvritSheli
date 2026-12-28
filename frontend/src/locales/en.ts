@@ -621,7 +621,7 @@ export const enMessages = {
     starterWordUnavailable: 'That starter word is not available in the installed dictionary yet.',
     firstStepsCompleteToast: 'Your first five words are saved. Great start!',
     yourProgressIsSaved: 'Your progress is saved',
-    guidedPlanDescription: 'Today, take one easy step: practice {count} useful words with pictures, sound, and examples.',
+    guidedPlanDescription: 'Today, take one easy step: about {count} minutes of useful words with pictures, sound, and examples.',
     howItWorks: 'How it works',
     howItWorksDetail: 'Open only when you want to see how today’s practice is chosen.',
     continueMyLesson: 'Continue my lesson',

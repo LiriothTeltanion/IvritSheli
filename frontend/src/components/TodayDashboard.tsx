@@ -200,6 +200,8 @@ export function TodayDashboard({
       open: onOpenProgress,
     },
   ];
+  // Outside guided mode there is no first lesson to finish, so practice itself is what counts as having started.
+  const hasStarted = firstStepsComplete || (learnerMode !== 'guided' && (dashboard.stats.recent_answers ?? 0) > 0);
   return (
     <div className="today-page stagger-in">
       <section className="hero-dashboard hero-dashboard--living-atlas card">
@@ -211,7 +213,7 @@ export function TodayDashboard({
           <h1>{t('hello')}{firstName && <>, <span>{firstName}</span></>} <b aria-hidden="true">👋</b></h1>
           <p>{t('guidedPlanDescription', { count: dashboard.today.estimated_minutes })}</p>
           <div className="hero-actions">
-            <button type="button" className="primary-button primary-button--large" onClick={onStart}><Icon name="play" size={19} /> {firstStepsComplete ? t('continueMyLesson') : t('startFirstLesson')}</button>
+            <button type="button" className="primary-button primary-button--large" onClick={onStart}><Icon name="play" size={19} /> {hasStarted ? t('continueMyLesson') : t('startFirstLesson')}</button>
             {learnerMode !== 'guided' && <button type="button" className="secondary-button secondary-button--large" onClick={onOpenDictionary}><Icon name="book" size={19} /> {t('openFriendlyDictionary')}</button>}
           </div>
           {!readOnly && learnerMode !== 'guided' && <button type="button" className="capture-link" onClick={onCapture}><Icon name="plus" size={17} /> {t('saveAWordYouNeed')}</button>}

@@ -159,12 +159,15 @@ export class ApiError extends Error {
   }
 }
 
+/** Answers that mean "not now": too many visits at once, or the server is waking up. */
+const BUSY_STATUSES = new Set([429, 502, 503, 504]);
+
 /** Ask once more when the server answers that it is busy. For reads only: a write could count twice. */
 export async function retryWhenBusy<T>(read: () => Promise<T>, waitMs = 1200): Promise<T> {
   try {
     return await read();
   } catch (reason) {
-    if (!(reason instanceof ApiError) || reason.status !== 503) throw reason;
+    if (!(reason instanceof ApiError) || !BUSY_STATUSES.has(reason.status ?? 0)) throw reason;
     await new Promise((resolve) => { globalThis.setTimeout(resolve, waitMs); });
     return read();
   }

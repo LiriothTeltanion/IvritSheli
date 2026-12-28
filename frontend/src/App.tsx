@@ -8,6 +8,8 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { api, AUTH_REQUIRED_EVENT, configureApiSession, retryWhenBusy } from './api';
 import { deviceRecordingOwnerScope } from './deviceAudioStorage';
 import { localeOverrideFromSearch, useI18n } from './i18n';
+import { ErrorBoundary } from './components/ErrorBoundary';
+import { loadPart } from './loadPart';
 import { describeErrorCode } from './locales/errorMessages';
 import { useOnlineStatus } from './hooks/useOnlineStatus';
 import { usePersistentTheme } from './hooks/usePersistentTheme';
@@ -36,15 +38,15 @@ import { TodayDashboard } from './components/TodayDashboard';
 import { VisitFinished } from './components/VisitFinished';
 import { XPBar } from './components/XPBar';
 
-const AICoach = lazy(async () => ({ default: (await import('./components/AICoach')).AICoach }));
-const ConnectorPanel = lazy(async () => ({ default: (await import('./components/ConnectorPanel')).ConnectorPanel }));
-const DictionaryDrawer = lazy(async () => ({ default: (await import('./components/DictionaryDrawer')).DictionaryDrawer }));
-const LearnPanel = lazy(async () => ({ default: (await import('./components/LearnPanel')).LearnPanel }));
-const LevelUpCard = lazy(async () => ({ default: (await import('./components/LevelUpCard')).LevelUpCard }));
-const ProfilePanel = lazy(async () => ({ default: (await import('./components/ProfilePanel')).ProfilePanel }));
-const ProgressPanel = lazy(async () => ({ default: (await import('./components/ProgressPanel')).ProgressPanel }));
-const QuickCapture = lazy(async () => ({ default: (await import('./components/QuickCapture')).QuickCapture }));
-const SettingsPanel = lazy(async () => ({ default: (await import('./components/SettingsPanel')).SettingsPanel }));
+const AICoach = lazy(async () => ({ default: (await loadPart(() => import('./components/AICoach'))).AICoach }));
+const ConnectorPanel = lazy(async () => ({ default: (await loadPart(() => import('./components/ConnectorPanel'))).ConnectorPanel }));
+const DictionaryDrawer = lazy(async () => ({ default: (await loadPart(() => import('./components/DictionaryDrawer'))).DictionaryDrawer }));
+const LearnPanel = lazy(async () => ({ default: (await loadPart(() => import('./components/LearnPanel'))).LearnPanel }));
+const LevelUpCard = lazy(async () => ({ default: (await loadPart(() => import('./components/LevelUpCard'))).LevelUpCard }));
+const ProfilePanel = lazy(async () => ({ default: (await loadPart(() => import('./components/ProfilePanel'))).ProfilePanel }));
+const ProgressPanel = lazy(async () => ({ default: (await loadPart(() => import('./components/ProgressPanel'))).ProgressPanel }));
+const QuickCapture = lazy(async () => ({ default: (await loadPart(() => import('./components/QuickCapture'))).QuickCapture }));
+const SettingsPanel = lazy(async () => ({ default: (await loadPart(() => import('./components/SettingsPanel'))).SettingsPanel }));
 
 interface DictionaryTarget {
   word: string;
@@ -279,6 +281,9 @@ function learnViewTab(view: ViewKey, fallbackTab: LearnTab): LearnTab {
 
 export default function App(): React.JSX.Element {
   const { locale, setLocale, t, errorText } = useI18n();
+  /** The same wording without making every loader depend on the language, which would fetch everything again. */
+  const errorTextRef = useRef(errorText);
+  errorTextRef.current = errorText;
   const [view, setView] = useState<ViewKey>('today');
   const [learnTab, setLearnTab] = useState<LearnTab>('review');
   const [dashboard, setDashboard] = useState<Dashboard | null>(null);
@@ -480,7 +485,7 @@ export default function App(): React.JSX.Element {
         setExplicitTheme(nextProfile.theme);
       }
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : String(reason));
+      setError(errorTextRef.current(reason));
     } finally {
       setLoading(false);
     }
@@ -500,7 +505,7 @@ export default function App(): React.JSX.Element {
     setAuthChecking(true);
     setAuthError('');
     try {
-      const nextAuth = await api.authMe();
+      const nextAuth = await retryWhenBusy(api.authMe);
       configureApiSession(nextAuth);
       setAuth(nextAuth);
     } catch (reason) {
@@ -513,6 +518,36 @@ export default function App(): React.JSX.Element {
   }, []);
 
   useEffect(() => { void checkAuth(); }, [checkAuth]);
+
+  /* The back button of the browser or the phone returns to the previous section instead of leaving the app. With a
+     word open, it closes the word first. */
+  const place = view === 'learn' ? `learn/${learnTab}` : view;
+  const wordOpen = useRef(false);
+  wordOpen.current = dictionaryTarget !== null;
+  useEffect(() => {
+    if (!auth?.authenticated) return;
+    const known = (window.history.state as { place?: string } | null)?.place;
+    if (known === place) return;
+    if (known === undefined) window.history.replaceState({ place }, '');
+    else window.history.pushState({ place }, '');
+  }, [auth?.authenticated, place]);
+  useEffect(() => {
+    const goBack = (event: PopStateEvent): void => {
+      const target = (event.state as { place?: string } | null)?.place;
+      if (target === undefined) return;
+      if (wordOpen.current) {
+        setDictionaryTarget(null);
+        window.history.pushState({ place }, '');
+        return;
+      }
+      const [nextView, nextTab] = target.split('/') as [ViewKey, LearnTab | undefined];
+      if (nextTab) setLearnTab(nextTab);
+      else if (nextView === 'dictionary' || nextView === 'audio') setLearnTab(nextView);
+      setView(nextView);
+    };
+    window.addEventListener('popstate', goBack);
+    return () => window.removeEventListener('popstate', goBack);
+  }, [place]);
   useEffect(() => {
     if (!auth?.authenticated) {
       setDashboard(null);
@@ -570,7 +605,7 @@ export default function App(): React.JSX.Element {
           setProgress(nextProgress);
           setGamification(nextGamification);
         })
-        .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : String(reason)));
+        .catch((reason: unknown) => setError(errorTextRef.current(reason)));
     }
   }, [view, progress, gamification]);
   useEffect(() => {
@@ -736,7 +771,7 @@ export default function App(): React.JSX.Element {
       setError('');
     } catch (reason) {
       clearAuthForLocalSwitch({
-        errorMessage: silent ? '' : reason instanceof Error ? reason.message : String(reason),
+        errorMessage: silent ? '' : errorText(reason),
       });
       setVisitFinished(false);
       setDashboard(null);
@@ -769,6 +804,7 @@ export default function App(): React.JSX.Element {
         error={authError || (authErrorCode ? describeErrorCode(authErrorCode, locale) : '')}
         notice={authNotice}
         providers={auth?.auth_providers ?? []}
+        serverAnswered={auth !== null}
         localCompanionUrl={auth?.local_companion_url ?? null}
         savedAccounts={savedAccounts}
         authChecking={authChecking}
@@ -870,11 +906,13 @@ export default function App(): React.JSX.Element {
 
   if (needsOnboarding) {
     return (
+      <>
+      {error && <div className="global-error" role="alert"><Icon name="bug" size={17} /> {error}<button type="button" onClick={() => setError('')} aria-label={t('dismissError')}><Icon name="close" size={15} /></button></div>}
       <BeginnerOnboarding
         profile={profile}
         storageKey={onboardingStorageKey(auth, 'draft')}
         onSkip={() => {
-          void api.updateProfile({ onboarding_step: 4, onboarding_completed: true })
+          void api.updateProfile({ onboarding_step: 4, onboarding_completed: true, interface_language: locale })
             .then((nextProfile) => {
               setProfile(nextProfile);
               try {
@@ -885,7 +923,7 @@ export default function App(): React.JSX.Element {
               setOnboardingRevision((current) => current + 1);
               setFirstStepsOpen(resolveLearnerMode(nextProfile) === 'guided');
             })
-            .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : String(reason)));
+            .catch((reason: unknown) => setError(errorTextRef.current(reason)));
         }}
         onIdentitySetup={(displayName, avatarPresetId) => {
           updateIdentityProfile({
@@ -907,6 +945,7 @@ export default function App(): React.JSX.Element {
           void refreshCore();
         }}
       />
+      </>
     );
   }
 
@@ -1129,6 +1168,7 @@ export default function App(): React.JSX.Element {
         {error && <div className="global-error"><Icon name="bug" size={17} /> {error}<button type="button" onClick={() => setError('')} aria-label={t('dismissError')}><Icon name="close" size={15} /></button></div>}
 
         <main className="content" id="main-content">
+          <ErrorBoundary key={view} section>
           <Suspense fallback={<section className="card skeleton-page" aria-busy="true"><div className="skeleton" /><div className="skeleton" /></section>}>
           {view === 'today' && firstStepsOpen && (
             <FirstStepsLesson
@@ -1383,6 +1423,7 @@ export default function App(): React.JSX.Element {
             </section>
           )}
           </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 
@@ -1433,6 +1474,7 @@ export default function App(): React.JSX.Element {
         <Suspense fallback={null}>
           <LevelUpCard
             level={levelUp.level}
+            compact={firstStepsOpen || view === 'learn' || view === 'audio'}
             gifts={levelUp.gifts}
             occasion={levelUp.occasion}
             bonus={levelUp.bonus}

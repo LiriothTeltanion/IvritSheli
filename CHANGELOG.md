@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- The alphabet now shows how each letter is really written. All 27 forms, in print and in handwriting, come from the outlines
+  of the app's own typefaces; a pen uncovers them stroke by stroke with numbers, arrows and writing lines. The old strokes
+  were approximations, so alef looked like an X and the guide behind it was out of place.
+- Letters can be traced with a finger, a pen or the mouse. Each stroke is checked for its shape and its direction.
+- During an exercise a new level, trophy or chest is a slim note at the top that leaves by itself. It used to cover the answers.
+- The back button returns to the previous section, or closes the open word, instead of leaving the app.
+- A section that cannot be fetched is asked for again, and if it still fails only that section says so.
+- A busy or waking server no longer reads as "sign-in is not set up". The app asks once more by itself first.
+- Skipping the welcome keeps the language in use, and server errors are always in that language.
+- The streak keeps yesterday's count until today ends. Writing counts for the speaking goal, so the chest can be opened
+  without a microphone. Today speaks of minutes, not of a number of words it did not know.
 - Settings, the memory curve, the root tree and the coach scenes are readable in the light theme. Their dark colours were
   written in place, so they showed dark text on dark cards; they now follow the theme and a test keeps it that way. The
   portrait gallery in Settings is no longer cut off.

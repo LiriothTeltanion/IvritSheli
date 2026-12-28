@@ -1,8 +1,10 @@
 // Module: level-up card
 // Purpose: Celebrate a new level, a trophy or the chest of the day, and show exactly what it unlocked.
-// Notes: It never takes the focus or covers the exercise, so a learner in the middle of an answer can finish it. The
+// Notes: It never takes the focus. During an exercise it is a slim note at the top that leaves by itself, so a learner in
+//        the middle of an answer can finish it. The
 //        gifts are the difference between two answers from the server, so nothing is promised that is not already theirs.
 
+import { useEffect, useRef, useState } from 'react';
 import { AVATAR_LOOKS, decodeAvatar, encodeAvatar, extraReward, type AvatarPart, type AvatarRecipe } from '../avatarMaker';
 import { prizeName, trophyPicture } from '../avatarPrizes';
 import { avatarStudioCopy } from '../avatarStudioCopy';
@@ -22,6 +24,8 @@ import { ProfilePhraseBadge } from './ProfilePhraseBadge';
 import './level-up.css';
 
 const MAX_GIFTS = 3;
+/** How long the slim note stays. It waits while the pointer or the focus is on it. */
+const NOTE_MS = 7000;
 
 /** What to show first when a level opens more than fits on the card: the rarest and the most visible. */
 const SHOWN_FIRST: ReadonlyArray<RewardShelf | 'frames' | 'phrases'> = [
@@ -70,16 +74,34 @@ interface LevelUpCardProps {
   /** XP inside the chest, and whether it was the big one. */
   bonus?: number;
   bigChest?: boolean;
+  /** An exercise is on screen: show a slim note that closes by itself instead of the whole card. */
+  compact?: boolean;
   onSeeRewards: () => void;
   onClose: () => void;
 }
 
-export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId, celebrationId, initial, occasion = 'level', bonus = 0, bigChest = false, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
+export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId, celebrationId, initial, occasion = 'level', bonus = 0, bigChest = false, compact = false, onSeeRewards, onClose }: LevelUpCardProps): React.JSX.Element {
   const { locale } = useI18n();
   const copy = learnerProfileCopy(locale);
   const avatarUrl = useAvatarUrl(avatarId, photoUrl);
+  const [held, setHeld] = useState(false);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    if (!compact || held) return undefined;
+    const timer = window.setTimeout(() => close.current(), NOTE_MS);
+    return () => window.clearTimeout(timer);
+  }, [compact, held, level, occasion]);
   return (
-    <section className="level-up" role="status" aria-live="polite">
+    <section
+      className={`level-up ${compact ? 'is-compact' : ''}`}
+      role="status"
+      aria-live="polite"
+      onPointerEnter={() => setHeld(true)}
+      onPointerLeave={() => setHeld(false)}
+      onFocus={() => setHeld(true)}
+      onBlur={() => setHeld(false)}
+    >
       <Celebration partyId={celebrationId} />
       <span className="level-up__rays" aria-hidden="true" />
       {occasion === 'chest'
@@ -89,7 +111,7 @@ export function LevelUpCard({ level, gifts, frameId, photoUrl, avatarId, medalId
         <h2>{occasion === 'chest' ? copy.chestWon : occasion === 'trophy' ? copy.trophyWon : copy.levelUp(level)}</h2>
         <p>{occasion === 'chest' ? copy.chestWonNote(bonus) : occasion === 'trophy' ? copy.trophyWonNote : copy.levelUpNote}</p>
       </div>
-      {gifts.length > 0 && (
+      {gifts.length > 0 && !compact && (
         <div className="level-up__gifts">
           <h3>{copy.levelUpGifts}</h3>
           <ul>

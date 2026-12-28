@@ -411,6 +411,9 @@ def daily_tasks(day: date, daily_minutes: int, counts: Mapping[str, int]) -> lis
         [10, 5, 2]
     """
     answers = max(5, min(30, daily_minutes))
+    # Writing counts on speaking days too, so a learner without a microphone can still open the chest.
+    produced = int(counts.get("speaking", 0)) + int(counts.get("production", 0))
+    counts = {**counts, "speaking": produced}
     goals = (
         ("answers", answers),
         ("words", max(3, answers // 2)),

@@ -5287,6 +5287,9 @@ class LearningRepository:
             active_days = {datetime.fromisoformat(row["day"]).date() for row in rows}
             streak = 0
             cursor = utc_now().date()
+            # Today is still open: a learner who practiced yesterday keeps the streak until the day ends.
+            if cursor not in active_days:
+                cursor -= timedelta(days=1)
             for _ in range(400):
                 if cursor in active_days:
                     streak += 1

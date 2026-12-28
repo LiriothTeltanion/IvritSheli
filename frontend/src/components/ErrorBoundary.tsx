@@ -10,10 +10,11 @@ import { Icon } from './Icon';
 
 interface ErrorBoundaryState { failed: boolean; message: string; }
 
-function LocalizedErrorFallback({ message }: { message: string }): React.JSX.Element {
+function LocalizedErrorFallback({ section }: { section: boolean }): React.JSX.Element {
   const { t } = useI18n();
+  const Tag = section ? 'section' : 'main';
   return (
-    <main className="fatal-error">
+    <Tag className={`fatal-error ${section ? 'fatal-error--section card' : ''}`}>
       <div className="fatal-error__icon"><Icon name="bug" size={38} /></div>
       <h1>{t('unexpectedProblem')}</h1>
       {/*
@@ -24,11 +25,11 @@ function LocalizedErrorFallback({ message }: { message: string }): React.JSX.Ele
       */}
       <p>{t('unexpectedProblemDetail')}</p>
       <button type="button" className="primary-button" onClick={() => window.location.reload()}>{t('reloadSafely')}</button>
-    </main>
+    </Tag>
   );
 }
 
-export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBoundaryState> {
+export class ErrorBoundary extends Component<{ children: ReactNode; /** Only this part failed: the menu and the rest stay usable. */ section?: boolean }, ErrorBoundaryState> {
   state: ErrorBoundaryState = { failed: false, message: '' };
 
   static getDerivedStateFromError(error: Error): ErrorBoundaryState {
@@ -42,6 +43,6 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, ErrorBound
 
   render(): ReactNode {
     if (!this.state.failed) return this.props.children;
-    return <LocalizedErrorFallback message={this.state.message} />;
+    return <LocalizedErrorFallback section={this.props.section ?? false} />;
   }
 }
