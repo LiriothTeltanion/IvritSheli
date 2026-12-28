@@ -819,7 +819,7 @@ export function SettingsPanel({
         <section className="card bug-card">
           <header className="section-heading"><div><span className="eyebrow"><Icon name="bug" size={15} /> {t('localDiagnostics')}</span><h2>{t('reportBug')}</h2></div></header>
           <form onSubmit={(event) => { void report(event); }}>
-            <div className="glass-field">
+            <label className="glass-field">
               <span>{t('titleLabel')}</span>
               <input
                 className="glass-input"
@@ -828,8 +828,8 @@ export function SettingsPanel({
                 required
                 disabled={readOnly}
               />
-            </div>
-            <div className="glass-field">
+            </label>
+            <label className="glass-field">
               <span>{t('descriptionLabel')}</span>
               <textarea
                 className="glass-textarea"
@@ -838,7 +838,7 @@ export function SettingsPanel({
                 required
                 disabled={readOnly}
               />
-            </div>
+            </label>
             <button type="submit" className="secondary-button" disabled={readOnly || !bugTitle.trim() || !bugDescription.trim()} title={readOnly ? readOnlyReason : undefined}><Icon name="bug" size={17} /> {t('storeLocalReport')}</button>
           </form>
         </section>

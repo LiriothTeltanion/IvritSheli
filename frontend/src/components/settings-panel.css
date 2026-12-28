@@ -12,7 +12,7 @@
   display: flex;
   gap: 0.5rem;
   padding: 0.5rem;
-  background: rgba(8, 22, 38, 0.4);
+  background: rgb(var(--panel-rgb) / 0.4);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 1rem;
   margin-bottom: 2rem;
@@ -363,10 +363,11 @@
 
 .settings-hero-status {
   position: absolute;
-  bottom: 2px;
-  right: 2px;
-  width: 16px;
-  height: 16px;
+  /* On the rim of the round frame, not on the corner of the box around it. */
+  inset-block-end: 11%;
+  inset-inline-end: 11%;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   border: 2px solid var(--bg);
 }

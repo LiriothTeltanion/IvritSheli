@@ -3,7 +3,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n';
-import { ShoreshTreeViewer } from './ShoreshTreeViewer';
+import { rootFamilyOf, ShoreshTreeViewer } from './ShoreshTreeViewer';
 
 describe('ShoreshTreeViewer', () => {
   it('renders root letters and word family members correctly', () => {
@@ -44,5 +44,14 @@ describe('ShoreshTreeViewer', () => {
 
     expect(screen.getByText(/1\. פָּעַל/i)).toBeInTheDocument();
     expect(screen.getByText(/2\. פִּעֵל/i)).toBeInTheDocument();
+  });
+
+  it('never claims an unrelated root for a word that has none on file', () => {
+    expect(rootFamilyOf(null, 'שָׁלוֹם')).toBeNull();
+    expect(rootFamilyOf('ש-ל-מ', 'שָׁלוֹם')).toBeNull();
+    expect(rootFamilyOf(null, 'מִכְתָּב')).toBe('כ-ת-ב');
+    expect(rootFamilyOf('כתב')).toBe('כ-ת-ב');
+    render(<I18nProvider><ShoreshTreeViewer initialRoot="" locale="en" /></I18nProvider>);
+    expect(screen.getByText(/examples to explore, not the root of this word/)).toBeInTheDocument();
   });
 });

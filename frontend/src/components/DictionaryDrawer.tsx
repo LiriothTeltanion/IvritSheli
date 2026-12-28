@@ -16,7 +16,7 @@ import { createHebrewUtterance } from '../voicePreference';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { HebrewText } from './HebrewText';
 import { Icon } from './Icon';
-import { ShoreshTreeViewer } from './ShoreshTreeViewer';
+import { rootFamilyOf, ShoreshTreeViewer } from './ShoreshTreeViewer';
 
 function safeExternalUrl(value: string | null): string | null {
   if (!value) return null;
@@ -422,7 +422,8 @@ export function DictionaryDrawer({ word, initialEntryId, onClose, onOpenWord, on
 
             <section className="drawer-section dictionary-shoresh-section">
               <ShoreshTreeViewer
-                initialRoot={entry.root || 'כ-ת-ב'}
+                key={entry.id}
+                initialRoot={rootFamilyOf(entry.root, entry.word) ?? ''}
                 locale={locale}
                 onWordClick={onOpenWord}
               />

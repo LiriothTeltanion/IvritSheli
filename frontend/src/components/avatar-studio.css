@@ -55,6 +55,9 @@
 
 .settings-accounts-item__avatar { inline-size: 42px; block-size: 42px; border-radius: 50%; object-fit: cover; }
 
+/* Inside a settings card there is only room for one column. */
+.settings-card .avatar-studio { grid-template-columns: minmax(0, 1fr); }
+.settings-card .avatar-studio__stage { position: static; }
 @container (max-width: 620px) { .avatar-studio__stage { position: static; } }
 @media (max-width: 760px) {
   .avatar-studio { grid-template-columns: minmax(0, 1fr); }

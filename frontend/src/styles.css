@@ -105,6 +105,13 @@
   --sidebar-width: 268px;
   --topbar-height: 76px;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Raised panels. Every panel reads these, so none stays dark in the light theme. */
+  --panel-rgb: 8 22 38;
+  --panel-deep-rgb: 4 13 24;
+  --panel-text: #ffffff;
+  --panel-muted: #94a3b8;
+  --panel-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --panel-inset: inset 0 0 30px rgba(0, 0, 0, 0.4);
 }
 
 :root[data-theme="light"] {
@@ -135,6 +142,12 @@
   --green-fill: #4fd99b;
   --shadow: 0 24px 70px rgba(44, 78, 100, 0.14);
   --shadow-soft: 0 14px 32px rgba(44, 78, 100, 0.1);
+  --panel-rgb: 255 253 247;
+  --panel-deep-rgb: 238 245 243;
+  --panel-text: #172033;
+  --panel-muted: #4b5d70;
+  --panel-shadow: 0 14px 34px rgba(92, 72, 40, 0.14);
+  --panel-inset: inset 0 0 24px rgba(15, 118, 110, 0.1);
 }
 
 * { box-sizing: border-box; }
@@ -515,7 +528,7 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .dictionary-result__main > p { color: var(--text-soft); line-height: 1.5; }
 .dictionary-result__practice { flex: 1 0 100%; width: 100%; min-height: 44px; }
 .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
-.tag-row span { padding: 5px 7px; border-radius: 8px; background: var(--surface-hover); color: var(--text-muted); font-size: var(--text-2xs); }
+.tag-row span { padding: 5px 7px; border-radius: 8px; background: var(--surface-hover); color: var(--text-soft); font-size: var(--text-2xs); }
 .root-tag { color: var(--teal) !important; }
 .collection-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .collection-card { padding: 18px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface-soft); transition: transform .2s, border-color .2s; }
@@ -792,7 +805,7 @@ legend {
 .theme-cards button {
   border: 1px solid rgba(34, 211, 238, 0.18) !important;
   border-radius: 14px !important;
-  background: rgba(8, 22, 38, 0.6) !important;
+  background: rgb(var(--panel-rgb) / 0.6) !important;
   backdrop-filter: blur(16px) !important;
   color: var(--text-soft) !important;
   padding: 12px 14px !important;
@@ -820,7 +833,7 @@ legend {
 .theme-cards button.active {
   border-color: var(--cyan) !important;
   background: linear-gradient(135deg, rgba(20, 184, 166, 0.22), rgba(6, 182, 212, 0.12)) !important;
-  color: #ffffff !important;
+  color: var(--panel-text) !important;
   box-shadow: 0 0 16px rgba(34, 211, 238, 0.25), inset 0 0 0 1px rgba(34, 211, 238, 0.4) !important;
 }
 
@@ -836,7 +849,7 @@ legend {
 .theme-cards button strong {
   font-size: 0.9rem !important;
   font-weight: 750 !important;
-  color: #ffffff !important;
+  color: var(--panel-text) !important;
 }
 
 .theme-setting {
@@ -5053,7 +5066,7 @@ body,
   gap: 8px;
   margin: 1.25rem 0 1.5rem;
   padding: 6px;
-  background: rgba(8, 22, 38, 0.65);
+  background: rgb(var(--panel-rgb) / 0.65);
   border: 1px solid rgba(34, 211, 238, 0.18);
   border-radius: 99rem;
   backdrop-filter: blur(16px);
@@ -5111,18 +5124,18 @@ body,
 .curriculum-track-setting > p,
 .learner-mode-setting > p {
   margin: 0 0 0.6rem !important;
-  color: #94a3b8 !important;
+  color: var(--panel-muted) !important;
   font-size: 0.82rem !important;
   line-height: 1.45 !important;
 }
 
 .settings-card {
-  background: rgba(8, 22, 38, 0.65) !important;
+  background: rgb(var(--panel-rgb) / 0.65) !important;
   border: 1px solid rgba(34, 211, 238, 0.18) !important;
   border-radius: 20px !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: var(--panel-shadow) !important;
   padding: 1.6rem !important;
   display: flex !important;
   flex-direction: column !important;
@@ -5131,10 +5144,10 @@ body,
 
 .settings-card select,
 .settings-card input[type="text"] {
-  background: rgba(4, 13, 24, 0.8) !important;
+  background: rgb(var(--panel-deep-rgb) / 0.8) !important;
   border: 1px solid rgba(34, 211, 238, 0.22) !important;
   border-radius: 12px !important;
-  color: #ffffff !important;
+  color: var(--panel-text) !important;
   padding: 11px 14px !important;
   font-size: 0.92rem !important;
   transition: border-color 0.2s, box-shadow 0.2s !important;
@@ -5160,7 +5173,7 @@ body,
   padding: 6px 14px !important;
   border-radius: 99rem !important;
   border: 1px solid rgba(34, 211, 238, 0.2) !important;
-  background: rgba(8, 22, 38, 0.6) !important;
+  background: rgb(var(--panel-rgb) / 0.6) !important;
   color: var(--text-soft) !important;
   font-size: 0.85rem !important;
   display: inline-flex !important;
@@ -5248,7 +5261,7 @@ body,
   gap: 8px;
   margin: 1.25rem 0 1.5rem;
   padding: 6px;
-  background: rgba(8, 22, 38, 0.65);
+  background: rgb(var(--panel-rgb) / 0.65);
   border: 1px solid rgba(34, 211, 238, 0.18);
   border-radius: 99rem;
   backdrop-filter: blur(16px);
@@ -5306,18 +5319,18 @@ body,
 .curriculum-track-setting > p,
 .learner-mode-setting > p {
   margin: 0 0 0.6rem !important;
-  color: #94a3b8 !important;
+  color: var(--panel-muted) !important;
   font-size: 0.82rem !important;
   line-height: 1.45 !important;
 }
 
 .settings-card {
-  background: rgba(8, 22, 38, 0.65) !important;
+  background: rgb(var(--panel-rgb) / 0.65) !important;
   border: 1px solid rgba(34, 211, 238, 0.18) !important;
   border-radius: 20px !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35) !important;
+  box-shadow: var(--panel-shadow) !important;
   padding: 1.6rem !important;
   display: flex !important;
   flex-direction: column !important;
@@ -5326,10 +5339,10 @@ body,
 
 .settings-card select,
 .settings-card input[type="text"] {
-  background: rgba(4, 13, 24, 0.8) !important;
+  background: rgb(var(--panel-deep-rgb) / 0.8) !important;
   border: 1px solid rgba(34, 211, 238, 0.22) !important;
   border-radius: 12px !important;
-  color: #ffffff !important;
+  color: var(--panel-text) !important;
   padding: 11px 14px !important;
   font-size: 0.92rem !important;
   transition: border-color 0.2s, box-shadow 0.2s !important;
@@ -5355,7 +5368,7 @@ body,
   padding: 6px 14px !important;
   border-radius: 99rem !important;
   border: 1px solid rgba(34, 211, 238, 0.2) !important;
-  background: rgba(8, 22, 38, 0.6) !important;
+  background: rgb(var(--panel-rgb) / 0.6) !important;
   color: var(--text-soft) !important;
   font-size: 0.85rem !important;
   display: inline-flex !important;
@@ -5368,7 +5381,7 @@ body,
 .coach-scenario-pill:hover {
   border-color: var(--teal) !important;
   background: rgba(34, 211, 238, 0.12) !important;
-  color: #ffffff !important;
+  color: var(--panel-text) !important;
   transform: translateY(-2px) !important;
 }
 

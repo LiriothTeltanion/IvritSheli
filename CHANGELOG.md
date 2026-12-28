@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Settings, the memory curve, the root tree and the coach scenes are readable in the light theme. Their dark colours were
+  written in place, so they showed dark text on dark cards; they now follow the theme and a test keeps it that way. The
+  portrait gallery in Settings is no longer cut off.
+- The dictionary no longer shows the root of "to write" as if it belonged to every word. A family is presented as the
+  word's own only when it is, and as an example otherwise.
+- The skill map, word labels and bug report fields meet the accessibility checks in both themes.
 - Made avatars now look like one painting. Hair, hats, glasses, earrings and collars cast soft shadows on the person, a
   kippah rests on the hair, short hair shows under a hat, wide faces get wider hair, and dark skin keeps its features.
   Small pieces are shown close up in the maker, and prizes not yet earned are easier to see.

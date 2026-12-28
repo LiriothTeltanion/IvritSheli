@@ -87,6 +87,18 @@ export const SHORESH_DATABASE: Record<string, ShoreshFamily> = {
   },
 };
 
+const lettersOnly = (text: string): string => text.normalize('NFD').replace(/[^\u05D0-\u05EA]/g, '');
+
+/** The family a word really belongs to: by its recorded root, or because the word is listed in one. Otherwise null. */
+export function rootFamilyOf(root: string | null | undefined, word = ''): string | null {
+  const letters = lettersOnly(root ?? '');
+  const bare = lettersOnly(word);
+  const match = Object.entries(SHORESH_DATABASE).find(([key, family]) => (
+    letters ? lettersOnly(key) === letters : bare !== '' && family.words.some((item) => lettersOnly(item.hebrew) === bare)
+  ));
+  return match?.[0] ?? null;
+}
+
 interface ShoreshTreeViewerProps {
   initialRoot?: string;
   locale: Locale;
@@ -116,7 +128,8 @@ export function ShoreshTreeViewer({
   locale,
   onWordClick,
 }: ShoreshTreeViewerProps): React.JSX.Element {
-  const [selectedRootKey, setSelectedRootKey] = useState<string>(initialRoot);
+  const ownRoot = rootFamilyOf(initialRoot);
+  const [selectedRootKey, setSelectedRootKey] = useState<string>(ownRoot ?? 'כ-ת-ב');
   const [activeTab, setActiveTab] = useState<'tree' | 'binyanim'>('tree');
 
   const currentFamily = SHORESH_DATABASE[selectedRootKey] || SHORESH_DATABASE['כ-ת-ב']!;
@@ -124,7 +137,8 @@ export function ShoreshTreeViewer({
   const labels = {
     en: {
       title: 'Shoresh Root Tree',
-      subtitle: '80% of Hebrew words grow from 3-consonant roots. Explore word families:',
+      subtitle: 'Many Hebrew words grow from a three-letter root. This is the family of this word:',
+      example: 'Many Hebrew words grow from a three-letter root. These families are examples to explore, not the root of this word.',
       rootLabel: 'Consonantal Root',
       treeTab: '🌿 Word Family Tree',
       binyanTab: '🏛️ Binyanim (Verb Matrix)',
@@ -138,7 +152,8 @@ export function ShoreshTreeViewer({
     },
     es: {
       title: 'Árbol de Raíces (Shorashim)',
-      subtitle: 'El 80% de las palabras hebreas nacen de raíces de 3 consonantes. Explora sus familias:',
+      subtitle: 'Muchas palabras hebreas nacen de una raíz de tres letras. Esta es la familia de esta palabra:',
+      example: 'Muchas palabras hebreas nacen de una raíz de tres letras. Estas familias son ejemplos para explorar, no la raíz de esta palabra.',
       rootLabel: 'Raíz Consonántica',
       treeTab: '🌿 Árbol de Palabras',
       binyanTab: '🏛️ Binyanim (Matriz Verbal)',
@@ -152,7 +167,8 @@ export function ShoreshTreeViewer({
     },
     he: {
       title: 'עץ שורשים ומשפחות מילים',
-      subtitle: '80% מהמילים בעברית צומחות משורש תלת-עיצורי. חקרו את המשפחה:',
+      subtitle: 'מילים רבות בעברית צומחות משורש של שלוש אותיות. זו המשפחה של המילה הזאת:',
+      example: 'מילים רבות בעברית צומחות משורש של שלוש אותיות. המשפחות כאן הן דוגמאות, לא השורש של המילה הזאת.',
       rootLabel: 'שורש',
       treeTab: '🌿 עץ מילים',
       binyanTab: '🏛️ שבעת הבניינים',
@@ -174,16 +190,17 @@ export function ShoreshTreeViewer({
             <Icon name="sparkles" size={14} />
             <span>{labels.title}</span>
           </span>
-          <p>{labels.subtitle}</p>
+          <p>{ownRoot && selectedRootKey === ownRoot ? labels.subtitle : labels.example}</p>
         </div>
 
         {/* Root Selector Pills */}
-        <div className="shoresh-selector" role="tablist" aria-label={labels.rootLabel}>
+        <div className="shoresh-selector" role="group" aria-label={labels.rootLabel}>
           {Object.keys(SHORESH_DATABASE).map((rootKey) => (
             <button
               key={rootKey}
               type="button"
               className={`shoresh-pill ${rootKey === selectedRootKey ? 'is-active' : ''}`}
+              aria-pressed={rootKey === selectedRootKey}
               onClick={() => setSelectedRootKey(rootKey)}
             >
               <span dir="rtl" lang="he">{rootKey}</span>
