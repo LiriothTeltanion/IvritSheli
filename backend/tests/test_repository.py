@@ -204,6 +204,11 @@ def test_real_life_mission_rewards_success_and_reflection(repository: LearningRe
     assert completed["mission"]["success"] == 1
     assert completed["xp_awarded"] == 127
 
+    again = repository.complete_mission(mission["id"], {"success": True, "confidence_after": 4})
+    assert again["xp_awarded"] == 0
+    assert again["xp"]["total"] == completed["xp"]["total"]
+    assert again["mission"]["completed_at"] == completed["mission"]["completed_at"]
+
 
 def test_repository_search_and_explainable_recommendations(repository: LearningRepository) -> None:
     repository.create_item({"hebrew_text": "פגישה", "translation_en": "meeting", "priority": 0.9})

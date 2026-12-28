@@ -134,6 +134,23 @@ MAX_PORTABLE_IMPORT_ROWS = 250_000
 PORTABLE_IMPORT_RESET_ONLY_TABLES = ("learning_core_idempotency",)
 
 
+def _require_readable_dates(table: str, row: Mapping[str, Any]) -> None:
+    """Refuse an imported row whose dates could not be read back later.
+
+    Raises:
+        ValueError: If a date column holds anything but an ISO 8601 date.
+    """
+    for column, value in row.items():
+        if value is None or not column.endswith("_at"):
+            continue
+        try:
+            datetime.fromisoformat(str(value))
+        except ValueError as error:
+            raise ValueError(
+                f"Learner export table {table} contains an unreadable date in {column}"
+            ) from error
+
+
 def utc_now() -> datetime:
     """Return the current UTC timestamp.
 
@@ -2662,6 +2679,7 @@ class LearningRepository:
                         raise ValueError(
                             f"Learner export table {table} contains a non-scalar value"
                         )
+                    _require_readable_dates(table, raw_row)
                     clean_rows.append(dict(raw_row))
                 total_rows += len(clean_rows)
                 if total_rows > MAX_PORTABLE_IMPORT_ROWS:
@@ -3873,11 +3891,19 @@ class LearningRepository:
         if not 1 <= confidence <= 5:
             raise ValueError("confidence_after must be between 1 and 5")
         with self.database.transaction() as connection:
-            exists = connection.execute(
-                "SELECT id FROM missions WHERE id = ?", (mission_id,)
+            stored = connection.execute(
+                "SELECT completed_at FROM missions WHERE id = ?", (mission_id,)
             ).fetchone()
-            if exists is None:
+            if stored is None:
                 raise KeyError(f"Mission {mission_id} not found")
+            if stored["completed_at"] is not None:
+                # A mission pays once. Sending it again returns it as it is.
+                total_xp = self._total_xp(connection)
+                return {
+                    "mission": self.get_mission(mission_id),
+                    "xp_awarded": 0,
+                    "xp": {"total": total_xp, **level_progress(total_xp)},
+                }
             success = bool(payload.get("success", False))
             now = iso_now()
             connection.execute(

@@ -12,9 +12,10 @@ type Rgb = readonly [number, number, number];
 const PIECE_SIZE = 362;
 const FOLDER = '/assets/avatars/kit/';
 
-const SKIN: readonly Rgb[] = [[250, 206, 176], [240, 186, 148], [226, 164, 120], [204, 142, 98], [172, 112, 74], [136, 84, 54], [104, 64, 42], [78, 48, 34]];
+const SKIN: readonly Rgb[] = [[250, 206, 176], [240, 186, 148], [226, 164, 120], [204, 142, 98], [176, 114, 76], [146, 92, 60], [120, 75, 51], [97, 61, 45]];
 /** The colour the faces were painted in. */
 const PAINTED_SKIN: Rgb = [214, 142, 98];
+const SHEEN: Rgb = [92, 74, 62];
 const HAIR: readonly Rgb[] = [[28, 22, 26], [62, 38, 24], [112, 68, 38], [166, 104, 50], [222, 172, 84], [242, 222, 174], [182, 70, 38], [142, 146, 158], [238, 240, 246], [32, 178, 164], [226, 86, 156], [110, 92, 214]];
 const CLOTH: readonly Rgb[] = [[31, 143, 134], [217, 89, 59], [232, 169, 58], [52, 89, 168], [122, 63, 143], [47, 107, 69], [241, 236, 225], [44, 52, 64], [194, 58, 94], [95, 183, 212]];
 const SCENES = [
@@ -37,8 +38,16 @@ const PLACES = [
   'weather.summer', 'food.tea', 'time.day', 'transport.map', 'weather.wind', 'services.post_office', 'home.bed', 'places.israel',
 ] as const;
 /** Hats that press the hair down, with the line (in piece pixels) above which no hair may show. */
-const HAT_BRIM: Readonly<Record<number, number>> = { 1: 92, 2: 129, 3: 134, 4: 140, 9: 133, 10: 125, 11: 146, 12: 143, 13: 156, 14: 142, 15: 136, 16: 152, 17: 137, 18: 146, 19: 138, 22: 136, 23: 146, 24: 136 };
+const HAT_BRIM: Readonly<Record<number, number>> = { 2: 129, 3: 134, 4: 140, 9: 133, 10: 125, 11: 146, 12: 143, 13: 156, 14: 142, 15: 136, 16: 152, 17: 137, 18: 146, 19: 138, 22: 136, 23: 146, 24: 136 };
 const HEADSCARF = 5;
+const KIPPAH = 1;
+/** Where the top of the head is under each hairstyle (in piece pixels), leaving buns out. The kippah rests there. */
+const HAIR_CROWN = [59, 26, 16, 22, 29, 12, 12, 24, 14, 50, 21, 16, 14, 8, 14, 7, 6, 52, 6, 8, 6, 12, 14, 24, 12] as const;
+/** Short hairstyles end above every brim. Under a hat they sit this much lower, so the person does not look bald. */
+const SHORT_HAIR: ReadonlySet<number> = new Set([1, 2, 3, 4, 8, 9, 11]);
+const PRESSED = 30;
+/** Faces wider than the mannequin, and how much wider their hair, hat and beard have to be. */
+const FACE_WIDTH: Readonly<Record<number, number>> = { 3: 1.02, 6: 1.02, 15: 1.045, 17: 1.03, 18: 1.06 };
 
 /** Part name and how many options it has, in recipe order. */
 export const AVATAR_PARTS = [
@@ -176,11 +185,13 @@ export function paintPixels(pixels: Uint8ClampedArray, { kind, color }: Paint): 
     if (kind === 'skin') {
       const weight = r > b ? ramp(saturation, 0.16, 0.34) : 0;
       if (!weight) continue;
+      const sheen = ramp((r * 0.3 + g * 0.59 + b * 0.11) / 255, 0.6, 0.95) * ramp(color[0], 190, 90);
       for (let channel = 0; channel < 3; channel += 1) {
         const old = pixels[at + channel]!;
         const lit = (old / 255) * (color[channel]! / PAINTED_SKIN[channel]!);
         // A soft shoulder instead of a hard limit: light skin keeps its modelling in the highlights.
-        const next = 255 * (lit < 0.74 ? lit : 0.74 + 0.26 * Math.tanh((lit - 0.74) / 0.3));
+        // Dark skin gets its light back as a soft sheen, or the nose and cheeks would disappear.
+        const next = 255 * (lit < 0.74 ? lit : 0.74 + 0.26 * Math.tanh((lit - 0.74) / 0.3)) + sheen * SHEEN[channel]!;
         pixels[at + channel] = old + (next - old) * weight;
       }
       continue;
@@ -269,6 +280,22 @@ async function drawScene(context: CanvasRenderingContext2D, { scene, place }: Av
   context.drawImage(small, 0, 0, size, size);
 }
 
+/** A soft shadow in piece pixels: how far down it falls, how blurred it is and how dark. */
+interface Shadow { drop: number; blur: number; strength: number }
+
+/** Paints only the shadow of a piece, and only over what is already painted. The piece itself is drawn outside the canvas. */
+function castShadow(brush: CanvasRenderingContext2D, part: HTMLCanvasElement, { drop, blur, strength }: Shadow, unit: number, x: number, y: number, across: number, down: number): void {
+  const away = brush.canvas.width * 2;
+  brush.save();
+  brush.globalCompositeOperation = 'source-atop';
+  brush.shadowColor = `rgb(44 16 12 / ${strength})`;
+  brush.shadowBlur = blur * unit;
+  brush.shadowOffsetX = away;
+  brush.shadowOffsetY = drop * unit;
+  brush.drawImage(part, x - away, y, across, down);
+  brush.restore();
+}
+
 async function drawFigure(context: CanvasRenderingContext2D, recipe: AvatarRecipe, size: number): Promise<void> {
   const unit = size / PIECE_SIZE;
   const hairPaint: Paint = { kind: 'hair', color: HAIR[recipe.hairColor]! };
@@ -284,33 +311,70 @@ async function drawFigure(context: CanvasRenderingContext2D, recipe: AvatarRecip
     recipe.glasses ? layer(piece('glasses', recipe.glasses), size) : none,
     recipe.hat ? layer(piece('hat', recipe.hat), size) : none,
   ]);
+  // The person is built alone, so each piece can cast its shadow on the pieces below it and never on the place behind.
+  const [person, brush] = canvasOf(size);
+  const width = size * (FACE_WIDTH[recipe.face] ?? 1);
+  const left = (size - width) / 2;
+  // The same shadow hides far more on dark skin, so there it is lighter.
+  const depth = ramp(SKIN[recipe.skin]![0], 40, 190);
+  const soften = ({ drop, blur, strength }: Shadow): Shadow => ({ drop, blur, strength: strength * depth });
+  /** Lays a piece over the person with the soft shadow it would cast there. */
+  const wear = (part: HTMLCanvasElement, shadow: Shadow, x = 0, y = 0, across = size, down = size): void => {
+    castShadow(brush, part, soften(shadow), unit, x, y, across, down);
+    brush.drawImage(part, x, y, across, down);
+  };
   // A little more forehead under the hair, so no line of background shows between the two.
-  if (hair) context.drawImage(face, size * 0.27, 0, size * 0.46, size * 0.4, size * 0.27, -9 * unit, size * 0.46, size * 0.4);
-  for (const part of [face, clothes, beard, earrings]) if (part) context.drawImage(part, 0, 0);
+  if (hair) for (const rise of [20, 9]) brush.drawImage(face, size * 0.27, 0, size * 0.46, size * 0.4, size * 0.27, -rise * unit, size * 0.46, size * 0.4);
+  brush.drawImage(face, 0, 0);
+  // The head shades the neck, and the collar shades it from the other side.
+  const neck = brush.createLinearGradient(0, 262 * unit, 0, 330 * unit);
+  neck.addColorStop(0, 'rgb(44 16 12 / 0)');
+  neck.addColorStop(0.35, `rgb(44 16 12 / ${0.26 * depth})`);
+  neck.addColorStop(1, `rgb(44 16 12 / ${0.06 * depth})`);
+  brush.save();
+  brush.globalCompositeOperation = 'source-atop';
+  brush.fillStyle = neck;
+  brush.fillRect(0, 0, size, size);
+  brush.restore();
+  wear(clothes, { drop: -4, blur: 16, strength: 0.6 });
+  if (beard) wear(beard, { drop: 3, blur: 7, strength: 0.3 }, left, 0, width);
+  if (earrings) wear(earrings, { drop: 4, blur: 5, strength: 0.38 }, left, 0, width);
   if (hair) {
     const brim = (HAT_BRIM[recipe.hat] ?? 0) * unit;
-    context.save();
-    if (brim) {
+    const lower = brim && SHORT_HAIR.has(recipe.hair) ? PRESSED * unit : 0;
+    brush.save();
+    if (lower) {
+      brush.beginPath();
+      brush.rect(size * 0.2, brim, size * 0.6, size);
+      brush.clip();
+    } else if (brim) {
       // Hair leaves a hat at the brim and falls away on both sides, so long hair never ends in a straight cut.
-      context.beginPath();
-      context.moveTo(0, size);
-      context.bezierCurveTo(0, brim + 150 * unit, size * 0.05, brim + 14 * unit, size * 0.25, brim);
-      context.lineTo(size * 0.75, brim);
-      context.bezierCurveTo(size * 0.95, brim + 14 * unit, size, brim + 150 * unit, size, size);
-      context.clip();
+      brush.beginPath();
+      brush.moveTo(0, size);
+      brush.bezierCurveTo(0, brim + 150 * unit, size * 0.05, brim + 14 * unit, size * 0.25, brim);
+      brush.lineTo(size * 0.75, brim);
+      brush.bezierCurveTo(size * 0.95, brim + 14 * unit, size, brim + 150 * unit, size, size);
+      brush.clip();
     }
-    // The same hair, darker and a little lower, is the shadow it casts on the forehead.
-    const [shadow, brush] = canvasOf(size);
-    brush.drawImage(hair, 0, 0);
-    brush.globalCompositeOperation = 'source-atop';
-    brush.fillStyle = 'rgb(0 0 0 / .5)';
-    brush.fillRect(0, 0, size, size);
-    const depth = 130 * unit;
-    context.drawImage(shadow, 0, 0, size, depth, 0, 9 * unit, size, depth);
-    context.drawImage(hair, 0, 0);
-    context.restore();
+    // Hair closes in on the face and the neck, so both get darker towards it.
+    castShadow(brush, hair, soften({ drop: 6, blur: 46, strength: 0.62 }), unit, left, lower, width, size);
+    wear(hair, { drop: 7, blur: 14, strength: 0.66 }, left, lower, width);
+    brush.restore();
   }
-  for (const part of [glasses, hat]) if (part) context.drawImage(part, 0, 0);
+  if (glasses) wear(glasses, { drop: 7, blur: 8, strength: 0.6 }, left, 0, width);
+  if (hat && recipe.hat === KIPPAH) {
+    // A kippah rests on the crown, over the hair, whatever the hairstyle.
+    const across = width * (hair ? 0.8 : 0.94);
+    const down = size * (hair ? 0.8 : 0.94);
+    const top = HAIR_CROWN[bare ? 0 : recipe.hair]! - (hair ? 5 : 1);
+    wear(hat, { drop: 4, blur: 7, strength: 0.5 }, (size - across) / 2, (top - 59 * (down / size)) * unit, across, down);
+  } else if (hat) wear(hat, { drop: 13, blur: 26, strength: 0.86 }, left, 0, width);
+  context.save();
+  context.shadowColor = 'rgb(8 14 24 / .34)';
+  context.shadowBlur = 16 * unit;
+  context.shadowOffsetY = 4 * unit;
+  context.drawImage(person, 0, 0);
+  context.restore();
 }
 
 /** One small prize on a shoulder, inside the circle every frame cuts and clear of the level medal. */

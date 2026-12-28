@@ -40,7 +40,7 @@ from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from ivrit_sheli import __version__
 from ivrit_sheli.ai_engine import AIEngine
-from ivrit_sheli.api_dictionary import register_dictionary_routes
+from ivrit_sheli.api_dictionary import RowId, register_dictionary_routes
 from ivrit_sheli.audio import MAX_AUDIO_BYTES, AudioProviderError, AudioService
 from ivrit_sheli.auth import (
     AuthenticationCapacityError,
@@ -1894,7 +1894,7 @@ def register_routes(app: FastAPI) -> None:
         return {"items": repository_for(request).list_items(limit, q)}
 
     @app.get(f"{API_PREFIX}/items/{{item_id}}")
-    def get_item(request: Request, item_id: int) -> dict[str, Any]:
+    def get_item(request: Request, item_id: RowId) -> dict[str, Any]:
         return repository_for(request).get_item(item_id)
 
     @app.post(f"{API_PREFIX}/items", status_code=201)
@@ -1916,7 +1916,7 @@ def register_routes(app: FastAPI) -> None:
             "mastery_desc",
         ] = "last_activity_desc",
         limit: int = Query(default=200, ge=1, le=500),
-        offset: int = Query(default=0, ge=0),
+        offset: int = Query(default=0, ge=0, le=1_000_000),
     ) -> dict[str, Any]:
         """Return one bounded page from the tenant-scoped saved-word registry."""
         return repository_for(request).registry_items(
@@ -1935,7 +1935,7 @@ def register_routes(app: FastAPI) -> None:
         return {"items": repository_for(request).next_reviews(limit)}
 
     @app.post(f"{API_PREFIX}/reviews/{{item_id}}")
-    def submit_review(request: Request, item_id: int, payload: ReviewPayload) -> dict[str, Any]:
+    def submit_review(request: Request, item_id: RowId, payload: ReviewPayload) -> dict[str, Any]:
         return repository_for(request).submit_review(item_id, payload.model_dump())
 
     @app.get(f"{API_PREFIX}/recommendations")
@@ -2415,7 +2415,7 @@ def register_routes(app: FastAPI) -> None:
 
     @app.post(f"{API_PREFIX}/missions/{{mission_id}}/complete")
     def complete_mission(
-        request: Request, mission_id: int, payload: MissionCompletionPayload
+        request: Request, mission_id: RowId, payload: MissionCompletionPayload
     ) -> dict[str, Any]:
         return repository_for(request).complete_mission(mission_id, payload.model_dump())
 
