@@ -16,7 +16,8 @@
   behind the person, a trophy on the shoulder, 35 stickers, 24 lights and 24 more painted places. With them there are 407
   rewards. Avatars saved before this change keep their look.
 - Hair no longer leaves a thin line of background above the forehead on some avatars. A celebration now plays behind its card.
-- Twenty-five more words move in a short clip: rooms, cities and services. 190 of the 240 words now have one.
+- Sixty-four more words move in a short clip: rooms, cities, services, shopping, paperwork, numbers and time. 229 of the 300
+  words now have one.
 - A hundred new profile styles, so there are now 300 rewards and every level from 2 to 100 opens something: 30 emblems, each
   a Hebrew word with its painting, its sound and what it stands for; 24 name colours; 24 medals for the level number; and 22
   celebrations that play on a new level. A celebration can be watched before it is earned, and none plays when the learner
