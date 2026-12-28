@@ -2,9 +2,22 @@
 
 - **Current private candidate:** `2.14.0`. No tag or GitHub Release exists for it.
 - Latest published source release: `2.13.0` / annotated tag `v2.13.0`, 2026-11-03.
-- Hosted staging: Render Free in Frankfurt, redeployed by hand from `main` at `d0b4242` on 2026-12-27.
+- Hosted staging in Frankfurt was verified at `811b5dc` on 2026-12-28 before the six new clips were added.
 - Still open: review of the Hebrew text by a native speaker, the first real learner, a real microphone, a screen reader
   and an iPhone.
+
+## 2026-12-28 · Six additional vocabulary clips
+
+- The vocabulary now has 235 silent clips and 300 paintings in two sizes. Fourteen candidate takes were reviewed
+  on contact sheets. Six were selected, one per word. The message icon changed shape or position in both takes,
+  so that card keeps its painted effect.
+- All six new AV1 files decoded to the end at 720 × 540 and 24 fps. A local browser fixture loaded the real
+  vocabulary component in English, Spanish and Hebrew at 390 and 1,280 CSS pixels. It checked playback, translated
+  descriptions, key and touch replay, reduced motion, and fallback paintings with video requests blocked.
+- Frontend type checking and the production build passed. Vitest passed 1,325 tests across 74 files.
+  The backend passed 510 tests locally with the separate PostgreSQL integration test skipped.
+- The prior staging check covered the public landing page in all three languages, desktop and mobile.
+  PostgreSQL was ready with 300 dictionary entries. The read-only demo returned a delayed review before 06:00 UTC.
 
 ## Executed local gate — 2026-12-27 (painted words, profile, avatar studio)
 

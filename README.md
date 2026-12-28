@@ -22,7 +22,8 @@
 </p>
 
 Every one of the **300 words** has its own painting of daily life in Israel. Point at it, touch it or press a key and it
-moves. Movement ends within five seconds, and reduced motion keeps every picture still.
+moves. **235 words** use a short, silent clip. The other 65 use effects on the painting itself.
+Movement ends within five seconds, and reduced motion keeps every picture still.
 
 ## What a learner can do
 
@@ -112,7 +113,7 @@ All pictures were captured on December 27, 2026 with the demo's sample learner. 
 - **Backend:** FastAPI and Python. A deterministic learning engine picks the day's words; spaced repetition sets review dates.
 - **Storage:** SQLite on a device, PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
 - **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
-- **Tests:** 1,834 automated tests (509 on the server, 1,325 in the interface) plus browser journeys on phone, tablet and
+- **Tests:** 1,835 automated tests (510 on the server, 1,325 in the interface) plus browser journeys on phone, tablet and
   desktop with accessibility checks. They run on every change; the [test report](TEST_REPORT.md) records each gate.
 
 A few places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the
