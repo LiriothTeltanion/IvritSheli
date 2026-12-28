@@ -93,7 +93,11 @@ def build_demo_journey(
 
     def stamp(days_ago: int, minute: int = 0) -> str:
         moment = (now - timedelta(days=days_ago)).replace(hour=6, minute=0, second=0, microsecond=0)
-        return (moment + timedelta(minutes=minute)).isoformat(timespec="seconds")
+        moment += timedelta(minutes=minute)
+        # A visitor before the usual 06:00 UTC session must never see future practice.
+        if days_ago == 0:
+            moment = min(moment, now)
+        return moment.isoformat(timespec="seconds")
 
     practised = [day for day in range(JOURNEY_DAYS - 1, -1, -1) if day not in QUIET_DAYS]
     with database.transaction() as connection:
@@ -107,16 +111,20 @@ def build_demo_journey(
                 "UPDATE learning_items SET created_at = ? WHERE id = ?", (stamp(first_day), item_id)
             )
             due = position % 9 == 4 and not mastered
+            # Starter items are due immediately. Keep real review examples ahead of them
+            # even when the daily snapshot is first built at exactly midnight UTC.
+            interval = 21 if mastered else 3
+            reviewed = stamp(1 + interval if due else position % 6)
             connection.execute(
                 """
                 UPDATE review_state SET interval_days = ?, repetitions = ?, due_at = ?, last_reviewed_at = ?
                 WHERE item_id = ?
                 """,
                 (
-                    21 if mastered else 3,
+                    interval,
                     6 if mastered else 2,
-                    stamp(0) if due else stamp(-9 if mastered else -2),
-                    stamp(position % 6),
+                    stamp(1) if due else stamp(-9 if mastered else -2),
+                    reviewed,
                     item_id,
                 ),
             )
@@ -130,7 +138,7 @@ def build_demo_journey(
                 """,
                 (
                     f"item:{item_id}", level, max(0.0, level - 0.12), max(0.0, level - 0.06),
-                    max(0.0, level - 0.2), 8 if mastered else 3, stamp(position % 6),
+                    max(0.0, level - 0.2), 8 if mastered else 3, reviewed,
                 ),
             )
         modalities = ("recognition", "listening", "production", "recognition", "speaking")

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -215,6 +215,39 @@ def test_word_progress_counts_every_reviewed_word_once(
     assert progress["total"] == sum(topic["total"] for topic in progress["categories"]) == 300
     assert progress["started"] == 1
     assert len({word["entry_id"] for topic in progress["categories"] for word in topic["words"]}) == 300
+
+
+def test_demo_review_is_due_across_the_utc_day_boundary(
+    dictionary: DictionaryStore, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A fresh demo and a cached one must both lead with a genuine review."""
+    midnight = datetime(2026, 12, 28, tzinfo=timezone.utc)
+    now = midnight
+
+    def clock() -> datetime:
+        return now
+
+    # Both the demo cache and the scheduler import their own clock reference.
+    monkeypatch.setattr("ivrit_sheli.demo_journey.utc_now", clock)
+    monkeypatch.setattr("ivrit_sheli.repository.utc_now", clock)
+    store = DemoJourneyStore(
+        lambda: [reviewed_concept(card) for card in dictionary.reviewed_cards()]
+    )
+    for offset in (-1, 0, 14, 6 * 3600 - 1, 6 * 3600, 24 * 3600):
+        now = midnight + timedelta(seconds=offset)
+        demo = CloudLearningRepository(store, "demo", "Ivrit Sheli Demo", seed_demo=True)
+        activity = demo.next_learning_core_activity()["activity"]
+        assert activity["phase"] == "delayed_review", now
+        assert activity["can_submit"] and activity["wait_until"] is None
+
+        tables = store.read_state("demo")["tables"]
+        review = next(r for r in tables["review_state"] if r["item_id"] == activity["item"]["id"])
+        due = datetime.fromisoformat(review["due_at"])
+        last = datetime.fromisoformat(review["last_reviewed_at"])
+        assert review["repetitions"] > 0
+        assert due.date() == now.date() - timedelta(days=1)
+        assert last + timedelta(days=review["interval_days"]) == due
+        assert all(datetime.fromisoformat(row["created_at"]) <= now for row in tables["attempts"])
 
 
 def test_the_demo_shows_a_journey_and_forgets_every_change(dictionary: DictionaryStore) -> None:
