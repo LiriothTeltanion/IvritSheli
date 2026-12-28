@@ -295,7 +295,7 @@ HEBREW_ALPHABET: tuple[AlphabetUnit, ...] = (
                 "v",
                 "ב",
                 "/v/",
-                ("v as in very", "v como en vaso", "ב כמו באב"),
+                ("v as in very", "v inglesa de very, con los dientes en el labio", "ב כמו באב"),
                 (
                     "Without a dagesh dot.",
                     "Sin punto daguesh.",
@@ -430,7 +430,7 @@ HEBREW_ALPHABET: tuple[AlphabetUnit, ...] = (
                 "v",
                 "ו",
                 "/v/",
-                ("v as in very", "v como en vaso", "ו כמו בוֶרֶד"),
+                ("v as in very", "v inglesa de very, con los dientes en el labio", "ו כמו בוֶרֶד"),
                 ("As a consonant.", "Como consonante.", "כעיצור."),
             ),
             _sound(

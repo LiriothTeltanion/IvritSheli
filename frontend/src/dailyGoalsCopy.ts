@@ -19,7 +19,7 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
     bonus: (xp) => `+${xp} XP when all three are done`, earned: (xp) => `All three done: +${xp} XP`,
     tasks: {
       answers: (target) => `Answer ${target} exercises`, words: (target) => `Get ${target} different words right`,
-      speaking: (target) => `Say or write ${target} words`, production: (target) => `Build ${target} sentences`,
+      speaking: (target) => target === 1 ? 'Say or write one word from memory' : `Say or write ${target} words`, production: (target) => target === 1 ? 'Build a sentence' : `Build ${target} sentences`,
     },
     chestWaiting: (xp) => `Finish the three goals to open it: +${xp} XP`, chestOpen: (xp) => `Open! +${xp} XP`, bigChestToday: 'This is the big chest.',
     bigChestIn: (left) => left === 1 ? 'The big chest is next.' : `The big chest is ${left} chests away. A rest day never sets you back.`, gems: (filled, total) => `${filled} of ${total} gems`,
@@ -30,7 +30,7 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
     bonus: (xp) => `+${xp} XP al completar los tres`, earned: (xp) => `Los tres hechos: +${xp} XP`,
     tasks: {
       answers: (target) => `Responde ${target} ejercicios`, words: (target) => `Acierta ${target} palabras distintas`,
-      speaking: (target) => `Di o escribe ${target} palabras`, production: (target) => `Forma ${target} frases`,
+      speaking: (target) => target === 1 ? 'Di o escribe una palabra de memoria' : `Di o escribe ${target} palabras`, production: (target) => target === 1 ? 'Forma una frase' : `Forma ${target} frases`,
     },
     chestWaiting: (xp) => `Completa los tres objetivos y ábrelo: +${xp} XP`, chestOpen: (xp) => `¡Abierto! +${xp} XP`, bigChestToday: 'Este es el cofre grande.',
     bigChestIn: (left) => left === 1 ? 'El siguiente es el cofre grande.' : `Faltan ${left} cofres para el grande. Descansar un día no te hace retroceder.`, gems: (filled, total) => `${filled} de ${total} gemas`,
@@ -41,7 +41,7 @@ const COPY: Record<Locale, DailyGoalsCopy> = {
     bonus: (xp) => `+${xp} XP כששלושת היעדים מושלמים`, earned: (xp) => `שלושת היעדים הושלמו: +${xp} XP`,
     tasks: {
       answers: (target) => `לענות על ${target} תרגילים`, words: (target) => `לענות נכון על ${target} מילים שונות`,
-      speaking: (target) => `לומר או לכתוב ${target} מילים`, production: (target) => `לבנות ${target} משפטים`,
+      speaking: (target) => target === 1 ? 'לומר או לכתוב מילה אחת מהזיכרון' : `לומר או לכתוב ${target} מילים`, production: (target) => target === 1 ? 'לבנות משפט' : `לבנות ${target} משפטים`,
     },
     chestWaiting: (xp) => `שלושת היעדים פותחים את התיבה: +${xp} XP`, chestOpen: (xp) => `נפתחה! +${xp} XP`, bigChestToday: 'זאת התיבה הגדולה.',
     bigChestIn: (left) => left === 1 ? 'הבאה בתור היא התיבה הגדולה.' : `עוד ${left} תיבות עד התיבה הגדולה. יום מנוחה לא מחזיר אחורה.`, gems: (filled, total) => `${filled} מתוך ${total} אבני חן`,

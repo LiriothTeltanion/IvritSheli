@@ -21,6 +21,8 @@ interface ReviewCardProps {
   /** Fires once the queue is exhausted, so a chained session can advance. */
   onComplete?: (() => void) | undefined;
   onStartPractice?: (() => void) | undefined;
+  /** Words are saved already, so an empty queue means none is due today. */
+  hasWords?: boolean | undefined;
 }
 
 export function ReviewCard({
@@ -29,6 +31,7 @@ export function ReviewCard({
   onReviewed,
   onComplete,
   onStartPractice,
+  hasWords = false,
 }: ReviewCardProps): React.JSX.Element {
   const { errorText, label, locale, t } = useI18n();
   const { readOnly, readOnlyReason } = useSessionAccess();
@@ -106,8 +109,8 @@ export function ReviewCard({
     return (
       <section className="review-shell card empty-state">
         {finished && <span className="success-orb"><Icon name="check" size={28} /></span>}
-        <h2>{t(finished ? 'sessionComplete' : 'reviewNothingYet')}</h2>
-        <p>{finished ? t('empty') : t('reviewNothingYetBody')}</p>
+        <h2>{t(finished ? 'sessionComplete' : hasWords ? 'reviewNoneDue' : 'reviewNothingYet')}</h2>
+        <p>{t(finished || hasWords ? 'reviewNoneDueBody' : 'reviewNothingYetBody')}</p>
         {onStartPractice && (
           <button type="button" className="primary-button" onClick={onStartPractice}>
             <Icon name="play" size={18} /> {t('dailyPractice')}

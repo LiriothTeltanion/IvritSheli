@@ -5,7 +5,7 @@
   </picture>
 
   <h1>Ivrit Sheli 2.14.0 — Living Hebrew for every day</h1>
-  <p><strong>Learn the Hebrew people meet in everyday life in Israel, in English, Spanish or Hebrew.</strong></p>
+  <p><strong>A web app that teaches the Hebrew of everyday life in Israel, from English, Spanish or Hebrew.<br />300 painted words that move, one short lesson a day, on a phone or a computer.</strong></p>
   <p>
     <a href="https://ivrit-sheli.onrender.com/?lang=en"><strong>Try it in English</strong></a> ·
     <a href="https://ivrit-sheli.onrender.com/?lang=es" lang="es"><strong>Probar en español</strong></a> ·
@@ -16,109 +16,135 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/showcase/words-still-2.14.0.webp">
-    <img src="assets/readme/showcase/words-in-motion-2.14.0.webp" width="900" alt="Nine moving paintings with their Hebrew words: wind bends an olive tree, a woman listens to music, a sunbird turns on a branch, two friends talk, coffee steams, a cat looks up, a girl holds a kite, two people wave hello and a stream runs over stones." />
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/showcase/word-clips-still-2.14.0.webp">
+    <img src="assets/readme/showcase/word-clips-2.14.0.webp" width="100%" alt="Twelve moving paintings with their Hebrew and English words: sea, dress, key, excited, egg, train, eye, neighborhood, dog, restaurant, umbrella and hair. A wave rolls, a yellow dress spins, a key turns and a red train pulls in." />
   </picture>
 </p>
 
-Every one of the **300 words** has its own painting of daily life in Israel. Point at it, touch it or press a key and it
-moves in a short, silent clip. If a clip cannot play, the painting moves with effects of its own.
-Movement ends within five seconds, and reduced motion keeps every picture still.
+Each of the **300 words** has its own painting and its own silent clip. Point at a picture, touch it or press a key and it
+plays. With reduced motion on, every picture stays still.
 
-## What a learner can do
-
-| | |
-|---|---|
-| **Practise every day** | Each lesson mixes the words that are due with new ones, chosen by level, goals and minutes. Exercises cover meaning, listening, speaking, spelling, dictation and whole sentences. |
-| **Write and speak** | An on-screen Hebrew keyboard with all 27 letter shapes, a feedback line that shows which letters belong, and speaking practice that asks for the word from memory. |
-| **Meet the alphabet** | 22 letters and 5 final forms, with their sound, a real word and a duel between letters that look alike. |
-| **Look anything up** | A linked dictionary in three languages, opened by topic or by search, with or without vowel points. |
-| **Work at their own level** | Guided, Explorer and Deep Dive change how much is explained. Vowel points and transliteration can stay, fade or go. |
-
-## Today
+## A lesson, step by step
 
 <p align="center">
-  <img src="assets/readme/proof/2.14.0/today-desktop-dark-en.webp" width="100%" alt="English dark-theme Today dashboard: a greeting beside a painting of poppies on green hills for the word teva, nature, and cards for a 14-day streak, level 22 and accuracy." />
+  <img src="assets/readme/showcase/lesson-meet-2.14.0.webp" width="100%" alt="First step of a lesson in the dark theme: a painting of a father in a glowing frame, the Hebrew word aba with vowel points, its sound and meaning, and the sentence My father drinks coffee." />
 </p>
 
-Today gives one clear next step. Below it are three goals sized by the learner's own minutes and counted from real
-answers, and one idea for using Hebrew away from the screen.
-
-<p align="center">
-  <img src="assets/readme/showcase/goals-2.14.0.webp" width="100%" alt="Three goals for the day with painted pictures and progress bars, two of them done, beside the idea of playing a Hebrew song and catching two known words." />
-</p>
-
-## A profile that grows with practice
-
-<p align="center">
-  <img src="assets/readme/showcase/profile-2.14.0.webp" width="100%" alt="Learner profile over a painted desert: a portrait in a pomegranate frame with a level 22 medal, the phrase kol hakavod, and totals for streak, experience, words in progress, words mastered and milestones." />
-</p>
-
-- **100 levels**, and a level from 0 to 10 for each word.
-- A **day streak** on a five-week calendar, and progress for all 300 words by topic.
-- **90 picture frames**, **40 everyday Hebrew phrases**, **22 painted scenes**, **100 profile styles** and **131 avatar extras** (hats, garlands, stickers, lights and places) to unlock. They depend on practice only and cannot be bought.
-- **24 painted trophies** won word by word: each level that any word gains is one step closer to the next.
-- **A chest for the day** when its three goals are done, and a big one every seventh time. A day off never sets a learner back.
-
-<p align="center">
-  <img src="assets/readme/showcase/trophies-2.14.0.webp" width="100%" alt="Trophy room: 333 word steps and a bar towards the next trophy, over twelve painted trophies already won, from an olive cup to a silver dove, and the dark shapes of the ones still to win." />
-</p>
-
-### Your own face
-
-<p align="center">
-  <img src="assets/readme/showcase/avatar-2.14.0.webp" width="100%" alt="Avatar studio: a smiling painted character in a red knitted hat, with a wreath of anemones behind, a ruby pomegranate trophy and a coffee sticker, next to twelve garlands and the level that opens each one." />
-</p>
-
-Pick one of 48 painted portraits or build one from painted faces, hair, clothes, hats and places. The browser stacks and
-recolours the pieces and saves a 19-character code, so **no photo is ever uploaded**.
-See [how it works](frontend/src/avatarMaker.ts).
-
-## One app, three languages
+Meet the word in a picture and a sentence. Then recall it, write it, hear it and say it.
 
 <table>
   <tr>
-    <td width="64%"><img src="assets/readme/proof/2.14.0/today-desktop-dark-he.webp" width="100%" alt="Hebrew right-to-left Today dashboard with mirrored navigation and the same painted word." /></td>
-    <td width="36%" rowspan="2"><img src="assets/readme/proof/2.14.0/today-phone-light-en.webp" width="100%" alt="English light-theme phone view of Today with the lesson button, the painted word and five named tabs." /></td>
+    <td width="50%" valign="top"><img src="assets/readme/showcase/lesson-write-2.14.0.webp" width="100%" alt="Writing step: two cups of coffee, the on-screen Hebrew keyboard, and an answer whose first four letters are marked right and whose last one is marked wrong." /></td>
+    <td width="50%" valign="top"><img src="assets/readme/showcase/lesson-listen-2.14.0.webp" width="100%" alt="Listening step: a play button, the question What did you hear, the Hebrew keyboard, and an answer with two letters right and one wrong." /></td>
   </tr>
   <tr>
-    <td><img src="assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp" width="100%" alt="English light-theme Alphabet room under a painting of a hand writing, with the seven learning tabs and the Hebrew alphabet studio." /></td>
+    <td align="center"><strong>Write it.</strong> Each letter is checked, so a near miss teaches something.</td>
+    <td align="center"><strong>Hear it.</strong> Dictation, with no hearts to lose.</td>
   </tr>
 </table>
 
-Hebrew is a real right-to-left layout, not a mirrored picture. Light and dark themes, keyboard use, visible focus and
-reduced motion are checked in the browser tests with axe.
+## 25 themes, 12 words each
 
 <p align="center">
-  <img src="assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp" width="100%" alt="English dark-theme dictionary: painted topic cards such as Greetings, Family, Transport and Health, each with the learner's progress." />
+  <img src="assets/readme/showcase/themes-2.14.0.webp" width="100%" alt="Ten of the dictionary themes as painted cards with progress bars: weather, nature, actions, communication, work, bureaucracy, getting by, housing, politeness and services." />
 </p>
 
-<details>
-<summary><strong>Play the eleven-second tour</strong></summary>
 <p align="center">
-  <img src="assets/readme/proof/2.14.0/ivrit-sheli-tour.gif" width="960" alt="Eleven-second tour that plays once: Today, the painted dictionary, the learner profile, the goals for the day and the Hebrew layout." />
+  <img src="assets/readme/showcase/colors-2.14.0.webp" width="100%" alt="The Colors theme open, with twelve painted words in Hebrew and English: red pomegranates, a blue door, green grapes, a yellow sunflower, orange pumpkins, a purple butterfly and six more." />
 </p>
-</details>
 
-All pictures were captured on December 27, 2026 with the demo's sample learner. Hashes and sizes are in the
-[visual-proof manifest](assets/readme/proof/2.14.0/manifest.json).
+The dictionary opens by theme or by search, in three languages, with or without vowel points.
 
-## How it is built
+## The alphabet, stroke by stroke
 
 <p align="center">
-  <img src="assets/readme/architecture.svg" width="100%" alt="Architecture: a React progressive web app talks to a FastAPI service, which stores learner state in SQLite on a device or PostgreSQL in the cloud." />
+  <img src="assets/readme/showcase/letter-shin-2.14.0.webp" width="100%" alt="Alphabet studio on the letter shin: its print and handwritten shapes, the letter with three numbered strokes, arrows and writing lines, a button to trace it, its two sounds and an example word." />
+</p>
+
+22 letters and 5 final forms, in print and in handwriting. A pen uncovers the real letter stroke by stroke, and then the
+learner **traces it with a finger**: each stroke is checked for its shape and its direction.
+
+## Made for the phone, in three languages
+
+<p align="center">
+  <img src="assets/readme/showcase/phones-2.14.0.webp" width="100%" alt="Three phone screens. Spanish, dark theme: choose the Hebrew for how much does this cost. English, light theme: say Jerusalem from memory. Hebrew, right to left: market words such as orange, banana, lemon and onion." />
+</p>
+
+Hebrew is a real right-to-left layout: navigation, cards and progress bars all change side.
+
+<p align="center">
+  <img src="assets/readme/showcase/hebrew-profile-2.14.0.webp" width="100%" alt="The learner profile in Hebrew with the navigation on the right: a portrait in a pomegranate frame, level 22 of 100, a field of red anemones, and totals for streak, experience and words." />
+</p>
+
+## Reasons to come back tomorrow
+
+<p align="center">
+  <img src="assets/readme/showcase/goals-2-2.14.0.webp" width="100%" alt="Goals for today, all done: answer 4 exercises, get 2 different words right and build a sentence. A carved chest is open and full of gold, with six of seven gems filled, beside children in a playground and an idea for real life." />
+</p>
+
+<p align="center">
+  <img src="assets/readme/showcase/trophies-2-2.14.0.webp" width="100%" alt="Trophy room with twelve painted trophies won, from an olive cup to a dove of peace, and the dark shapes of the twelve still to win." />
+</p>
+
+- **100 levels** for the learner, and a level from 0 to 10 for every word.
+- **Three goals a day**, sized by the minutes the learner chose, and a chest when they are done. One daily practice is enough. Every seventh chest is a big one.
+- **24 trophies** won by making words grow, plus **90 picture frames**, **40 Hebrew phrases**, **22 painted scenes**, **100 profile styles** and **131 avatar extras**. All of them come from practice; none can be bought.
+
+### A face of your own
+
+<p align="center">
+  <img src="assets/readme/showcase/avatar-3-2.14.0.webp" width="100%" alt="Twelve characters made in the avatar studio, among them a student in a kippah and round glasses, a woman with a flower crown, a doctor, a wizard, a pirate in armour and a king." />
+</p>
+
+Pick one of 48 painted portraits or build one from painted faces, hair, clothes, hats and places. It is saved as a short
+code, so **no photo is ever uploaded**.
+
+## How the learning works
+
+1. **Choose the words.** The server mixes words that are due for review with new ones, by level, goals and minutes.
+2. **Practise in eight short steps.** Meet, recall, choose, write, listen, speak, reflect and sum up.
+3. **Schedule the next review.** Spaced repetition (FSRS) brings a word back sooner after a mistake and later after a success.
+4. **Give the right amount of help.** Guided, Explorer and Deep Dive change how much is explained. Vowel points and transliteration can stay, fade or go.
+
+The rules are deterministic and run on the server, so the same answers always lead to the same plan.
+
+## Architecture
+
+<p align="center">
+  <img src="assets/readme/architecture-2.14.0.svg" width="100%" alt="Architecture: a React web app sends answers to a FastAPI server and receives lessons and progress. The server stores them in SQLite on a computer or PostgreSQL 17 in the cloud." />
 </p>
 
 - **Frontend:** React 19, TypeScript and Vite. Plain CSS with logical properties, so one stylesheet serves both directions.
-- **Backend:** FastAPI and Python. A deterministic learning engine picks the day's words; spaced repetition sets review dates.
-- **Storage:** SQLite on a device, PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
+- **Backend:** FastAPI and Python, with the learning rules kept apart from the web layer.
+- **Storage:** SQLite on a device; PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
 - **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
-- **Tests:** 1,835 automated tests (510 on the server, 1,325 in the interface) plus browser journeys on phone, tablet and
-  desktop with accessibility checks. They run on every change; the [test report](TEST_REPORT.md) records each gate.
 
-A few places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the
-[levels and rewards](backend/src/ivrit_sheli/gamification.py), the [moving pictures](frontend/src/visuals/paintedMotion.ts)
-and the [answer checks](frontend/src/practiceAnswers.ts).
+Good places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the
+[levels and rewards](backend/src/ivrit_sheli/gamification.py), the [moving pictures](frontend/src/visuals/paintedMotion.ts),
+the [answer checks](frontend/src/practiceAnswers.ts) and the [avatar maker](frontend/src/avatarMaker.ts).
+
+## Run it locally
+
+**Windows:** download the repository and open `START_IVRIT_SHELI.bat`. It needs Python 3.10+ and Node.js 20.19+, prepares
+the rest on the first run, and keeps the learner's data on the computer.
+
+**Docker:**
+
+```bash
+docker compose up --build --wait
+```
+
+Then open `http://127.0.0.1:8000`. The [installation guide](docs/INSTALL.md) covers development with hot reload.
+
+## Tests
+
+**1,884 automated tests**: 536 on the server and 1,348 in the interface. Browser journeys on phone, tablet and desktop
+also check accessibility with axe. They run on every change, and the [test report](TEST_REPORT.md) records each gate.
+
+```bash
+python -m pytest backend/tests -q
+cd frontend && npm run test:run && npm run test:e2e
+```
 
 ## Status
 
@@ -129,13 +155,24 @@ and the [answer checks](frontend/src/practiceAnswers.ts).
 - **Still open:** review of the Hebrew text by a native speaker, and the first real learner. Speaking practice was tested
   without a real microphone.
 
-## Easiest Windows start ✨
+<details>
+<summary><strong>About the pictures</strong></summary>
 
-Download the repository and open `START_IVRIT_SHELI.bat`. It works offline and keeps everything on your computer.
-The [installation guide](docs/INSTALL.md) explains each step.
+The pictures above are real captures of the app with sample learners, taken on December 28, 2026. The first one joins twelve
+of the app's own clips, and the phones are three captures side by side.
+
+An earlier set is kept with its hashes and sizes in the [visual-proof manifest](assets/readme/proof/2.14.0/manifest.json):
+[Today, English](assets/readme/proof/2.14.0/today-desktop-dark-en.webp) ·
+[Today, Hebrew](assets/readme/proof/2.14.0/today-desktop-dark-he.webp) ·
+[Today, phone](assets/readme/proof/2.14.0/today-phone-light-en.webp) ·
+[Alphabet](assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp) ·
+[Dictionary](assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp) ·
+[eleven-second tour](assets/readme/proof/2.14.0/ivrit-sheli-tour.gif)
+
+</details>
 
 [Architecture](docs/ARCHITECTURE.md) · [Visual guide](docs/VISUAL_BIBLE.md) · [Deployment](docs/DEPLOYMENT.md) ·
-[Privacy](PRIVACY.md) · [Test report](TEST_REPORT.md) · [Changelog](CHANGELOG.md) · [Art history](docs/ART_AND_UI_EVOLUTION.md)
+[Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Art history](docs/ART_AND_UI_EVOLUTION.md)
 
 ## Author and license
 

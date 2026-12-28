@@ -1657,6 +1657,9 @@ class LearningRepository:
                     answer=normalized_payload,
                     successful=successful,
                 )
+                xp_before = self._total_xp(connection)
+                self._award_daily_tasks(connection, now)
+                xp_awarded += self._total_xp(connection) - xp_before
 
             step_completed = outcome == "completed"
             next_index = current_step + 1 if step_completed else current_step
@@ -3458,6 +3461,8 @@ class LearningRepository:
             >>> repo.ensure_default_profile(); "modalities" in repo.progress()
             True
         """
+        # The same rules as the word registry, so both screens always show the same counts.
+        memory = self.registry_items(limit=1)["summary"]
         connection = self.database.connect()
         should_close = str(self.database.path) != ":memory:"
         try:
@@ -3626,6 +3631,7 @@ class LearningRepository:
                 "activity": [dict(row) for row in activity_rows],
                 "activity_log": activity_log,
                 "mastery": [dict(row) for row in mastery_rows],
+                "memory": memory,
                 "alphabet": self._alphabet_summary(connection),
                 "retention_checkpoints": self._retention_checkpoints(connection),
                 "streak_days": self._calculate_streak(connection),
@@ -5034,8 +5040,22 @@ class LearningRepository:
             """,
             (day.isoformat(),),
         ).fetchone()
+        # Listening and speaking steps of the daily practice are exercises too, but leave no attempt.
+        steps = connection.execute(
+            """
+            SELECT COUNT(*) AS answers,
+                   COALESCE(SUM(step_key LIKE 'speaking:%' AND outcome = 'completed'), 0) AS speaking
+            FROM practice_step_events
+            WHERE substr(created_at, 1, 10) = ? AND outcome != 'unsupported'
+              AND (step_key LIKE 'listening:%' OR step_key LIKE 'speaking:%')
+            """,
+            (day.isoformat(),),
+        ).fetchone()
+        done = dict(counts)
+        done["answers"] += steps["answers"]
+        done["speaking"] += steps["speaking"]
         profile = connection.execute("SELECT daily_minutes FROM profiles WHERE id = 1").fetchone()
-        return daily_tasks(day, int(profile["daily_minutes"]) if profile else 10, dict(counts))
+        return daily_tasks(day, int(profile["daily_minutes"]) if profile else 10, done)
 
     @staticmethod
     def _daily_chest(connection: Any, day: date) -> dict[str, Any]:

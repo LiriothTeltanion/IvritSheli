@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- One daily practice now opens the chest. The goals used to ask for up to thirty answers and two sentences, more than a
+  day's lesson holds, and the button led to "come back tomorrow". Listening and speaking steps count as well.
+- Progress shows real numbers. The memory card estimated reviews and mastered words for new learners; it now counts saved
+  words with the same rules as the word registry, and measures recall only from the second day.
+- The coach no longer calls a sentence correct when it could not check it. Without cloud AI it says so, and each scene has
+  its own reviewed dialogue in Hebrew, with sound and translation.
+- "A useful phrase for today" no longer builds sentences such as "May I have a shop, please?".
+- Written answers accept other everyday words: papá, mamá, perdón, hasta luego, coche, mum, bike and many more.
+- Hebrew corrections: makhteva (desk), lehitkatev (to correspond), dabran (talkative person), one transliteration, and the
+  Spanish hint for the sound /v/, which used a word pronounced with /b/.
+- Review tells a learner with saved words that none is due today, instead of saying there are none. Technical settings no
+  longer appear in learner screens, and today's path fits a phone in the experienced mode.
+- The README has new pictures of lessons, letters, phones, goals and avatars, and an architecture diagram.
 - The alphabet now shows how each letter is really written. All 27 forms, in print and in handwriting, come from the outlines
   of the app's own typefaces; a pen uncovers them stroke by stroke with numbers, arrows and writing lines. The old strokes
   were approximations, so alef looked like an X and the guide behind it was out of place.

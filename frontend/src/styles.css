@@ -5464,3 +5464,11 @@ body,
 .auth-gate .auth-footer .creator-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 :root[data-theme="dark"] .auth-gate .auth-footer .creator-links { background: #15232b; color: #d5e7e3; }
 :root[data-theme="dark"] .auth-gate .auth-footer .creator-links a { color: #8ae8d0; }
+
+.coach-dialogue, .coach-steps { display: grid; gap: 12px; margin: 18px 0 0; padding: 0; list-style: none; }
+.coach-dialogue li { display: grid; gap: 4px; width: min(100%, 34rem); padding: 14px 18px; border: 1px solid var(--border); border-radius: 16px; background: color-mix(in srgb, var(--teal) 6%, transparent); }
+.coach-dialogue li.is-reply { justify-self: end; background: color-mix(in srgb, var(--gold) 8%, transparent); }
+.coach-dialogue li > p { margin: 0; font: 700 1.35rem/1.5 var(--font-hebrew); }
+.coach-dialogue li > small { color: var(--text-soft); font-size: 0.9rem; }
+.coach-steps { padding-inline-start: 1.4rem; list-style: decimal; }
+.coach-scenario-pill.is-active { border-color: var(--teal); background: color-mix(in srgb, var(--teal) 16%, transparent); }

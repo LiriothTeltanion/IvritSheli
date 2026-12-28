@@ -291,6 +291,7 @@ def _pattern_candidates(
             level=learner.level,
             part_of_speech=concept.part_of_speech,
             category=concept.category,
+            word=normalize_hebrew(concept.hebrew),
         ):
             continue
         try:

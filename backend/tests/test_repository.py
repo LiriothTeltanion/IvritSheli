@@ -235,3 +235,12 @@ def test_missing_item_and_invalid_bug_report_fail_actionably(repository: Learnin
         repository.get_item(404)
     with pytest.raises(ValueError, match="required"):
         repository.create_bug_report({"title": "", "description": ""})
+
+
+def test_progress_counts_saved_words_exactly_like_the_registry(repository: LearningRepository) -> None:
+    assert repository.progress()["memory"] == {"active": 0, "mastered": 0, "needs_review": 0}
+    for word in ("שלום", "מים", "לחם"):
+        repository.create_item({"hebrew_text": word})
+    memory = repository.progress()["memory"]
+    assert memory == repository.registry_items()["summary"]
+    assert sum(memory.values()) == 3

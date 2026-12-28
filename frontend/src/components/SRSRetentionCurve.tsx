@@ -18,59 +18,62 @@ export function SRSRetentionCurve({
   progress,
   locale,
   onStartReview,
-}: SRSRetentionCurveProps): React.JSX.Element {
+}: SRSRetentionCurveProps): React.JSX.Element | null {
   const [selectedBucket, setSelectedBucket] = useState<'all' | 'fresh' | 'due' | 'mastered'>('all');
 
-  const totalItems = progress.mastery?.length || progress.activity_log?.length || 24;
-  const masteredItems = progress.mastery?.filter((m: Record<string, unknown>) => Number(m.mastery_level || 0) >= 4).length || Math.round(totalItems * 0.45);
-  const dueItems = progress.retention_checkpoints?.filter((c) => c.status === 'observed').length || Math.max(2, Math.round(totalItems * 0.2));
-  const learningItems = Math.max(0, totalItems - masteredItems - dueItems);
-
-  const retentionScore = totalItems > 0
-    ? Math.round(((masteredItems * 1.0 + learningItems * 0.75 + dueItems * 0.4) / totalItems) * 100)
-    : 85;
+  const memory = progress.memory;
+  const checkpoints = (progress.retention_checkpoints ?? []).filter((item) => item.attempts > 0);
+  const recalls = checkpoints.reduce((sum, item) => sum + item.attempts, 0);
+  const remembered = checkpoints.reduce((sum, item) => sum + item.correct, 0);
 
   const labels = {
     en: {
-      title: 'SRS Memory Retention Trajectory',
-      subtitle: 'Spaced repetition prevents the natural forgetting curve. Your memory health:',
-      overallRetention: 'Overall Retention',
+      title: 'Your word memory',
+      subtitle: 'Words come back at growing intervals, so they stay. This is where yours are today:',
+      overallRetention: 'Remembered a day or more later',
+      notMeasured: 'Measured from your second day',
       fresh: 'Active Memory',
       due: 'Ready for Review',
       mastered: 'Long-Term Vault',
-      freshDesc: 'Learned recently, strong neural recall',
-      dueDesc: 'Optimal spaced interval to review now',
-      masteredDesc: 'Consolidated into long-term fluency',
-      reviewNow: 'Practice Due Words',
+      freshDesc: 'Learned, with a review already planned',
+      dueDesc: 'Their review date has come',
+      masteredDesc: 'Five good reviews and two skills',
+      reviewNow: 'Review these words',
       wordsCount: '{count} words',
     },
     es: {
-      title: 'Curva de Retención de Memoria (SRS)',
-      subtitle: 'La repetición espaciada combate el olvido natural. Salud de tu memoria:',
-      overallRetention: 'Retención Global',
+      title: 'La memoria de tus palabras',
+      subtitle: 'Las palabras vuelven cada vez más espaciadas para que se queden. Así están hoy las tuyas:',
+      overallRetention: 'Recordado un día o más después',
+      notMeasured: 'Se mide desde tu segundo día',
       fresh: 'Memoria Activa',
       due: 'Por Repasar',
       mastered: 'Bóveda a Largo Plazo',
-      freshDesc: 'Aprendidas recientemente, alta fuerza de recuerdo',
-      dueDesc: 'Momento óptimo para reforzar hoy',
-      masteredDesc: 'Consolidadas en la fluidez permanente',
-      reviewNow: 'Repasar Palabras Pendientes',
+      freshDesc: 'Aprendidas y con su repaso ya previsto',
+      dueDesc: 'Ya llegó su fecha de repaso',
+      masteredDesc: 'Cinco repasos buenos y dos habilidades',
+      reviewNow: 'Repasar estas palabras',
       wordsCount: '{count} palabras',
     },
     he: {
-      title: 'עקומת שימור הזיכרון (SRS)',
-      subtitle: 'חזרה מרווחת מחזקת את הזיכרון לטווח ארוך. תמונת מצב:',
-      overallRetention: 'שימור זיכרון כולל',
+      title: 'הזיכרון של המילים שלך',
+      subtitle: 'המילים חוזרות במרווחים הולכים וגדלים כדי שיישארו. זה המצב היום:',
+      overallRetention: 'נזכר אחרי יום או יותר',
+      notMeasured: 'נמדד מהיום השני',
       fresh: 'זיכרון פעיל',
       due: 'מוכנות לחזרה',
       mastered: 'זיכרון לטווח ארוך',
-      freshDesc: 'נלמדו לאחרונה, זיכרון חזק',
-      dueDesc: 'הזמן המיטבי לתרגול חוזר',
-      masteredDesc: 'הוטמעו בשליטה מלאה',
-      reviewNow: 'תרגול מילים לשינון',
+      freshDesc: 'נלמדו, והחזרה הבאה כבר נקבעה',
+      dueDesc: 'הגיע זמן החזרה שלהן',
+      masteredDesc: 'חמש חזרות טובות ושתי מיומנויות',
+      reviewNow: 'לחזור על המילים האלה',
       wordsCount: '{count} מילים',
     },
   }[locale];
+
+  // Nothing saved yet means there is no memory to describe.
+  if (!memory || memory.active + memory.mastered + memory.needs_review === 0) return null;
+  const { active: learningItems, mastered: masteredItems, needs_review: dueItems } = memory;
 
   return (
     <div className="srs-curve-card">
@@ -84,8 +87,8 @@ export function SRSRetentionCurve({
         </div>
 
         <div className="srs-score-badge">
-          <strong className="srs-score-val">{retentionScore}%</strong>
-          <span>{labels.overallRetention}</span>
+          <strong className="srs-score-val">{recalls ? `${Math.round((remembered / recalls) * 100)}%` : '—'}</strong>
+          <span>{recalls ? labels.overallRetention : labels.notMeasured}</span>
         </div>
       </header>
 

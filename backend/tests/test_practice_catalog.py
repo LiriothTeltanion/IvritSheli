@@ -48,14 +48,8 @@ class _Clock:
             def now(cls, tz: Any = None) -> datetime:
                 return real.now(tz) + clock.offset
 
-        real_utc_now = repository_module.utc_now
+        # `utc_now` and `iso_now` read this same class, so shifting it once moves them all.
         monkeypatch.setattr(repository_module, "datetime", Shifted)
-        monkeypatch.setattr(repository_module, "utc_now", lambda: real_utc_now() + clock.offset)
-        monkeypatch.setattr(
-            repository_module,
-            "iso_now",
-            lambda: (real_utc_now() + clock.offset).isoformat(timespec="seconds"),
-        )
 
     def next_day(self) -> None:
         self.offset += timedelta(days=1)
@@ -274,3 +268,25 @@ def test_choices_look_like_the_answer_and_never_share_its_meaning(
             other["translation_en"] for other in catalog if other["hebrew_text"] in choices
         }
         assert concept["translation_en"] not in meanings
+
+
+@pytest.mark.parametrize("minutes", [5, 10, 25, 45])
+@pytest.mark.parametrize("mode", ["guided", "explorer", "experienced"])
+def test_one_daily_practice_opens_the_chest_on_speaking_and_on_sentence_days(
+    repository: LearningRepository,
+    catalog: list[dict[str, Any]],
+    monkeypatch: pytest.MonkeyPatch,
+    minutes: int,
+    mode: str,
+) -> None:
+    clock = _Clock(monkeypatch)
+    repository.update_profile({"daily_minutes": minutes, "learner_mode": mode})
+    skills = set()
+    for _ in range(2):
+        _practise(repository, catalog, miss_first=True)
+        goals = repository.gamification_status()["daily_tasks"]
+        assert all(task["done"] == task["target"] for task in goals["tasks"]), goals["tasks"]
+        assert goals["opened"] is True
+        skills.add(goals["tasks"][2]["key"])
+        clock.next_day()
+    assert skills == {"speaking", "production"}

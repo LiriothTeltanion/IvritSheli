@@ -1306,7 +1306,7 @@ export default function App(): React.JSX.Element {
           )}
           {view === 'profile' && !(progress && gamification) && <section className="card skeleton-page"><div className="skeleton" /><div className="skeleton" /></section>}
           {view === 'coach' && <AICoach cloudAvailable={false} onWordClick={openDictionary} />}
-          {view === 'progress' && progress && <ProgressPanel progress={progress} gamification={gamification} cefrBand={profile.cefr_band ?? profile.hebrew_level} onStartPractice={() => goToLearn('practice')} onOpenAlphabet={() => goToLearn('alphabet')} />}
+          {view === 'progress' && progress && <ProgressPanel progress={progress} gamification={gamification} cefrBand={profile.cefr_band ?? profile.hebrew_level} onStartPractice={() => goToLearn('practice')} onStartReview={() => goToLearn('review')} onOpenAlphabet={() => goToLearn('alphabet')} />}
           {view === 'progress' && !progress && <section className="card skeleton-page"><div className="skeleton" /><div className="skeleton" /></section>}
           {view === 'connectors' && <ConnectorPanel onImported={() => { setToast(t('captured')); void refreshCore(); }} />}
           {view === 'settings' && (

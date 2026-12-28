@@ -2,9 +2,20 @@
 
 - **Current private candidate:** `2.14.0`. No tag or GitHub Release exists for it.
 - Latest published source release: `2.13.0` / annotated tag `v2.13.0`, 2026-11-03.
-- Hosted staging in Frankfurt was verified at `811b5dc` on 2026-12-28 before the six new clips were added.
+- Hosted staging in Frankfurt served `512b27c` on 2026-12-28.
 - Still open: review of the Hebrew text by a native speaker, the first real learner, a real microphone, a screen reader
   and an iPhone.
+
+## 2026-12-28 · Letters, honest answers and a reachable chest
+
+- Vitest passed 1,348 tests across 76 files, and TypeScript is clean. The backend passed 536 tests with the live PostgreSQL
+  test skipped locally; Ruff and strict MyPy are clean. A timing test of the speech worker failed once while another
+  program used the whole processor, and passed on its own.
+- One daily practice opens the chest in every mode and at 5, 10, 25 and 45 minutes, on speaking and on sentence days,
+  with one mistake included.
+- A walk through every section as a new learner, at 390 and 1,440 CSS pixels, found the wrong Hebrew, invented figures and
+  dead ends listed in the changelog. The alphabet has no axe violations in English, Spanish and Hebrew, in both themes.
+- Stroke paths cover at least 98.5% of each of the 54 letter shapes.
 
 ## 2026-12-28 · A clip for every word
 

@@ -172,9 +172,9 @@
 }
 
 .stroke-viewer__play-btn:hover {
-  background: var(--teal) !important;
+  background: var(--teal-fill, #14b8a6) !important;
   color: #021210 !important;
-  box-shadow: 0 0 16px var(--teal) !important;
+  box-shadow: 0 0 16px var(--teal-fill, #14b8a6) !important;
   transform: translateY(-1px) !important;
 }
 

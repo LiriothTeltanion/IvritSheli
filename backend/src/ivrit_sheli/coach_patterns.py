@@ -70,8 +70,11 @@ class ReviewedPattern:
         level: Level,
         part_of_speech: str,
         category: str,
+        word: str = "",
     ) -> bool:
         """Return whether the reviewed pattern can safely host a concept."""
+        if word in UNNATURAL_TARGETS.get(self.pattern_id, frozenset()):
+            return False
         level_ok = level in self.levels
         pos_ok = "*" in self.parts_of_speech or part_of_speech in self.parts_of_speech
         category_ok = "*" in self.categories or category in self.categories
@@ -133,6 +136,16 @@ CONCRETE_NOUN_CATEGORIES = (
 )
 
 
+#: Words whose category fits a sentence while their meaning does not, such as "Where can I find pain?".
+UNNATURAL_TARGETS: dict[str, frozenset[str]] = {
+    "noun.presence.here": frozenset({"כאב", "אלרגיה", "מחיר", "מידה", "עזרה", "קומה", "כתובת", "טבע"}),
+    "noun.find.daily": frozenset(
+        {"כאב", "אלרגיה", "מחיר", "מידה", "קומה", "כתובת", "כסף", "ארנונה", "תקלה", "תיקון", "בעל דירה", "שעות פתיחה"}
+    ),
+    "noun.request.polite": frozenset({"מסעדה"}),
+}
+
+
 REVIEWED_PATTERNS: tuple[ReviewedPattern, ...] = (
     ReviewedPattern(
         pattern_id="noun.presence.here",
@@ -174,7 +187,7 @@ REVIEWED_PATTERNS: tuple[ReviewedPattern, ...] = (
         registers=("polite",),
         grammar=("impersonal אפשר", "polite marker בבקשה"),
         parts_of_speech=("noun",),
-        categories=("food", "shopping", "services"),
+        categories=("food", "market"),
         slots=CONCEPT_SLOTS,
         difficulty=1.5,
         kind="usage",

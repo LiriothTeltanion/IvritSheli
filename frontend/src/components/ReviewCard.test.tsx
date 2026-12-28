@@ -97,4 +97,15 @@ describe('ReviewCard', () => {
     expect(await screen.findByRole('heading', { name: 'Nothing to review yet' })).toBeInTheDocument();
     expect(screen.queryByText('Session complete')).not.toBeInTheDocument();
   });
+
+  it('says none is due today to a learner who already has words', async () => {
+    vi.spyOn(api, 'nextReviews').mockResolvedValue([]);
+    render(
+      <I18nProvider>
+        <ReviewCard active hasWords onWordClick={vi.fn()} onReviewed={vi.fn()} onStartPractice={vi.fn()} />
+      </I18nProvider>,
+    );
+    expect(await screen.findByRole('heading', { name: 'Nothing to review today' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Nothing to review yet' })).not.toBeInTheDocument();
+  });
 });

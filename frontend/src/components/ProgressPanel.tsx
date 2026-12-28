@@ -24,12 +24,14 @@ export function ProgressPanel({
   gamification,
   cefrBand = 'A1',
   onStartPractice,
+  onStartReview,
   onOpenAlphabet,
 }: {
   progress: ProgressData;
   gamification: GamificationStatus;
   cefrBand?: string;
   onStartPractice?: (() => void) | undefined;
+  onStartReview?: (() => void) | undefined;
   onOpenAlphabet?: (() => void) | undefined;
 }): React.JSX.Element {
   const { label, locale, t } = useI18n();
@@ -120,7 +122,7 @@ export function ProgressPanel({
       <SRSRetentionCurve
         progress={progress}
         locale={locale}
-        onStartReview={onStartPractice}
+        onStartReview={onStartReview}
       />
 
       <LearningSkillMap progress={progress} cefrBand={cefrBand} />

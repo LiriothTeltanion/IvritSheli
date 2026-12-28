@@ -37,11 +37,11 @@
   "tests": {
     "version": "2.14.0",
     "scope": "private-candidate-local-verification",
-    "backend_unique": 510,
-    "frontend": 1325,
-    "frontend_files": 74,
-    "total_unique": 1835,
-    "ordinary_backend_passed": 510,
+    "backend_unique": 536,
+    "frontend": 1348,
+    "frontend_files": 76,
+    "total_unique": 1884,
+    "ordinary_backend_passed": 536,
     "ordinary_backend_skipped": 1,
     "postgresql_gate_passed": 0,
     "evidence": "TEST_REPORT.md"

@@ -643,7 +643,7 @@
 @media (max-width: 1080px) {
   .learning-phase-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 0.9rem; }
   .learning-phase-rail::before { display: none; }
-  .learning-core-focus-grid { grid-template-columns: 1fr; }
+  .learning-core-focus-grid, .learner-mode--experienced .learning-core-focus-grid { grid-template-columns: 1fr; }
   .learning-core-explanation { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .learning-transition { grid-column: 1 / -1; }
   .learning-skill-preview { grid-template-columns: 1fr auto; }

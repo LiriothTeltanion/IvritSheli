@@ -26,8 +26,8 @@ from ivrit_sheli.seed import STARTER_ITEMS
 
 DEMO_NAME = "Ivrit Sheli Demo"
 JOURNEY_DAYS = 35
-# Days ago on which the three goals were done. With today still open, the next chest is the one before the big one.
-CHEST_DAYS = (9, 7, 5, 2)
+# Days ago on which the three goals were done. Today's practice met them too, so its chest is open and the big one is next.
+CHEST_DAYS = (9, 7, 5, 2, 0)
 # How far this sample learner has gone in each topic: words started, and how many of those are mastered.
 TOPIC_PROGRESS: Mapping[str, tuple[int, int]] = {
     "greetings": (12, 10),

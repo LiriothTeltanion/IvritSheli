@@ -6,6 +6,7 @@ import type { ProgressData } from '../types';
 import { SRSRetentionCurve } from './SRSRetentionCurve';
 
 const MOCK_PROGRESS: ProgressData = {
+  memory: { active: 7, mastered: 2, needs_review: 3 },
   mastery: [{ item_id: 1, mastery_level: 5 }, { item_id: 2, mastery_level: 4 }],
   retention_checkpoints: [{
     checkpoint: '24h',
@@ -31,11 +32,11 @@ describe('SRSRetentionCurve', () => {
       />,
     );
 
-    expect(screen.getByText('Curva de Retención de Memoria (SRS)')).toBeInTheDocument();
-    expect(screen.getByText('Retención Global')).toBeInTheDocument();
-    expect(screen.getByText('Memoria Activa')).toBeInTheDocument();
-    expect(screen.getByText('Por Repasar')).toBeInTheDocument();
-    expect(screen.getByText('Bóveda a Largo Plazo')).toBeInTheDocument();
+    expect(screen.getByText('La memoria de tus palabras')).toBeInTheDocument();
+    expect(screen.getByText('80%')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Memoria Activa/ })).toHaveTextContent('7');
+    expect(screen.getByRole('button', { name: /Por Repasar/ })).toHaveTextContent('3');
+    expect(screen.getByRole('button', { name: /Bóveda a Largo Plazo/ })).toHaveTextContent('2');
   });
 
   it('calls onStartReview when clicking review button', () => {
@@ -48,8 +49,17 @@ describe('SRSRetentionCurve', () => {
       />,
     );
 
-    const reviewBtn = screen.getByRole('button', { name: /Repasar Palabras Pendientes/i });
+    const reviewBtn = screen.getByRole('button', { name: /Repasar estas palabras \(3\)/ });
     fireEvent.click(reviewBtn);
     expect(handleStartReview).toHaveBeenCalled();
+  });
+
+  it('never invents numbers for a learner who has none', () => {
+    const { container, rerender } = render(<SRSRetentionCurve progress={{ ...MOCK_PROGRESS, memory: { active: 0, mastered: 0, needs_review: 0 } }} locale="es" />);
+    expect(container).toBeEmptyDOMElement();
+    rerender(<SRSRetentionCurve progress={{ ...MOCK_PROGRESS, memory: { active: 5, mastered: 0, needs_review: 0 }, retention_checkpoints: [] }} locale="es" />);
+    expect(screen.getByText('—')).toBeInTheDocument();
+    expect(screen.getByText('Se mide desde tu segundo día')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Repasar estas palabras/ })).not.toBeInTheDocument();
   });
 });
