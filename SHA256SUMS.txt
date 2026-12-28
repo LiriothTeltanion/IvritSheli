@@ -105,9 +105,9 @@ f8d159190aae42d12162da84ae0850e8a358a780813b86bbd4fdd1ca8dd0531e  assets/readme/
 69d7dc67081992b1a617d79bf885f5791b1b69e9c20f169f9490363affc66a7a  assets/readme/motion/avatar-maker-still-2.14.0.webp
 3155943a0841524c5bca0b8a9e236ab7fad3de3c3d8949494415f48932637998  assets/readme/motion/languages-2.14.0.webp
 2b51ceb0c46c13ede1a2b4a0d19c6e1dabfa2cdaf0a7ebfc5b35f658c63d345c  assets/readme/motion/languages-still-2.14.0.webp
-03726d7d0317d57b4250f066c73c16497c3d49a26eb7336f4f9876210b833a30  assets/readme/motion/lesson-2.14.0.webp
+42ee15a6321cf86ca9614b47fe8dba2bfbc13c82df9887ed789bb9935224b25e  assets/readme/motion/lesson-2.14.0.webp
 82605f00c03c543ea4253f22a163950af4ac061738d97055ef2e655cfa0b4822  assets/readme/motion/lesson-still-2.14.0.webp
-27aa8f9c06ae4255d5557d7a5fd7f50a903b0e979303a189a1f4eb1cf431bdf5  assets/readme/motion/word-clips-2.14.0.webp
+876a9b4764207af48816f94125ab19fe1066bc98cf3c5a5fb2ef0b7b2cdf9da1  assets/readme/motion/word-clips-2.14.0.webp
 7e3d70bd40380809f3782e3c1f11b472e945e577acf2aad13ec18b0d46bbc2cb  assets/readme/proof/2.12.2/alphabet-desktop-light-es.webp
 0758c34bf61819568652bbba792a6f27bbfb81aff4ab8679e834e6358458098d  assets/readme/proof/2.12.2/dictionary-desktop-dark-es.webp
 9ee5931a934bc5ae0bad60d704af4336907a67734595203c88e805cfcfb83e53  assets/readme/proof/2.12.2/ivrit-sheli-tour.gif
