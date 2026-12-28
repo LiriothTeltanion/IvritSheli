@@ -38,6 +38,8 @@ interface AuthGateProps {
   onDemo: () => void;
   onRetry: () => void;
   providers: AuthProvider[];
+  /** False while the server could not be reached, so its providers are unknown rather than missing. */
+  serverAnswered?: boolean;
   localCompanionUrl?: string | null;
   savedAccounts?: AuthGateSavedAccount[];
   googleBusy?: boolean;
@@ -87,6 +89,7 @@ export function AuthGate({
   onDemo,
   onRetry,
   providers,
+  serverAnswered = true,
   localCompanionUrl = null,
   savedAccounts = [],
   googleBusy = false,
@@ -174,7 +177,8 @@ export function AuthGate({
      screen simply omits its primary action. A learner is left with a demo
      button and a link to a developer README, and nothing tells her why the
      obvious way in is missing. Silence reads as breakage. */
-  const noWayToSignIn = !googleAvailable && !localCompanionUrl;
+  /* When the server never answered, nothing is known about its sign-in, so the notice would be false (2026-12-28). */
+  const noWayToSignIn = serverAnswered && !googleAvailable && !localCompanionUrl;
   const retryDisabled = busy || Boolean(authChecking);
   const hasStoredAccounts = savedAccounts.length > 0;
   const [showAccessChoices, setShowAccessChoices] = useState(false);

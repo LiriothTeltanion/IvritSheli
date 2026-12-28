@@ -298,6 +298,19 @@ describe('AuthGate beginner preview', () => {
     expect(screen.queryByRole('link', { name: /Continue with GitHub/i })).not.toBeInTheDocument();
   });
 
+  it('does not claim sign-in is missing when the server never answered', () => {
+    const gate = (serverAnswered: boolean): React.JSX.Element => (
+      <I18nProvider>
+        <AuthGate busy={false} error="Try again" providers={[]} serverAnswered={serverAnswered} onDemo={vi.fn()} onRetry={vi.fn()} />
+      </I18nProvider>
+    );
+    const { container, rerender } = render(gate(false));
+    expect(container.querySelector('.auth-signin-unavailable')).toBeNull();
+    expect(screen.getByRole('alert')).toHaveTextContent('Try again');
+    rerender(gate(true));
+    expect(container.querySelector('.auth-signin-unavailable')).not.toBeNull();
+  });
+
   it('hides Google once the session resolves with no provider configured', () => {
     // The primary action used to render whenever nothing was configured, so a
     // backend without Google credentials still showed the big button and a

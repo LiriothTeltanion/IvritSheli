@@ -474,6 +474,7 @@
 
 .alphabet-stage {
   float: inline-end;
+  margin-inline-start: 0.6rem;
   padding: 0.28rem 0.55rem;
   border: 1px solid var(--border);
   border-radius: 99rem;
@@ -807,7 +808,8 @@
 }
 
 .alphabet-studio--experienced .alphabet-letter {
-  grid-template-columns: minmax(7rem, 10rem) minmax(0, 1fr);
+  /* Denser than the other modes, but wide enough for both letter shapes and the stroke viewer. */
+  grid-template-columns: minmax(16rem, 18rem) minmax(0, 1fr);
 }
 
 .alphabet-studio--experienced .alphabet-letter__glyph {

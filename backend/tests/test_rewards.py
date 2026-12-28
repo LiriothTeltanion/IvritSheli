@@ -321,3 +321,31 @@ def test_goals_follow_the_planned_minutes_and_change_the_skill_each_day() -> Non
     assert first[0]["done"] == 5
     assert [task["target"] for task in second] == [30, 15, 2]
     assert {first[2]["key"], second[2]["key"]} == {"speaking", "production"}
+
+
+def test_a_speaking_day_can_be_finished_in_writing() -> None:
+    speaking_day = next(
+        date(2026, 1, day) for day in (1, 2) if date(2026, 1, day).toordinal() % 2
+    )
+    goal = daily_tasks(speaking_day, 10, {"production": 2})[2]
+    assert goal == {"key": "speaking", "target": 2, "done": 2}
+
+
+def test_the_streak_waits_until_the_day_ends() -> None:
+    database = Database(Path(":memory:"))
+    database.initialize()
+    repository = LearningRepository(database)
+    connection = database.connect()
+
+    def practise(days_ago: int) -> None:
+        moment = datetime.now(timezone.utc) - timedelta(days=days_ago)
+        connection.execute(
+            "INSERT INTO user_events (event_type, payload_json, created_at) VALUES ('review_submitted', '{}', ?)",
+            (moment.isoformat(),),
+        )
+
+    practise(1)
+    practise(2)
+    assert repository._calculate_streak(connection) >= 2
+    practise(0)
+    assert repository._calculate_streak(connection) >= 3

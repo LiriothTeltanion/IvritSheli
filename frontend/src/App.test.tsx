@@ -175,6 +175,7 @@ describe('App cloud session flow', () => {
   afterEach(() => {
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
+    window.history.replaceState(null, '', '/');
   });
 
   it('shows a branded loading state while secure access is checked', () => {
@@ -218,12 +219,15 @@ describe('App cloud session flow', () => {
   it('surfaces an authentication error and retries without exposing a technical startup command', async () => {
     const fetchMock = vi.fn()
       .mockResolvedValueOnce(json({ error: { code: 'temporarily_unavailable', message: 'Service unavailable' } }, 503))
+      .mockResolvedValueOnce(json({ error: { code: 'temporarily_unavailable', message: 'Service unavailable' } }, 503))
       .mockResolvedValueOnce(json(anonymous));
     vi.stubGlobal('fetch', fetchMock);
     const user = userEvent.setup();
     renderApp();
 
-    await screen.findByRole('heading', { name: 'Your first three Hebrew words' });
+    // The app asks once more by itself before it tells the learner.
+    await screen.findByRole('heading', { name: 'Your first three Hebrew words' }, { timeout: 5000 });
+    expect(screen.queryByText('Sign-in is not set up on this server')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Skip lesson and choose how to continue' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Something did not work. Try again in a moment.');
     await user.click(screen.getByRole('button', { name: 'Retry secure connection' }));
@@ -244,6 +248,23 @@ describe('App cloud session flow', () => {
       'href',
       'http://127.0.0.1:8001',
     );
+  });
+
+  it('goes back to the previous section with the back button instead of leaving', async () => {
+    vi.stubGlobal('fetch', routeFetch(anonymous));
+    const user = userEvent.setup();
+    renderApp();
+
+    await screen.findByRole('heading', { name: 'Your first three Hebrew words' });
+    await user.click(screen.getByRole('button', { name: 'Skip lesson and choose how to continue' }));
+    await user.click(await screen.findByRole('button', { name: 'Explore read-only demo' }));
+    await screen.findAllByText('Seeded read-only demonstration');
+    expect(window.history.state).toEqual({ place: 'today' });
+    await user.click(screen.getAllByRole('button', { name: /^Settings/ })[0]!);
+    await waitFor(() => expect(window.history.state).toEqual({ place: 'settings' }));
+    window.history.back();
+    await waitFor(() => expect(window.history.state).toEqual({ place: 'today' }));
+    expect(await screen.findByRole('heading', { name: 'See the complete learning loop' })).toBeInTheDocument();
   });
 
   it('starts the seeded demo, labels it clearly, and disables persistent mutations', async () => {
@@ -486,7 +507,7 @@ describe('App cloud session flow', () => {
     vi.stubGlobal('fetch', routeFetch(demoSession));
     renderApp();
 
-    expect(await screen.findByText('היום עושים צעד קל אחד: מתרגלים 12 מילים שימושיות עם תמונות, צלילים ודוגמאות.')).toBeInTheDocument();
+    expect(await screen.findByText('היום עושים צעד קל אחד: בערך 12 דקות של מילים שימושיות עם תמונות, צלילים ודוגמאות.')).toBeInTheDocument();
     expect(screen.getByText(/לימוד עם תמונות/)).toBeInTheDocument();
     expect(screen.getByText('המילים החזותיות שלך להיום')).toBeInTheDocument();
     expect(screen.getByText('תור חזרות מותאם')).toBeInTheDocument();

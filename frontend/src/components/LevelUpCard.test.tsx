@@ -1,6 +1,6 @@
 // Purpose: A new level shows only what it truly unlocked, and never takes the learner out of the exercise.
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n';
 import { profileScene, SCENE_TOTAL } from '../profileRewards';
@@ -59,5 +59,24 @@ describe('profile scenes', () => {
     for (const scene of scenes) expect(PAINTED_WORD_KEYS).toContain(scene.picture);
     for (const locale of ['en', 'es', 'he'] as const) expect(new Set(scenes.map((scene) => scene.name[locale])).size).toBe(22);
     expect(profileScene('scene-23')).toBeUndefined();
+  });
+});
+
+describe('LevelUpCard during an exercise', () => {
+  it('is a slim note that closes by itself, and waits while it is being used', () => {
+    vi.useFakeTimers();
+    try {
+      const onClose = vi.fn();
+      render(<I18nProvider><LevelUpCard compact level={2} gifts={['scene-03']} initial="D" onSeeRewards={vi.fn()} onClose={onClose} /></I18nProvider>);
+      expect(screen.queryByText('Morning sun')).not.toBeInTheDocument();
+      fireEvent.pointerEnter(screen.getByRole('status'));
+      act(() => { vi.advanceTimersByTime(20_000); });
+      expect(onClose).not.toHaveBeenCalled();
+      fireEvent.pointerLeave(screen.getByRole('status'));
+      act(() => { vi.advanceTimersByTime(7_000); });
+      expect(onClose).toHaveBeenCalledOnce();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

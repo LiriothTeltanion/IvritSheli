@@ -621,7 +621,7 @@ export const esMessages = {
     starterWordUnavailable: 'Esa palabra inicial todavía no está disponible en el diccionario instalado.',
     firstStepsCompleteToast: 'Tus primeras cinco palabras están guardadas. ¡Gran comienzo!',
     yourProgressIsSaved: 'Tu progreso está guardado',
-    guidedPlanDescription: 'Hoy da un paso fácil: practica {count} palabras útiles con imágenes, sonido y ejemplos.',
+    guidedPlanDescription: 'Hoy da un paso fácil: unos {count} minutos de palabras útiles con imágenes, sonido y ejemplos.',
     howItWorks: 'Cómo funciona',
     howItWorksDetail: 'Ábrelo solo si quieres saber cómo se elige la práctica de hoy.',
     continueMyLesson: 'Continuar mi lección',

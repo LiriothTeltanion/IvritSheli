@@ -621,7 +621,7 @@ export const heMessages = {
     starterWordUnavailable: 'המילה עדיין לא זמינה במילון המותקן.',
     firstStepsCompleteToast: 'חמש המילים הראשונות נשמרו. התחלה מצוינת!',
     yourProgressIsSaved: 'ההתקדמות שלך נשמרת',
-    guidedPlanDescription: 'היום עושים צעד קל אחד: מתרגלים {count} מילים שימושיות עם תמונות, צלילים ודוגמאות.',
+    guidedPlanDescription: 'היום עושים צעד קל אחד: בערך {count} דקות של מילים שימושיות עם תמונות, צלילים ודוגמאות.',
     howItWorks: 'איך זה עובד',
     howItWorksDetail: 'פותחים רק אם רוצים לדעת איך נבחר התרגול של היום.',
     continueMyLesson: 'המשך השיעור שלי',
