@@ -6,6 +6,14 @@
 - Still open: review of the Hebrew text by a native speaker, the first real learner, a real microphone, a screen reader
   and an iPhone.
 
+## 2026-12-28 · A clip for every word
+
+- All 300 words have a silent clip and a painting in two sizes. The last 65 clips were reviewed on contact sheets, before
+  and after encoding. Clips where an object changed were cut before that moment, or made again: a clock that stopped
+  showing three, a card that changed color, a tape that lost its shape, a stamp in the wrong place and a hand that hid
+  the subject.
+- Vitest passed 1,325 tests across 74 files, and TypeScript is clean. The server code did not change.
+
 ## 2026-12-28 · Six additional vocabulary clips
 
 - The vocabulary now has 235 silent clips and 300 paintings in two sizes. Fourteen candidate takes were reviewed
@@ -24,7 +32,7 @@
 - Frontend: `npx tsc -b` 0 errors; `npx vitest run` 1,325 passed across 74 files; Playwright against the served build
   with CSP active: 75 passed / 46 intentional scoped skips / 0 failures on phone, tablet and desktop.
 - Backend: 509 passed, 1 skipped (PostgreSQL integration needs credentials and runs in CI); Ruff and strict MyPy passed.
-- Pictures: the 300 paintings and 229 clips were reviewed on contact sheets; clips that changed a digit or lost an object were
+- Pictures: the 300 paintings and the first 229 clips were reviewed on contact sheets; clips that changed a digit or lost an object were
   left out, and those words move inside the picture instead.
 - README images were captured from a clean commit with the synthetic demo learner and viewed at full size.
 

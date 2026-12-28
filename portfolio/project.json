@@ -100,7 +100,7 @@
     "release_gate": "The 2.14.0 source has no tag or GitHub Release. Native-speaker review of the Hebrew text and the first-learner pilot remain open. Staging is a private pilot, not production."
   },
   "visual_proof": {
-    "state": "Private 2.14.0 candidate with 300 painted words. A short clip accompanies 235 of them and the other 65 use painted effects. The five WebP captures and non-looping tour GIF in the README were captured locally from a clean commit on 2026-12-27.",
+    "state": "Private 2.14.0 candidate with 300 painted words. Every word has a short silent clip. The five WebP captures and non-looping tour GIF in the README were captured locally from a clean commit on 2026-12-27.",
     "social_preview_version": "2.13.0",
     "readme_screenshot_source_version": "2.14.0",
     "readme_screenshot_status": "verified-current",

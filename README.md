@@ -22,7 +22,7 @@
 </p>
 
 Every one of the **300 words** has its own painting of daily life in Israel. Point at it, touch it or press a key and it
-moves. **235 words** use a short, silent clip. The other 65 use effects on the painting itself.
+moves in a short, silent clip. If a clip cannot play, the painting moves with effects of its own.
 Movement ends within five seconds, and reduced motion keeps every picture still.
 
 ## What a learner can do
