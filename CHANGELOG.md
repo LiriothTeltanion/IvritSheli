@@ -15,6 +15,8 @@
 - Review tells a learner with saved words that none is due today, instead of saying there are none. Technical settings no
   longer appear in learner screens, and today's path fits a phone in the experienced mode.
 - The README has new pictures of lessons, letters, phones, goals and avatars, and an architecture diagram.
+- The README moves: every section opens with an animated banner that teaches one word of the app, and four recordings show
+  a lesson, the alphabet, the change of language and the avatar maker. Readers who prefer less motion see still pictures.
 - The alphabet now shows how each letter is really written. All 27 forms, in print and in handwriting, come from the outlines
   of the app's own typefaces; a pen uncovers them stroke by stroke with numbers, arrows and writing lines. The old strokes
   were approximations, so alef looked like an X and the guide behind it was out of place.
