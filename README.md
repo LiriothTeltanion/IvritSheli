@@ -12,22 +12,43 @@
     <a href="https://ivrit-sheli.onrender.com/?lang=he" lang="he" dir="rtl"><strong>להתנסות בעברית</strong></a>
   </p>
   <p><em>No account needed for the demo. The free server sleeps when idle, so the first visit can take up to a minute.</em></p>
+  <p>
+    <a href="#a-lesson-step-by-step">Lessons</a> ·
+    <a href="#25-themes-12-words-each">Words</a> ·
+    <a href="#the-alphabet-stroke-by-stroke">Alphabet</a> ·
+    <a href="#reasons-to-come-back-tomorrow">Rewards</a> ·
+    <a href="#architecture">Architecture</a> ·
+    <a href="#run-it-locally">Run it</a> ·
+    <a href="#tests">Tests</a>
+  </p>
 </div>
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/showcase/word-clips-still-2.14.0.webp">
-    <img src="assets/readme/showcase/word-clips-2.14.0.webp" width="100%" alt="Twelve moving paintings with their Hebrew and English words: sea, dress, key, excited, egg, train, eye, neighborhood, dog, restaurant, umbrella and hair. A wave rolls, a yellow dress spins, a key turns and a red train pulls in." />
+    <img src="assets/readme/motion/word-clips-2.14.0.webp" width="100%" alt="Twelve moving paintings with their Hebrew and English words: sea, dress, key, excited, egg, train, eye, neighborhood, dog, restaurant, umbrella and hair. A wave rolls, a yellow dress spins, a key turns and a red train pulls in." />
   </picture>
 </p>
 
 Each of the **300 words** has its own painting and its own silent clip. Point at a picture, touch it or press a key and it
 plays. With reduced motion on, every picture stays still.
 
+This page teaches too: **each banner below is one word from the app**, written in print and by hand.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/lesson-still.webp">
+    <img src="assets/readme/banners/lesson.webp" width="100%" alt="Animated banner. The Hebrew word ללמוד, lilmod, which means to learn or to study, is written in print and by hand beside an open notebook under a warm lamp." />
+  </picture>
+</p>
+
 ## A lesson, step by step
 
 <p align="center">
-  <img src="assets/readme/showcase/lesson-meet-2.14.0.webp" width="100%" alt="First step of a lesson in the dark theme: a painting of a father in a glowing frame, the Hebrew word aba with vowel points, its sound and meaning, and the sentence My father drinks coffee." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/motion/lesson-still-2.14.0.webp">
+    <img src="assets/readme/motion/lesson-2.14.0.webp" width="100%" alt="Recording of a lesson: the word shalom with its picture, sound and sentence, then its meaning typed from memory, a choice between four words where a mistake costs nothing, a missing word written in Hebrew, and a word written by ear. Paper confetti falls when a reward arrives." />
+  </picture>
 </p>
 
 Meet the word in a picture and a sentence. Then recall it, write it, hear it and say it.
@@ -43,6 +64,13 @@ Meet the word in a picture and a sentence. Then recall it, write it, hear it and
   </tr>
 </table>
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/themes-still.webp">
+    <img src="assets/readme/banners/themes.webp" width="100%" alt="Animated banner. The Hebrew word ספרייה, sifriya, which means library, is written in print and by hand beside a reader among the shelves of a library." />
+  </picture>
+</p>
+
 ## 25 themes, 12 words each
 
 <p align="center">
@@ -55,16 +83,40 @@ Meet the word in a picture and a sentence. Then recall it, write it, hear it and
 
 The dictionary opens by theme or by search, in three languages, with or without vowel points.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/alphabet-still.webp">
+    <img src="assets/readme/banners/alphabet.webp" width="100%" alt="Animated banner. The Hebrew word לכתוב, likhtov, which means to write, is written in print and by hand beside a hand writing with a fountain pen." />
+  </picture>
+</p>
+
 ## The alphabet, stroke by stroke
 
 <p align="center">
-  <img src="assets/readme/showcase/letter-shin-2.14.0.webp" width="100%" alt="Alphabet studio on the letter shin: its print and handwritten shapes, the letter with three numbered strokes, arrows and writing lines, a button to trace it, its two sounds and an example word." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/motion/alphabet-still-2.14.0.webp">
+    <img src="assets/readme/motion/alphabet-2.14.0.webp" width="100%" alt="Recording of the alphabet studio on the letter shin: a pen draws its three strokes in order, then the handwritten form in one stroke, and at last the pointer traces the letter and the app answers That is how it is written." />
+  </picture>
 </p>
 
 22 letters and 5 final forms, in print and in handwriting. A pen uncovers the real letter stroke by stroke, and then the
 learner **traces it with a finger**: each stroke is checked for its shape and its direction.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/languages-still.webp">
+    <img src="assets/readme/banners/languages.webp" width="100%" alt="Animated banner. The Hebrew word לדבר, ledaber, which means to speak or to talk, is written in print and by hand beside two people talking at a café." />
+  </picture>
+</p>
+
 ## Made for the phone, in three languages
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/motion/languages-still-2.14.0.webp">
+    <img src="assets/readme/motion/languages-2.14.0.webp" width="100%" alt="Recording of the Today page as the language changes from English to Spanish and to Hebrew. In Hebrew the whole page turns around and the navigation moves to the right." />
+  </picture>
+</p>
 
 <p align="center">
   <img src="assets/readme/showcase/phones-2.14.0.webp" width="100%" alt="Three phone screens. Spanish, dark theme: choose the Hebrew for how much does this cost. English, light theme: say Jerusalem from memory. Hebrew, right to left: market words such as orange, banana, lemon and onion." />
@@ -74,6 +126,13 @@ Hebrew is a real right-to-left layout: navigation, cards and progress bars all c
 
 <p align="center">
   <img src="assets/readme/showcase/hebrew-profile-2.14.0.webp" width="100%" alt="The learner profile in Hebrew with the navigation on the right: a portrait in a pomegranate frame, level 22 of 100, a field of red anemones, and totals for streak, experience and words." />
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/tomorrow-still.webp">
+    <img src="assets/readme/banners/tomorrow.webp" width="100%" alt="Animated banner. The Hebrew word מחר, makhar, which means tomorrow, is written in print and by hand beside a calendar page turning to the next day." />
+  </picture>
 </p>
 
 ## Reasons to come back tomorrow
@@ -90,7 +149,21 @@ Hebrew is a real right-to-left layout: navigation, cards and progress bars all c
 - **Three goals a day**, sized by the minutes the learner chose, and a chest when they are done. One daily practice is enough. Every seventh chest is a big one.
 - **24 trophies** won by making words grow, plus **90 picture frames**, **40 Hebrew phrases**, **22 painted scenes**, **100 profile styles** and **131 avatar extras**. All of them come from practice; none can be bought.
 
-### A face of your own
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/avatar-still.webp">
+    <img src="assets/readme/banners/avatar.webp" width="100%" alt="Animated banner. The Hebrew word כובע, kova, which means hat, is written in print and by hand beside a straw hat in the sun." />
+  </picture>
+</p>
+
+## A face of your own
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/motion/avatar-maker-still-2.14.0.webp">
+    <img src="assets/readme/motion/avatar-maker-2.14.0.webp" width="100%" alt="Recording of the avatar maker: the face, the hair, the glasses and the clothes of one character change, and then the Surprise me button makes four new people." />
+  </picture>
+</p>
 
 <p align="center">
   <img src="assets/readme/showcase/avatar-3-2.14.0.webp" width="100%" alt="Twelve characters made in the avatar studio, among them a student in a kippah and round glasses, a woman with a flower crown, a doctor, a wizard, a pirate in armour and a king." />
@@ -98,6 +171,13 @@ Hebrew is a real right-to-left layout: navigation, cards and progress bars all c
 
 Pick one of 48 painted portraits or build one from painted faces, hair, clothes, hats and places. It is saved as a short
 code, so **no photo is ever uploaded**.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/learning-still.webp">
+    <img src="assets/readme/banners/learning.webp" width="100%" alt="Animated banner. The Hebrew word להבין, lehavin, which means to understand, is written in print and by hand beside a student who has just understood his book." />
+  </picture>
+</p>
 
 ## How the learning works
 
@@ -108,10 +188,20 @@ code, so **no photo is ever uploaded**.
 
 The rules are deterministic and run on the server, so the same answers always lead to the same plan.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/architecture-still.webp">
+    <img src="assets/readme/banners/architecture.webp" width="100%" alt="Animated banner. The Hebrew word פרויקט, proyekt, which means project, is written in print and by hand beside four hands joining the pieces of a puzzle." />
+  </picture>
+</p>
+
 ## Architecture
 
 <p align="center">
-  <img src="assets/readme/architecture-2.14.0.svg" width="100%" alt="Architecture: a React web app sends answers to a FastAPI server and receives lessons and progress. The server stores them in SQLite on a computer or PostgreSQL 17 in the cloud." />
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/architecture-2.14.0.svg">
+    <img src="assets/readme/architecture-animated-2.14.0.svg" width="100%" alt="Architecture: a React web app sends answers to a FastAPI server and receives lessons and progress. The server stores them in SQLite on a computer or PostgreSQL 17 in the cloud." />
+  </picture>
 </p>
 
 - **Frontend:** React 19, TypeScript and Vite. Plain CSS with logical properties, so one stylesheet serves both directions.
@@ -122,6 +212,13 @@ The rules are deterministic and run on the server, so the same answers always le
 Good places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the
 [levels and rewards](backend/src/ivrit_sheli/gamification.py), the [moving pictures](frontend/src/visuals/paintedMotion.ts),
 the [answer checks](frontend/src/practiceAnswers.ts) and the [avatar maker](frontend/src/avatarMaker.ts).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/run-still.webp">
+    <img src="assets/readme/banners/run.webp" width="100%" alt="Animated banner. The Hebrew word מפתח, mafteakh, which means key, is written in print and by hand beside a hand turning a key in a blue door." />
+  </picture>
+</p>
 
 ## Run it locally
 
@@ -158,8 +255,10 @@ cd frontend && npm run test:run && npm run test:e2e
 <details>
 <summary><strong>About the pictures</strong></summary>
 
-The pictures above are real captures of the app with sample learners, taken on December 28, 2026. The first one joins twelve
-of the app's own clips, and the phones are three captures side by side.
+The pictures above are real captures of the app with sample learners, taken on December 28, 2026. The recordings show a
+pointer that was added to follow the clicks, and most of them run a little faster than life. The first picture joins twelve of the
+app's own clips, and the phones are three captures side by side. The banners are drawn from the same clips and the app's
+dictionary by [`build_readme_banners.mjs`](scripts/build_readme_banners.mjs).
 
 An earlier set is kept with its hashes and sizes in the [visual-proof manifest](assets/readme/proof/2.14.0/manifest.json):
 [Today, English](assets/readme/proof/2.14.0/today-desktop-dark-en.webp) ·

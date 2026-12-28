@@ -1,0 +1,91 @@
+[
+  {
+    "name": "lesson",
+    "word": "actions.learn",
+    "hebrew": "לִלְמוֹד",
+    "plain": "ללמוד",
+    "transliteration": "lilmod",
+    "meaning": "to learn · to study",
+    "accent": "#5eead4"
+  },
+  {
+    "name": "themes",
+    "word": "services.library",
+    "hebrew": "סִפְרִיָּה",
+    "plain": "ספרייה",
+    "transliteration": "sifriya",
+    "meaning": "library",
+    "accent": "#ffb86b",
+    "focus": "40% 8%"
+  },
+  {
+    "name": "alphabet",
+    "word": "actions.write",
+    "hebrew": "לִכְתּוֹב",
+    "plain": "לכתוב",
+    "transliteration": "likhtov",
+    "meaning": "to write",
+    "accent": "#ff7a96",
+    "focus": "50% 55%"
+  },
+  {
+    "name": "languages",
+    "word": "actions.speak",
+    "hebrew": "לְדַבֵּר",
+    "plain": "לדבר",
+    "transliteration": "ledaber",
+    "meaning": "to speak · to talk",
+    "accent": "#7dd3fc",
+    "focus": "50% 26%"
+  },
+  {
+    "name": "tomorrow",
+    "word": "time.tomorrow",
+    "hebrew": "מָחָר",
+    "plain": "מחר",
+    "transliteration": "makhar",
+    "meaning": "tomorrow",
+    "accent": "#ffd873",
+    "focus": "50% 14%"
+  },
+  {
+    "name": "avatar",
+    "word": "clothes.hat",
+    "hebrew": "כּוֹבַע",
+    "plain": "כובע",
+    "transliteration": "kova",
+    "meaning": "hat",
+    "accent": "#f9a8d4",
+    "focus": "50% 30%"
+  },
+  {
+    "name": "learning",
+    "word": "communication.understand",
+    "hebrew": "לְהָבִין",
+    "plain": "להבין",
+    "transliteration": "lehavin",
+    "meaning": "to understand",
+    "accent": "#c4b5fd",
+    "focus": "50% 20%"
+  },
+  {
+    "name": "architecture",
+    "word": "work.project",
+    "hebrew": "פְּרוֹיֶקְט",
+    "plain": "פרויקט",
+    "transliteration": "proyekt",
+    "meaning": "project",
+    "accent": "#86efac",
+    "focus": "50% 42%"
+  },
+  {
+    "name": "run",
+    "word": "home.key",
+    "hebrew": "מַפְתֵּחַ",
+    "plain": "מפתח",
+    "transliteration": "mafteakh",
+    "meaning": "key",
+    "accent": "#fcd34d",
+    "focus": "50% 50%"
+  }
+]
