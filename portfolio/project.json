@@ -12,7 +12,7 @@
     "status": "staging-verified",
     "provider": "render-free",
     "last_checked_on": "2026-12-28",
-    "boundary": "Render Free in Frankfurt hosts staging for a private pilot. The check on 2026-12-28 confirmed commit 811b5dc at /version, PostgreSQL readiness and 300 dictionary entries at /health/ready. The English, Spanish and Hebrew landing pages loaded at desktop and phone sizes. The read-only demo returned a delayed review. Staging can trail this source. A first request after 15 minutes of inactivity can take a minute or more. Hebrew-content review and the first-learner pilot remain open. The historical Railway service is offline."
+    "boundary": "Render Free in Frankfurt runs the private pilot as staging, not as production. The check on 2026-12-28 confirmed commit 811b5dc at /version, PostgreSQL readiness and 300 dictionary entries at /health/ready. The English, Spanish and Hebrew landing pages loaded at desktop and phone sizes. The read-only demo returned a delayed review. Staging can trail this source. A first request after 15 minutes of inactivity can take a minute or more. Hebrew-content review and the first-learner pilot remain open. The historical Railway service is offline."
   },
   "summary": "Private 2.14.0 candidate: 300 painted words that move, personalised daily lessons, a profile with 100 levels, rewards and an avatar studio, in English, Spanish and Hebrew. Verified free Render staging for a private pilot.",
   "languages": [
