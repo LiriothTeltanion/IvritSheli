@@ -132,7 +132,7 @@ In v2.6, typed writing contributes to production or contextual-transfer evidence
 
 ## Private-pilot scenarios
 
-### Guided beginner scenario: Kevin's mother
+### Guided beginner scenario: an absolute beginner
 
 1. Opens the private link from WhatsApp on a smartphone.
 2. Uses Google sign-in, chooses Spanish, `Guided`, and `A0`.

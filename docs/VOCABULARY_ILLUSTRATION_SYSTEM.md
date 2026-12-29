@@ -153,7 +153,7 @@ meaning choices. A recorded session seed shuffles both targets and answer
 positions so the correct choice is not predictable. It records only the current
 in-memory score and makes no claim about recognition quality by itself.
 
-- Pilot at least 12 scenes with Kevin's mother.
+- Pilot at least 12 scenes with a first learner.
 - Target at least 80% first-pass recognition for concrete people/objects and
   70% for abstract time/greeting concepts.
 - Treat repeated confusion as a redesign requirement, not learner failure.

@@ -13,9 +13,9 @@ source history but are no longer selected by the current UI.
 - Direction: adult cinematic editorial scenes of everyday Hebrew in Israel at
   blue hour, with deep navy, teal and amber light, believable materials and one
   readable pedagogical action per frame.
-- Generation: OpenAI image generation available inside Codex. The tool did not
+- Generation: AI image generation by OpenAI. The tool did not
   expose a stable backend model identifier, so no model name is asserted here.
-- Art direction and selection: Kevin Cusnir and the local Nova Engineer workflow.
+- Art direction and selection: Kevin Cusnir.
 - Source material: newly generated project imagery. Jerusalem was used as the
   internal style reference for the remaining regional set; no external photo,
   logo, public figure or copyrighted character was supplied.
@@ -38,8 +38,7 @@ the public PNG by `frontend/scripts/build-social-preview.mjs`. The Latin half
 was drawn on 2026-08-23; the Hebrew signature followed on 2026-08-24, its
 contours extracted from the bundled TTF with `fontTools`.
 
-The icon background is a 512 px crop of
-`docs/art-direction/repintado-nocturne-candidates/conceptual_bg_city.jpg`, taken
+The icon background is a 512 px crop of an AI-generated city concept piece, taken
 from the clean skyline on its right side — that concept piece is a UI mockup and
 has a device frame and nav bar baked into it, so it cannot be used whole.
 
@@ -50,13 +49,6 @@ has a device frame and nav bar baked into it, so it cannot be used whole.
 | `frontend/public/icons/app-icon-512.png` | 319,376 bytes | `cd666daf996d5ab0e274e8961f28f241dfb66ae06ed7c33a1327a95a654d0409` | High-resolution install icon. |
 | `assets/social/ivrit-sheli-social-preview.png` | 478,413 bytes | `c2463ea1c975dda2411c2be4014e6455b9e5e0186a42d52a6f135ee9bff90a29` | Versionless og:image and Twitter card generated deterministically from the Nocturne SVG; both public PNG copies are byte-identical. |
 | `frontend/public/fonts/GveretLevin-Regular.ttf` | 59,788 bytes | `05c443395d48b97f43469da4fb08772a4c612fda306348577dbc40a1267912b1` | The one bundled font binary (OFL). Source of the Hebrew signature contours. |
-
-### Concept art
-
-Four Imagen pieces in `docs/art-direction/repintado-nocturne-candidates/`:
-`conceptual_bg_city.jpg`, `conceptual_header_alef.jpg`, `conceptual_ai_coach.jpg`
-and `conceptual_dictionary_card.jpg`. They are UI mockups rather than clean
-plates; any use needs a crop.
 
 ### Regional journey assets
 
@@ -73,7 +65,7 @@ Each portrait asset is an art-directed 4:5 crop from its accepted landscape
 master rather than a browser-centered crop. This keeps the principal human
 action visible on narrow screens. Accepted files use WebP quality 88 and were
 encoded locally with Pillow; original generated PNGs remain outside the Git
-package in Codex's generated-image workspace.
+package.
 
 ### Cross-journey hero
 
@@ -98,8 +90,7 @@ to be a geographic map. SHA-256:
 
 Known semantic limit: the scene reads as breakfast and conversation, not as a
 literal greeting gesture. It is atmosphere for the learning journey and is not
-evidence for language, translation, pronunciation or geography. The original
-reference remains preserved under `docs/art-direction/`.
+evidence for language, translation, pronunciation or geography.
 
 ### Prompt summaries
 

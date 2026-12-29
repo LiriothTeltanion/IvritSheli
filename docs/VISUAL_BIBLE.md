@@ -1,7 +1,6 @@
 # Current local checkpoint: 2.13.0 — Living Editorial Scenes
 
 Created and last reviewed: 2026-10-18. Status: private local candidate.
-Six original SVG replacements and accessible replay are detailed in `LIVING_SCENES_PILOT.md`.
 The 240 reviewed concepts / 240 exact semantic scenes boundary is preserved.
 The older visual direction below remains the baseline; hosting claims are historical.
 
@@ -279,13 +278,13 @@ clouds, and everything that moves stay SVG. The three teaching layers (`context`
 flattened into one picture.
 
 **Characters.** Use `SemanticPerson` only; never draw a person by hand. Its head (`PersonHead.tsx`) and body
-(`PersonBody.tsx`) were drawn by Codex with touches from the Gemini reference sheet. The four adults are fixed:
+(`PersonBody.tsx`) are shared by every scene. The four adults are fixed:
 coral = woman with a ponytail, blue = older man with a short beard and grey temples, gold = older woman with a grey
 bob, teal = younger man. The feminine and masculine grammar scenes depend on coral and blue, and a test pins them.
 Hand centres, arm ends and feet are an API: place props at the existing hand anchors.
 
 **Painting a scene.** Render the scene's own context with people, props, sun and clouds hidden, cropped to
-`12..228 × 12..168`, and repaint it image-to-image (Codex `image_gen` has given the best alignment) keeping every
+`12..228 × 12..168`, and repaint it image-to-image keeping every
 ground, shelf and desk line. Make a dark-theme version at the same time of day — never turn a morning into night.
 Save `scene-<name>.webp` and `scene-<name>-dark.webp` (quality 80, about 25–150 kB), record them in
 `painted/manifest.json`, list the name in `DARK_PAINTINGS`, and place `PaintedRoom` in the context layer over the
@@ -322,13 +321,3 @@ drops the rooms. Do not remove a painting without asking him.
 ## Release rule
 
 A beautiful asset does not override Ivrit Sheli's release-truth discipline. New visuals are source-complete only after semantic-key coverage, automated checks and package verification pass; they become release evidence only after the relevant browser matrix is rerun and recorded.
-
-## Cuaderno del hebreo vivo
-
-The consolidated operations + visual review notebook for this source release is maintained in:
-
-- `docs/LIVING_HEBREW_FIELD_NOTES.md`
-
-Use it as the source of truth for the published 2.12.2 repintado history. For
-the current unpublished delta, use `docs/candidates/v2.12.3.md` and do not
-overwrite evidence under `assets/readme/proof/2.12.2`.

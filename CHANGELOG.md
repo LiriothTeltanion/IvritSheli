@@ -1,5 +1,10 @@
 # Latest release
 
+## Unreleased
+
+- The repository now holds the app, its tests and its reference documentation. Old captures, drafts and working notes
+  left the tree; earlier tags still contain them.
+
 ## 2.14.0 — A Painted World — 2026-12-29
 
 Three hundred words of everyday Hebrew, each with its own painting and a short silent clip. This is a GitHub source release;
@@ -159,7 +164,7 @@ The collection had 240 painted words at this point.
   release does not redeploy it or change a database, OAuth setting, provider or Devpost entry.
 - Kevin approved publication on 2026-11-03 with four gates in `TEST_REPORT.md` still open: human five-second
   recognition, the native-speaker review of the new Hebrew strings, PostgreSQL integration with live credentials
-  and the first-learner pilot. The pilot with Kevin's mother is planned for 2026-11-03 or 2026-11-04; what it
+  and the first-learner pilot. The first-learner pilot is planned for 2026-11-03 or 2026-11-04; what it
   finds goes into 2.13.1.
 
 ### Candidate work — 2026-10-18 to 2026-11-02
@@ -173,14 +178,13 @@ The collection had 240 painted words at this point.
   shirt shading, with the same poses, animation groups and reduced-motion stills.
 - 2026-10-19: fixed empty `/api/v1/export` bodies under Starlette 1.x (the request-body limit middleware
   faked a client disconnect after replaying a body); backup restore works again and a regression test covers it.
-- 2026-10-19: added layered image-generation prompts for the six scenes (`docs/LIVING_SCENES_ART_PROMPTS.md`).
 - 2026-10-20: unified the six scenes with gradient-only lighting (contact shadows, rim light, vignette), richer
   hands and props, and finite 1.9–2.1 s motion; reduced-motion stills and replay controls are unchanged.
-- 2026-10-20: the six scenes sit on static painted backdrops generated with Google Gemini (provenance and hashes
+- 2026-10-20: the six scenes sit on static AI-generated painted backdrops (provenance and hashes
   in `painted/manifest.json`); characters, props and all motion stay SVG and the vector backdrop remains as fallback.
 - 2026-10-20: `compose-living-scenes.py` reads the checked-in baselines, so a fresh capture folder composes.
 - 2026-10-20 (afternoon): the other 234 scenes share the upgrade — a redrawn character (three-quarter face,
-  sleeves, straight legs), portrait busts in the family genealogy, a full-bleed frame, a Gemini-painted gouache grain
+  sleeves, straight legs), portrait busts in the family genealogy, a full-bleed frame, a painted gouache grain
   over each context layer and painted rooms for the communication, action, register, work, service, bureaucracy and
   autonomy scenes. Motion, hint stages and reduced-motion stills are unchanged; high contrast keeps the flat vector.
 - 2026-11-02: 156 of the 165 paintable scenes sit on painted gouache settings with dark-theme versions at the same
@@ -267,7 +271,7 @@ URL for testers.
   checksums, and the package verifier passed 230 required files plus all
   packaged assets. No deployment or real-user acceptance is claimed by this
   candidate entry.
-- The human Hebrew-content acceptance pass and the pilot with Kevin's mother
+- The human Hebrew-content acceptance pass and the first-learner pilot
   remain separate publication gates in `TEST_REPORT.md`.
 
 ## 2.12.2 — Visual Harmony & Resilience — 2026-08-27
@@ -549,7 +553,7 @@ version. Public production remains 2.4.0 and is frozen until after 2026-08-25.
 - Adds a `backend-pg` launch profile on port 8100. `backend` and
   `backend-local` are two modes of one server on port 8000 and can never run
   together; this lets both storage modes be up at once.
-- Corrects `CLAUDE.md`, which said the PostgreSQL profile fails on purpose.
+- Corrects a setup note, which said the PostgreSQL profile fails on purpose.
   Measured 2026-08-25: `scripts/db.py --check` returns 12/12 and the backend
   reports `postgresql: true`. Railway is separately broken and unrelated.
 
@@ -1130,7 +1134,7 @@ verified **2.4.0 Contest Edition dated 2026-07-21**.
   depth, region-art presentation, clearer hierarchy and mobile ergonomics.
 - A refreshed repository-facing Ivrit Sheli logo plus reusable standalone and monochrome brand marks aligned with the 2.9.2 in-app wordmark instead of the obsolete `ULTIMATE` identity.
 - The trilingual catalog split into dedicated EN/ES/HE modules (606 keys each), plus dedicated connectivity/theme hooks, reducing the provider shell and `App.tsx` responsibilities.
-- `docs/ARCHITECTURE_CONSOLIDATION.md`, documenting completed safe refactors and the backend decomposition gate that should wait for the full PostgreSQL/runtime suite.
+- Notes documenting completed safe refactors and the backend decomposition gate that should wait for the full PostgreSQL/runtime suite.
 
 ### Changed
 
@@ -1188,7 +1192,7 @@ GitHub Release and Devpost entry remain on **2.4.0 Contest Edition dated
 - A shared demo stays read-only and tenant-safe. The new local link is a
   development convenience, not a passwordless cloud-owner bypass, and
   production rejects non-empty local-companion configuration.
-- The mother-pilot launcher now reuses one stable private data directory and
+- The private-pilot launcher now reuses one stable private data directory and
   port `8129`, so a computer restart no longer creates a second learner space.
 
 ### Truth and verification boundary
@@ -1291,7 +1295,7 @@ Railway/Devpost surface; verified production remains 2.4.0 dated 2026-07-21.
   exact limits, fallbacks and retention behavior.
 - Portable learner exports include feedback and adaptive profile state, while
   Push subscriptions and device audio remain deliberately excluded.
-- The private pilot uses a separate v2.9 data directory so earlier mother-pilot
+- The private pilot uses a separate v2.9 data directory so earlier pilot
   evidence is preserved.
 
 ### Verification boundary
@@ -1301,7 +1305,7 @@ Railway/Devpost surface; verified production remains 2.4.0 dated 2026-07-21.
   passes. The non-root Docker image, migration `20260727_0005`, readiness,
   reminder-worker smoke and structured-log privacy checks also pass.
 - The source package verifier and 321 canonical Git-index checksums pass.
-  HTTPS staging latency and the 20-word/10-phrase Kevin-and-mother pilot remain
+  HTTPS staging latency and the 20-word/10-phrase first pilot remain
   required before publication.
 - No public tag, GitHub Release, Railway replacement or Devpost edit is
   authorized by this candidate work.
@@ -1346,7 +1350,7 @@ verified public Railway and GitHub release remains 2.4.0.
 
 - Automated scene structure and catalog checks are implemented. Human
   recognition remains a pilot outcome, not an invented metric.
-- Kevin's mother must still test at least twelve scenes; repeated confusion
+- A first learner must still test at least twelve scenes; repeated confusion
   remains a redesign trigger before any public 2.8 release.
 
 ## 2.8.2 — Visual Vocabulary — Private candidate

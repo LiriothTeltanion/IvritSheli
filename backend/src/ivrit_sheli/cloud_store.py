@@ -6,8 +6,8 @@ per user. Explicit tenant predicates are reinforced by PostgreSQL row-level secu
 missing or incorrect predicates; the packaged dictionary remains in its optimized read-only
 SQLite database.
 
-Author: Kevin "Lirioth" Cusnir & Claude Pro Coder
-Last Updated: 2026-08-24 00:03 (Asia/Jerusalem) by Antigravity (Cleanup & Comments Pass)
+Author: Kevin "Lirioth" Cusnir
+Last Updated: 2026-08-24 00:03 (Asia/Jerusalem)
 """
 
 from __future__ import annotations

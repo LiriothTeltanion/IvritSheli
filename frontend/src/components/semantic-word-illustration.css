@@ -1440,8 +1440,8 @@
 .semantic-art--thumbnail .semantic-art__brow,
 .semantic-art--thumbnail .semantic-art__cheek { display: none; }
 
-/* Faces (2026-11-02): the PersonHead drawn by Codex, with a beard, two blushed cheeks and stronger brows taken
-   from the Gemini reference sheet. Paint comes from the shared classes; these are the extra pieces. */
+/* Faces (2026-11-02): the PersonHead, with a beard, two blushed cheeks and stronger brows taken
+   from the reference sheet. Paint comes from the shared classes; these are the extra pieces. */
 .semantic-art__face-head {
   --semantic-art-face-hair-light: #70594b;
   --semantic-art-face-silver: #b7aca1;
@@ -1478,7 +1478,7 @@
 .semantic-art__face-eyes,
 .semantic-art__face-mouth { transform-box: fill-box; transform-origin: center; }
 .semantic-art__face-head { transform-box: fill-box; transform-origin: 50% 100%; }
-/* Bodies (2026-11-02, PersonBody.tsx by Codex): a crease in each palm and a seam on each shoe, both small enough
+/* Bodies (2026-11-02, PersonBody.tsx): a crease in each palm and a seam on each shoe, both small enough
    to drop in thumbnails. The arm hooks only name the two paint layers of an arm; the torso breathes from its
    waist. */
 .semantic-art__body-hand-detail,

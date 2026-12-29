@@ -271,7 +271,7 @@ An earlier set is kept with its hashes and sizes in the [visual-proof manifest](
 </details>
 
 [Architecture](docs/ARCHITECTURE.md) · [Visual guide](docs/VISUAL_BIBLE.md) · [Deployment](docs/DEPLOYMENT.md) ·
-[Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Art history](docs/ART_AND_UI_EVOLUTION.md)
+[Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Test report](TEST_REPORT.md)
 
 ## Author and license
 

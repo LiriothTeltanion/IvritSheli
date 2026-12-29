@@ -69,8 +69,7 @@ Thumbs.db
 .env.admin.bak-*
 .env.*.bak
 
-# 2026-11-02: internal agent and packaging files stay on Kevin's machine and are
-# no longer published. They are still read locally by the assistants.
+# Local notes and packaging helpers (never committed)
 /NOVA_HANDOFF.md
 /NOVA_PHASE4_REPORT.md
 /PROMPT-NUEVA-SESION.md
@@ -82,7 +81,7 @@ Thumbs.db
 /CLAUDE.md
 /docs/IMAGE_PROMPTS_SKILL.md
 
-# Local private agent context (never committed)
+# Local private context (never committed)
 AGENTS.local.md
 CLAUDE.local.md
 *.local.md

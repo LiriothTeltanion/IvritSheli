@@ -61,7 +61,7 @@ in files inside the container. See Render's official
 
 This path is **proposed at $0 (also ₪0)** and no paid upgrade is required for
 the small family-and-friends pilot. Hosting billing is separate from OpenAI
-Platform or ChatGPT/Codex credits: adding OpenAI credit neither pays for Render
+Platform credits: adding OpenAI credit neither pays for Render
 nor makes hosting necessary. The Blueprint deliberately keeps
 `AI_PROVIDER=offline`, `ALLOW_CLOUD_PROCESSING=false`, self-hosted speech off
 and Push notifications off, so the staging service must not consume OpenAI API
@@ -108,10 +108,9 @@ Still required before calling the service production or widening the pilot:
   [DDoS guide](https://render.com/articles/how-render-handles-ddos-attacks)
   describes `X-Forwarded-For`; observe the live contract instead of inferring
   it from local tests.
-- [ ] Remediate the current source-security queue in
-  [`SECURITY_REMEDIATION_BACKLOG.md`](SECURITY_REMEDIATION_BACKLOG.md) and rerun
-  a fresh scan on its final commit.
-- [ ] Run mobile, Hebrew RTL, five-second recognition and mother/friends pilot
+- [ ] Resolve the open security findings and run a fresh scan on the final
+  commit.
+- [ ] Run mobile, Hebrew RTL, five-second recognition and first-learner pilot
   acceptance checks with observations rather than invented success metrics.
 
 If any security, database or OAuth gate fails, leave the local app available,
@@ -458,7 +457,7 @@ Therefore the published 2.12.2 source must not point at a production learner-sta
 3. Verify two real Google accounts through sign-in, one complete daily session, refresh, device change, logout/re-login and export; prove that neither account can access the other's state.
 4. Verify a disposable account's deletion without deleting the owner's account.
 5. After any 2.12.2 write, do not roll the application back to the 2.4.0 writer unless the pre-upgrade database backup is restored or a forward-preserving compatibility patch is deployed first.
-6. Keep the source release on isolated/local state until that operational procedure and the mother-pilot acceptance retest are explicitly approved.
+6. Keep the source release on isolated/local state until that operational procedure and the first-learner acceptance test are approved.
 
 ## 6. Release verification
 
@@ -493,49 +492,22 @@ FastAPI rewrites `og:image` and `twitter:image` from `/social/...` to absolute
 URLs against `PUBLIC_BASE_URL` at response time. Keep that value on the exact
 HTTPS origin; crawlers do not reliably resolve an unqualified image URL.
 
-Evidence for the current source release, **2.12.2**, lives in `TEST_REPORT.md`;
-the future deployment preconditions above still apply. Sections that
-remain explicitly dated 2026-07-27 preserve historical 2.9.1 evidence.
-
-The following results belong to the inherited 2.9.0 baseline dated 2026-07-27
-and must not be relabelled as proof of 2.9.1, 2.10.0, 2.11.0 or 2.12.0:
-
-- Backend: 291 passed, 1 credential-gated PostgreSQL skip.
-- Frontend: 337 passed across 37 files.
-- Playwright/axe: 26 passed, 28 scoped matrix skips, 0 failed.
-- Ruff, strict MyPy, TypeScript, compileall, offline doctor, Vite build and
-  Compose configuration: passed.
-- pip-audit and the npm production audit: 0 known vulnerabilities.
-
-Faster Whisper `small` preloaded in 50.508 seconds; the 7-file cache totals
-486,213,474 bytes (463.7 MiB). A real CTranslate2 inference on one second of
-silence reached the expected no-speech response and confirmed temporary-file
-deletion. The disposable PostgreSQL 17 gate passed all three cases, including
-the credential-gated RLS/least-privilege case and safe endpoint transfer
-migration `20260727_0005`. The non-root production image migrated an existing
-volume and passed live, ready and version checks; the zero-due reminder worker
-and structured-log privacy validator also passed. The source package verifier
-and 321 canonical Git-index checksums pass. Hebrew recognition accuracy,
-isolated HTTPS staging, two-real-account Google isolation and the
-Kevin-and-mother speech pilot remain pending. None of the local results changes
-public 2.4.0 dated 2026-07-21.
+Evidence for the current source release, **2.14.0**, lives in [`TEST_REPORT.md`](../TEST_REPORT.md).
 
 Build the ZIP and its external checksum directly from canonical Git blobs:
 
 ```bash
 python scripts/build_release_archive.py \
   --ref HEAD \
-  --output IvritSheli-v2.12.2.zip \
-  --prefix IvritSheli-v2.12.2 \
-  --checksum-output IvritSheli-v2.12.2.zip.sha256
+  --output IvritSheli-v2.14.0.zip \
+  --prefix IvritSheli-v2.14.0 \
+  --checksum-output IvritSheli-v2.14.0.zip.sha256
 ```
 
 Before deploying, create the PostgreSQL backup described below and complete a
 restore drill against a separate database. Package a release only from the
-final committed tree and verify the extracted archive. The `v2.12.2` GitHub
-source release does not authorize a deployment, Devpost change, provider
-configuration, or replacement host; each requires a separate review and
-Kevin's explicit approval.
+final committed tree and verify the extracted archive. A source release and a
+deployment are separate steps.
 
 Verify against the public URL:
 
@@ -555,7 +527,7 @@ Verify against the public URL:
 14. Prove cached shell/dictionary/region browsing offline while confirming that cloud writes pause and request reconnection; private API responses must not appear in the service-worker cache.
 15. Verify the 22-base-letter/5-final-form catalog, all three Alphabet Studio experiences, stale-token/idempotent attempts, demo read-only state, export/import, old-snapshot hydration and two-account alphabet isolation.
 16. For a 2.12.2 rollout, prove the learner-snapshot writer transition, Push-role boundary and rollback/restore boundary above; a historical green 2.4.0 readiness check is not sufficient evidence.
-17. Complete the mother-pilot acceptance retest from a WhatsApp link: find the primary action within 30 seconds, learn three words and finish a session without assistance. Record comprehension problems before approval.
+17. Complete the first-learner acceptance test from a WhatsApp link: find the primary action within 30 seconds, learn three words and finish a session without assistance. Record comprehension problems before approval.
 18. Test microphone granted/denied, insecure HTTP, silence, invalid format, cancellation, timeout, Android, iPhone/PWA and manual fallback.
 19. Run the planned 20-word/10-phrase pilot; record exact normalized coverage and median latency without inventing results.
 20. Enable reminders explicitly on at least two devices and prove at most one private message per learner/local day, including quiet hours, rest day and an expired subscription.

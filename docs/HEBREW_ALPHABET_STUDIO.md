@@ -38,7 +38,7 @@ changes. Mode changes presentation density, not linguistic truth.
 
 Guided keeps its top-level Today, Words and Help navigation. Alphabet Studio
 lives inside Learn and is also reachable through the Today continuation card
-and the A0 curriculum path. This preserves the mother-pilot requirement that
+and the A0 curriculum path. This preserves the first-learner requirement that
 the main navigation remain small.
 
 ## Reviewed Modern Israeli sound map
