@@ -234,6 +234,7 @@ def test_cloud_requires_auth_and_demo_is_seeded_read_only(tmp_path: Path) -> Non
             "user": None,
             "mode": "cloud",
             "auth_providers": ["github"],
+            "key_accounts": True,
             "local_companion_url": None,
             "capabilities": {
                 "cloud_learning": True,

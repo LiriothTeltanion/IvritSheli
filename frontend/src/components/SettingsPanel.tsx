@@ -4,7 +4,7 @@
 // Date: 2026-07-15 | TZ: Asia/Jerusalem
 // Notes: Comments in ENGLISH; emojis sparingly.
 
-import { useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { api } from '../api';
 import { useAvatarUrl } from '../hooks/useAvatarUrl';
 import { AvatarPicture } from './AvatarPicture';
@@ -31,12 +31,16 @@ import { PersonalizationSettingsCard } from './PersonalizationSettingsCard';
 import { ReminderSettingsCard } from './ReminderSettingsCard';
 import { RoomScene } from './WordPicture';
 import './settings-panel.css';
+import { loadPart } from '../loadPart';
+import { ErrorBoundary } from './ErrorBoundary';
+
+const KeySettings = lazy(async () => ({ default: (await loadPart(() => import('./KeyAccountPanel'))).KeySettings }));
 
 interface SettingsSavedAccount {
   id: string;
   displayName: string;
   avatarPresetId?: string;
-  provider?: 'google' | 'github';
+  provider?: 'google' | 'github' | 'key';
   profileSignature: string;
 }
 
@@ -102,6 +106,7 @@ export function SettingsPanel({
   profile,
   onSaved,
   provider,
+  accountId = '',
   theme = 'dark',
   onThemeChange,
   avatarPresetId,
@@ -114,6 +119,7 @@ export function SettingsPanel({
   profile: Profile;
   onSaved: (profile: Profile, message: string) => void;
   provider?: string;
+  accountId?: string;
   theme?: AppTheme;
   onThemeChange?: (theme: AppTheme) => void;
   /* 2026-08-26: the avatar picker moved here from the profile menu. Fifteen
@@ -155,11 +161,12 @@ export function SettingsPanel({
   const heroAvatarUrl = useAvatarUrl(avatarPresetId);
 
   const savedAccountProviderLabel = (account: SettingsSavedAccount): string => {
+    if (account.provider === 'key') return t('accountSavedByKey');
     return account.provider === 'google' ? t('accountSavedByGoogle') : t('storedAccountNameHint');
   };
 
   const removeSavedAccount = async (account: SettingsSavedAccount): Promise<void> => {
-    if (!window.confirm(t('deleteSavedAccountConfirm'))) return;
+    if (!window.confirm(t(account.provider === 'key' ? 'deleteKeyProfileConfirm' : 'deleteSavedAccountConfirm'))) return;
     setDeletingSavedAccountId(account.id);
     try {
       onDeleteSavedAccount?.(account.id);
@@ -774,7 +781,8 @@ export function SettingsPanel({
           </header>
           <p className="settings-note">{t('accountDataHelp')}</p>
           <p>{t('accountAndDataDetail')}</p>
-          {provider && <p className="account-provider">{t('signedInWith', { provider: provider === 'google' ? 'Google' : 'GitHub' })}</p>}
+          {provider === 'key' && <ErrorBoundary section><Suspense fallback={null}><KeySettings accountId={accountId} /></Suspense></ErrorBoundary>}
+          {(provider === 'google' || provider === 'github') && <p className="account-provider">{t('signedInWith', { provider: provider === 'google' ? 'Google' : 'GitHub' })}</p>}
           <div className="account-actions">
             <a className="secondary-button" href="/api/v1/export" download><Icon name="book" size={18} /> {t('downloadMyData')}</a>
             <button ref={deleteTriggerRef} type="button" className="danger-outline-button" onClick={() => setDeleteOpen(true)}>{t('deleteMyAccount')}</button>

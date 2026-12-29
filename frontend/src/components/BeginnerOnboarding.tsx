@@ -3,7 +3,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
-import { useI18n } from '../i18n';
+import { localeOverrideFromSearch, useI18n } from '../i18n';
 import { resolveLearnerMode } from '../learnerMode';
 import { starterWords, starterWordVisual } from '../starterWords';
 import { AVATAR_PRESETS } from '../profileAvatarPresets';
@@ -61,7 +61,8 @@ function defaultDraft(profile: Profile): OnboardingDraft {
     : 'daily_life';
   return {
     displayName: profile.display_name === 'Learner' ? '' : profile.display_name,
-    avatarPresetId: undefined,
+    // An avatar picked while creating the profile must survive the setup that follows.
+    avatarPresetId: profile.avatar_preset_id || undefined,
     locale: profile.interface_language,
     level,
     minutes,
@@ -84,10 +85,13 @@ function readStoredDraft(storageKey: string, profile: Profile): StoredOnboarding
       const step = Math.max(0, Math.min(3, Number(profile.onboarding_step) || 0));
       const draft = defaultDraft(profile);
       if (step === 0) {
+        const visitLocale = localeOverrideFromSearch(window.location.search);
         const explicitlyChosenLocale = window.localStorage.getItem('ivrit-sheli-locale-explicit') === 'true'
           ? window.localStorage.getItem('ivrit-sheli-locale')
           : null;
-        if (explicitlyChosenLocale === 'en' || explicitlyChosenLocale === 'es' || explicitlyChosenLocale === 'he') {
+        if (visitLocale) {
+          draft.locale = visitLocale;
+        } else if (explicitlyChosenLocale === 'en' || explicitlyChosenLocale === 'es' || explicitlyChosenLocale === 'he') {
           draft.locale = explicitlyChosenLocale;
         } else if (profile.interface_language === 'en') {
           const browserLanguage = window.navigator.language.toLowerCase();

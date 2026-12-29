@@ -7,7 +7,9 @@ import { isA0SemanticVisualKey } from '../visuals/a0VisualRecipes';
 import { paintedScene } from '../visuals/paintedWords';
 import { CategoryWordIllustration } from './CategoryWordIllustration';
 import { PaintedWord } from './PaintedWord';
-import type { SemanticHintStage, SemanticIllustrationSize } from './SemanticWordIllustration';
+import type { SemanticHintStage, SemanticIllustrationSize, SemanticWordIllustration as Illustration } from './SemanticWordIllustration';
+
+type IllustrationProps = Parameters<typeof Illustration>[0];
 
 /*
  * The scene layer arrives on demand.
@@ -23,9 +25,15 @@ import type { SemanticHintStage, SemanticIllustrationSize } from './SemanticWord
  * or drawn changes: `isA0SemanticVisualKey` is a set lookup and stays eager, so
  * the routing decision below is made exactly when it was before.
  */
-const SemanticWordIllustration = lazy(async () => ({
-  default: (await import('./SemanticWordIllustration')).SemanticWordIllustration,
-}));
+// The drawing is only a stand-in for a painting. If it cannot be downloaded the plain frame stays, because a missing
+// picture must never replace the whole page.
+const SemanticWordIllustration = lazy(async (): Promise<{ default: (props: IllustrationProps) => React.JSX.Element | null }> => {
+  try {
+    return { default: (await import('./SemanticWordIllustration')).SemanticWordIllustration };
+  } catch {
+    return { default: ({ size = 'card', className = '' }: IllustrationProps) => <ScenePlaceholder size={size} className={className} /> };
+  }
+});
 
 interface DictionaryVisualCueProps {
   visual: DictionaryVisual | null | undefined;

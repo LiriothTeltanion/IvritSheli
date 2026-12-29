@@ -207,7 +207,8 @@ The rules are deterministic and run on the server, so the same answers always le
 - **Frontend:** React 19, TypeScript and Vite. Plain CSS with logical properties, so one stylesheet serves both directions.
 - **Backend:** FastAPI and Python, with the learning rules kept apart from the web layer.
 - **Storage:** SQLite on a device; PostgreSQL 17 in the cloud, with row-level security and a restricted runtime role.
-- **Privacy:** learning works without an account. Google sign-in asks only for identity. A learner can export or delete everything.
+- **Accounts:** a name, an avatar and an optional PIN are enough, or Google. One device keeps up to 12 profiles.
+- **Privacy:** no email address and no password are stored. Google sign-in asks only for identity. A learner can export or delete everything.
 
 Good places to start reading: the [daily lesson](backend/src/ivrit_sheli/practice_catalog.py), the
 [levels and rewards](backend/src/ivrit_sheli/gamification.py), the [moving pictures](frontend/src/visuals/paintedMotion.ts),

@@ -197,6 +197,7 @@ To connect a Render service to Supabase successfully:
 | `APP_ENV` | `production` |
 | `DATABASE_URL` | Restricted URL whose username is exactly `ivrit_sheli_runtime` |
 | `AUTH_REQUIRED` | `true` |
+| `KEY_ACCOUNTS_ENABLED` | `true` (default); `false` leaves only the outside providers |
 | `DEBUG` | `false`; production startup rejects debug responses |
 | `SESSION_SECRET` | At least 32 cryptographically random characters |
 | `SESSION_COOKIE_SECURE` | `true` |

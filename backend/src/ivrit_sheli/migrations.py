@@ -5,7 +5,10 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-MIGRATION_HEAD = "20260826_0007"
+MIGRATION_HEAD = "20261229_0008"
+# 0008 only widens a check, so the previous schema still serves every existing
+# account. Accepting it keeps the site up while a deploy and its migration land.
+SERVABLE_REVISIONS = frozenset({MIGRATION_HEAD, "20260826_0007"})
 
 
 def upgrade_postgres(migration_database_url: str, backend_dir: Path) -> None:

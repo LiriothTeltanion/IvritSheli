@@ -4,11 +4,13 @@
 // Date: 2026-07-16 | TZ: Asia/Jerusalem
 // Notes: Navigation uses a normal link so OAuth remains keyboard- and browser-friendly.
 
-import { useCallback, useState, useEffect } from 'react';
+import { lazy, Suspense, useCallback, useState, useEffect } from 'react';
 import { api, HEBREW_LETTER_FORM_COUNT, OFFLINE_STARTER_ENTRY_COUNT } from '../api';
 import { useI18n } from '../i18n';
 import { RELEASE_VERSION } from '../release';
-import type { AuthProvider, Locale } from '../types';
+import type { AuthProvider, AuthState, Locale } from '../types';
+import { deviceKeyState, openDeviceKey } from '../deviceKeys';
+import type { KeyPanelAccount, KeyPanelMode, SessionDetails } from './KeyAccountPanel';
 import { Icon, type IconName } from './Icon';
 import { IvritSheliWordmark } from './IvritSheliWordmark';
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion';
@@ -21,13 +23,17 @@ import { VERSION_HISTORY_COPY } from '../versionHistory';
 import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LanguageSwitch } from './LanguageSwitch';
 import './auth-landing.css';
+import './key-account.css';
+import { loadPart } from '../loadPart';
 
+const loadKeyPanel = () => loadPart(() => import('./KeyAccountPanel'));
+const KeyAccountDialog = lazy(async () => ({ default: (await loadKeyPanel()).KeyAccountDialog }));
 
 type AuthGateSavedAccount = {
   id: string;
   displayName: string;
   avatarPresetId?: string;
-  provider?: 'google' | 'github';
+  provider?: 'google' | 'github' | 'key';
 };
 
 interface AuthGateProps {
@@ -41,6 +47,11 @@ interface AuthGateProps {
   /** False while the server could not be reached, so its providers are unknown rather than missing. */
   serverAnswered?: boolean;
   localCompanionUrl?: string | null;
+  /** Whether this server opens accounts with a personal key. */
+  keyAccounts?: boolean;
+  /** The key form to show on arrival, for a visitor who chose it inside the demo. */
+  initialKeyPanel?: KeyPanelMode | null;
+  onSession?: (session: AuthState, details?: SessionDetails) => void;
   savedAccounts?: AuthGateSavedAccount[];
   googleBusy?: boolean;
   onContinueWithGoogle?: () => void;
@@ -91,6 +102,9 @@ export function AuthGate({
   providers,
   serverAnswered = true,
   localCompanionUrl = null,
+  keyAccounts = false,
+  initialKeyPanel = null,
+  onSession,
   savedAccounts = [],
   googleBusy = false,
   onContinueWithGoogle,
@@ -178,12 +192,26 @@ export function AuthGate({
      button and a link to a developer README, and nothing tells her why the
      obvious way in is missing. Silence reads as breakage. */
   /* When the server never answered, nothing is known about its sign-in, so the notice would be false (2026-12-28). */
-  const noWayToSignIn = serverAnswered && !googleAvailable && !localCompanionUrl;
+  const noWayToSignIn = serverAnswered && !googleAvailable && !localCompanionUrl && !keyAccounts;
   const retryDisabled = busy || Boolean(authChecking);
   const hasStoredAccounts = savedAccounts.length > 0;
   const [showAccessChoices, setShowAccessChoices] = useState(false);
   const [localGoogleBusy, setLocalGoogleBusy] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
+  const [keyPanel, setKeyPanel] = useState<{ mode: KeyPanelMode; account?: KeyPanelAccount } | null>(initialKeyPanel ? { mode: initialKeyPanel } : null);
+
+  // The form is a separate download. Fetch it early, and never open it before it is here: a dropped connection
+  // must leave a message on this page, not replace the page.
+  useEffect(() => { if (keyAccounts) import('./KeyAccountPanel').catch(() => undefined); }, [keyAccounts]);
+  const openKeyPanel = async (panel: { mode: KeyPanelMode; account?: KeyPanelAccount }): Promise<void> => {
+    setLocalError('');
+    try {
+      await loadKeyPanel();
+      setKeyPanel(panel);
+    } catch (reason) {
+      setLocalError(errorText(reason));
+    }
+  };
   
   const googleDisabled = busy || googleBusy || localGoogleBusy;
   const displayError = localError || error;
@@ -211,14 +239,36 @@ export function AuthGate({
     }
   };
 
+  /* A profile without a PIN opens with one tap; with one, the dialog asks for it. */
+  const openKeyProfile = async (account: AuthGateSavedAccount): Promise<void> => {
+    const state = deviceKeyState(account.id);
+    if (state !== 'open') {
+      await openKeyPanel({ mode: state === 'pin' ? 'pin' : 'login', account });
+      return;
+    }
+    setLocalError(null);
+    setLocalGoogleBusy(true);
+    try {
+      const opened = await openDeviceKey(account.id);
+      if (opened.status === 'open') onSession?.(await api.loginWithKey(opened.key));
+    } catch (reason) {
+      setLocalError(errorText(reason));
+      setLocalGoogleBusy(false);
+    }
+  };
+
   /* 2026-08-24: this used to accept the account and route it through an
      optional onContinueSavedAccount that App.tsx never passed, so every tap
      fell through to a generic Google flow with the account silently dropped.
      The fall-through is the only behaviour there has ever been; it is now the
      only one written down. Restoring a real hint needs an identifier this
      device does not keep on purpose -- see the note by the strip. */
-  const handleContinueSavedAccount = (event: React.MouseEvent): void => {
+  const handleContinueSavedAccount = (event: React.MouseEvent, account: AuthGateSavedAccount): void => {
     event.preventDefault();
+    if (account.provider === 'key') {
+      void openKeyProfile(account);
+      return;
+    }
     if (googleDisabled) return;
     void handleContinueGoogle();
   };
@@ -336,6 +386,40 @@ export function AuthGate({
           <h1>{t('authTitle')}</h1>
           <p className="auth-lead">{t('authSubtitle')}</p>
 
+          {/* Who is learning: every profile kept on this device, then the way to add one more. */}
+          {hasStoredAccounts && (
+            <section className="auth-profiles" aria-labelledby="auth-profiles-title">
+              <h2 id="auth-profiles-title">{t('whoIsLearning')}</h2>
+              <ul>
+                {savedAccounts.map((account) => (
+                  <li key={account.id}>
+                    <button
+                      type="button"
+                      className="auth-profile"
+                      aria-label={t('continueAsLearner', { name: account.displayName })}
+                      onClick={(event) => handleContinueSavedAccount(event, account)}
+                      disabled={googleDisabled}
+                    >
+                      <AvatarPicture avatarId={account.avatarPresetId} />
+                      <span className="auth-profile__name" dir="auto">{account.displayName}</span>
+                      {account.provider === 'google' && <span className="auth-profile__mark google-mark" aria-hidden="true">G</span>}
+                      {account.provider === 'key' && deviceKeyState(account.id) === 'pin' && <span className="auth-profile__mark" aria-hidden="true"><Icon name="shield" size={15} /></span>}
+                    </button>
+                  </li>
+                ))}
+                {keyAccounts && (
+                  <li>
+                    <button type="button" className="auth-profile auth-profile--new" onClick={() => { void openKeyPanel({ mode: 'create' }); }} disabled={busy}>
+                      <span className="auth-profile__plus"><Icon name="plus" size={26} /></span>
+                      <span>{t('newProfile')}</span>
+                    </button>
+                  </li>
+                )}
+              </ul>
+              {savedAccounts.some((account) => account.provider !== 'key') && <p className="auth-saved-accounts-hint">{t('storedAccountsHint')}</p>}
+            </section>
+          )}
+
           {/* Primary Action Cluster (Always prominently displayed from the start) */}
           <div className="auth-hero-actions">
             {googleAvailable && (
@@ -389,6 +473,12 @@ export function AuthGate({
               </div>
             )}
 
+            {keyAccounts && !hasStoredAccounts && (
+              <button className="auth-button auth-button--secondary" type="button" onClick={() => { void openKeyPanel({ mode: 'create' }); }} disabled={busy}>
+                <Icon name="plus" size={18} /> {t('keyAccountCreate')}
+              </button>
+            )}
+
             <button
               className="auth-button auth-button--secondary"
               type="button"
@@ -415,6 +505,12 @@ export function AuthGate({
               </div>
             )}
           </div>
+
+          {keyAccounts && (
+            <div className="auth-key-links">
+              <button type="button" className="key-panel__link" onClick={() => { void openKeyPanel({ mode: 'login' }); }}>{t('keyAccountHave')}</button>
+            </div>
+          )}
 
           {/* Trust & Capability Stats Strip (Industry standard social proof) */}
           <div className="auth-stats-strip" aria-label={t('heroMetricsLabel')}>
@@ -458,38 +554,6 @@ export function AuthGate({
               <Icon name="offline" size={19} />
               <span>{displayError}</span>
               <button type="button" onClick={onRetry} disabled={retryDisabled}>{t('retryConnection')}</button>
-            </div>
-          )}
-
-          {/* Saved Accounts Quick Row (if available) */}
-          {hasStoredAccounts && (
-            <div className="auth-saved-accounts-strip">
-              <h4>{t('storedAccounts')}:</h4>
-              <div className="auth-saved-accounts-pills">
-                {savedAccounts.map((account) => (
-                  <button
-                    key={account.id}
-                    type="button"
-                    className="auth-saved-pill"
-                    aria-label={t('continueAsLearner', { name: account.displayName })}
-                    onClick={handleContinueSavedAccount}
-                    disabled={googleDisabled}
-                  >
-                    <AvatarPicture avatarId={account.avatarPresetId} />
-                    <span>{account.displayName}</span>
-                    <Icon name="chevron" size={13} />
-                  </button>
-                ))}
-              </div>
-              {/* 2026-08-24: this sentence existed in all three locales and was
-                  never rendered, so the strip looked like it would sign her
-                  straight in. It cannot: savedAccounts.ts deliberately stores
-                  no email, so there is nothing to hand Google as a hint, and
-                  resolving one server-side from a user id would disclose an
-                  address to anyone who guessed an id. The tap is worth keeping
-                  -- recognising her own face beats reading five options -- but
-                  the promise has to match. */}
-              <p className="auth-saved-accounts-hint">{t('storedAccountsHint')}</p>
             </div>
           )}
 
@@ -748,6 +812,17 @@ export function AuthGate({
           <a href={creatorLinks.linkedin} target="_blank" rel="noreferrer">in LinkedIn</a>
         </nav>
       </footer>
+      {keyPanel && onSession && (
+        <Suspense fallback={null}>
+          <KeyAccountDialog
+            key={`${keyPanel.mode}${keyPanel.account?.id ?? ''}`}
+            mode={keyPanel.mode}
+            account={keyPanel.account}
+            onClose={() => setKeyPanel(null)}
+            onSession={onSession}
+          />
+        </Suspense>
+      )}
     </main>
   );
 }

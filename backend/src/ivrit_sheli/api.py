@@ -48,6 +48,7 @@ from ivrit_sheli.auth import (
     AuthenticationError,
     AuthService,
     OAuthClient,
+    UnknownAccessKeyError,
     auth_payload,
 )
 from ivrit_sheli.cloud_repository import CloudLearningRepository
@@ -180,6 +181,27 @@ class AccountDeletionPayload(StrictModel):
     """Explicit destructive-action confirmation for cloud account deletion."""
 
     confirm: Literal[True]
+
+
+class KeyRegistrationPayload(StrictModel):
+    """The only thing a learner gives to open an account without a provider."""
+
+    display_name: str = Field(min_length=1, max_length=60)
+
+    @field_validator("display_name")
+    @classmethod
+    def tidy_name(cls, value: str) -> str:
+        """Collapse spaces and refuse names nobody could read."""
+        name = " ".join(value.split())
+        if not name or not all(character.isprintable() for character in name):
+            raise ValueError("Write a name")
+        return name
+
+
+class KeyLoginPayload(StrictModel):
+    """A personal key as the learner typed or pasted it."""
+
+    access_key: str = Field(min_length=1, max_length=80)
 
 
 class LearningItemPayload(StrictModel):
@@ -688,6 +710,8 @@ def create_app(
         runtime_settings.authenticated_write_rate_limit_window_seconds,
         max_keys=runtime_settings.authenticated_write_rate_limit_max_users,
     )
+    # A whole class can join behind one address, so the ceiling is per server, not per visitor.
+    app.state.key_registration_limiter = SlidingWindowLimiter(300, 3_600, max_keys=2)
 
     async def authorization_middleware(request: Request, call_next: Any) -> Any:
         """Enforce auth and demo rules from the session cookie.
@@ -1335,6 +1359,7 @@ def register_routes(app: FastAPI) -> None:
             getattr(request.state, "session_identity", None),
             container.settings.auth_providers,
             container.settings.local_companion_url,
+            container.settings.key_accounts_available,
         )
 
     @app.get(f"{API_PREFIX}/auth/github/start")
@@ -1443,10 +1468,56 @@ def register_routes(app: FastAPI) -> None:
                 grant.identity,
                 container.settings.auth_providers,
                 container.settings.local_companion_url,
+                container.settings.key_accounts_available,
             )
         )
         _set_session_cookies(response, grant, container.settings)
         return response
+
+    @app.post(f"{API_PREFIX}/auth/key/register", status_code=201)
+    def auth_key_register(request: Request, payload: KeyRegistrationPayload) -> Any:
+        """Open a private learner account that needs no outside provider."""
+        container = services(request)
+        _require_safe_auth_post(request, container.settings, require_session_csrf=False)
+        allowed, _ = request.app.state.key_registration_limiter.allow("all")
+        if not allowed:
+            raise AuthenticationCapacityError("Too many new accounts right now. Try again later.")
+        grant, access_key = container.auth.register_with_key(payload.display_name)
+        return _key_session_response(request, grant, 201, access_key)
+
+    @app.post(f"{API_PREFIX}/auth/key/login")
+    def auth_key_login(request: Request, payload: KeyLoginPayload) -> Any:
+        """Sign in on any device with a personal key."""
+        container = services(request)
+        _require_safe_auth_post(request, container.settings, require_session_csrf=False)
+        return _key_session_response(request, container.auth.login_with_key(payload.access_key), 200)
+
+    def _key_session_response(
+        request: Request, grant: Any, status: int, access_key: str | None = None
+    ) -> Any:
+        container = services(request)
+        container.auth.logout(request.cookies.get(container.settings.session_cookie_name))
+        body = auth_payload(
+            grant.identity,
+            container.settings.auth_providers,
+            container.settings.local_companion_url,
+            container.settings.key_accounts_available,
+        )
+        if access_key is not None:
+            body["access_key"] = access_key
+        response = JSONResponse(body, status_code=status)
+        _set_session_cookies(response, grant, container.settings)
+        return response
+
+    @app.post(f"{API_PREFIX}/account/access-key")
+    def replace_access_key(request: Request) -> dict[str, str]:
+        """Give the signed-in learner a new key and retire the old one."""
+        container = services(request)
+        identity = getattr(request.state, "session_identity", None)
+        token = request.cookies.get(container.settings.session_cookie_name)
+        if not container.settings.cloud_mode or identity is None or not token:
+            raise HTTPException(status_code=401, detail="A cloud account session is required")
+        return {"access_key": container.auth.replace_key(identity.user, token)}
 
     @app.post(f"{API_PREFIX}/auth/logout")
     def auth_logout(request: Request) -> Any:
@@ -1460,6 +1531,7 @@ def register_routes(app: FastAPI) -> None:
                 None,
                 container.settings.auth_providers,
                 container.settings.local_companion_url,
+                container.settings.key_accounts_available,
             )
         )
         _clear_session_cookies(response, container.settings)
@@ -1480,6 +1552,7 @@ def register_routes(app: FastAPI) -> None:
                 None,
                 container.settings.auth_providers,
                 container.settings.local_companion_url,
+                container.settings.key_accounts_available,
             )
         )
         _clear_session_cookies(response, container.settings)
@@ -2755,6 +2828,10 @@ def register_error_handlers(app: FastAPI, settings: Settings) -> None:
         response = error_response(request, 429, "authentication_busy", str(error))
         response.headers["Retry-After"] = "60"
         return response
+
+    @app.exception_handler(UnknownAccessKeyError)
+    async def unknown_access_key(request: Request, error: UnknownAccessKeyError) -> JSONResponse:
+        return error_response(request, 401, "access_key_unknown", str(error))
 
     @app.exception_handler(AuthenticationError)
     async def authentication_error(request: Request, error: AuthenticationError) -> JSONResponse:

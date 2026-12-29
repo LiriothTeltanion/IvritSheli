@@ -21,10 +21,13 @@ currently hosted provider, pilot result, or production availability.
 
 ## Information the hosted service keeps
 
-When a 2.4 hosted account is available and you sign in, Ivrit Sheli keeps a limited identity record from the provider you choose:
+You can open an account in two ways, and Ivrit Sheli keeps a limited identity record for each:
 
+- Your own profile, without a provider: the name you write, the avatar you choose and a one-way digest of your personal key. The key itself is shown once and is not kept by the service.
 - Google: provider user ID, display name, and profile picture when available.
 - GitHub: provider user ID, login, display name, and profile picture when available.
+
+A profile can also be remembered on a device. The browser then keeps the name, the avatar and the key on that device only; with a PIN, the key is stored encrypted. The PIN never leaves the device. Removing the profile in Settings deletes that copy.
 
 The service does not store your provider password, OAuth access token, Google email address, or GitHub email address.
 
@@ -97,7 +100,7 @@ that device's control and must be deleted there.
 
 ## Security and limits
 
-The hosted service uses provider sign-in, short-lived single-use OAuth state, PKCE, hashed server-side sessions, CSRF protection, secure cookies, tenant isolation, and database row-level security. No internet service can promise absolute security. Please do not enter passwords, government identifiers, medical records, financial information, or other unnecessary sensitive data into learning notes.
+The hosted service uses provider sign-in or a random personal key, short-lived single-use OAuth state, PKCE, hashed server-side sessions, CSRF protection, secure cookies, tenant isolation, and database row-level security. No internet service can promise absolute security. Please do not enter passwords, government identifiers, medical records, financial information, or other unnecessary sensitive data into learning notes.
 
 ## Questions or requests
 

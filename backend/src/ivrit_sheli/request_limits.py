@@ -26,6 +26,8 @@ AUTH_RATE_LIMIT_PATHS = frozenset(
         "/api/v1/auth/google/start",
         "/api/v1/auth/google/callback",
         "/api/v1/auth/demo",
+        "/api/v1/auth/key/register",
+        "/api/v1/auth/key/login",
     }
 )
 

@@ -86,6 +86,8 @@ let offlineStarterPromise: Promise<DictionaryEntry[]> | null = null;
 const allowedReadOnlyWrites = new Set([
   '/auth/demo',
   '/auth/logout',
+  '/auth/key/register',
+  '/auth/key/login',
   // This POST is a bounded, non-mutating dictionary lookup. Cloud use still requires consent.
   '/audio/transcript-analysis',
   '/audio/word-analysis',
@@ -431,6 +433,15 @@ function searchOfflineEntries(entries: DictionaryEntry[], query: string): Dictio
 export const api = {
   authMe: (init?: RequestInitWithTimeout): Promise<AuthState> => request('/auth/me', init),
   startDemo: (): Promise<AuthState> => request('/auth/demo', { method: 'POST' }),
+  registerWithKey: (displayName: string): Promise<AuthState & { access_key: string }> => request('/auth/key/register', {
+    method: 'POST',
+    body: JSON.stringify({ display_name: displayName }),
+  }),
+  loginWithKey: (accessKey: string): Promise<AuthState> => request('/auth/key/login', {
+    method: 'POST',
+    body: JSON.stringify({ access_key: accessKey }),
+  }),
+  replaceAccessKey: (): Promise<{ access_key: string }> => request('/account/access-key', { method: 'POST' }),
   startGoogle: (nextPath?: string): Promise<{ authorize_url: string }> => {
     const query = nextPath ? `?next=${encodeURIComponent(nextPath)}` : '';
     return request(`/auth/google/start${query}`, {

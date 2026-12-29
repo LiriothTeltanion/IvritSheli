@@ -3,8 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   forgetSavedAccount,
   readSavedAccounts,
-  rememberSavedAccount,
-} from './savedAccounts';
+  rememberSavedAccount, MAX_SAVED_ACCOUNTS } from './savedAccounts';
 
 const STORAGE_KEY = 'ivrit-sheli-saved-accounts';
 
@@ -47,14 +46,16 @@ describe('savedAccounts', () => {
     expect(stored[0]).toMatchObject({ id: '1', displayName: 'Ruth Levi' });
   });
 
-  it('keeps at most five learners so the sign-in screen stays readable', () => {
-    for (let index = 0; index < 8; index += 1) {
-      rememberSavedAccount(account(String(index), `Learner ${index}`), 1000 + index);
+  it('keeps a dozen learners, and drops provider accounts before key profiles', () => {
+    for (let index = 0; index < 14; index += 1) {
+      const provider = index < 11 ? 'key' as const : 'google' as const;
+      rememberSavedAccount({ ...account(String(index), `Learner ${index}`), provider }, 1000 + index);
     }
 
     const stored = readSavedAccounts();
-    expect(stored).toHaveLength(5);
-    expect(stored[0]?.id).toBe('7');
+    expect(stored).toHaveLength(MAX_SAVED_ACCOUNTS);
+    expect(stored[0]?.id).toBe('13');
+    expect(stored.filter((entry) => entry.provider === 'key')).toHaveLength(11);
   });
 
   it('forgets one learner without touching the others', () => {

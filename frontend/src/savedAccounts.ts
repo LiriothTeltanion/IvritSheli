@@ -1,18 +1,21 @@
 // Module: device-local saved learner accounts
 // Purpose: Remember who has signed in on this device so returning to the app is
 //          one tap on a familiar name instead of a fresh sign-in.
-// Notes: Device-local only. Never stores a token, a session or an email — just
+// Notes: Device-local only. Never stores a session or an email — just
 //        enough to draw a recognisable button. The target learner is a beginner
 //        at computers, for whom re-typing an identity is a real barrier.
 
+import { forgetDeviceKey } from './deviceKeys';
+
 const STORAGE_KEY = 'ivrit-sheli-saved-accounts';
-const MAX_ACCOUNTS = 5;
+/** Room for a family or a small class around one tablet. */
+export const MAX_SAVED_ACCOUNTS = 12;
 
 export interface SavedAccount {
   id: string;
   displayName: string;
   avatarPresetId?: string;
-  provider?: 'google' | 'github';
+  provider?: 'google' | 'github' | 'key';
   /** Distinguishes two stored records for the same person after a rename. */
   profileSignature: string;
   lastUsedAt: number;
@@ -38,7 +41,7 @@ export function readSavedAccounts(): SavedAccount[] {
     return parsed
       .filter(isSavedAccount)
       .sort((left, right) => right.lastUsedAt - left.lastUsedAt)
-      .slice(0, MAX_ACCOUNTS);
+      .slice(0, MAX_SAVED_ACCOUNTS);
   } catch {
     // A corrupt or unavailable store must never block sign-in.
     return [];
@@ -46,7 +49,12 @@ export function readSavedAccounts(): SavedAccount[] {
 }
 
 function write(accounts: SavedAccount[]): SavedAccount[] {
-  const bounded = accounts.slice(0, MAX_ACCOUNTS);
+  const bounded = [...accounts];
+  // A provider account can always sign in again. A key profile may only live here, so it is the last to be dropped.
+  while (bounded.length > MAX_SAVED_ACCOUNTS) {
+    const replaceable = bounded.map((entry) => entry.provider !== 'key').lastIndexOf(true);
+    bounded.splice(replaceable > 0 ? replaceable : bounded.length - 1, 1);
+  }
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(bounded));
   } catch {
@@ -66,5 +74,6 @@ export function rememberSavedAccount(
 }
 
 export function forgetSavedAccount(accountId: string): SavedAccount[] {
+  forgetDeviceKey(accountId);
   return write(readSavedAccounts().filter((entry) => entry.id !== accountId));
 }
