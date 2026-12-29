@@ -266,7 +266,7 @@ export function LearnPanel({
           {!loading && query && dictionaryResults.length === 0 && <p className="muted-copy">{t('wordNotInDictionary')}</p>}
         </section>
       )}
-      {tab === 'collection' && <RegistryPanel onWordClick={onWordClick} onExploreDictionary={() => setTab('dictionary')} />}
+      {tab === 'collection' && <RegistryPanel onWordClick={onWordClick} onChanged={onRefresh} onExploreDictionary={() => setTab('dictionary')} />}
     </div>
   );
 }

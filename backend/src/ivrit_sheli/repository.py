@@ -278,16 +278,7 @@ class LearningRepository:
         }
         hebrew_text, normalized = self._validate_item_identity(dictionary_payload)
         with self.database.transaction() as connection:
-            existing = connection.execute(
-                """
-                SELECT id
-                FROM learning_items
-                WHERE source_label = ? AND archived_at IS NULL
-                ORDER BY id
-                LIMIT 1
-                """,
-                (source_label,),
-            ).fetchone()
+            existing = self._saved_or_restored_item(connection, source_label)
             if existing is not None:
                 item_id = int(existing["id"])
             else:
@@ -373,6 +364,47 @@ class LearningRepository:
         # Achievements should react to the behavior that satisfies them, not a later review.
         self._unlock_achievements(connection, now)
         return item_id
+
+    @staticmethod
+    def _saved_or_restored_item(connection: Any, source_label: str) -> Any:
+        """Find a saved word by source, bringing back one the learner had removed.
+
+        A restored word keeps its reviews and mastery, and never earns its first points twice.
+        """
+        row = connection.execute(
+            """
+            SELECT id, archived_at
+            FROM learning_items
+            WHERE source_label = ?
+            ORDER BY archived_at IS NOT NULL, id
+            LIMIT 1
+            """,
+            (source_label,),
+        ).fetchone()
+        if row is not None and row["archived_at"] is not None:
+            connection.execute(
+                "UPDATE learning_items SET archived_at = NULL, updated_at = ? WHERE id = ?",
+                (iso_now(), int(row["id"])),
+            )
+        return row
+
+    def set_item_removed(self, item_id: int, removed: bool) -> dict[str, Any]:
+        """Take a saved word out of the learner's list, or put it back.
+
+        The row stays, so an undo returns the word with its reviews and mastery intact.
+
+        Raises:
+            KeyError: If the item does not exist.
+        """
+        now = iso_now()
+        with self.database.transaction() as connection:
+            changed = connection.execute(
+                "UPDATE learning_items SET archived_at = ?, updated_at = ? WHERE id = ?",
+                (now if removed else None, now, item_id),
+            )
+            if changed.rowcount != 1:
+                raise KeyError(f"Learning item not found: {item_id}")
+        return self.get_item(item_id)
 
     def get_item(self, item_id: int) -> dict[str, Any]:
         """Retrieve one learning item.
@@ -2467,7 +2499,12 @@ class LearningRepository:
                 self.ensure_default_profile()
                 return self.dashboard()
             due_count = connection.execute(
-                "SELECT COUNT(*) FROM review_state WHERE due_at <= ?", (iso_now(),)
+                """
+                SELECT COUNT(*) FROM review_state r
+                JOIN learning_items i ON i.id = r.item_id
+                WHERE i.archived_at IS NULL AND r.due_at <= ?
+                """,
+                (iso_now(),),
             ).fetchone()[0]
             total_items = connection.execute(
                 "SELECT COUNT(*) FROM learning_items WHERE archived_at IS NULL"
@@ -4207,14 +4244,7 @@ class LearningRepository:
         entry_id = concept.get("dictionary_entry_id")
         if item_id is None and entry_id is not None:
             source_label = f"dictionary:{int(entry_id)}"
-            existing = connection.execute(
-                """
-                SELECT id FROM learning_items
-                WHERE source_label = ? AND archived_at IS NULL
-                ORDER BY id LIMIT 1
-                """,
-                (source_label,),
-            ).fetchone()
+            existing = self._saved_or_restored_item(connection, source_label)
             if existing is not None:
                 item_id = int(existing["id"])
             else:

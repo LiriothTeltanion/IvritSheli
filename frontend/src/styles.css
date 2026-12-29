@@ -2696,6 +2696,11 @@ button.registry-card__status:active {
   transition: width 650ms var(--ease);
 }
 
+.registry-card__remove { min-height: 40px; margin-top: 10px; align-self: flex-start; color: var(--text-muted); }
+.registry-card__remove:hover, .registry-card__remove:focus-visible { color: var(--danger); }
+.registry-removed { margin-top: 14px; flex-wrap: wrap; font-size: 0.875rem; }
+.registry-removed .secondary-button { margin-inline-start: auto; min-height: 40px; }
+
 .registry-card__meta {
   margin: 16px 0 0;
   padding-top: 13px;

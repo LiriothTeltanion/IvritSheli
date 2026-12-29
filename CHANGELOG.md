@@ -10,6 +10,7 @@
 - Fixed: the setup of a new account forgot an avatar that was already chosen, and ignored the language of a `?lang=` link.
 - Fixed: one drawing that could not be downloaded replaced the whole page with an error. The page now stays, and creating
   a profile without a connection says so.
+- A saved word or phrase can be removed, with Undo. Adding a dictionary word again brings back its reviews and mastery.
 - Settings save themselves. Leaving the page before pressing Save used to drop the new level, goal or language.
 - A name can hold any emoji or right-to-left text. Hidden control characters are removed instead of refusing the name.
 - Fixed: "next" arrows pointed backwards on several Hebrew screens. One rule now turns them all.

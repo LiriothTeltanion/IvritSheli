@@ -58,6 +58,35 @@ describe('RegistryPanel', () => {
     localStorage.clear();
   });
 
+  it('removes a saved word and brings it back with Undo', async () => {
+    const list = vi.spyOn(api, 'registryItems').mockResolvedValue(REGISTRY);
+    const remove = vi.spyOn(api, 'removeItem').mockResolvedValue(REGISTRY.items[0]!);
+    const restore = vi.spyOn(api, 'restoreItem').mockResolvedValue(REGISTRY.items[0]!);
+    const onChanged = vi.fn();
+    render(<I18nProvider><RegistryPanel onWordClick={vi.fn()} onChanged={onChanged} /></I18nProvider>);
+
+    await userEvent.click(await screen.findByRole('button', { name: 'Remove “שָׁלוֹם” from my words' }));
+    expect(remove).toHaveBeenCalledWith(7);
+    expect(await screen.findByText('“שָׁלוֹם” was removed from your words.')).toBeInTheDocument();
+    expect(screen.queryByText('hello; peace')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Undo' })).toHaveFocus();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(restore).toHaveBeenCalledWith(7);
+    expect(await screen.findByText('hello; peace')).toBeInTheDocument();
+    expect(list).toHaveBeenCalledTimes(2);
+    expect(onChanged).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps the word in the list when removing it fails', async () => {
+    vi.spyOn(api, 'registryItems').mockResolvedValue(REGISTRY);
+    vi.spyOn(api, 'removeItem').mockRejectedValue(new Error('offline'));
+    render(<I18nProvider><RegistryPanel onWordClick={vi.fn()} /></I18nProvider>);
+    await userEvent.click(await screen.findByRole('button', { name: /^Remove/ }));
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Undo' })).not.toBeInTheDocument();
+  });
+
   it('shows persisted status, due state, review count, dates, and modality mastery', async () => {
     vi.spyOn(api, 'registryItems').mockResolvedValue(REGISTRY);
 
