@@ -150,7 +150,7 @@ export interface AuthUser {
   login: string | null;
   display_name: string;
   avatar_url: string | null;
-  provider?: AuthProvider | 'demo';
+  provider?: AuthProvider | 'demo' | 'key';
 }
 
 export interface AuthCapabilities {
@@ -168,6 +168,8 @@ export interface AuthState {
   user: AuthUser | null;
   mode: 'local' | 'cloud';
   auth_providers?: AuthProvider[];
+  /** True when a learner can open an account with a personal key instead of a provider. */
+  key_accounts?: boolean;
   local_companion_url?: string | null;
   capabilities: AuthCapabilities;
 }

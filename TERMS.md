@@ -25,7 +25,7 @@ Dictionary, speech-recognition, pronunciation, translation, and AI output can be
 
 ## Accounts and acceptable use
 
-You are responsible for access to the Google or GitHub account used to sign in. Do not:
+You are responsible for the personal key of your profile, or for the Google or GitHub account used to sign in. A lost key can be replaced only while you are still signed in on some device. Do not:
 
 - access or attempt to access another learner's account or data;
 - interfere with the service, bypass limits, automate abusive traffic, or probe production without permission;

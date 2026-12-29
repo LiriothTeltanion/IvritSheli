@@ -23,13 +23,13 @@ import weakref
 from collections.abc import Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timedelta, timezone
 from typing import Any, Protocol, TypeVar
 from urllib.parse import unquote, urlparse
 from uuid import UUID, uuid4
 
-from ivrit_sheli.migrations import MIGRATION_HEAD
+from ivrit_sheli.migrations import SERVABLE_REVISIONS
 
 DEMO_USER_ID = "00000000-0000-4000-8000-000000000042"
 RUNTIME_DATABASE_ROLE = "ivrit_sheli_runtime"
@@ -201,6 +201,9 @@ class CloudStore(LearnerStateStore, Protocol):
     def ensure_demo_user(self) -> AuthUser: ...
     def upsert_github_user(self, profile: dict[str, Any]) -> AuthUser: ...
     def upsert_google_user(self, profile: dict[str, Any]) -> AuthUser: ...
+    def create_key_user(self, key_digest: str, display_name: str) -> AuthUser: ...
+    def find_key_user(self, key_digest: str) -> AuthUser | None: ...
+    def replace_user_key(self, user_id: str, key_digest: str, keep_token: str) -> bool: ...
     def delete_user(self, user_id: str) -> None: ...
     def upsert_push_subscription(
         self,
@@ -305,6 +308,45 @@ class MemoryCloudStore:
     def upsert_google_user(self, profile: dict[str, Any]) -> AuthUser:
         """Upsert minimal Google OIDC identity fields without retaining tokens or email."""
         return self._upsert_oauth_user("google", profile)
+
+    def create_key_user(self, key_digest: str, display_name: str) -> AuthUser:
+        """Create one learner who signs in with a personal key."""
+        with self._lock:
+            if ("key", key_digest) in self._provider_ids:
+                raise ValueError("This key already belongs to an account")
+            user = AuthUser(
+                id=str(uuid4()),
+                display_name=display_name,
+                provider="key",
+                provider_user_id=key_digest,
+            )
+            self._provider_ids[("key", key_digest)] = user.id
+            self._users[user.id] = user
+            self._states.setdefault(user.id, {})
+            return user
+
+    def find_key_user(self, key_digest: str) -> AuthUser | None:
+        """Return the learner who owns a key, or nothing."""
+        with self._lock:
+            user_id = self._provider_ids.get(("key", key_digest))
+            return self._users.get(user_id) if user_id else None
+
+    def replace_user_key(self, user_id: str, key_digest: str, keep_token: str) -> bool:
+        """Swap a learner's key and end every session except the current one."""
+        with self._lock:
+            user = self._users.get(user_id)
+            if user is None or user.provider != "key":
+                return False
+            self._provider_ids.pop(("key", str(user.provider_user_id)), None)
+            self._provider_ids[("key", key_digest)] = user_id
+            self._users[user_id] = replace(user, provider_user_id=key_digest)
+            keep = self.hash_bearer(keep_token)
+            self._sessions = {
+                key: record
+                for key, record in self._sessions.items()
+                if record[0] != user_id or key == keep
+            }
+            return True
 
     def _upsert_oauth_user(self, provider: str, profile: dict[str, Any]) -> AuthUser:
         validate_oauth_provider(provider)
@@ -801,7 +843,7 @@ class PostgresCloudStore:
                 ).fetchone()
                 return bool(
                     row
-                    and row["migration_revision"] == MIGRATION_HEAD
+                    and row["migration_revision"] in SERVABLE_REVISIONS
                     and row["session_user"] == RUNTIME_DATABASE_ROLE
                     and row["current_user"] == RUNTIME_DATABASE_ROLE
                     and row["rolcanlogin"]
@@ -858,6 +900,54 @@ class PostgresCloudStore:
     def upsert_google_user(self, profile: dict[str, Any]) -> AuthUser:
         """Upsert Google sub/name/picture only; bearer tokens and email are discarded."""
         return self._upsert_oauth_user("google", profile)
+
+    def create_key_user(self, key_digest: str, display_name: str) -> AuthUser:
+        """Create one learner who signs in with a personal key."""
+        with self._connection() as connection:
+            row = connection.execute(
+                """
+                INSERT INTO users(
+                    id, provider, provider_user_id, login, display_name, avatar_url,
+                    is_demo, is_admin
+                ) VALUES(%s, 'key', %s, NULL, %s, NULL, FALSE, FALSE)
+                RETURNING *
+                """,
+                (str(uuid4()), key_digest, display_name),
+            ).fetchone()
+        if row is None:
+            raise RuntimeError("PostgreSQL did not return the key user")
+        user = self._user(row)
+        self._ensure_state(user.id)
+        return user
+
+    def find_key_user(self, key_digest: str) -> AuthUser | None:
+        """Return the learner who owns a key, or nothing."""
+        with self._connection() as connection:
+            row = connection.execute(
+                "SELECT * FROM users WHERE provider = 'key' AND provider_user_id = %s",
+                (key_digest,),
+            ).fetchone()
+        return self._user(row) if row else None
+
+    def replace_user_key(self, user_id: str, key_digest: str, keep_token: str) -> bool:
+        """Swap a learner's key and end every session except the current one."""
+        UUID(user_id)
+        with self._connection() as connection:
+            row = connection.execute(
+                """
+                UPDATE users SET provider_user_id = %s, updated_at = NOW()
+                WHERE id = %s AND provider = 'key'
+                RETURNING id
+                """,
+                (key_digest, user_id),
+            ).fetchone()
+            if row is None:
+                return False
+            connection.execute(
+                "DELETE FROM sessions WHERE user_id = %s AND token_hash <> %s",
+                (user_id, self.hash_bearer(keep_token)),
+            )
+        return True
 
     def _upsert_oauth_user(self, provider: str, profile: dict[str, Any]) -> AuthUser:
         validate_oauth_provider(provider)

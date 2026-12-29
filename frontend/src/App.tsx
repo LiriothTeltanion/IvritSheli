@@ -334,6 +334,8 @@ export default function App(): React.JSX.Element {
   const [localWelcomeComplete, setLocalWelcomeComplete] = useState(false);
   const online = useOnlineStatus();
   const [visitFinished, setVisitFinished] = useState(false);
+  /** Set when a demo visitor asks for an account, so the front door opens on that form. */
+  const [openKeyForm, setOpenKeyForm] = useState(false);
   /* 2026-08-26: the third element was never taken, so the theme cards in
      Settings had no way to set anything. See the SettingsPanel mount below. */
   const [theme, toggleTheme, setExplicitTheme] = usePersistentTheme();
@@ -350,6 +352,7 @@ export default function App(): React.JSX.Element {
     user: null,
     mode: 'cloud',
     auth_providers: currentAuth?.auth_providers ?? [],
+    key_accounts: currentAuth?.key_accounts ?? false,
     local_companion_url: currentAuth?.local_companion_url ?? null,
     capabilities: {
       cloud_learning: true,
@@ -441,7 +444,7 @@ export default function App(): React.JSX.Element {
     const stored = readIdentityProfile(auth);
     const displayName = stored.displayName?.trim() || user.display_name || '';
     if (!displayName) return;
-    const provider = user.provider === 'google' || user.provider === 'github'
+    const provider = user.provider === 'google' || user.provider === 'github' || user.provider === 'key'
       ? user.provider
       : undefined;
     // Now that a learner is in, pull the scene layer in while the browser idles.
@@ -453,7 +456,7 @@ export default function App(): React.JSX.Element {
       ...(stored.avatarPresetId ? { avatarPresetId: stored.avatarPresetId } : {}),
       ...(provider ? { provider } : {}),
     }));
-  }, [auth]);
+  }, [auth, identityProfile]);
 
   const refreshCore = useCallback(async (): Promise<void> => {
     try {
@@ -576,6 +579,7 @@ export default function App(): React.JSX.Element {
         user: null,
         mode: 'cloud',
         auth_providers: current?.auth_providers ?? [],
+        key_accounts: current?.key_accounts ?? false,
         local_companion_url: current?.local_companion_url ?? null,
         capabilities: {
           cloud_learning: true,
@@ -806,6 +810,17 @@ export default function App(): React.JSX.Element {
         providers={auth?.auth_providers ?? []}
         serverAnswered={auth !== null}
         localCompanionUrl={auth?.local_companion_url ?? null}
+        keyAccounts={auth?.key_accounts ?? false}
+        initialKeyPanel={openKeyForm ? 'create' : null}
+        onSession={(session, details) => {
+          setOpenKeyForm(false);
+          // A new profile already has a face and a name: keep them before the first screen is drawn.
+          if (details) writeIdentityProfile(session, details);
+          setAuthError('');
+          setAuthErrorCode('');
+          configureApiSession(session);
+          setAuth(session);
+        }}
         savedAccounts={savedAccounts}
         authChecking={authChecking}
         onDemo={() => { void startDemo(); }}
@@ -1157,9 +1172,14 @@ export default function App(): React.JSX.Element {
               <a href="/api/v1/auth/github/start"><Icon name="github" size={16} /> {t('continueGithub')}</a>
             ) : auth.local_companion_url ? (
               <a href={auth.local_companion_url}><Icon name="home" size={16} /> {t('continueLocalSetup')}</a>
-            ) : (
+            ) : !auth.key_accounts && (
               <button type="button" onClick={() => { void logout(); }} disabled={loggingOut}>
                 {t('logout')}
+              </button>
+            )}
+            {auth.key_accounts && (
+              <button type="button" onClick={() => { setOpenKeyForm(true); void logout(); }} disabled={loggingOut}>
+                {t('keyAccountCreate')}
               </button>
             )}
           </div>
@@ -1339,6 +1359,7 @@ export default function App(): React.JSX.Element {
                 setSavedAccounts(forgetSavedAccount(accountId));
               }}
               {...(auth.user?.provider ? { provider: auth.user.provider } : {})}
+              accountId={auth.user?.id ?? ''}
               onSaved={(nextProfile, message) => {
                 setProfile(nextProfile);
                 setLocale(nextProfile.interface_language);

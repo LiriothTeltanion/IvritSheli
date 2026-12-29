@@ -189,7 +189,7 @@ describe('AuthGate beginner preview', () => {
        by design, so there is nothing to hand Google. The sentence explaining
        that already existed in all three locales and was never rendered. */
     expect(screen.getByRole('button', { name: 'Continue as Ana' })).toBeInTheDocument();
-    expect(screen.getByText(/Choose Google to continue with that learner/i)).toBeInTheDocument();
+    expect(screen.getByText(/A name with a G still signs in with Google/i)).toBeInTheDocument();
   });
 
   it('fetches one landscape photograph at first paint, not all six', () => {

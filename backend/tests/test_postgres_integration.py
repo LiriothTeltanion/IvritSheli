@@ -17,6 +17,7 @@ from psycopg import sql
 from psycopg.rows import dict_row
 from sqlalchemy.exc import DBAPIError
 
+from ivrit_sheli.auth import access_key_digest, new_access_key
 from ivrit_sheli.cloud_repository import CloudLearningRepository
 from ivrit_sheli.cloud_store import (
     PUSH_WORKER_DATABASE_ROLE,
@@ -702,6 +703,21 @@ def test_real_postgres_idempotent_provisioning_least_privilege_and_rls(
             connection.execute(f"CREATE TABLE forbidden_push_{nonce} (value INTEGER)")
         connection.rollback()
         assert connection.execute("SELECT 1 AS value").fetchone() == {"value": 1}
+
+    # A learner without an outside provider: create, find, change the key, delete.
+    first_key, second_key = new_access_key(), new_access_key()
+    key_user = store.create_key_user(str(access_key_digest(first_key)), "Key learner")
+    assert key_user.provider == "key"
+    assert store.find_key_user(str(access_key_digest(first_key))) == key_user
+    kept, other = f"keep-{nonce}", f"other-{nonce}"
+    store.create_session(key_user.id, kept, "csrf-a", 600)
+    store.create_session(key_user.id, other, "csrf-b", 600)
+    assert store.replace_user_key(key_user.id, str(access_key_digest(second_key)), kept)
+    assert store.find_key_user(str(access_key_digest(first_key))) is None
+    assert store.resolve_session(kept) is not None
+    assert store.resolve_session(other) is None
+    store.delete_user(key_user.id)
+    assert store.find_key_user(str(access_key_digest(second_key))) is None
 
     with psycopg.connect(normalized_admin_url, row_factory=dict_row) as connection:
         connection.execute("UPDATE alembic_version SET version_num = 'stale-test-head'")

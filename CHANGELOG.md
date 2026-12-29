@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Anyone can create a profile without Google: a name, a painted or self-made avatar and an optional PIN of 4 to 6 numbers.
+  Words, streak and prizes are saved in the learner's own account. One device keeps up to 12 profiles, and a personal key
+  opens the same profile on another device.
+- The front door asks who is learning. Saved names used to be shortcuts to Google; now a tap, or the PIN, opens the profile.
+- A demo visitor can go straight to creating a profile.
+- Fixed: the setup of a new account forgot an avatar that was already chosen, and ignored the language of a `?lang=` link.
+- PostgreSQL migration `20261229_0008` lets the users table hold these accounts. No existing row changes.
 - The repository now holds the app, its tests and its reference documentation. Old captures, drafts and working notes
   left the tree; earlier tags still contain them.
 

@@ -204,6 +204,7 @@ class Settings:
     )
     database_url: str = ""
     auth_required: bool = False
+    key_accounts_enabled: bool = True
     session_secret: str = ""
     session_cookie_name: str = "ivrit_session"
     session_cookie_secure: bool = False
@@ -433,6 +434,7 @@ class Settings:
             # No default: a live project URL in source would silently point every
             # deployment at one project. Unset means the Bearer path stays off.
             auth_required=parse_bool(values.get("AUTH_REQUIRED"), app_env == "production"),
+            key_accounts_enabled=parse_bool(values.get("KEY_ACCOUNTS_ENABLED"), True),
             session_secret=value("SESSION_SECRET", ""),
             session_cookie_name=value("SESSION_COOKIE_NAME", "ivrit_session"),
             session_cookie_secure=parse_bool(
@@ -587,6 +589,11 @@ class Settings:
     def google_auth_configured(self) -> bool:
         """Return whether the complete Google login credential pair is present."""
         return bool(self.google_auth_client_id and self.google_auth_client_secret)
+
+    @property
+    def key_accounts_available(self) -> bool:
+        """Return whether a learner may open an account without an outside provider."""
+        return self.cloud_mode and self.key_accounts_enabled
 
     @property
     def auth_providers(self) -> tuple[str, ...]:

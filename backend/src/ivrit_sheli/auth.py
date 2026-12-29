@@ -31,6 +31,10 @@ class AuthenticationCapacityError(AuthenticationError):
     """Raised when bounded sign-in state is temporarily at capacity."""
 
 
+class UnknownAccessKeyError(AuthenticationError):
+    """Raised when a personal key is mistyped or belongs to nobody."""
+
+
 class OAuthClient(Protocol):
     """Narrow provider boundary that can be replaced by deterministic test fakes."""
 
@@ -200,6 +204,34 @@ class GoogleOAuthClient:
         }
 
 
+# Crockford's alphabet leaves out I, L, O and U, so a key copied by hand is hard to misread.
+KEY_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
+KEY_GROUPS = 6
+KEY_GROUP_LENGTH = 4
+KEY_LOOKALIKES = str.maketrans({"O": "0", "I": "1", "L": "1"})
+
+
+def new_access_key() -> str:
+    """Return a random 120-bit key in short groups that are easy to copy."""
+    return "-".join(
+        "".join(secrets.choice(KEY_ALPHABET) for _ in range(KEY_GROUP_LENGTH))
+        for _ in range(KEY_GROUPS)
+    )
+
+
+def access_key_digest(value: str) -> str | None:
+    """Return the stored digest for a typed key, or nothing when it cannot be one.
+
+    The key carries 120 random bits, so a plain digest cannot be searched. It is
+    not tied to SESSION_SECRET on purpose: rotating that secret ends sessions, and
+    must never lock learners out of their accounts.
+    """
+    cleaned = "".join(value.upper().split()).replace("-", "").translate(KEY_LOOKALIKES)
+    if len(cleaned) != KEY_GROUPS * KEY_GROUP_LENGTH or set(cleaned) - set(KEY_ALPHABET):
+        return None
+    return hashlib.sha256(f"ivrit-sheli-key-v1:{cleaned}".encode("ascii")).hexdigest()
+
+
 @dataclass(frozen=True, slots=True)
 class SessionGrant:
     """Raw bearer values returned only at the cookie-setting boundary."""
@@ -343,6 +375,41 @@ class AuthService:
         self._remember_demo(hashlib.sha256(grant.token.encode()).digest(), grant.identity)
         return grant
 
+    def register_with_key(self, display_name: str) -> tuple[SessionGrant, str]:
+        """Create a learner account and return its key once, next to a fresh session."""
+        self._require_key_accounts()
+        access_key = new_access_key()
+        user = self.store.create_key_user(self._digest(access_key), display_name)
+        return self._grant(user), access_key
+
+    def login_with_key(self, access_key: str) -> SessionGrant:
+        """Open a session for the learner who owns this key."""
+        self._require_key_accounts()
+        digest = access_key_digest(access_key)
+        user = self.store.find_key_user(digest) if digest else None
+        if user is None:
+            raise UnknownAccessKeyError("That personal key does not match any account.")
+        return self._grant(user)
+
+    def replace_key(self, user: AuthUser, token: str) -> str:
+        """Give a signed-in learner a new key; the old one stops working."""
+        self._require_key_accounts()
+        access_key = new_access_key()
+        if not self.store.replace_user_key(user.id, self._digest(access_key), token):
+            raise UnknownAccessKeyError("This account does not sign in with a personal key.")
+        return access_key
+
+    def _require_key_accounts(self) -> None:
+        if not self.settings.key_accounts_available:
+            raise AuthenticationConfigurationError("Personal-key accounts are not enabled")
+
+    @staticmethod
+    def _digest(access_key: str) -> str:
+        digest = access_key_digest(access_key)
+        if digest is None:
+            raise RuntimeError("Generated key is malformed")
+        return digest
+
     def logout(self, token: str | None) -> None:
         """Revoke the current session when present; the operation is idempotent."""
         if token:
@@ -396,6 +463,7 @@ def auth_payload(
     identity: SessionIdentity | None,
     auth_providers: tuple[str, ...] = (),
     local_companion_url: str = "",
+    key_accounts: bool = False,
 ) -> dict[str, Any]:
     """Return the stable browser session contract."""
     user = identity.user if identity else None
@@ -406,6 +474,7 @@ def auth_payload(
         "user": user.public_dict() if user else None,
         "mode": "cloud",
         "auth_providers": list(auth_providers),
+        "key_accounts": key_accounts,
         "local_companion_url": local_companion_url or None,
         "capabilities": {
             "cloud_learning": True,
