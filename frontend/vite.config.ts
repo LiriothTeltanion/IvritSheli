@@ -1,7 +1,7 @@
 // Module: Vite configuration
 // Purpose: Configure React, local API proxying, production output, and the Vitest browser environment.
 // Author: Kevin "Lirioth" Cusnir
-// Last Updated: 2026-08-24 00:03 (Asia/Jerusalem) by Antigravity
+// Last Updated: 2026-08-24 00:03 (Asia/Jerusalem)
 // Notes: Comments in ENGLISH; emojis sparingly. The react-vendor split (8533c85)
 //        keeps the entry chunk under the 500 kB warning threshold.
 
