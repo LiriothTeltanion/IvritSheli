@@ -1,5 +1,5 @@
 {
-  "generator": "Google Gemini image generation (Antigravity), requested through Nova Bridge; converted and cropped locally with Pillow",
+  "generator": "Google Gemini image generation; converted and cropped locally with Pillow",
   "assets": {
     "street.webp": {
       "sha256": "0c7ffd037106256291a34a8816d5714023aaa89a9f2735c8dabf4fa2f5bcbe58",
@@ -156,7 +156,7 @@
       "height": 517,
       "source_png_sha256": "0e8a17ace2755d1a47554b0a51cb727dca15c9b04032c2f5467e6b5faa42503e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from bread.webp",
+      "generator": "OpenAI image generation, edited from bread.webp",
       "role": "dark-theme version of bread.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "morning-dark.webp": {
@@ -166,7 +166,7 @@
       "height": 720,
       "source_png_sha256": "c6f7554627f6d2863625f0c3e28e07d821d1d98b95453be4dcbd02e54b66db24",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from morning.webp",
+      "generator": "OpenAI image generation, edited from morning.webp",
       "role": "dark-theme version of morning.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "one-dark.webp": {
@@ -176,7 +176,7 @@
       "height": 520,
       "source_png_sha256": "e97734ea39d90cc9da8f5b2f839de034d5945e9c3a35fdfe19af9a054eab9afb",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from one.webp",
+      "generator": "OpenAI image generation, edited from one.webp",
       "role": "dark-theme version of one.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-action-dark.webp": {
@@ -186,7 +186,7 @@
       "height": 667,
       "source_png_sha256": "274448d7212723b6e3fdeb0a968d43a5fa079c7ee6cca9246739ddf9e28f3ab5",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-action.webp",
+      "generator": "OpenAI image generation, edited from room-action.webp",
       "role": "dark-theme version of room-action.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-action-tiles-dark.webp": {
@@ -196,7 +196,7 @@
       "height": 667,
       "source_png_sha256": "8d74e5c996233d01c6d50c086b87cf75ed44e526e24115c672c3ccff6aa50a80",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-action-tiles.webp",
+      "generator": "OpenAI image generation, edited from room-action-tiles.webp",
       "role": "dark-theme version of room-action-tiles.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-conversation-dark.webp": {
@@ -206,7 +206,7 @@
       "height": 649,
       "source_png_sha256": "891d2635af33573307e79c27292fc5d9dd924f8c6b0ec027c0389aacbe6eaf2e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-conversation.webp",
+      "generator": "OpenAI image generation, edited from room-conversation.webp",
       "role": "dark-theme version of room-conversation.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-office-dark.webp": {
@@ -216,7 +216,7 @@
       "height": 688,
       "source_png_sha256": "231e90ced941c78190c138b436bc65d9e5816fd64720118446d9c576476c18a1",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-office.webp",
+      "generator": "OpenAI image generation, edited from room-office.webp",
       "role": "dark-theme version of room-office.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-public-dark.webp": {
@@ -226,7 +226,7 @@
       "height": 688,
       "source_png_sha256": "8981d551c8ba0011334ed909b43645cf00531c28b245e72823420943af6993cb",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-public.webp",
+      "generator": "OpenAI image generation, edited from room-public.webp",
       "role": "dark-theme version of room-public.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-service-dark.webp": {
@@ -236,7 +236,7 @@
       "height": 688,
       "source_png_sha256": "18a0033cfbca4bafee883d7daf6d1adb18470d3915864e9bbca7d0ed9bc79082",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-service.webp",
+      "generator": "OpenAI image generation, edited from room-service.webp",
       "role": "dark-theme version of room-service.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "room-warm-dark.webp": {
@@ -246,7 +246,7 @@
       "height": 667,
       "source_png_sha256": "bcbcb138acdd120476c6cf838f5953ddd22ffaf568da29049d67696d3ad46d70",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from room-warm.webp",
+      "generator": "OpenAI image generation, edited from room-warm.webp",
       "role": "dark-theme version of room-warm.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "street-autonomy-dark.webp": {
@@ -256,7 +256,7 @@
       "height": 667,
       "source_png_sha256": "21ca77414fb3348c481c9b2c8e412a057e2455b49927bea149151a31c1355a7b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from street-autonomy.webp",
+      "generator": "OpenAI image generation, edited from street-autonomy.webp",
       "role": "dark-theme version of street-autonomy.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "street-dark.webp": {
@@ -266,7 +266,7 @@
       "height": 720,
       "source_png_sha256": "d68730a2dca14c8b628ffe788da01481206ecb9e35188b0e92cd5d2b44cd06aa",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from street.webp",
+      "generator": "OpenAI image generation, edited from street.webp",
       "role": "dark-theme version of street.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "water-dark.webp": {
@@ -276,7 +276,7 @@
       "height": 516,
       "source_png_sha256": "6901a033540896efe0f71b1fef25d2cb5103ace88f18cefb605ba9e461cb799e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from water.webp",
+      "generator": "OpenAI image generation, edited from water.webp",
       "role": "dark-theme version of water.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "write-dark.webp": {
@@ -286,7 +286,7 @@
       "height": 720,
       "source_png_sha256": "f93309d8126a1c0e5902d27c6928633736650227d080f4ad6a0b2ee6df9b118c",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), edited from write.webp",
+      "generator": "OpenAI image generation, edited from write.webp",
       "role": "dark-theme version of write.webp: same composition and time of day, low-key palette; no people, text or letters"
     },
     "scene-garden.webp": {
@@ -296,7 +296,7 @@
       "height": 693,
       "source_png_sha256": "66d7d2286c163aedbf49266cf96ca0fe2d021aa3c6c72210edf98df0551ea71c",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of nature.garden under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-garden-dark.webp": {
@@ -306,7 +306,7 @@
       "height": 693,
       "source_png_sha256": "1bfcf16c64fdc7c6c33b5d0b9ff43ef623b694f4294fba48142da8676143a759",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of nature.garden under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-house.webp": {
@@ -316,7 +316,7 @@
       "height": 693,
       "source_png_sha256": "cdf2d272d08018c52908af04d6cd92e59ee58a12be4496e136abfb1cd98d413c",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of home.house under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-house-dark.webp": {
@@ -326,7 +326,7 @@
       "height": 693,
       "source_png_sha256": "4ca02a0491af24b511cbb10e428efdf44780c53edba3f44e6c66a739d01830fe",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of home.house under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-allergy.webp": {
@@ -336,7 +336,7 @@
       "height": 693,
       "source_png_sha256": "2a9c057ddfc390381f557fbd09517a47f42be2449ea25fe742321432e732be45",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of health.allergy under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-allergy-dark.webp": {
@@ -346,7 +346,7 @@
       "height": 693,
       "source_png_sha256": "9d6b467045e0533d682c110f38e7557abe65be56b4cd04b7fe49dd0232249423",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of health.allergy under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-yesterday.webp": {
@@ -356,7 +356,7 @@
       "height": 693,
       "source_png_sha256": "40e6dc80bc3b50dc17c61f8f57b75e2f6f700a9eb639a256071eafb063fd8d55",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of time.yesterday under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-yesterday-dark.webp": {
@@ -366,7 +366,7 @@
       "height": 693,
       "source_png_sha256": "435845be1838a6e3b8a7dd807394896f406e252a74bfcd201b8c3df1bc35139e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), repainted from the scene's own vector context",
+      "generator": "OpenAI image generation, repainted from the scene's own vector context",
       "role": "painted setting of time.yesterday under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-desert.webp": {
@@ -376,7 +376,7 @@
       "height": 693,
       "source_png_sha256": "eb763250925a7de171feda3f281d9d01675457c3cf09408895e42a9f8dba69bc",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.desert under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-desert-dark.webp": {
@@ -386,7 +386,7 @@
       "height": 693,
       "source_png_sha256": "464c68f3241caa8cd25d6cc2c90ff6dbdc28835a5885c1bbe1a875fde3e902d8",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.desert under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-field.webp": {
@@ -396,7 +396,7 @@
       "height": 693,
       "source_png_sha256": "cd25566d534765920157789be1e89eb89729e135afb43dc74459c66746b74797",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.field under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-field-dark.webp": {
@@ -406,7 +406,7 @@
       "height": 693,
       "source_png_sha256": "ce03ae381388a279d7d509236c4f7c2b573f04564d1c3b506b42446508cc431f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.field under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-forest.webp": {
@@ -416,7 +416,7 @@
       "height": 693,
       "source_png_sha256": "24f69302007914509b099d5d711e07d7fb54ccde6857dfe90c4d31431f956958",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.forest under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-forest-dark.webp": {
@@ -426,7 +426,7 @@
       "height": 693,
       "source_png_sha256": "e226a00538785e4a79539d50dbe0c6e6e3598a1ce5d3d70b4f89a81de8067d28",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.forest under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-hills.webp": {
@@ -436,7 +436,7 @@
       "height": 693,
       "source_png_sha256": "bde629c27c973ae81057fc1a16bbcdd40ae7c57639de42aa0aa5783aba606078",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.nature under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-hills-dark.webp": {
@@ -446,7 +446,7 @@
       "height": 693,
       "source_png_sha256": "3809f68a8f2f04161c13d26a1205129accbacb286a35b2a9b8c7c71f5cb39b24",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.nature under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-park-bench.webp": {
@@ -456,7 +456,7 @@
       "height": 693,
       "source_png_sha256": "dab1f2c48ebaeb779b4b990d453fe027b41ec76d434dbd1ad29361eb9f7c7301",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.how_are_things under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-park-bench-dark.webp": {
@@ -466,7 +466,7 @@
       "height": 693,
       "source_png_sha256": "4e7f2551dc3c23bd115ff33f7a962dd7c426cc5eb6c05afad684999eb567c63f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.how_are_things under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-ambulance-street.webp": {
@@ -476,7 +476,7 @@
       "height": 693,
       "source_png_sha256": "480fc514d005fe6bd1f7e4f7c93853f64d7b392384f1e25acc0b3cdced3d2250",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.ambulance under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-ambulance-street-dark.webp": {
@@ -486,7 +486,7 @@
       "height": 693,
       "source_png_sha256": "8618c08ab05805d307c786ce61d01380b986a0adc033f1298e2bc7b6aae716b6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.ambulance under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-bus-stop.webp": {
@@ -496,7 +496,7 @@
       "height": 693,
       "source_png_sha256": "52073767242861d494c9898fc81746d9f17b54b2ac2c842920b367b905b50003",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.goodbye under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-bus-stop-dark.webp": {
@@ -506,7 +506,7 @@
       "height": 693,
       "source_png_sha256": "b6dd59c1ae5bb5c348634721a042d3360233b02de80628af4e657f4fd0c132c0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.goodbye under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-neighborhood.webp": {
@@ -516,7 +516,7 @@
       "height": 693,
       "source_png_sha256": "7b16b7d6cbec914b4faaa1e50f34cde4729e6b5511f573ced1126e6ff0728514",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.thanks under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-neighborhood-dark.webp": {
@@ -526,7 +526,7 @@
       "height": 693,
       "source_png_sha256": "06039d853437daba366fd00492ec0723e9499cb00a6f3e68e4b49c61be2d6bd0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.thanks under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-path.webp": {
@@ -536,7 +536,7 @@
       "height": 693,
       "source_png_sha256": "385ec0eab11c420be2bd90a6f292da3d67fc8eb1c84c273625ea3bebab00be68",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.help under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-path-dark.webp": {
@@ -546,7 +546,7 @@
       "height": 693,
       "source_png_sha256": "b21bcbab5c67e703295b7f85042ff49e2578e654f42714ceaae1f3583c77b846",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.help under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-municipality.webp": {
@@ -556,7 +556,7 @@
       "height": 693,
       "source_png_sha256": "974347c9dfe610783022e0ea13d13ee0c3f21d20f5de30d5bc1e90d70431d031",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of bureaucracy.municipality under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-municipality-dark.webp": {
@@ -566,7 +566,7 @@
       "height": 693,
       "source_png_sha256": "a4d62a2a1207067362a80c2a66d1223d141b9098760b45a94d3b58d1572c7dc6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of bureaucracy.municipality under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-beer-sheva.webp": {
@@ -576,7 +576,7 @@
       "height": 693,
       "source_png_sha256": "278aba9043b9c8f887eb2822c6169897c50e6e8a2b459b09c5addc37e251c88f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.beer_sheva under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-beer-sheva-dark.webp": {
@@ -586,7 +586,7 @@
       "height": 693,
       "source_png_sha256": "03aa489626677e033734b22aa5ef976c8ba88549c5ab2039262803791342f730",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.beer_sheva under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-tel-aviv.webp": {
@@ -596,7 +596,7 @@
       "height": 693,
       "source_png_sha256": "b509fc9e121f01fdc5329f98b0dd27db158cf1448b8e51f85506b6ea96134ce2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.tel_aviv under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-tel-aviv-dark.webp": {
@@ -606,7 +606,7 @@
       "height": 693,
       "source_png_sha256": "d1405e59dc78a558918a7b356c8dc0a88fc3e2084bc778793695b61193767c15",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.tel_aviv under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-haifa.webp": {
@@ -616,7 +616,7 @@
       "height": 693,
       "source_png_sha256": "a128b5608da7e5bdf4e3a39efac02316518be36cbc5beccac5722caff96c0170",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.haifa under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-haifa-dark.webp": {
@@ -626,7 +626,7 @@
       "height": 693,
       "source_png_sha256": "386af88ea68467e744ecc4ff7bbb4c162d2dda13d1d00571b2ca9eb49bfeac89",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.haifa under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-jerusalem.webp": {
@@ -636,7 +636,7 @@
       "height": 693,
       "source_png_sha256": "fe00b7ee0d494e6303dd438a202904d2d1dd8746e606808afe6de4d61286fe4d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.jerusalem under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-jerusalem-dark.webp": {
@@ -646,7 +646,7 @@
       "height": 693,
       "source_png_sha256": "caed23cd47c9eb4373d5782312f4e255eaf4c77e168d650fcd79c66f33412f43",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.jerusalem under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-beach.webp": {
@@ -656,7 +656,7 @@
       "height": 693,
       "source_png_sha256": "7b0da1d160cf3a441d9a89460df5835080b0c1e46e21481a8d74ba3aaaf9d7da",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.beach under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-beach-dark.webp": {
@@ -666,7 +666,7 @@
       "height": 693,
       "source_png_sha256": "94718ee542dd73b93c19aaffeb724ca1c67251501e738dad2b36ce08086f25e2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.beach under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-sea.webp": {
@@ -676,7 +676,7 @@
       "height": 693,
       "source_png_sha256": "e4e6c86a021fae39c897a3d601edb3c5062b6653098b1810c9280506c686f954",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.sea under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-sea-dark.webp": {
@@ -686,7 +686,7 @@
       "height": 693,
       "source_png_sha256": "b9e866154d104207d113614a491d544f7a68a53ce8e41ea32d296c45f9285d51",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.sea under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-park.webp": {
@@ -696,7 +696,7 @@
       "height": 693,
       "source_png_sha256": "b566e8f7ebb00d6c69ae92e6a396f9aa380aaa96407472d7ceff848a5414bb73",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.park under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-park-dark.webp": {
@@ -706,7 +706,7 @@
       "height": 693,
       "source_png_sha256": "30f142ce1fb7b73a6884cdddb290ae322526fa3a928147db599170c40f8ffe4b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.park under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-mountain.webp": {
@@ -716,7 +716,7 @@
       "height": 693,
       "source_png_sha256": "6357552005b3c4858267233b93a64e1501799637713f59b543c0042c4ba8a5c2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.mountain under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-mountain-dark.webp": {
@@ -726,7 +726,7 @@
       "height": 693,
       "source_png_sha256": "584eef8892a85ada0f3104302da1e73121650209dcf166441f3db561208fcd40",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.mountain under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-rain.webp": {
@@ -736,7 +736,7 @@
       "height": 693,
       "source_png_sha256": "a0342e536f21e28dd3a9fcb421eca6c7291e9d78358f2fef1a55d33f432d449e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.rain under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-rain-dark.webp": {
@@ -746,7 +746,7 @@
       "height": 693,
       "source_png_sha256": "587f00810382adb9baeccce7b0ba0c50516293f62413790c9eb8701b95c300fc",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.rain under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-street.webp": {
@@ -756,7 +756,7 @@
       "height": 693,
       "source_png_sha256": "0f3d2b247ec806c96cd15c043181102cc16c21e198e7f0dcda6311534064cdd8",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.street under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-street-dark.webp": {
@@ -766,7 +766,7 @@
       "height": 693,
       "source_png_sha256": "2b356394d08ce3cddcdca2dfb7619ee0edb911c3c420b22915e3c29f7db9cd17",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.street under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-bus.webp": {
@@ -776,7 +776,7 @@
       "height": 693,
       "source_png_sha256": "d64c186745949671221eb51e1ebfe46b2941fbd42a7f90a41d62494db19cf93f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.bus under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-bus-dark.webp": {
@@ -786,7 +786,7 @@
       "height": 693,
       "source_png_sha256": "f1e50fed3587195e43ad1a5385d8c88a7758b76dd54c75497128ea9ac03915af",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.bus under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-city.webp": {
@@ -796,7 +796,7 @@
       "height": 693,
       "source_png_sha256": "9283b5a0556fb6250658b15d0407ce54b602b224e65609f0db872d57bc9c2a54",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.city under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-city-dark.webp": {
@@ -806,7 +806,7 @@
       "height": 693,
       "source_png_sha256": "77c333bdf28187c2c9d62102d7654bddd685d9f2710955e58ef34c69467e213b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.city under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-hotel.webp": {
@@ -816,7 +816,7 @@
       "height": 693,
       "source_png_sha256": "4ef34426c9b5024f9260e529a62b9b50a58c0b439e47c526bad1e28d61d66567",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.hotel under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-hotel-dark.webp": {
@@ -826,7 +826,7 @@
       "height": 693,
       "source_png_sha256": "5737b48ec1e8e6f2337adabedbfaa491c41616a4ff3eb0944c7b064e56a7f994",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.hotel under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-school.webp": {
@@ -836,7 +836,7 @@
       "height": 693,
       "source_png_sha256": "845e8c287f0dac4996c0d37a639ebf4282b6a7fcba2862b4da1f8b6c39386652",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.school under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-school-dark.webp": {
@@ -846,7 +846,7 @@
       "height": 693,
       "source_png_sha256": "9e4fa8984241f8a985c8eb8bbd745f6ae8fa3f617c34e88075b999dbcb7f6a8d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.school under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-sky.webp": {
@@ -856,7 +856,7 @@
       "height": 693,
       "source_png_sha256": "63079ca64b86b1df3774e2547af609c5ee4a31e4500d716269d6600cd070a15a",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.sky under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-sky-dark.webp": {
@@ -866,7 +866,7 @@
       "height": 693,
       "source_png_sha256": "6afaa5c9fca63f150615b9c521ec7b3e1cb391240dd33b52d1045811851b2c74",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.sky under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-stream.webp": {
@@ -876,7 +876,7 @@
       "height": 693,
       "source_png_sha256": "47896aa498d7d3a03e9f1a5f8496acf5caa4d5a79de028c306423f6043f62cc3",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.stream under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-stream-dark.webp": {
@@ -886,7 +886,7 @@
       "height": 693,
       "source_png_sha256": "63c8db01b19c1b4d7e177ef1077262672f115bfc05fd1ad080548cff3da1a9b1",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.stream under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-tree.webp": {
@@ -896,7 +896,7 @@
       "height": 693,
       "source_png_sha256": "1c6a26e23027496d5639bfdda50d58d99926f8b5951f3b5433ed83f0c4aea3bb",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.tree under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-tree-dark.webp": {
@@ -906,7 +906,7 @@
       "height": 693,
       "source_png_sha256": "9122269b033ee2d9827e5c10880f971bdf6ceaffe689328a66c8c23b66442b23",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.tree under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-train.webp": {
@@ -916,7 +916,7 @@
       "height": 693,
       "source_png_sha256": "28a44f513dd317d984b57212c540a8b49ec9dd313f909ab2433c0d8fcfc19856",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.train under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-train-dark.webp": {
@@ -926,7 +926,7 @@
       "height": 693,
       "source_png_sha256": "d8c0b19c0a270f074c92402eaf6d1e07be0210293845f9091b2d3ecf95c6c5f7",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.train under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-store.webp": {
@@ -936,7 +936,7 @@
       "height": 693,
       "source_png_sha256": "0d85a723a5870595e9e84d09da418c61b9a62ba1f1fa55761f8f707f8c382509",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.store under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-store-dark.webp": {
@@ -946,7 +946,7 @@
       "height": 693,
       "source_png_sha256": "e8d88fd78d0c0fbd84697cc9d094f90a0d817b4f0bb850e78eb1ffde1231afe3",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.store under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-winter.webp": {
@@ -956,7 +956,7 @@
       "height": 693,
       "source_png_sha256": "cd98c8f49d63ff367ead36008df74cfe1ea684cc8452748aaf4b04ea589e537d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.winter under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-winter-dark.webp": {
@@ -966,7 +966,7 @@
       "height": 693,
       "source_png_sha256": "e1919d593a1d58dda98558c566dfe96d67d9e8dd925b58674af10002176f7fac",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.winter under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "desk-top.webp": {
@@ -976,7 +976,7 @@
       "height": 693,
       "source_png_sha256": "c855231766945f3b689779e31f57b0fd5f3d38f06cca3e8397decb106061b483",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of the shared document desk under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "desk-top-dark.webp": {
@@ -986,7 +986,7 @@
       "height": 693,
       "source_png_sha256": "16669609fa1ed7cabab7e4b1be0647634b3c1c9b88429a2a557198699821c737",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of the shared document desk under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-bathroom.webp": {
@@ -996,7 +996,7 @@
       "height": 693,
       "source_png_sha256": "2648b8f796feec7393de8e39c639af1c3c635f34b672c6b70ecf0edc9a6d91d0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.bathroom under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-bathroom-dark.webp": {
@@ -1006,7 +1006,7 @@
       "height": 693,
       "source_png_sha256": "aa4e2048712ec81c0f089d357cf7e0ed018b8d5ae8b0b346650637ed3ec35e63",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.bathroom under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-egg.webp": {
@@ -1016,7 +1016,7 @@
       "height": 693,
       "source_png_sha256": "a5e01480d164edad8075abb00d6d7805c6eebe98db7d12cb0f1c0d1ca92bdf6b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.egg under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-egg-dark.webp": {
@@ -1026,7 +1026,7 @@
       "height": 693,
       "source_png_sha256": "8798dcc736dbc3f9e77721db63f9e470de2e40660db3a89351e6d44f0578e6ea",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.egg under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-good-night.webp": {
@@ -1036,7 +1036,7 @@
       "height": 693,
       "source_png_sha256": "6b9f11493f5b49c03dd2642cbd6ebb8b7b1a5c6f30d29d87e200b2d9265c9f21",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.good_night under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-good-night-dark.webp": {
@@ -1046,7 +1046,7 @@
       "height": 693,
       "source_png_sha256": "77e77c0c1530176b6bcb7410f6f0e1bf336f80cd9cde3ae6d922820f35e83489",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.good_night under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-kitchen.webp": {
@@ -1056,7 +1056,7 @@
       "height": 693,
       "source_png_sha256": "3be7a197e9478430cf0b45bec752ceb16c461566db65b975f12b8fad2b57a007",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.kitchen under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-kitchen-dark.webp": {
@@ -1066,7 +1066,7 @@
       "height": 693,
       "source_png_sha256": "264aa7874220e6461d8e09cf1e946c5dec84bd18b501f62aaa3220be7f1bf12b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.kitchen under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-landlord.webp": {
@@ -1076,7 +1076,7 @@
       "height": 693,
       "source_png_sha256": "0744faba0a610f778257cb45d1a527eed30102e921737d6240dc9a882cf3d26b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.landlord under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-landlord-dark.webp": {
@@ -1086,7 +1086,7 @@
       "height": 693,
       "source_png_sha256": "4255e407864174db03db4f3cc6b813d77fe6d1069715990c6595c0ceb14b4d77",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.landlord under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-pharmacy.webp": {
@@ -1096,7 +1096,7 @@
       "height": 693,
       "source_png_sha256": "b3a21d54b79b4c443ab1e065983d840650120bbc9f750de65cf55c08155dc2bf",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.pharmacy under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-pharmacy-dark.webp": {
@@ -1106,7 +1106,7 @@
       "height": 693,
       "source_png_sha256": "5444a7578784e8eddec6ef997b7bd0a9d0e8628b787bd315232a90a68d2ab5a3",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.pharmacy under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-restaurant.webp": {
@@ -1116,7 +1116,7 @@
       "height": 693,
       "source_png_sha256": "180b0f50432fb95c87b764caccd408dd12f05bde9d3ef5b751e64664310a0f4d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.restaurant under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-restaurant-dark.webp": {
@@ -1126,7 +1126,7 @@
       "height": 693,
       "source_png_sha256": "91254d7e0e9c6fd0968b08d2086668279040a62b632bef356b569e99e5fc93b8",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.restaurant under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-room.webp": {
@@ -1136,7 +1136,7 @@
       "height": 693,
       "source_png_sha256": "d895f6796f6f7bee6e68d430b464c2132cbb3bf979ba4c347604d87b8a845cca",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.room under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-room-dark.webp": {
@@ -1146,7 +1146,7 @@
       "height": 693,
       "source_png_sha256": "74fb2ebfd3d244dd39313d6bf0ec368f106104c58c45025a9e7028d88c7b6499",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.room under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-supermarket.webp": {
@@ -1156,7 +1156,7 @@
       "height": 693,
       "source_png_sha256": "5fc716f8b95aa7bfc2a7ed967f7d56daa9cb19880806f52d2f12872ca5c2bf54",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of services.supermarket under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-supermarket-dark.webp": {
@@ -1166,7 +1166,7 @@
       "height": 693,
       "source_png_sha256": "6189d2f0835724ae007730a3fae736990203b44de371191b266186885814fbf9",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of services.supermarket under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-apartment.webp": {
@@ -1176,7 +1176,7 @@
       "height": 693,
       "source_png_sha256": "cdc0004cc53ede4333a4e27773c060c809e9a2cfbcebd781e89c00e2943afa23",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.apartment under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-apartment-dark.webp": {
@@ -1186,7 +1186,7 @@
       "height": 693,
       "source_png_sha256": "ae0dd867a6a10759f3809f7473232392f60bf86b9bb7ae5cf0ce6ea1cc7e3f93",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.apartment under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-cafe.webp": {
@@ -1196,7 +1196,7 @@
       "height": 693,
       "source_png_sha256": "c946e640e7e20450bdabcdbb5a9d4cb517be47dfebf389cfaa70c17128d3f1c1",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.coffee under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-cafe-dark.webp": {
@@ -1206,7 +1206,7 @@
       "height": 693,
       "source_png_sha256": "97ba8cc018a7533b7e7b28cdf0d2ab632d6ab8f17ff0e840b28cc79922c52caf",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of food.coffee under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-cashier.webp": {
@@ -1216,7 +1216,7 @@
       "height": 693,
       "source_png_sha256": "23de89fdbedcb422e64987f482c7d41bd99e075b8233a6e9a79d8d7fcea46dc0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.cash under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-cashier-dark.webp": {
@@ -1226,7 +1226,7 @@
       "height": 693,
       "source_png_sha256": "7e8687d804257c72cc9426690d9259ba5075fe6f395c6092d575cc1ad02ea3d6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.cash under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-doctor.webp": {
@@ -1236,7 +1236,7 @@
       "height": 693,
       "source_png_sha256": "99eb5fb63daaa2fb926eb1692af75456dcfe3c7d0d8008b715372ce8ad59fcb0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.doctor under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-doctor-dark.webp": {
@@ -1246,7 +1246,7 @@
       "height": 693,
       "source_png_sha256": "35fca83afe2bac81e2ff2e73b83d4454d7ba9ca4228c4ebb35555fa541da39f2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.doctor under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-elevator.webp": {
@@ -1256,7 +1256,7 @@
       "height": 693,
       "source_png_sha256": "286ae4a6567b09e063509f3d4bcd16b52ee1018319145a78358800da48530f09",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.elevator under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-elevator-dark.webp": {
@@ -1266,7 +1266,7 @@
       "height": 693,
       "source_png_sha256": "d28635a4162c8400e081023116039843f79819f4b8b7a19bc319ae6f0da46501",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.elevator under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-evening.webp": {
@@ -1276,7 +1276,7 @@
       "height": 693,
       "source_png_sha256": "80d3939148bb5565033d096a371d43834695fe72c1926d6f88e4ebbf5358c615",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.good_evening under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-evening-dark.webp": {
@@ -1286,7 +1286,7 @@
       "height": 693,
       "source_png_sha256": "cf404d5671c3f8df1170ce935d890e6cab0c3af2f11717a2684255a808ecf02e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.good_evening under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-fridge.webp": {
@@ -1296,7 +1296,7 @@
       "height": 693,
       "source_png_sha256": "c6d069c40110961d7008f0f046c5aa51b2ce1213a29059891d76f92685d2d269",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.refrigerator under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-fridge-dark.webp": {
@@ -1306,7 +1306,7 @@
       "height": 693,
       "source_png_sha256": "3e06f79adde6025ae773797e71fcc8fe56bb41a1050056468faed0e2ec8b630d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.refrigerator under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-shower.webp": {
@@ -1316,7 +1316,7 @@
       "height": 693,
       "source_png_sha256": "6e684e7b2419601511e9d931209ea2bcb5b9b364073f38f440085354b00129ab",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.shower under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-shower-dark.webp": {
@@ -1326,7 +1326,7 @@
       "height": 693,
       "source_png_sha256": "2ff3efcbe40bba7d148d4cef61c3ed3a6fabc689bedb21b559177742e5085cd6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.shower under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-station.webp": {
@@ -1336,7 +1336,7 @@
       "height": 693,
       "source_png_sha256": "e3e80dd99b2f475a96b4586b09d309496ecbf878b0327753907b4e528f828f28",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.station under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-station-dark.webp": {
@@ -1346,7 +1346,7 @@
       "height": 693,
       "source_png_sha256": "14228ddd80e1fdbddfeb4c7b8ac714ddd5a0fcae285b5c3f6262de18190ee20f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.station under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-taxi.webp": {
@@ -1356,7 +1356,7 @@
       "height": 693,
       "source_png_sha256": "e71e4db3c872b6f64785b2bc598908eb882dc043a989606feb6f7fb7cceb1bb4",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.taxi under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-taxi-dark.webp": {
@@ -1366,7 +1366,7 @@
       "height": 693,
       "source_png_sha256": "56d338fc37a3b877495988861da790de9f5f6f815d98958bc5e898d6eb2486fa",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.taxi under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-cold.webp": {
@@ -1376,7 +1376,7 @@
       "height": 693,
       "source_png_sha256": "9e988c4275114247abd6ffb905bb85271676f880e5e13579e86ee92db9039343",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.cold under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-cold-dark.webp": {
@@ -1386,7 +1386,7 @@
       "height": 693,
       "source_png_sha256": "8dc05cf3b5445875092a112c63e296f9e1c70bc6eb410a95ca7ff46a4fd3dbba",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.cold under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-dog.webp": {
@@ -1396,7 +1396,7 @@
       "height": 693,
       "source_png_sha256": "df9f6574ac1613526af82817b6cbe54ad35cd6f6e905df448646c13c105ca866",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.dog under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-dog-dark.webp": {
@@ -1406,7 +1406,7 @@
       "height": 693,
       "source_png_sha256": "376e5a5c30ce83e29c900d294b94aa5f25bb503625ae2aadd8c14c99252cc6a5",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.dog under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-vehicle.webp": {
@@ -1416,7 +1416,7 @@
       "height": 693,
       "source_png_sha256": "122b0a28016c014bc8a8caf7c0d0b042e77c49c06fb923cedb263a4566579775",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.vehicle under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-vehicle-dark.webp": {
@@ -1426,7 +1426,7 @@
       "height": 693,
       "source_png_sha256": "fa99ae7e5ca686def8599b2a3acefd3b7106f506d5f0f4b6969749750fbc4e7e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of transport.vehicle under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-buy.webp": {
@@ -1436,7 +1436,7 @@
       "height": 693,
       "source_png_sha256": "16dbfd1aa6dc5a32b18b84558b2d6ca6d2075bd402e4d7bb68b9ec970c917078",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.buy under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-buy-dark.webp": {
@@ -1446,7 +1446,7 @@
       "height": 693,
       "source_png_sha256": "0f2451161ed628ed996d32a0f3687322d4bad9a37fc92251048ac787ca8d9bd6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of shopping.buy under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-neighbours.webp": {
@@ -1456,7 +1456,7 @@
       "height": 693,
       "source_png_sha256": "bcf1b9f281a7e223a2bd3cb8bb161976ec263ef07d90a08a1e95e01a95b9e709",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.neighborhood under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-neighbours-dark.webp": {
@@ -1466,7 +1466,7 @@
       "height": 693,
       "source_png_sha256": "ffbcb4b911eaaa769c5e0cfd06b24e8de8215275dfe408a982c7a894de26847f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of housing.neighborhood under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-please.webp": {
@@ -1476,7 +1476,7 @@
       "height": 693,
       "source_png_sha256": "74630f98dd6e858a9a49033c50715f341cc6195672ca1428669341ddfadf12e2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.please under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-please-dark.webp": {
@@ -1486,7 +1486,7 @@
       "height": 693,
       "source_png_sha256": "66a4d9f30b25ac9941bed44701e1c95de556c4c7691c12c5a87ffc36daf482d2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.please under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-table.webp": {
@@ -1496,7 +1496,7 @@
       "height": 693,
       "source_png_sha256": "30e875b60eefdca5841ff4821b8e9449a90b0b175502c239d9bdc95cc6d16c04",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.table under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-table-dark.webp": {
@@ -1506,7 +1506,7 @@
       "height": 693,
       "source_png_sha256": "cb694df0ea0493e1e25a3a77f4b85a0ba9e1963b4742df764fab88bfc4054d06",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.table under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-window.webp": {
@@ -1516,7 +1516,7 @@
       "height": 693,
       "source_png_sha256": "460ea1f8dd360e902ec5daff6ab5d17f06bbaa842ffe2d78649d624b46774b1f",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.window under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-window-dark.webp": {
@@ -1526,7 +1526,7 @@
       "height": 693,
       "source_png_sha256": "35e73c2f0f8b23c0275811ce71fd301d2b5381f2eb1d6242c222faaef313eb49",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of home.window under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-delivery.webp": {
@@ -1536,7 +1536,7 @@
       "height": 693,
       "source_png_sha256": "d70c16bd1643fd3d0397105c800a812678d116fa2397f68de860a586e37342b4",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of services.delivery under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-delivery-dark.webp": {
@@ -1546,7 +1546,7 @@
       "height": 693,
       "source_png_sha256": "1e6f76ca9dc2d0d768fc183d5be1a3b95ce6920375719145b9b7b1784b9614e8",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of services.delivery under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-clinic.webp": {
@@ -1556,7 +1556,7 @@
       "height": 693,
       "source_png_sha256": "b9854dc1eccea693be7837b8c119d91229b199fa52268d0fd8a010d24fd00bdd",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.health_fund under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-clinic-dark.webp": {
@@ -1566,7 +1566,7 @@
       "height": 693,
       "source_png_sha256": "4ec9b1b3e54dc7d5c58337ddec09a371a33688d4dc5358ff2e45f8909e6c1afc",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of health.health_fund under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "wall-kitchen.webp": {
@@ -1576,7 +1576,7 @@
       "height": 693,
       "source_png_sha256": "12d955b8114f25ef8b1d559616fc213505416a46751d01b82fde85bf00e7381e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind kitchen food scenes; no people, text or letters"
     },
     "wall-kitchen-dark.webp": {
@@ -1586,7 +1586,7 @@
       "height": 693,
       "source_png_sha256": "7197e2d888920c4c799fef678bab52a930e2f7098bb19d9b980cc4af3d9eada6",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind kitchen food scenes (dark theme, same time of day); no people, text or letters"
     },
     "wall-home.webp": {
@@ -1596,7 +1596,7 @@
       "height": 693,
       "source_png_sha256": "f26c1a75163796aecfdbe2a1259902ecde5687d82163324c4e0d5704a449d49d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind home object scenes; no people, text or letters"
     },
     "wall-home-dark.webp": {
@@ -1606,7 +1606,7 @@
       "height": 693,
       "source_png_sha256": "b39808c25e2b254934a244cc5fc41978feb2a9ad49910e05e9dd673007510e0d",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind home object scenes (dark theme, same time of day); no people, text or letters"
     },
     "wall-study.webp": {
@@ -1616,7 +1616,7 @@
       "height": 693,
       "source_png_sha256": "f1e190015dde82644049c59e3327f2407f25a7ed75957cf13b4ea8f609403454",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind study and document scenes; no people, text or letters"
     },
     "wall-study-dark.webp": {
@@ -1626,7 +1626,7 @@
       "height": 693,
       "source_png_sha256": "038cef8f52bec00b33aba1b1ce696f5c0ee4d5fa7081a2d0a8ba891fb9c8971e",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "shared painted wall behind study and document scenes (dark theme, same time of day); no people, text or letters"
     },
     "scene-sun.webp": {
@@ -1636,7 +1636,7 @@
       "height": 693,
       "source_png_sha256": "4b81c284dcd0d5c9e0086754d36222e6782bcef8a17c380aea73ea39c8202d69",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.sun under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-sun-dark.webp": {
@@ -1646,7 +1646,7 @@
       "height": 693,
       "source_png_sha256": "9e8c29b0b9c1cb483fb46695dfdc10d68dd79d734c6b7b265566c0178e677cfc",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.sun under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-rain-park.webp": {
@@ -1656,7 +1656,7 @@
       "height": 693,
       "source_png_sha256": "b37acca9fcfd7ca9aaa53b0f92a2b095ded15786f4755e0393600fe84336e943",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.umbrella under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-rain-park-dark.webp": {
@@ -1666,7 +1666,7 @@
       "height": 693,
       "source_png_sha256": "5439df8831806b096e3026436b255a87c18f4621490f4c35861c1294636539e2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.umbrella under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-bird.webp": {
@@ -1676,7 +1676,7 @@
       "height": 693,
       "source_png_sha256": "4d8598d7b04734af88a8a76093f3180fc78cde343473093a1cbddf0345fb21c0",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.bird under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-bird-dark.webp": {
@@ -1686,7 +1686,7 @@
       "height": 693,
       "source_png_sha256": "e93b088a62bc8297717bac1e4352ace8d0141f863f31cddfd822e0d737342ca2",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of nature.bird under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-synagogue.webp": {
@@ -1696,7 +1696,7 @@
       "height": 693,
       "source_png_sha256": "4ff3e6bb041bb2b8ace47e3f3755fd889947fc7cebe47c674174b4ee42ebdd6b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.synagogue under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-synagogue-dark.webp": {
@@ -1706,7 +1706,7 @@
       "height": 693,
       "source_png_sha256": "e4e997ac501c267a4e55a94090d7cc98d5affce43180f00f1a590fae38a8ab0b",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of places.synagogue under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-summer.webp": {
@@ -1716,7 +1716,7 @@
       "height": 693,
       "source_png_sha256": "e87c6b979adea54e16de321b7e0211831c7e10caf1873f32806d745eb24acd25",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.summer under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-summer-dark.webp": {
@@ -1726,7 +1726,7 @@
       "height": 693,
       "source_png_sha256": "052142f6671c67470df29897c25d59fff7a40f1a3f1a7807307e7588fa61b8b5",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of weather.summer under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     },
     "scene-excuse-me.webp": {
@@ -1736,7 +1736,7 @@
       "height": 693,
       "source_png_sha256": "f26e2d7442ee521545d7306af0e872454b0e5bd717da45d064c7ee6ec4df4002",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.excuse_me under its SVG props, people, sun and clouds; no people, text or letters"
     },
     "scene-excuse-me-dark.webp": {
@@ -1746,7 +1746,7 @@
       "height": 693,
       "source_png_sha256": "1e79ae7a1a1ba3dc026117179dd57b77c4314ef14b15287fcb359551039afdb9",
       "generated": "2026-11-02",
-      "generator": "OpenAI Codex CLI image_gen (underlying model not exposed), painted over the scene's own vector layout",
+      "generator": "OpenAI image generation, painted over the scene's own vector layout",
       "role": "painted setting of greetings.excuse_me under its SVG props, people, sun and clouds (dark theme, same time of day); no people, text or letters"
     }
   }

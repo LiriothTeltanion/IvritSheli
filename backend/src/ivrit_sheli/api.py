@@ -1133,11 +1133,6 @@ def _dictionary_readiness(container: Services) -> dict[str, Any]:
     return details
 
 
-# The only documents /notes/ may publish. Everything else under docs/ is
-# internal and must not be reachable without authentication.
-PUBLISHED_NOTES = frozenset({"LIVING_HEBREW_FIELD_NOTES.md"})
-
-
 def _is_private_api_path(path: str) -> bool:
     """Identify learner API routes while leaving auth and operational probes public."""
     if not path.startswith(f"{API_PREFIX}/"):
@@ -2946,7 +2941,6 @@ def register_frontend(app: FastAPI, frontend_dist: Path) -> None:
         Development uses Vite; production Docker uses this fallback.
     """
     assets_dir = frontend_dist / "assets"
-    notebook_dir = Path(__file__).resolve().parents[3] / "docs"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="frontend-assets")
 
@@ -3009,19 +3003,9 @@ def register_frontend(app: FastAPI, frontend_dist: Path) -> None:
         )
 
     @app.get("/notes/{note_name}", include_in_schema=False)
-    async def notebook_markdown(note_name: str) -> Any:
-        # This route exists to publish one learner-facing notebook. Serving the
-        # whole docs/ directory unauthenticated handed out the deployment,
-        # architecture and connector documents to anyone who asked, so the
-        # allowlist — not the traversal guards — is what bounds this endpoint.
-        if note_name not in PUBLISHED_NOTES:
-            raise HTTPException(status_code=404, detail="Note file not found")
-        note = (notebook_dir / note_name).resolve()
-        if notebook_dir.resolve() not in note.parents:
-            raise HTTPException(status_code=404, detail="Note file not found")
-        if not note.is_file():
-            raise HTTPException(status_code=404, detail="Note file not found")
-        return FileResponse(note, media_type="text/markdown; charset=utf-8")
+    async def notes_are_not_served(note_name: str) -> Any:
+        # Repository documents are never published by the running app.
+        raise HTTPException(status_code=404, detail="Note file not found")
 
     @app.get("/{path:path}", include_in_schema=False)
     async def spa_fallback(path: str, request: Request) -> Any:

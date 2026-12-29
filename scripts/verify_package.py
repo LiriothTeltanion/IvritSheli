@@ -99,9 +99,7 @@ def _is_public_https_url(value: object) -> bool:
 
 REQUIRED_FILES = (
     "README.md",
-    "START_PRIVATE_PILOT.bat",
     "portfolio/project.json",
-    "PACKAGE_MANIFEST.md",
     "TEST_REPORT.md",
     "PRIVACY.md",
     "TERMS.md",
@@ -272,15 +270,12 @@ REQUIRED_FILES = (
     "frontend/public/illustrations/regions/negev-field-notes.webp",
     "frontend/public/illustrations/regions/negev-field-notes-portrait.webp",
     "frontend/public/assets/illustrations/israel-living-atlas-field-notes.webp",
-    "docs/ULTIMATE_BUILD_SPEC.md",
     "docs/ARCHITECTURE.md",
-    "docs/ARCHITECTURE_CONSOLIDATION.md",
     "docs/AI_ENGINE.md",
     "docs/DICTIONARY.md",
     "docs/AUDIO.md",
     "docs/GAMIFICATION.md",
     "docs/PERSONALIZATION.md",
-    "docs/COMPETITIVE_BENCHMARK_2026.md",
     "docs/VOCABULARY_ILLUSTRATION_SYSTEM.md",
     "docs/PRODUCT_MANIFESTO.md",
     "docs/LEARNING_SCIENCE.md",
@@ -294,28 +289,15 @@ REQUIRED_FILES = (
     "docs/API.md",
     "docs/DEPLOYMENT.md",
     "docs/USER_GUIDE.md",
-    "docs/DEMO_DAY.md",
-    "docs/PLAYWRIGHT_RUNBOOK.md",
-    "docs/candidates/v2.12.3.md",
-    "docs/BUILD_WEEK.md",
     "assets/brand/wordmark-nocturne.svg",
     "assets/brand/kc-lt-signature.svg",
-    "assets/readme/cloud-architecture.svg",
-    "assets/readme/proof/2.12.3/manifest.json",
-    "assets/readme/proof/2.12.3/alphabet-desktop-light-es.webp",
-    "assets/readme/proof/2.12.3/dictionary-desktop-dark-es.webp",
-    "assets/readme/proof/2.12.3/today-desktop-dark-es.webp",
-    "assets/readme/proof/2.12.3/today-desktop-dark-he.webp",
-    "assets/readme/proof/2.12.3/today-phone-light-es.webp",
-    "assets/readme/proof/2.12.3/ivrit-sheli-tour.gif",
-    "assets/readme/ivrit-sheli-2-dashboard.png",
-    "assets/readme/ivrit-sheli-2-mobile.png",
-    "assets/readme/ivrit-sheli-2-hebrew-rtl.png",
-    "assets/readme/ivrit-sheli-2.8-dashboard.png",
-    "assets/readme/ivrit-sheli-2.8-hebrew-rtl.png",
-    "assets/readme/ivrit-sheli-2.8-journey.gif",
-    "assets/readme/ivrit-sheli-2.8-mobile.png",
-    "assets/readme/ivrit-sheli-2.8-welcome.png",
+    "assets/readme/proof/2.14.0/manifest.json",
+    "assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp",
+    "assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp",
+    "assets/readme/proof/2.14.0/today-desktop-dark-en.webp",
+    "assets/readme/proof/2.14.0/today-desktop-dark-he.webp",
+    "assets/readme/proof/2.14.0/today-phone-light-en.webp",
+    "assets/readme/proof/2.14.0/ivrit-sheli-tour.gif",
     "assets/social/ivrit-sheli-social-preview.svg",
     "assets/social/ivrit-sheli-social-preview.png",
     "scripts/docker-entrypoint.sh",
@@ -395,7 +377,7 @@ def verify_json_files() -> list[str]:
         "frontend/public/manifest.webmanifest",
         "frontend/public/content/starter-dictionary-v2.8.json",
         "portfolio/project.json",
-        "assets/readme/proof/2.12.3/manifest.json",
+        "assets/readme/proof/2.14.0/manifest.json",
     ):
         try:
             json.loads((ROOT / relative).read_text(encoding="utf-8"))
@@ -1136,11 +1118,6 @@ def verify_release_truth_drift() -> list[str]:
             "240/240",
             "2.4.0 — Contest Edition — 2026-07-21",
         ),
-        "PACKAGE_MANIFEST.md": (
-            f"Source version: `{current_version}`",
-            f"Latest published source release: `{latest_published_release}`",
-            "240",
-        ),
         "TEST_REPORT.md": (
             source_boundary,
             "2.10.0",
@@ -1187,14 +1164,9 @@ def verify_release_truth_drift() -> list[str]:
     # A candidate must not be relabelled as a source release, and neither state
     # implies a hosted production deployment.
     forbidden = {
-        "PACKAGE_MANIFEST.md": (f"v{current_version} is live",),
         "TEST_REPORT.md": (f"Current verified production:** `{current_version}`",),
     }
     if source_status == "private-candidate":
-        forbidden["PACKAGE_MANIFEST.md"] += (
-            f"Latest published source release: `v{current_version}`",
-            f"published GitHub source release for `{current_version}`",
-        )
         forbidden["TEST_REPORT.md"] += (
             f"Current published source release:** `{current_version}`",
         )
@@ -1257,8 +1229,6 @@ def verify_brand_identity() -> list[str]:
         "scripts/setup.ps1",
         "scripts/setup.sh",
         "docs/USER_GUIDE.md",
-        "docs/DEMO_DAY.md",
-        "docs/ULTIMATE_BUILD_SPEC.md",
     )
     for relative in user_facing_surfaces:
         try:
@@ -1333,7 +1303,6 @@ def verify_source_version_surfaces() -> list[str]:
             f"RELEASE_VERSION = '{expected_version}'",
         ),
         "scripts/start.ps1": (f"v{expected_version}",),
-        "START_PRIVATE_PILOT.bat": (f"Ivrit Sheli {expected_version}",),
         ".github/ISSUE_TEMPLATE/bug_report.yml": (
             f"placeholder: {expected_version}",
         ),

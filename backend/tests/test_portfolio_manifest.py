@@ -75,19 +75,20 @@ def test_historical_proof_cannot_be_future_tampered_or_relabelled(
     (tmp_path / "backend").mkdir()
     (tmp_path / "portfolio").mkdir()
     (tmp_path / "backend" / "pyproject.toml").write_text(
-        '[project]\nversion = "2.14.0"\n', encoding="utf-8",
+        '[project]\nversion = "2.15.0"\n', encoding="utf-8",
     )
-    proof = tmp_path / "assets" / "readme" / "proof" / "2.12.3"
-    shutil.copytree(original_root / "assets" / "readme" / "proof" / "2.12.3", proof)
+    proof = tmp_path / "assets" / "readme" / "proof" / "2.14.0"
+    shutil.copytree(original_root / "assets" / "readme" / "proof" / "2.14.0", proof)
     shutil.copy2(original_root / "README.md", tmp_path / "README.md")
     visual = manifest["visual_proof"]
     assert isinstance(visual, dict)
+    visual["readme_screenshot_status"] = "historical"
     if mutation == "future":
-        visual["readme_screenshot_source_version"] = "2.15.0"
+        visual["readme_screenshot_source_version"] = "2.16.0"
     elif mutation == "path":
         visual["readme_screenshot_source_version"] = "../../private"
     elif mutation == "tampered":
-        (proof / "today-desktop-dark-es.webp").write_bytes(b"tampered")
+        (proof / "today-desktop-dark-en.webp").write_bytes(b"tampered")
     else:
         visual["readme_screenshot_status"] = "verified-current"
     (tmp_path / "portfolio" / "project.json").write_text(json.dumps(manifest), encoding="utf-8")

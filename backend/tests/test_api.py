@@ -620,16 +620,8 @@ def test_validation_and_missing_resources_use_standard_error_envelope(client: Te
     assert missing.json()["error"]["code"] == "not_found"
 
 
-def test_notes_route_publishes_only_the_learner_notebook(client: TestClient) -> None:
-    """The /notes/ route must not hand out the internal documentation set.
-
-    It previously served every file under docs/, unauthenticated, so anyone
-    could read DEPLOYMENT.md, ARCHITECTURE.md and CONNECTORS.md.
-    """
-    published = client.get("/notes/LIVING_HEBREW_FIELD_NOTES.md")
-    assert published.status_code == 200
-    assert published.headers["content-type"].startswith("text/markdown")
-
+def test_notes_route_never_publishes_repository_documents(client: TestClient) -> None:
+    """The /notes/ route must not hand out the documentation set."""
     for internal in (
         "DEPLOYMENT.md",
         "ARCHITECTURE.md",

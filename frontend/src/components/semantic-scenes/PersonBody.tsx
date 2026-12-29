@@ -1,7 +1,7 @@
 /*
  * The shared adult's body (2026-11-02): torso, sleeves, trousers, shoes, arms and hands for every pose.
  *
- * Drawn in SVG by Codex from the same brief as the head, to replace stiff tube arms and disc hands: elbows that
+ * Drawn in SVG from the same brief as the head, to replace stiff tube arms and disc hands: elbows that
  * bend, a palm with a thumb, rounded sleeves, shoes, and a torso that can breathe. Hand centres and arm end
  * points are an API (scenes put cups, phones and papers there), so they are unchanged for all 13 poses.
  */

@@ -41,7 +41,7 @@ interface SceneLayerProps {
 }
 
 /**
- * A painted plaster grain (generated once with Gemini, see painted/manifest.json) multiplied over a scene's
+ * A painted plaster grain (AI-generated once, see painted/manifest.json) multiplied over a scene's
  * context layer only. Walls, floors and furniture read as gouache; the people and the objects that carry the
  * meaning sit in the layers above and stay crisp. It never moves, and high contrast and thumbnails drop it.
  */
@@ -62,7 +62,7 @@ function ContextGrain(): React.JSX.Element {
 /**
  * A painted room drawn over a scene's own vector room (2026-10-20).
  *
- * Generated once with Gemini and cropped so its wall/floor line lands where the vector room draws it, so the
+ * AI-generated once and cropped so its wall/floor line lands where the vector room draws it, so the
  * figures still stand on the floor. It sits at the end of the room component, under everything the scene adds,
  * and never moves. The vector room underneath is the fallback (no file, high contrast, forced colours).
  */
@@ -99,7 +99,7 @@ export function PaintedRoom({
 
 /*
  * Dark-theme paintings (2026-11-02): the same composition repainted in a low-key palette, same time of day, so the
- * dark theme no longer shows a daylight painting dimmed to mud. Generated with Gemini and Codex from each original
+ * dark theme no longer shows a daylight painting dimmed to mud. AI-generated from each original
  * and kept only where the edges line up with the vector room (see painted/manifest.json). A name not listed here
  * keeps the old dimmed daylight painting.
  */
@@ -280,7 +280,7 @@ export function SemanticPerson({
       data-person-character={PERSON_CHARACTERS[shirt].name}
       data-person-gender={PERSON_CHARACTERS[shirt].gender}
     >
-      {/* 2026-11-02: body and head drawn by Codex (PersonBody.tsx, PersonHead.tsx). Hand centres, arm ends and
+      {/* 2026-11-02: body and head live in PersonBody.tsx and PersonHead.tsx. Hand centres, arm ends and
           feet keep the coordinates scenes attach objects and floors to. */}
       <PersonBody
         shirt={shirt}

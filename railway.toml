@@ -1,7 +1,6 @@
 # ==============================================================================
 # Railway Deployment Configuration
 # Updated: 2026-08-24 00:03 (Asia/Jerusalem)
-# Agent: Antigravity (Prepared for Claude Code handoff)
 # Purpose: Ensures safe, zero-downtime deployments for the FastAPI backend.
 # ==============================================================================
 
