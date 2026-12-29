@@ -509,6 +509,8 @@ export const api = {
   },
   createItem: (payload: Partial<LearningItem> & { hebrew_text: string }): Promise<LearningItem> =>
     request('/items', { method: 'POST', body: JSON.stringify(payload) }),
+  removeItem: (itemId: number): Promise<LearningItem> => request(`/items/${itemId}`, { method: 'DELETE' }),
+  restoreItem: (itemId: number): Promise<LearningItem> => request(`/items/${itemId}/restore`, { method: 'POST' }),
   nextReviews: async (limit = 10): Promise<LearningItem[]> => {
     const response = await request<{ items: LearningItem[] }>(`/reviews/next?limit=${limit}`);
     return response.items;

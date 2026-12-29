@@ -1990,6 +1990,14 @@ def register_routes(app: FastAPI) -> None:
     def create_item(request: Request, payload: LearningItemPayload) -> dict[str, Any]:
         return repository_for(request).create_item(payload.model_dump())
 
+    @app.delete(f"{API_PREFIX}/items/{{item_id}}")
+    def remove_item(request: Request, item_id: RowId) -> dict[str, Any]:
+        return repository_for(request).set_item_removed(item_id, removed=True)
+
+    @app.post(f"{API_PREFIX}/items/{{item_id}}/restore")
+    def restore_item(request: Request, item_id: RowId) -> dict[str, Any]:
+        return repository_for(request).set_item_removed(item_id, removed=False)
+
     @app.get(f"{API_PREFIX}/registry")
     def registry_items(
         request: Request,

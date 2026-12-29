@@ -97,6 +97,8 @@ The hosting platform should route traffic only when `/health/ready` returns `200
 | `GET` | `/api/v1/items` |
 | `GET` | `/api/v1/items/{item_id}` |
 | `POST` | `/api/v1/items` |
+| `DELETE` | `/api/v1/items/{item_id}` |
+| `POST` | `/api/v1/items/{item_id}/restore` |
 | `GET` | `/api/v1/registry?q=...&status=...&due=...&sort=...` |
 | `GET` | `/api/v1/reviews/next` |
 | `POST` | `/api/v1/reviews/{item_id}` |

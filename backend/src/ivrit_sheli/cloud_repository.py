@@ -260,6 +260,9 @@ class CloudLearningRepository:
     def create_item(self, payload: dict[str, Any]) -> dict[str, Any]:
         return cast(dict[str, Any], self._write("create_item", payload))
 
+    def set_item_removed(self, item_id: int, removed: bool) -> dict[str, Any]:
+        return cast(dict[str, Any], self._write("set_item_removed", item_id, removed))
+
     def get_or_create_dictionary_item(
         self,
         entry_id: int,

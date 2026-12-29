@@ -4,10 +4,11 @@
 // Date: 2026-07-16 | TZ: Asia/Jerusalem
 // Notes: Registry labels come from persisted review data; the UI does not infer language facts.
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { api } from '../api';
 import { useI18n } from '../i18n';
 import { FAMILIAR_AFTER, Transliteration } from '../readingAids';
+import { useSessionAccess } from '../session';
 import type {
   RegistryDueFilter,
   RegistryItem,
@@ -37,8 +38,10 @@ const MASTERY_KEYS = ['recognition', 'production', 'listening', 'speaking'] as c
 export function RegistryPanel({
   onWordClick,
   onExploreDictionary,
+  onChanged,
 }: {
   onWordClick: (word: string) => void;
+  onChanged?: (() => void) | undefined;
   onExploreDictionary?: (() => void) | undefined;
 }): React.JSX.Element {
   const { errorText, label, locale, t } = useI18n();
@@ -50,6 +53,10 @@ export function RegistryPanel({
   const [registry, setRegistry] = useState<RegistryResponse>(EMPTY_REGISTRY);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [removed, setRemoved] = useState<RegistryItem | null>(null);
+  const [reload, setReload] = useState(0);
+  const undoButton = useRef<HTMLButtonElement>(null);
+  const { readOnly } = useSessionAccess();
 
   useEffect(() => {
     let active = true;
@@ -87,12 +94,47 @@ export function RegistryPanel({
       active = false;
       window.clearTimeout(timer);
     };
-  }, [due, offset, query, sort, status]);
+  }, [due, offset, query, reload, sort, status]);
 
   useEffect(() => {
     setOffset(0);
     setRegistry(EMPTY_REGISTRY);
   }, [due, query, sort, status]);
+
+  // The pressed button leaves with its card, so the keyboard continues on Undo.
+  useEffect(() => { if (removed) undoButton.current?.focus(); }, [removed]);
+
+  const removeItem = async (item: RegistryItem): Promise<void> => {
+    setError('');
+    try {
+      await api.removeItem(item.id);
+      setRemoved(item);
+      setRegistry((current) => ({
+        ...current,
+        items: current.items.filter(({ id }) => id !== item.id),
+        total: Math.max(0, current.total - 1),
+        summary: { ...current.summary, [item.status]: Math.max(0, current.summary[item.status] - 1) },
+        next_offset: current.next_offset === null ? null : Math.max(0, current.next_offset - 1),
+      }));
+      onChanged?.();
+    } catch (reason) {
+      setError(errorText(reason));
+    }
+  };
+
+  const undoRemove = async (): Promise<void> => {
+    if (!removed) return;
+    setError('');
+    try {
+      await api.restoreItem(removed.id);
+      setRemoved(null);
+      setOffset(0);
+      setReload((count) => count + 1);
+      onChanged?.();
+    } catch (reason) {
+      setError(errorText(reason));
+    }
+  };
 
   const statusLabels = useMemo<Record<RegistryStatus, string>>(
     () => ({
@@ -193,6 +235,15 @@ export function RegistryPanel({
       </p>
 
       {error && <div className="inline-error" role="alert">{error}</div>}
+      {removed && (
+        <div className="info-banner registry-removed" role="status">
+          <Icon name="check" size={16} />
+          <span>{t('wordRemoved', { word: removed.hebrew_with_niqqud || removed.hebrew_text })}</span>
+          <button ref={undoButton} type="button" className="secondary-button" onClick={() => { void undoRemove(); }}>
+            {t('undoRemove')}
+          </button>
+        </div>
+      )}
       {loading && registry.items.length === 0 && (
         <div className="registry-empty" role="status"><span className="spinner" /> {t('loading')}</div>
       )}
@@ -206,6 +257,7 @@ export function RegistryPanel({
               masteryLabels={masteryLabels}
               formatDate={formatDate}
               onWordClick={onWordClick}
+              {...(readOnly ? {} : { onRemove: () => { void removeItem(item); } })}
             />
           ))}
         </div>
@@ -257,12 +309,14 @@ function RegistryCard({
   masteryLabels,
   formatDate,
   onWordClick,
+  onRemove,
 }: {
   item: RegistryItem;
   statusLabel: string;
   masteryLabels: Record<(typeof MASTERY_KEYS)[number], string>;
   formatDate: (value: string) => string;
   onWordClick: (word: string) => void;
+  onRemove?: () => void;
 }): React.JSX.Element {
   const { locale, t } = useI18n();
   const translation = locale === 'es'
@@ -309,6 +363,16 @@ function RegistryCard({
         <div><dt>{t('savedOn')}</dt><dd>{formatDate(item.saved_at)}</dd></div>
         <div><dt>{t('lastActivity')}</dt><dd>{formatDate(item.last_activity_at)}</dd></div>
       </dl>
+      {onRemove && (
+        <button
+          type="button"
+          className="text-button registry-card__remove"
+          onClick={onRemove}
+          aria-label={t('removeWordNamed', { word: item.hebrew_with_niqqud || item.hebrew_text })}
+        >
+          {t('removeWord')}
+        </button>
+      )}
     </article>
   );
 }
