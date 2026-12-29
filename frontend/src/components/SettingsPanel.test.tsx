@@ -316,3 +316,36 @@ describe('SettingsPanel account data controls', () => {
     expect(screen.getByText(/not a certification/i)).toBeInTheDocument();
   });
 });
+
+describe('SettingsPanel keeps choices without the save button', () => {
+  const show = (onSaved = vi.fn()) => ({
+    onSaved,
+    ...render(
+      <I18nProvider>
+        <SessionAccessProvider readOnly={false} readOnlyReason="Demo" localMode={false} recordingOwnerScope="cloud:42">
+          <SettingsPanel profile={PROFILE} provider="google" onSaved={onSaved} onAccountDeleted={vi.fn()} />
+        </SessionAccessProvider>
+      </I18nProvider>,
+    ),
+  });
+
+  it('saves a moment after a choice, once, and nothing when only opened', async () => {
+    const update = vi.spyOn(api, 'updateProfile').mockImplementation(async (value) => ({ ...PROFILE, ...value }));
+    const { onSaved } = show();
+    await new Promise((resolve) => { setTimeout(resolve, 900); });
+    expect(update).not.toHaveBeenCalled();
+    await userEvent.click(screen.getByRole('radio', { name: /^B1/ }));
+    await waitFor(() => expect(onSaved).toHaveBeenCalledTimes(1), { timeout: 2000 });
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ hebrew_level: 'B1' }));
+    await new Promise((resolve) => { setTimeout(resolve, 900); });
+    expect(update).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves at once when the learner leaves right after choosing', async () => {
+    const update = vi.spyOn(api, 'updateProfile').mockImplementation(async (value) => ({ ...PROFILE, ...value }));
+    const { unmount } = show();
+    await userEvent.click(screen.getByRole('radio', { name: /^A2/ }));
+    unmount();
+    expect(update).toHaveBeenCalledWith(expect.objectContaining({ hebrew_level: 'A2' }));
+  });
+});

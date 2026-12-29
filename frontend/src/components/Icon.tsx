@@ -77,7 +77,7 @@ const paths: Record<IconName, React.ReactNode> = {
   power: <><path d="M12 2v10"/><path d="M6.7 5.8a8 8 0 1 0 10.6 0"/></>,
 };
 
-export function Icon({ name, size = 20, label, ...props }: IconProps): React.JSX.Element {
+export function Icon({ name, size = 20, label, className, ...props }: IconProps): React.JSX.Element {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -91,6 +91,7 @@ export function Icon({ name, size = 20, label, ...props }: IconProps): React.JSX
       aria-hidden={label ? undefined : true}
       aria-label={label}
       role={label ? 'img' : undefined}
+      className={[name === 'chevron' && 'icon-onward', className].filter(Boolean).join(' ') || undefined}
       {...props}
     >
       {paths[name]}

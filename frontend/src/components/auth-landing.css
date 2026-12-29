@@ -165,7 +165,6 @@
   font-weight: 700;
   text-underline-offset: 0.25em;
 }
-[dir='rtl'] .auth-showcase__all svg { transform: scaleX(-1); }
 .auth-showcase ul {
   margin: 0;
   padding: 0;

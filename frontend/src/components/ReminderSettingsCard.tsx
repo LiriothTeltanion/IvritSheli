@@ -19,7 +19,8 @@ const reminderCopy = {
     eyebrow: 'Optional reminders',
     title: 'One quiet nudge a day',
     detail: 'Off by default. Nothing is requested until you choose Enable.',
-    unavailable: 'Reminders need a personal account and the private HTTPS version.',
+    unavailable: 'Reminders are not available on this site yet.',
+    needsAccount: 'Reminders need your own profile.',
     enable: 'Enable reminders',
     disable: 'Turn reminders off',
     time: 'Practice time',
@@ -37,7 +38,8 @@ const reminderCopy = {
     eyebrow: 'Recordatorios opcionales',
     title: 'Un aviso tranquilo al día',
     detail: 'Desactivados por defecto. No se pide permiso hasta que elijas Activar.',
-    unavailable: 'Los recordatorios necesitan una cuenta personal y la versión HTTPS privada.',
+    unavailable: 'Los recordatorios todavía no están disponibles en esta web.',
+    needsAccount: 'Para usar recordatorios necesitas tu propio perfil.',
     enable: 'Activar recordatorios',
     disable: 'Desactivar recordatorios',
     time: 'Hora de práctica',
@@ -55,7 +57,8 @@ const reminderCopy = {
     eyebrow: 'תזכורות אופציונליות',
     title: 'תזכורת שקטה אחת ביום',
     detail: 'כבוי כברירת מחדל. לא נבקש הרשאה לפני הפעלה מפורשת.',
-    unavailable: 'לתזכורות דרושים חשבון אישי וגרסת HTTPS פרטית.',
+    unavailable: 'התזכורות עדיין לא זמינות באתר הזה.',
+    needsAccount: 'כדי להשתמש בתזכורות צריך פרופיל אישי.',
     enable: 'הפעלת תזכורות',
     disable: 'כיבוי תזכורות',
     time: 'שעת תרגול',
@@ -171,7 +174,7 @@ export function ReminderSettingsCard({
       </header>
       <p>{text.detail}</p>
       {!available ? (
-        <p className="settings-note listening-coach-setting__notice">{text.unavailable}</p>
+        <p className="settings-note listening-coach-setting__notice">{localMode || readOnly ? text.needsAccount : text.unavailable}</p>
       ) : (
         <>
           <div className="listening-coach-setting__grid">

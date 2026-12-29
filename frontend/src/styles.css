@@ -248,6 +248,10 @@ button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-
 .privacy-mini small { color: var(--text-muted); font-size: var(--text-2xs); }
 
 .main-column { min-width: 0; }
+/* An arrow that means "onward" points the way the page reads. One rule here, so no screen has to remember it. */
+[dir="rtl"] .icon-onward { scale: -1 1; }
+/* A jump to a section, or a move with the keyboard, must not end under the bar. */
+html { scroll-padding-top: calc(var(--topbar-height) + 12px); }
 .topbar { position: sticky; top: 0; z-index: 15; height: var(--topbar-height); padding: 0 clamp(20px, 3vw, 46px); display: flex; align-items: center; justify-content: space-between; gap: 20px; background: color-mix(in srgb, var(--bg) 77%, transparent); backdrop-filter: blur(22px); border-bottom: 1px solid var(--border); }
 .topbar-context { min-width: 0; display: flex; align-items: center; gap: 9px; color: var(--text-muted); font-size: 0.75rem; white-space: nowrap; overflow: hidden; }
 .topbar-context span { color: var(--text); font-weight: 750; text-transform: uppercase; letter-spacing: .12em; font-size: var(--text-2xs); }
@@ -1253,7 +1257,6 @@ legend {
   100% { box-shadow: 0 12px 38px rgba(32,209,181,.45), 0 0 0 3px rgba(32,209,181,.15); }
 }
 .auth-button--primary svg:last-child { margin-inline-start: 4px; }
-[dir="rtl"] .auth-button--primary svg:last-child { transform: rotate(180deg); }
 .auth-button--secondary { color: var(--text); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.14); backdrop-filter: blur(12px); }
 .auth-button--secondary:hover:not(:disabled) { border-color: var(--teal); background: rgba(255, 255, 255, 0.09); box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2); }
 
@@ -3614,7 +3617,7 @@ body { line-height: 1.5; }
 .dictionary-result .dictionary-emoji-visual { min-width: 68px; min-height: 68px; }
 .dictionary-result .dictionary-emoji-visual > span { font-size: 2.3rem; }
 .dictionary-more { margin-top: 18px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface-soft); }
-.dictionary-more > summary { min-height: 48px; padding: 12px 15px; display: flex; align-items: center; gap: 8px; color: var(--warm-teal); font-weight: 800; cursor: pointer; list-style: none; }
+.dictionary-more > summary { min-height: 48px; padding: 12px 15px; display: flex; align-items: center; gap: 8px; color: var(--teal); font-weight: 800; cursor: pointer; list-style: none; }
 .dictionary-more > summary::-webkit-details-marker { display: none; }
 .dictionary-more > summary::after { content: "+"; margin-inline-start: auto; font-size: 1.25rem; }
 .dictionary-more[open] > summary::after { content: "−"; }
@@ -3696,8 +3699,6 @@ body { line-height: 1.5; }
 }
 
 [dir="rtl"] .first-steps-progress i { margin-inline-start: auto; }
-[dir="rtl"] .first-steps-actions svg, [dir="rtl"] .onboarding-actions svg, [dir="rtl"] .visual-vocabulary .text-button svg { transform: rotate(180deg); }
-[dir="rtl"] .demo-tour__stop > svg { transform: rotate(180deg); }
 
 @media (prefers-reduced-motion: reduce) {
   .onboarding-step, .word-art__spark, .first-steps-complete__art { animation: none !important; }
@@ -4097,6 +4098,8 @@ body { line-height: 1.5; }
 }
 
 .profile-menu__progress-bar {
+  display: block;
+  margin-top: 4px;
   height: 4px;
   border-radius: 99px;
   background: color-mix(in srgb, var(--border) 70%, transparent);

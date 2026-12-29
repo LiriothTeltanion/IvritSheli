@@ -295,7 +295,7 @@ export function DictionaryDrawer({ word, initialEntryId, onClose, onOpenWord, on
 
         {loading && <div className="drawer-state"><span className="spinner" /> {t('loading')}</div>}
         {error && <div className="inline-error">{error}</div>}
-        {!loading && !error && entries.length === 0 && <div className="drawer-state">{t('noDefinition')}</div>}
+        {!loading && !error && entries.length === 0 && <div className="drawer-state">{t('wordNotInDictionary')}</div>}
 
         {entries.length > 1 && (
           <div className="entry-tabs" role="tablist" aria-label={t('dictionaryEntries')}>
@@ -490,10 +490,15 @@ export function DictionaryDrawer({ word, initialEntryId, onClose, onOpenWord, on
                 <section className="dictionary-footer dictionary-provenance">
                   <div>
                     <span className="eyebrow">{t('provenance')}</span>
-                    <p>{entry.source_name}</p>
-                    {entry.license_name && <small>{entry.license_name}</small>}
-                    {safeExternalUrl(entry.source_url) && (
-                      <a href={safeExternalUrl(entry.source_url) ?? undefined} target="_blank" rel="noreferrer">{t('openSource')}</a>
+                    {/* The app's own words need no licence line. Words from another dictionary keep theirs in full. */}
+                    {entry.source_name.startsWith('Ivrit Sheli') ? <p>{t('ownVocabulary')}</p> : (
+                      <>
+                        <p>{entry.source_name}</p>
+                        {entry.license_name && <small>{entry.license_name}</small>}{' '}
+                        {safeExternalUrl(entry.source_url) && (
+                          <a href={safeExternalUrl(entry.source_url) ?? undefined} target="_blank" rel="noreferrer">{t('openSource')}</a>
+                        )}
+                      </>
                     )}
                   </div>
                 </section>

@@ -15,6 +15,7 @@ import re
 import sqlite3
 import threading
 import time
+import unicodedata
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass
@@ -183,6 +184,23 @@ class AccountDeletionPayload(StrictModel):
     confirm: Literal[True]
 
 
+def tidy_display_name(value: str) -> str:
+    """Drop invisible characters from a name and collapse its spaces.
+
+    Phone keyboards add direction marks, and a family emoji is several signs held by a joiner, so a name with them is
+    cleaned instead of refused. The joiner stays; control and direction characters go.
+    """
+    visible = (
+        character
+        for character in value
+        if character in "\u200c\u200d" or character.isspace() or unicodedata.category(character)[0] != "C"
+    )
+    name = " ".join("".join(visible).split())
+    if not name.strip("\u200c\u200d "):
+        raise ValueError("Write a name")
+    return name
+
+
 class KeyRegistrationPayload(StrictModel):
     """The only thing a learner gives to open an account without a provider."""
 
@@ -191,11 +209,8 @@ class KeyRegistrationPayload(StrictModel):
     @field_validator("display_name")
     @classmethod
     def tidy_name(cls, value: str) -> str:
-        """Collapse spaces and refuse names nobody could read."""
-        name = " ".join(value.split())
-        if not name or not all(character.isprintable() for character in name):
-            raise ValueError("Write a name")
-        return name
+        """Keep a readable name and refuse an empty one."""
+        return tidy_display_name(value)
 
 
 class KeyLoginPayload(StrictModel):
@@ -291,6 +306,12 @@ class ProfilePayload(StrictModel):
     # "" means not chosen, so the device keeps its own default theme.
     theme: Literal["", "light", "dark"] | None = None
     goals: list[dict[str, Any]] | None = None
+
+    @field_validator("display_name")
+    @classmethod
+    def tidy_name(cls, value: str | None) -> str | None:
+        """Hold a new name to the same rule as the first one."""
+        return None if value is None else tidy_display_name(value)
 
 
 class LearningCoreAttemptPayload(StrictModel):

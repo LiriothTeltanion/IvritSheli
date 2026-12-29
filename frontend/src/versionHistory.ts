@@ -302,7 +302,7 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
         name: '2.0.0 — Arquitectura de Ivrit Sheli',
         date: '2026-07-16',
         highlights: [
-          'Lanzó la base de nube local-first con sesiones tenant-safe.',
+          'Lanzó la base en la nube, con los datos de cada persona por separado.',
           'Añadió aprendizaje, audio y flujos de progreso persistentes.',
           'Creó el primer pipeline de verificación y observabilidad.',
         ],
@@ -311,7 +311,7 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
         name: '1.0.0 — Motor inicial',
         date: '2026-07-15',
         highlights: [
-          'Lanzó FastAPI + SQLite local-first con núcleo semántico.',
+          'Lanzó la primera versión, que funciona en tu propio equipo.',
           'Añadió revisión, pronunciación y progreso por perfil.',
         ],
       },

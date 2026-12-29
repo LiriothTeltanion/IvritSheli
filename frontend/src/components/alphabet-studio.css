@@ -151,11 +151,6 @@
   transform: rotate(90deg);
 }
 
-[dir="rtl"] .alphabet-foundations[open] > summary > svg,
-[dir="rtl"] .alphabet-all[open] > summary > svg {
-  transform: rotate(-90deg);
-}
-
 .alphabet-foundations > div {
   padding: 0 1rem 1rem;
 }
