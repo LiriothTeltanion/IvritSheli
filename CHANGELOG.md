@@ -8,6 +8,8 @@
 - The front door asks who is learning. Saved names used to be shortcuts to Google; now a tap, or the PIN, opens the profile.
 - A demo visitor can go straight to creating a profile.
 - Fixed: the setup of a new account forgot an avatar that was already chosen, and ignored the language of a `?lang=` link.
+- Fixed: one drawing that could not be downloaded replaced the whole page with an error. The page now stays, and creating
+  a profile without a connection says so.
 - PostgreSQL migration `20261229_0008` lets the users table hold these accounts. No existing row changes.
 - The repository now holds the app, its tests and its reference documentation. Old captures, drafts and working notes
   left the tree; earlier tags still contain them.

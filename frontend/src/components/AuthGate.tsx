@@ -24,8 +24,10 @@ import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LanguageSwitch } from './LanguageSwitch';
 import './auth-landing.css';
 import './key-account.css';
+import { loadPart } from '../loadPart';
 
-const KeyAccountDialog = lazy(async () => ({ default: (await import('./KeyAccountPanel')).KeyAccountDialog }));
+const loadKeyPanel = () => loadPart(() => import('./KeyAccountPanel'));
+const KeyAccountDialog = lazy(async () => ({ default: (await loadKeyPanel()).KeyAccountDialog }));
 
 type AuthGateSavedAccount = {
   id: string;
@@ -197,6 +199,19 @@ export function AuthGate({
   const [localGoogleBusy, setLocalGoogleBusy] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
   const [keyPanel, setKeyPanel] = useState<{ mode: KeyPanelMode; account?: KeyPanelAccount } | null>(initialKeyPanel ? { mode: initialKeyPanel } : null);
+
+  // The form is a separate download. Fetch it early, and never open it before it is here: a dropped connection
+  // must leave a message on this page, not replace the page.
+  useEffect(() => { if (keyAccounts) import('./KeyAccountPanel').catch(() => undefined); }, [keyAccounts]);
+  const openKeyPanel = async (panel: { mode: KeyPanelMode; account?: KeyPanelAccount }): Promise<void> => {
+    setLocalError('');
+    try {
+      await loadKeyPanel();
+      setKeyPanel(panel);
+    } catch (reason) {
+      setLocalError(errorText(reason));
+    }
+  };
   
   const googleDisabled = busy || googleBusy || localGoogleBusy;
   const displayError = localError || error;
@@ -228,7 +243,7 @@ export function AuthGate({
   const openKeyProfile = async (account: AuthGateSavedAccount): Promise<void> => {
     const state = deviceKeyState(account.id);
     if (state !== 'open') {
-      setKeyPanel({ mode: state === 'pin' ? 'pin' : 'login', account });
+      await openKeyPanel({ mode: state === 'pin' ? 'pin' : 'login', account });
       return;
     }
     setLocalError(null);
@@ -394,7 +409,7 @@ export function AuthGate({
                 ))}
                 {keyAccounts && (
                   <li>
-                    <button type="button" className="auth-profile auth-profile--new" onClick={() => setKeyPanel({ mode: 'create' })} disabled={busy}>
+                    <button type="button" className="auth-profile auth-profile--new" onClick={() => { void openKeyPanel({ mode: 'create' }); }} disabled={busy}>
                       <span className="auth-profile__plus"><Icon name="plus" size={26} /></span>
                       <span>{t('newProfile')}</span>
                     </button>
@@ -459,7 +474,7 @@ export function AuthGate({
             )}
 
             {keyAccounts && !hasStoredAccounts && (
-              <button className="auth-button auth-button--secondary" type="button" onClick={() => setKeyPanel({ mode: 'create' })} disabled={busy}>
+              <button className="auth-button auth-button--secondary" type="button" onClick={() => { void openKeyPanel({ mode: 'create' }); }} disabled={busy}>
                 <Icon name="plus" size={18} /> {t('keyAccountCreate')}
               </button>
             )}
@@ -493,7 +508,7 @@ export function AuthGate({
 
           {keyAccounts && (
             <div className="auth-key-links">
-              <button type="button" className="key-panel__link" onClick={() => setKeyPanel({ mode: 'login' })}>{t('keyAccountHave')}</button>
+              <button type="button" className="key-panel__link" onClick={() => { void openKeyPanel({ mode: 'login' }); }}>{t('keyAccountHave')}</button>
             </div>
           )}
 

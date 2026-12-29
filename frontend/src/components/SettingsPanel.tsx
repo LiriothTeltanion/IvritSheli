@@ -31,8 +31,10 @@ import { PersonalizationSettingsCard } from './PersonalizationSettingsCard';
 import { ReminderSettingsCard } from './ReminderSettingsCard';
 import { RoomScene } from './WordPicture';
 import './settings-panel.css';
+import { loadPart } from '../loadPart';
+import { ErrorBoundary } from './ErrorBoundary';
 
-const KeySettings = lazy(async () => ({ default: (await import('./KeyAccountPanel')).KeySettings }));
+const KeySettings = lazy(async () => ({ default: (await loadPart(() => import('./KeyAccountPanel'))).KeySettings }));
 
 interface SettingsSavedAccount {
   id: string;
@@ -779,7 +781,7 @@ export function SettingsPanel({
           </header>
           <p className="settings-note">{t('accountDataHelp')}</p>
           <p>{t('accountAndDataDetail')}</p>
-          {provider === 'key' && <Suspense fallback={null}><KeySettings accountId={accountId} /></Suspense>}
+          {provider === 'key' && <ErrorBoundary section><Suspense fallback={null}><KeySettings accountId={accountId} /></Suspense></ErrorBoundary>}
           {(provider === 'google' || provider === 'github') && <p className="account-provider">{t('signedInWith', { provider: provider === 'google' ? 'Google' : 'GitHub' })}</p>}
           <div className="account-actions">
             <a className="secondary-button" href="/api/v1/export" download><Icon name="book" size={18} /> {t('downloadMyData')}</a>
