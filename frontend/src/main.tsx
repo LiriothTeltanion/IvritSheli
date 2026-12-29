@@ -1,7 +1,7 @@
 // Module: Frontend Entrypoint
 // Purpose: Bootstraps React, provides contexts (i18n, DB, Auth), and defines core lazy-loaded routes.
 // Author: Kevin "Lirioth" Cusnir
-// Last Updated: 2026-08-24 00:09 (Asia/Jerusalem) by Antigravity (Cleanup & Comments Pass)
+// Last Updated: 2026-08-24 00:09 (Asia/Jerusalem)
 // Notes: Comments in ENGLISH; emojis sparingly. StrictMode is intentionally
 //        enabled to surface React 19 concurrent rendering issues early.
 
