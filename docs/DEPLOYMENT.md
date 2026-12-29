@@ -5,7 +5,16 @@ Docker stack, and the separate HTTPS staging design first established for
 2.9.1. Production values belong in a secrets manager or hosting dashboard,
 never in Git.
 
-## Current boundary — 2026-11-03
+## Current boundary — 2026-12-29
+
+- **Live staging:** `https://ivrit-sheli.onrender.com`, Render Free in Frankfurt, with its PostgreSQL 17 database in
+  Frankfurt as well. `/version` reports the commit it runs and `/health/ready` answers with PostgreSQL true and 300
+  entries. It is a private pilot, not production, and it is redeployed by hand.
+- **Published source:** `v2.14.0` is the latest tagged GitHub Release (2026-12-29).
+- **Going back:** redeploy the previous live commit from the Render dashboard; `/version` confirms it.
+- The 2026-11-03 boundary below is kept as history.
+
+## Boundary on 2026-11-03 (historical)
 
 - **Live staging:** `https://ivrit-sheli.onrender.com`, Render Free in Frankfurt, declared by
   `render.frankfurt.yaml`. It runs `9d64fc7`, the 2.13.0 product, redeployed by hand on 2026-11-02; `/version`

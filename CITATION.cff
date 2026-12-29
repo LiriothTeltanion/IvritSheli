@@ -1,15 +1,15 @@
 cff-version: 1.2.0
-message: "Please cite the Ivrit Sheli source release v2.13.0. Its free Render staging service is a private pilot, not production."
+message: "Please cite the Ivrit Sheli source release v2.14.0. Its free Render staging service is a private pilot, not production."
 type: software
 title: "Ivrit Sheli — העברית שלי"
-version: 2.13.0
-date-released: 2026-11-03
+version: 2.14.0
+date-released: 2026-12-29
 authors:
   - given-names: Kevin
     family-names: Cusnir
     alias: Lirioth Teltanion
 repository-code: "https://github.com/LiriothTeltanion/IvritSheli"
-url: "https://github.com/LiriothTeltanion/IvritSheli/releases/tag/v2.13.0"
+url: "https://github.com/LiriothTeltanion/IvritSheli/releases/tag/v2.14.0"
 license: MIT
 keywords:
   - Hebrew learning

@@ -1,6 +1,11 @@
 # Latest release
 
-## Unreleased
+## 2.14.0 — A Painted World — 2026-12-29
+
+Three hundred words of everyday Hebrew, each with its own painting and a short silent clip. This is a GitHub source release;
+the free staging service is redeployed by hand and is not production.
+
+### Finished on December 28 and 29
 
 - One daily practice now opens the chest. The goals used to ask for up to thirty answers and two sentences, more than a
   day's lesson holds, and the button led to "come back tomorrow". Listening and speaking steps count as well.
@@ -69,9 +74,9 @@
 - Pages open with far less work on the server. It used to build every table again for each read; now it copies a ready
   empty database, loads a learner once per page, and keeps the sample learner loaded. Learners stay separate as before.
 
-## 2.14.0 — A Painted World — 2026-12-27 (private candidate)
+### First part, up to December 27
 
-Every one of the 240 words has its own painting (240/240). The latest published source release is v2.13.0.
+The collection had 240 painted words at this point.
 
 - Added a profile page. It shows the day streak on a five-week calendar, all 240 words by topic with the learner's
   progress in each, and a plan that can be adjusted by level, minutes, focus and amount of guidance.

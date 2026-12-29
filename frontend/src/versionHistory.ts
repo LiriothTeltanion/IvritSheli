@@ -13,9 +13,9 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     versions: [
       {
         name: '2.14.0 — A Painted World',
-        date: '2026-12-27',
+        date: '2026-12-29',
         highlights: [
-          'Status: private candidate. The latest published source release is v2.13.0.',
+          'Published on GitHub as source release v2.14.0 on 2026-12-29.',
           'All 300 words open on a detailed painting of everyday life in Israel, and each one moves when you touch it.',
           'A profile with 100 levels, a level for every word, 90 picture frames and 40 Hebrew phrases to unlock.',
           'An avatar studio with 48 painted portraits and a maker built from painted faces, hair, clothes and places.',
@@ -168,9 +168,9 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     versions: [
       {
         name: '2.14.0 — Un mundo pintado',
-        date: '2026-12-27',
+        date: '2026-12-29',
         highlights: [
-          'Estado: candidata privada. La última versión publicada es la v2.13.0.',
+          'Publicada en GitHub como versión de código v2.14.0 el 2026-12-29.',
           'Las 300 palabras se abren con una pintura detallada de la vida diaria en Israel, y cada una se mueve al tocarla.',
           'Un perfil con 100 niveles, un nivel para cada palabra, 90 marcos y 40 frases en hebreo por desbloquear.',
           'Un estudio de avatares con 48 retratos pintados y un creador con caras, peinados, ropa y lugares pintados.',
@@ -323,9 +323,9 @@ export const VERSION_HISTORY_COPY: Record<Locale, { title: string, summary: stri
     versions: [
       {
         name: '2.14.0 — עולם מצויר',
-        date: '2026-12-27',
+        date: '2026-12-29',
         highlights: [
-          'סטטוס: מועמדת פרטית. הגרסה האחרונה שפורסמה היא v2.13.0.',
+          'פורסמה ב-GitHub כגרסת קוד מקור v2.14.0 ב-2026-12-29.',
           'כל 300 המילים נפתחות בציור מפורט מחיי היומיום בישראל, וכל אחת זזה במגע.',
           'פרופיל עם 100 רמות, רמה לכל מילה, 90 מסגרות ו-40 ביטויים בעברית לפתוח.',
           'סטודיו לדמויות עם 48 דיוקנאות מצוירים ואפשרות להרכיב דמות מפנים, שיער, בגדים ומקומות מצוירים.',

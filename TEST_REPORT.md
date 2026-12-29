@@ -1,8 +1,8 @@
 # Ivrit Sheli 2.14.0 — A Painted World
 
-- **Current private candidate:** `2.14.0`. No tag or GitHub Release exists for it.
-- Latest published source release: `2.13.0` / annotated tag `v2.13.0`, 2026-11-03.
-- Hosted staging in Frankfurt served `512b27c` on 2026-12-28.
+- **Current published source release:** `2.14.0` / annotated tag `v2.14.0` and GitHub Release, 2026-12-29.
+- Hosted staging in Frankfurt served `ea3c1c2` on 2026-12-28 and 2026-12-29, the same product as this release. The commits
+  after it change the README, documentation and release labels only.
 - Still open: review of the Hebrew text by a native speaker, the first real learner, a real microphone, a screen reader
   and an iPhone.
 
