@@ -1,4 +1,5 @@
 import { useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { useModalDialog } from '../hooks/useModalDialog';
 import { useI18n } from '../i18n';
 import { Icon } from './Icon';
@@ -28,7 +29,8 @@ export function FinishVisitDialog({
 
   if (!open) return null;
 
-  return (
+  // Opened from the top bar, whose glass blur would otherwise trap a fixed layer inside its own 76 pixels.
+  return createPortal(
     <div
       className="modal-backdrop finish-visit-backdrop"
       role="presentation"
@@ -63,6 +65,7 @@ export function FinishVisitDialog({
           </button>
         </div>
       </section>
-    </div>
+    </div>,
+    document.body,
   );
 }
