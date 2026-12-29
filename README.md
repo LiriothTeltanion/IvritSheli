@@ -245,8 +245,8 @@ cd frontend && npm run test:run && npm run test:e2e
 
 ## Status
 
-- **This source is the private candidate 2.14.0.**
-- **Latest published release:** [v2.13.0](https://github.com/LiriothTeltanion/IvritSheli/releases/tag/v2.13.0), November 3, 2026.
+- **2.14.0 is a published source release**, December 29, 2026, with a reproducible ZIP and its SHA-256 digest.
+- **Latest published release:** [v2.14.0](https://github.com/LiriothTeltanion/IvritSheli/releases/tag/v2.14.0).
 - **Demo:** [ivrit-sheli.onrender.com](https://ivrit-sheli.onrender.com) is verified staging for a private pilot, not production.
   It is redeployed by hand, and [`/version`](https://ivrit-sheli.onrender.com/version) reports the commit it runs.
 - **Still open:** review of the Hebrew text by a native speaker, and the first real learner. Speaking practice was tested

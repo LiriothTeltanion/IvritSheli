@@ -45,8 +45,8 @@ def test_checked_in_portfolio_manifest_preserves_truth_boundaries() -> None:
 
     assert verify_package.verify_portfolio_manifest() == []
     assert manifest["source_version"] == "2.14.0"
-    assert manifest["source_status"] == "private-candidate"
-    assert manifest["latest_published_release"] == "v2.13.0"
+    assert manifest["source_status"] == "published-source-release"
+    assert manifest["latest_published_release"] == "v2.14.0"
     demo = manifest["durable_demo"]
     assert isinstance(demo, dict)
     assert (demo["url"], demo["status"], demo["provider"]) == (
@@ -198,18 +198,18 @@ def test_manifest_rejects_hard_coded_quick_tunnel_url(
     assert any("Quick Tunnel URLs must not be hard-coded" in failure for failure in failures)
 
 
-def test_candidate_keeps_the_published_release_and_staging_separate() -> None:
-    """A candidate names the last real release and never claims a tag, a release or production."""
+def test_published_release_keeps_staging_separate_from_production() -> None:
+    """The tag, the GitHub release and the staging demo advance together, without a production claim."""
     manifest = _current_manifest()
 
     assert manifest["publication"] == {
-        "latest_git_tag": "v2.13.0",
-        "latest_github_release": "v2.13.0",
-        "source_version_tagged": False,
-        "source_version_github_release_published": False,
-        "release_state": "2.14.0-private-candidate-staging-verified",
+        "latest_git_tag": "v2.14.0",
+        "latest_github_release": "v2.14.0",
+        "source_version_tagged": True,
+        "source_version_github_release_published": True,
+        "release_state": "2.14.0-published-source-release-staging-verified",
     }
-    assert manifest["candidate"]["published"] is False
+    assert manifest["candidate"]["published"] is True
     assert manifest["durable_demo"]["status"] == "staging-verified"
     assert manifest["historical_deployment"]["current_availability"] == "offline"
 
@@ -277,7 +277,7 @@ def test_manifest_accepts_a_coherent_verified_staging_transition(
     """A staging URL becomes valid only with HTTPS, provider, date, and privacy parity."""
     manifest = _current_manifest()
     manifest["summary"] = (
-        "The private 2.14.0 candidate is a trilingual Hebrew-learning PWA with 240 exact "
+        "The published 2.14.0 source release is a trilingual Hebrew-learning PWA with 240 exact "
         "semantic scenes and a verified HTTPS staging demo for invited testers."
     )
 
@@ -299,7 +299,7 @@ def test_manifest_accepts_a_coherent_verified_staging_transition(
 
     publication = copy.deepcopy(manifest["publication"])
     assert isinstance(publication, dict)
-    publication["release_state"] = "2.14.0-private-candidate-staging-verified"
+    publication["release_state"] = "2.14.0-published-source-release-staging-verified"
     manifest["publication"] = publication
 
     privacy = copy.deepcopy(manifest["privacy"])

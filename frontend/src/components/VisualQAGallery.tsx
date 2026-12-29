@@ -196,7 +196,7 @@ const GALLERY_COPY: Record<Locale, GalleryCopy> = {
     accountProviderUnknown: 'Saved locally',
     notebookTitle: 'Living Hebrew notebook',
     notebookSummary: 'Unpublished candidate workbench used for visual QA and onboarding context.',
-    notebookVersion: '2.14.0 CANDIDATE · painted words · latest tagged release v2.13.0',
+    notebookVersion: '2.14.0 SOURCE RELEASE · painted words · latest tagged release v2.14.0',
     notebookHistoryTitle: 'Release history',
     notebookHistorySummary: 'Candidate, latest published release, and historical milestones.',
     notebookVersionHistory: [
@@ -406,7 +406,7 @@ const GALLERY_COPY: Record<Locale, GalleryCopy> = {
     accountProviderUnknown: 'Guardada localmente',
     notebookTitle: 'Cuaderno operativo',
     notebookSummary: 'Cuaderno del candidato no publicado para seguimiento de arte, pruebas y hallazgos.',
-    notebookVersion: '2.14.0 CANDIDATA · palabras pintadas · última versión publicada v2.13.0',
+    notebookVersion: '2.14.0 VERSIÓN DE CÓDIGO · palabras pintadas · última versión publicada v2.14.0',
     notebookHistoryTitle: 'Historial de versiones',
     notebookHistorySummary: 'Candidato, último release publicado e hitos históricos.',
     notebookVersionHistory: [
@@ -616,7 +616,7 @@ const GALLERY_COPY: Record<Locale, GalleryCopy> = {
     accountProviderUnknown: 'נשמר מקומית',
     notebookTitle: 'ספר רישומים חי',
     notebookSummary: 'סביבת עבודה של מועמד שלא פורסם לבדיקות חזותיות ולהקשר ההצטרפות.',
-    notebookVersion: '2.14.0 מועמדת · מילים מצוירות · הגרסה המתויגת האחרונה v2.13.0',
+    notebookVersion: '2.14.0 גרסת קוד מקור · מילים מצוירות · הגרסה המתויגת האחרונה v2.14.0',
     notebookHistoryTitle: 'יומן גרסאות',
     notebookHistorySummary: 'המועמד, המהדורה האחרונה שפורסמה ואבני דרך היסטוריות.',
     notebookVersionHistory: [
