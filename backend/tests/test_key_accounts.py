@@ -78,10 +78,27 @@ def test_two_learners_with_the_same_name_stay_separate(tmp_path: Path) -> None:
         assert len(ids) == 2
 
 
-@pytest.mark.parametrize("name", ["", "   ", "x" * 61, "a\u0000b"])
+@pytest.mark.parametrize("name", ["", "   ", "x" * 61, "\u0000\u200f", "\u200d"])
 def test_unreadable_names_are_refused(tmp_path: Path, name: str) -> None:
     with app_client(tmp_path, MemoryCloudStore()) as client:
         assert client.post("/api/v1/auth/key/register", json={"display_name": name}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    ("typed", "kept"),
+    [
+        ("\U0001f469\u200d\U0001f680 Zoë", "\U0001f469\u200d\U0001f680 Zoë"),
+        ("\u200fדנה\u200e", "דנה"),
+        ("a\u0000b\u202e", "ab"),
+        ("  Ana \t María ", "Ana María"),
+    ],
+)
+def test_a_name_keeps_what_people_see(tmp_path: Path, typed: str, kept: str) -> None:
+    with app_client(tmp_path, MemoryCloudStore()) as client:
+        made = client.post("/api/v1/auth/key/register", json={"display_name": typed})
+        assert made.json()["user"]["display_name"] == kept
+        renamed = client.put("/api/v1/profile", json={"display_name": typed + "2"}, headers=csrf(client))
+        assert renamed.json()["display_name"].startswith(kept)
 
 
 def test_an_unknown_key_opens_nothing(tmp_path: Path) -> None:

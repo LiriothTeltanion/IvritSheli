@@ -10,6 +10,13 @@
 - Fixed: the setup of a new account forgot an avatar that was already chosen, and ignored the language of a `?lang=` link.
 - Fixed: one drawing that could not be downloaded replaced the whole page with an error. The page now stays, and creating
   a profile without a connection says so.
+- Settings save themselves. Leaving the page before pressing Save used to drop the new level, goal or language.
+- A name can hold any emoji or right-to-left text. Hidden control characters are removed instead of refusing the name.
+- Fixed: "next" arrows pointed backwards on several Hebrew screens. One rule now turns them all.
+- Fixed: a word outside the dictionary showed setup instructions meant for developers.
+- Word details no longer show an internal code, and reminders say plainly when a site does not offer them.
+- The profile menu reads its streak, level and mastery correctly to screen readers, and a jump to a section no longer
+  stops underneath the top bar.
 - PostgreSQL migration `20261229_0008` lets the users table hold these accounts. No existing row changes.
 - The repository now holds the app, its tests and its reference documentation. Old captures, drafts and working notes
   left the tree; earlier tags still contain them.

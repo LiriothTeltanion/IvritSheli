@@ -263,7 +263,7 @@ export function LearnPanel({
             })}
           </div>
           {!query.trim() && <BrowseTopics onOpenWord={onWordClick} />}
-          {!loading && query && dictionaryResults.length === 0 && <p className="muted-copy">{t('noDefinition')}</p>}
+          {!loading && query && dictionaryResults.length === 0 && <p className="muted-copy">{t('wordNotInDictionary')}</p>}
         </section>
       )}
       {tab === 'collection' && <RegistryPanel onWordClick={onWordClick} onExploreDictionary={() => setTab('dictionary')} />}

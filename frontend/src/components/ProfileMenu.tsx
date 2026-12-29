@@ -216,23 +216,27 @@ export function ProfileMenu({
           </header>
 
           {progress && (
-            <dl className="profile-menu__progress" role="group" aria-label={t('progress')}>
-              <div>
-                <dt>{t('streak')}</dt>
-                <dd>{progress.streakDays}</dd>
-              </div>
-              <div>
-                <dt>{t('level')}</dt>
-                <dd>{progress.level}</dd>
-                <div className="profile-menu__progress-bar" aria-hidden="true">
-                  <i style={{ width: `${Math.max(0, Math.min(100, progress.xpPercent))}%` }} />
+            <div role="group" aria-label={t('progress')}>
+              <dl className="profile-menu__progress">
+                <div>
+                  <dt>{t('streak')}</dt>
+                  <dd>{progress.streakDays}</dd>
                 </div>
-              </div>
-              <div>
-                <dt>{t('mastery')}</dt>
-                <dd>{progress.masteryPercent}%</dd>
-              </div>
-            </dl>
+                <div>
+                  <dt>{t('level')}</dt>
+                  <dd>
+                    {progress.level}
+                    <span className="profile-menu__progress-bar" aria-hidden="true">
+                      <i style={{ width: `${Math.max(0, Math.min(100, progress.xpPercent))}%` }} />
+                    </span>
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t('mastery')}</dt>
+                  <dd>{progress.masteryPercent}%</dd>
+                </div>
+              </dl>
+            </div>
           )}
 
           {onOpenProfile && (

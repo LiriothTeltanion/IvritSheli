@@ -635,9 +635,6 @@
   line-height: 1.4 !important;
 }
 
-[dir='rtl'] .learning-skill-preview .text-button svg,
-[dir='rtl'] .learning-core-degraded button + svg { transform: rotate(180deg); }
-
 @keyframes learningCorePulse { to { opacity: 0.45; } }
 
 @media (max-width: 1080px) {

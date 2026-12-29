@@ -175,7 +175,6 @@ export function SettingsPanel({
     }
   };
 
-  useEffect(() => setDraft(profile), [profile]);
 
   useEffect(() => {
     if (deleteOpen) keepAccountRef.current?.focus();
@@ -211,34 +210,66 @@ export function SettingsPanel({
     setDraft((current) => ({ ...current, interface_language: next }));
   };
 
+  const changes: Partial<Profile> = {
+    display_name: draft.display_name,
+    interface_language: draft.interface_language,
+    hebrew_level: cefrBand,
+    cefr_band: cefrBand,
+    curriculum_track: curriculumTrack,
+    daily_minutes: draft.daily_minutes,
+    transliteration_mode: draft.transliteration_mode,
+    niqqud_mode: draft.niqqud_mode,
+    weekly_rest_day: draft.weekly_rest_day,
+    cloud_consent: draft.cloud_consent,
+    ...(draft.onboarding_step !== undefined ? { onboarding_step: draft.onboarding_step } : {}),
+    ...(draft.onboarding_completed !== undefined ? { onboarding_completed: draft.onboarding_completed } : {}),
+    learner_mode: learnerMode,
+    guided_mode: learnerMode === 'guided',
+  };
+
+  /* A choice made here is kept without a trip to the button at the end of a long page. It is saved a moment after the
+     last change, and at once when the learner leaves the page first. */
+  const written = JSON.stringify(changes);
+  const lastSaved = useRef(written);
+  const latest = useRef(written);
+  latest.current = written;
+  const leave = useRef<() => void>(() => undefined);
+
   const save = async (): Promise<void> => {
     setSaving(true);
     setMessage('');
+    lastSaved.current = written;
     try {
-      const updated = await api.updateProfile({
-        display_name: draft.display_name,
-        interface_language: draft.interface_language,
-        hebrew_level: cefrBand,
-        cefr_band: cefrBand,
-        curriculum_track: curriculumTrack,
-        daily_minutes: draft.daily_minutes,
-        transliteration_mode: draft.transliteration_mode,
-        niqqud_mode: draft.niqqud_mode,
-        weekly_rest_day: draft.weekly_rest_day,
-        cloud_consent: draft.cloud_consent,
-        ...(draft.onboarding_step !== undefined ? { onboarding_step: draft.onboarding_step } : {}),
-        ...(draft.onboarding_completed !== undefined ? { onboarding_completed: draft.onboarding_completed } : {}),
-        learner_mode: learnerMode,
-        guided_mode: learnerMode === 'guided',
-      });
+      const updated = await api.updateProfile(changes);
       onSaved(updated, t('settingsSaved'));
       setMessage(t('settingsSaved'));
     } catch (reason) {
+      lastSaved.current = '';
       setMessage(errorText(reason));
     } finally {
       setSaving(false);
     }
   };
+
+  // A saved profile comes back from the server. It never replaces something the learner changed in the meantime.
+  useEffect(() => {
+    setDraft((current) => (lastSaved.current === latest.current ? profile : current));
+  }, [profile]);
+  useEffect(() => {
+    leave.current = () => {
+      if (readOnly || lastSaved.current === '' || lastSaved.current === written) return;
+      lastSaved.current = written;
+      api.updateProfile(changes).then((updated) => onSaved(updated, t('settingsSaved'))).catch(() => undefined);
+    };
+  });
+  useEffect(() => () => leave.current(), []);
+  useEffect(() => {
+    if (readOnly || lastSaved.current === '' || lastSaved.current === written) return undefined;
+    const timer = window.setTimeout(() => { void save(); }, 700);
+    return () => window.clearTimeout(timer);
+    // `written` is the whole choice as text, so it is the only thing that can call for a new save.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [written, readOnly]);
 
   const deleteAccount = async (): Promise<void> => {
     if (!deleteUnderstood) return;
