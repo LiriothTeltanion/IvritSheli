@@ -138,6 +138,25 @@
     },
     {
       "image": "./assets/readme/kc-lt-signature-v3b-on-light.svg"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-desktop-dark-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-desktop-dark-he.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-phone-light-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/ivrit-sheli-tour.gif",
+      "still": "assets/readme/proof/2.14.0/today-desktop-dark-en.webp"
     }
   ]
 }
