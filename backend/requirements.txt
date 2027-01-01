@@ -16,7 +16,7 @@ av==17.1.0
 # faster-whisper moved to requirements-speech.txt on 2026-08-26: 629 MB of
 # image for a feature no deployment enables. See that file.
 pywebpush==2.5.0
-cryptography==50.0.2
+cryptography==51.0.0
 PyJWT==2.15.1
 # FSRS spaced-repetition scheduler (py-fsrs, MIT, Open Spaced Repetition). Pure Python;
 # its only runtime dependency is typing-extensions. The optional torch optimizer extra
