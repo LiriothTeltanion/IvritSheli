@@ -16,6 +16,7 @@ import re
 import subprocess
 import sys
 from datetime import date
+from html.parser import HTMLParser
 from ipaddress import ip_address
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
@@ -402,6 +403,70 @@ def _readme_proof_files(proof_version: str) -> set[str]:
         f"today-phone-light-{locale}.webp",
         "ivrit-sheli-tour.gif",
     }
+
+
+class _ReadmeGallery(HTMLParser):
+    """Index visible image elements, keeping each fallback inside its own picture."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.closed: list[bool] = []
+        self.still: str | None = None
+        self.images: dict[str, str | None] = {}
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        props = dict(attrs)
+        if tag == "details":
+            self.closed.append("open" not in props)
+        elif tag == "picture":
+            self.still = None
+        elif not any(self.closed) and "hidden" not in props:
+            if tag == "source" and "prefers-reduced-motion" in (props.get("media") or ""):
+                self.still = props.get("srcset")
+            elif tag == "img" and props.get("width") != "0" and props.get("height") != "0":
+                self.images[props.get("src") or ""] = self.still
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "details" and self.closed:
+            self.closed.pop()
+        elif tag == "picture":
+            self.still = None
+
+
+def verify_visible_gallery(readme: str | None = None) -> list[str]:
+    """Keep the public tour open and moving, even when all asset links still resolve."""
+    failures: list[str] = []
+    try:
+        baseline = ROOT / "assets/readme/proof/visible-gallery.json"
+        expected = json.loads(baseline.read_text(encoding="utf-8"))
+        text = readme if readme is not None else (ROOT / "README.md").read_text(encoding="utf-8")
+        # A copy inside a Markdown code sample or an HTML comment is not a rendered screenshot.
+        text = re.sub(r"(?ms)^([~]{3,}|\x60{3,})[^\n]*\n.*?^\1\s*$|<!--.*?-->", "", text)
+        gallery = _ReadmeGallery()
+        gallery.feed(text)
+        gallery.close()
+        headings = set(re.findall(r"(?m)^## (.+)$", text))
+        for heading in expected["sections"]:
+            if heading not in headings:
+                failures.append(f"Missing README section: {heading}")
+        for item in expected["images"]:
+            image = item["image"]
+            if image not in gallery.images:
+                failures.append(f"Missing or collapsed README image: {image}")
+                continue
+            if "still" in item and gallery.images[image] != item["still"]:
+                failures.append(f"Missing reduced-motion alternative: {image}")
+            if item.get("animated"):
+                data = (ROOT / image).read_bytes()
+                if image.endswith(".webp"):
+                    moving = data[8:12] == b"WEBP" and b"ANIM" in data and data.count(b"ANMF") > 1
+                else:
+                    moving = b"<animate" in data or b"@keyframes" in data
+                if not moving:
+                    failures.append(f"Expected an animated asset: {image}")
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        failures.append(f"Cannot verify the visible README gallery: {error}")
+    return failures
 
 
 def verify_readme_visual_proof() -> list[str]:
@@ -1801,6 +1866,7 @@ def main(argv: list[str] | None = None) -> int:
         "invalid_json": verify_json_files(),
         "invalid_portfolio_manifest": verify_portfolio_manifest(),
         "invalid_readme_visual_proof": verify_readme_visual_proof(),
+        "invalid_visible_gallery": verify_visible_gallery(),
         "release_truth_drift": verify_release_truth_drift(),
         "brand_identity_drift": verify_brand_identity(),
         "source_version_drift": verify_source_version_surfaces(),

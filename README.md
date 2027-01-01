@@ -13,6 +13,10 @@
   </p>
   <p><em>No account needed for the demo. The free server sleeps when idle, so the first visit can take up to a minute.</em></p>
   <p>
+    <a href="#a-lesson-step-by-step">Lessons</a> ·
+    <a href="#25-themes-12-words-each">Words</a> ·
+    <a href="#the-alphabet-stroke-by-stroke">Alphabet</a> ·
+    <a href="#reasons-to-come-back-tomorrow">Rewards</a> ·
     <a href="#picture-dictionary">Picture dictionary</a> ·
     <a href="#inside-a-lesson">Inside a lesson</a> ·
     <a href="#how-the-learning-works">Learning design</a> ·
@@ -22,52 +26,14 @@
   </p>
 </div>
 
-<p align="center">Built by <strong>Kevin Cusnir</strong> with React, TypeScript, FastAPI and Python.</p>
-
-## Picture dictionary
-
-At the market, **<span lang="he" dir="rtl">עגבנייה</span>** means *tomato*. Open the red tomatoes in
-**Words → Dictionary → At the market** to hear the word and see how to use it.
-
-[![Twelve illustrated market words in Hebrew and English, from tomatoes and cucumbers to salt and honey.](assets/readme/showcase/2027-01-01/words-en.webp)](assets/readme/showcase/2027-01-01/words-en.webp)
-
-## Inside a lesson
-
-Choose **thank you** for **<span lang="he" dir="rtl">תּוֹדָה</span>** (*toda*) and the lesson gives you a longer phrase,
-**<span lang="he" dir="rtl">תּוֹדָה רַבָּה</span>** (*thank you very much*). To work on a single letter, open
-**Words → Alphabet** and follow the numbered strokes.
-
-<table>
-  <tr>
-    <td width="64%" valign="top">
-      <a href="assets/readme/showcase/2027-01-01/today-en.webp"><img src="assets/readme/showcase/2027-01-01/today-en.webp" width="100%" alt="The Today screen offers a first lesson beside a painting of a family in a park and the Hebrew word for park." /></a>
-      <br />
-      <a href="assets/readme/showcase/2027-01-01/alphabet-en.webp"><img src="assets/readme/showcase/2027-01-01/alphabet-en.webp" width="100%" alt="The alphabet studio shows alef in print and handwriting, a three-stroke guide and an example word meaning father." /></a>
-    </td>
-    <td width="36%" valign="top">
-      <a href="assets/readme/showcase/2027-01-01/practice-en.webp"><img src="assets/readme/showcase/2027-01-01/practice-en.webp" width="100%" alt="Mobile lesson after choosing thank you for toda. A correct answer reveals the phrase toda raba and its English meaning." /></a>
-    </td>
-  </tr>
-</table>
-
-*Open any image for the full view. Captured on January 1, 2027, from Ivrit Sheli 2.14.0 in English with a local sample learner and a simulated phone viewport.*
-
-<details>
-<summary><strong>Explore the illustrated tour from December 28, 2026</strong></summary>
-
-<p align="center">
-    <a href="#a-lesson-step-by-step">Lessons</a> ·
-    <a href="#25-themes-12-words-each">Words</a> ·
-    <a href="#the-alphabet-stroke-by-stroke">Alphabet</a> ·
-    <a href="#reasons-to-come-back-tomorrow">Rewards</a>
-</p>
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/showcase/word-clips-still-2.14.0.webp">
     <img src="assets/readme/motion/word-clips-2.14.0.webp" width="100%" alt="Twelve moving paintings with their Hebrew and English words: sea, dress, key, excited, egg, train, eye, neighborhood, dog, restaurant, umbrella and hair. A wave rolls, a yellow dress spins, a key turns and a red train pulls in." />
   </picture>
 </p>
+
+<p align="center">Built by <strong>Kevin Cusnir</strong> with React, TypeScript, FastAPI and Python.</p>
 
 Each of the **300 words** has its own painting and its own silent clip. Point at a picture, touch it or press a key and it
 plays. With reduced motion on, every picture stays still.
@@ -103,6 +69,25 @@ Meet the word in a picture and a sentence. Then recall it, write it, hear it and
   </tr>
 </table>
 
+## Inside a lesson
+
+Choose **thank you** for **<span lang="he" dir="rtl">תּוֹדָה</span>** (*toda*) and the lesson gives you a longer phrase,
+**<span lang="he" dir="rtl">תּוֹדָה רַבָּה</span>** (*thank you very much*). To work on a single letter, open
+**Words → Alphabet** and follow the numbered strokes.
+
+<table>
+  <tr>
+    <td width="64%" valign="top">
+      <a href="assets/readme/showcase/2027-01-01/today-en.webp"><img src="assets/readme/showcase/2027-01-01/today-en.webp" width="100%" alt="The Today screen offers a first lesson beside a painting of a family in a park and the Hebrew word for park." /></a>
+      <br />
+      <a href="assets/readme/showcase/2027-01-01/alphabet-en.webp"><img src="assets/readme/showcase/2027-01-01/alphabet-en.webp" width="100%" alt="The alphabet studio shows alef in print and handwriting, a three-stroke guide and an example word meaning father." /></a>
+    </td>
+    <td width="36%" valign="top">
+      <a href="assets/readme/showcase/2027-01-01/practice-en.webp"><img src="assets/readme/showcase/2027-01-01/practice-en.webp" width="100%" alt="Mobile lesson after choosing thank you for toda. A correct answer reveals the phrase toda raba and its English meaning." /></a>
+    </td>
+  </tr>
+</table>
+
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/themes-still.webp">
@@ -121,6 +106,15 @@ Meet the word in a picture and a sentence. Then recall it, write it, hear it and
 </p>
 
 The dictionary opens by theme or by search, in three languages, with or without vowel points.
+
+## Picture dictionary
+
+At the market, **<span lang="he" dir="rtl">עגבנייה</span>** means *tomato*. Open the red tomatoes in
+**Words → Dictionary → At the market** to hear the word and see how to use it.
+
+<a href="assets/readme/showcase/2027-01-01/words-en.webp"><img src="assets/readme/showcase/2027-01-01/words-en.webp" width="100%" alt="Twelve illustrated market words in Hebrew and English, from tomatoes and cucumbers to salt and honey." /></a>
+
+*Select any of the four new screenshots for the full view. Captured on January 1, 2027, from Ivrit Sheli 2.14.0 in English with a local sample learner and a simulated phone viewport.*
 
 <p align="center">
   <picture>
@@ -211,8 +205,6 @@ Hebrew is a real right-to-left layout: navigation, cards and progress bars all c
 Pick one of 48 painted portraits or build one from painted faces, hair, clothes, hats and places. It is saved as a short
 code, so **no photo is ever uploaded**.
 
-</details>
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/banners/learning-still.webp">
@@ -294,15 +286,14 @@ cd frontend && npm run test:run && npm run test:e2e
 - **Still open:** review of the Hebrew text by a native speaker, and the first real learner. Speaking practice was tested
   without a real microphone.
 
-<details>
-<summary><strong>About the pictures</strong></summary>
+## About the pictures
 
-The four screenshots at the top come from [source revision 538db78190](https://github.com/LiriothTeltanion/IvritSheli/commit/538db78190).
+The four screenshots in *Picture dictionary* and *Inside a lesson* come from [source revision 538db78190](https://github.com/LiriothTeltanion/IvritSheli/commit/538db78190).
 The local FastAPI server served the built app with its eight starter items and 300 dictionary entries.
 The screenshots show desktop and mobile layouts in a browser. The progress belongs to the sample learner.
 
-The December 28, 2026 tour uses earlier captures of the app with sample learners. The recordings show a
-pointer that was added to follow the clicks, and most of them run a little faster than life. The tour opens with twelve of the
+The original tour uses real captures of the app with sample learners, taken on December 28, 2026. The recordings show a
+pointer that was added to follow the clicks, and most of them run a little faster than life. The first picture joins twelve of the
 app's own clips, and the phones are three captures side by side. The banners are drawn from the same clips and the app's
 dictionary by [`build_readme_banners.mjs`](scripts/build_readme_banners.mjs).
 
@@ -313,8 +304,6 @@ An earlier set is kept with its hashes and sizes in the [visual-proof manifest](
 [Alphabet](assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp) ·
 [Dictionary](assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp) ·
 [eleven-second tour](assets/readme/proof/2.14.0/ivrit-sheli-tour.gif)
-
-</details>
 
 [Architecture](docs/ARCHITECTURE.md) · [Visual guide](docs/VISUAL_BIBLE.md) · [Deployment](docs/DEPLOYMENT.md) ·
 [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Test report](TEST_REPORT.md)
