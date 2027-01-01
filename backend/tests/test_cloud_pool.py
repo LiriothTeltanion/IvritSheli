@@ -124,6 +124,34 @@ def _store(
     return store
 
 
+def test_read_state_returns_defensive_copy(monkeypatch: pytest.MonkeyPatch) -> None:
+    store = _store(monkeypatch, [])
+    state = {"tables": {"items": [{"id": "fixture"}]}}
+    connection = FakeConnection("read-state")
+    monkeypatch.setattr(connection, "fetchone", lambda: {"state": state}, raising=False)
+    monkeypatch.setattr(store, "_tenant_connection", lambda user_id: nullcontext(connection))
+
+    result = store.read_state("synthetic-user")
+    assert result == state
+    result["tables"]["items"].clear()
+    assert state["tables"]["items"] == [{"id": "fixture"}]
+    assert len(connection.statements) == 1
+
+
+@pytest.mark.parametrize("invalid_state", [None, [], "invalid", 12])
+def test_read_state_rejects_non_object_json(
+    monkeypatch: pytest.MonkeyPatch, invalid_state: Any
+) -> None:
+    store = _store(monkeypatch, [])
+    connection = FakeConnection("read-state")
+    monkeypatch.setattr(connection, "fetchone", lambda: {"state": invalid_state}, raising=False)
+    monkeypatch.setattr(store, "_tenant_connection", lambda user_id: nullcontext(connection))
+
+    with pytest.raises(ValueError, match="Learner state must be a JSON object"):
+        store.read_state("synthetic-user")
+    assert len(connection.statements) == 1
+
+
 def test_a_pooled_connection_that_died_in_the_pool_is_never_handed_out(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

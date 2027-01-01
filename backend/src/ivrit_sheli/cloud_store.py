@@ -1262,7 +1262,10 @@ class PostgresCloudStore:
             )
         row = cursor.fetchone()
         if row is not None:
-            return copy.deepcopy(row["state"])
+            state = row["state"]
+            if not isinstance(state, dict):
+                raise ValueError("Learner state must be a JSON object")
+            return copy.deepcopy(state)
         with self._tenant_connection(user_id) as connection:
             connection.execute(
                 """

@@ -1,0 +1,162 @@
+{
+  "sections": [
+    "A lesson, step by step",
+    "Inside a lesson",
+    "25 themes, 12 words each",
+    "Picture dictionary",
+    "The alphabet, stroke by stroke",
+    "Made for the phone, in three languages",
+    "Reasons to come back tomorrow",
+    "A face of your own",
+    "How the learning works",
+    "Architecture",
+    "Run it locally",
+    "Tests",
+    "Status",
+    "About the pictures",
+    "Author and license"
+  ],
+  "images": [
+    {
+      "image": "assets/brand/wordmark-nocturne-animated.svg",
+      "still": "assets/brand/wordmark-nocturne.svg",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/motion/word-clips-2.14.0.webp",
+      "still": "assets/readme/showcase/word-clips-still-2.14.0.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/banners/lesson.webp",
+      "still": "assets/readme/banners/lesson-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/motion/lesson-2.14.0.webp",
+      "still": "assets/readme/motion/lesson-still-2.14.0.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/showcase/lesson-write-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/lesson-listen-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/2027-01-01/today-en.webp"
+    },
+    {
+      "image": "assets/readme/showcase/2027-01-01/alphabet-en.webp"
+    },
+    {
+      "image": "assets/readme/showcase/2027-01-01/practice-en.webp"
+    },
+    {
+      "image": "assets/readme/banners/themes.webp",
+      "still": "assets/readme/banners/themes-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/showcase/themes-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/colors-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/2027-01-01/words-en.webp"
+    },
+    {
+      "image": "assets/readme/banners/alphabet.webp",
+      "still": "assets/readme/banners/alphabet-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/motion/alphabet-2.14.0.webp",
+      "still": "assets/readme/motion/alphabet-still-2.14.0.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/banners/languages.webp",
+      "still": "assets/readme/banners/languages-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/motion/languages-2.14.0.webp",
+      "still": "assets/readme/motion/languages-still-2.14.0.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/showcase/phones-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/hebrew-profile-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/banners/tomorrow.webp",
+      "still": "assets/readme/banners/tomorrow-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/showcase/goals-2-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/showcase/trophies-2-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/banners/avatar.webp",
+      "still": "assets/readme/banners/avatar-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/motion/avatar-maker-2.14.0.webp",
+      "still": "assets/readme/motion/avatar-maker-still-2.14.0.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/showcase/avatar-3-2.14.0.webp"
+    },
+    {
+      "image": "assets/readme/banners/learning.webp",
+      "still": "assets/readme/banners/learning-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/banners/architecture.webp",
+      "still": "assets/readme/banners/architecture-still.webp",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/architecture-animated-2.14.0.svg",
+      "still": "assets/readme/architecture-2.14.0.svg",
+      "animated": true
+    },
+    {
+      "image": "assets/readme/banners/run.webp",
+      "still": "assets/readme/banners/run-still.webp",
+      "animated": true
+    },
+    {
+      "image": "./assets/readme/kc-lt-signature-v3b-on-light.svg"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-desktop-dark-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-desktop-dark-he.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/today-phone-light-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp"
+    },
+    {
+      "image": "assets/readme/proof/2.14.0/ivrit-sheli-tour.gif",
+      "still": "assets/readme/proof/2.14.0/today-desktop-dark-en.webp"
+    }
+  ]
+}
