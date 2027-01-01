@@ -1,7 +1,8 @@
 # Phrase of the day — spec
 
-Status: implemented (data model, loader and unit tests in this change;
-Today-screen card is the follow-up UI step defined below).
+Status: implemented (data model, curated loader, offline selector, unit
+tests and the Today-screen card in EN/ES/HE, with a Playwright check on
+the mobile-390 project).
 Issue: #110.
 
 ## User story
@@ -27,6 +28,17 @@ attribution format here before any headline text is stored or shown.
   five-entry glossary (`he`, `en`, `es` per entry), and its source label.
 - Selection is deterministic by calendar day: everyone sees the same
   phrase on the same day, and it rotates through the curated list.
+- The card sits on Today directly after Daily goals
+  (`PhraseOfTheDayCard` in `TodayDashboard`), with five interface keys
+  (`phraseOfTheDayEyebrow`, `phraseOfTheDayTitle`,
+  `phraseOfTheDayGlossary`, `phraseOfTheDaySource`,
+  `phraseOfTheDayCached`) in each of EN, ES and HE. A Hebrew interface
+  shows both the English and Spanish glossary meanings, each labelled
+  with its own `lang`.
+- `selectPhraseOfTheDay` is a pure selector: date, raw cached value and
+  offline flag go in, the phrase and whether it came from cache come
+  out. It touches no storage, network or clock, so every branch is
+  unit-testable.
 
 ## Accessibility
 
@@ -56,8 +68,10 @@ attribution format here before any headline text is stored or shown.
 2. Every curated phrase has exactly five glossary entries with EN and ES.
 3. The Hebrew sentence is non-empty and contains Hebrew characters.
 4. Offline cache round-trips the last phrase and rejects corrupt data.
-5. Follow-up UI step: Today card renders RTL with `lang="he"` in EN/ES/HE,
-   verified by a Playwright check on the mobile project.
+5. Today card renders RTL with `lang="he"` in EN/ES/HE, verified by a
+   Playwright check on the mobile-390 project
+   (`frontend/e2e/phrase-of-the-day.spec.ts`), plus component tests for
+   the five-entry glossary, the offline cache and corrupt-cache fallback.
 
 ## Non-goals
 

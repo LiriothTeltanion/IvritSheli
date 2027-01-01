@@ -142,3 +142,37 @@ export function parseCachedPhrase(
     return null;
   }
 }
+
+export interface PhraseOfTheDaySelection {
+  phrase: PhraseOfTheDay;
+  /** True when the phrase came from the local cache instead of today's rotation. */
+  fromCache: boolean;
+}
+
+/**
+ * Pure offline-aware selector for the Today card.
+ *
+ * No storage, network or clock access happens here: the caller passes the
+ * local date, the raw cached value and whether the device is offline, which
+ * keeps every branch unit-testable. Offline, the last cached phrase wins so
+ * the card never empties mid-journey; corrupt or stale cache data is ignored
+ * and today's deterministic phrase is used instead. An empty curated list
+ * yields null, and the card is omitted rather than showing a placeholder.
+ */
+export function selectPhraseOfTheDay({
+  date,
+  cachedRaw,
+  offline,
+  phrases = CURATED_PHRASES,
+}: {
+  date: Date;
+  cachedRaw: string | null;
+  offline: boolean;
+  phrases?: readonly PhraseOfTheDay[];
+}): PhraseOfTheDaySelection | null {
+  const cached = parseCachedPhrase(cachedRaw, phrases);
+  if (offline && cached) return { phrase: cached, fromCache: true };
+  const today = phraseForDate(date, phrases);
+  if (today) return { phrase: today, fromCache: false };
+  return cached ? { phrase: cached, fromCache: true } : null;
+}
