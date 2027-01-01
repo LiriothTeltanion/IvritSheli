@@ -14,11 +14,13 @@ describe('phrase of the day', () => {
     expect(phraseForDate(date)).not.toBeNull();
   });
 
-  it('rotates across days', () => {
+  it('rotates across four weeks without repeating a phrase', () => {
     const ids = new Set(
-      Array.from({ length: 7 }, (_, i) => phraseForDate(new Date(2026, 11, 18 + i))?.id),
+      Array.from({ length: 28 }, (_, i) => phraseForDate(new Date(2026, 11, 18 + i))?.id),
     );
-    expect(ids.size).toBeGreaterThan(1);
+    expect(CURATED_PHRASES).toHaveLength(28);
+    expect(ids.size).toBe(28);
+    expect(new Set(CURATED_PHRASES.map((phrase) => phrase.id)).size).toBe(28);
   });
 
   it('every curated phrase has exactly five glossary entries with EN and ES', () => {

@@ -27,6 +27,8 @@ export const heMessages = {
     phraseOfTheDayGlossary: 'חמש מילים לשמור',
     phraseOfTheDaySource: 'נבחרה בקפידה, בלי כותרות חיות',
     phraseOfTheDayCached: 'נשמר במכשיר הזה, עובד גם ללא אינטרנט',
+    phraseOfTheDayListen: 'להאזין למשפט',
+    phraseOfTheDayVoiceUnavailable: 'ההשמעה בעברית אינה זמינה בדפדפן הזה.',
     focus: 'המיקוד האישי',
     recommendations: 'ההמלצה הבאה',
     whyThis: 'למה זה?',

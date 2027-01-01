@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- The phrase of the day can be heard: a listen button speaks it with the device Hebrew voice, and the curated rotation grew from 7 to 28 phrases, four weeks without a repeat.
+
 - Anyone can create a profile without Google: a name, a painted or self-made avatar and an optional PIN of 4 to 6 numbers.
   Words, streak and prizes are saved in the learner's own account. One device keeps up to 12 profiles, and a personal key
   opens the same profile on another device.

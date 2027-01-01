@@ -29,10 +29,11 @@ attribution format here before any headline text is stored or shown.
 - Selection is deterministic by calendar day: everyone sees the same
   phrase on the same day, and it rotates through the curated list.
 - The card sits on Today directly after Daily goals
-  (`PhraseOfTheDayCard` in `TodayDashboard`), with five interface keys
+  (`PhraseOfTheDayCard` in `TodayDashboard`), with seven interface keys
   (`phraseOfTheDayEyebrow`, `phraseOfTheDayTitle`,
   `phraseOfTheDayGlossary`, `phraseOfTheDaySource`,
-  `phraseOfTheDayCached`) in each of EN, ES and HE. A Hebrew interface
+  `phraseOfTheDayCached`, `phraseOfTheDayListen`,
+  `phraseOfTheDayVoiceUnavailable`) in each of EN, ES and HE. A Hebrew interface
   shows both the English and Spanish glossary meanings, each labelled
   with its own `lang`.
 - `selectPhraseOfTheDay` is a pure selector: date, raw cached value and
@@ -46,6 +47,11 @@ attribution format here before any headline text is stored or shown.
   entries keep Hebrew RTL with EN/ES in the interface language direction.
 - Screen readers announce the phrase as Hebrew, not as interface text.
 - No animation is required to read it; reduced-motion shows it statically.
+- A 44px listen button speaks the sentence with the device Hebrew voice
+  (`he-IL`, the learner's stored voice style and speed). When the browser
+  has no speech synthesis, the card says so plainly instead of failing
+  silently. The curated rotation holds 28 phrases, four weeks without a
+  repeat.
 - The card is reachable and readable at mobile widths without overflow.
 
 ## Privacy and offline behaviour
