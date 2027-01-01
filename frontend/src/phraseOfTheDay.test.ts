@@ -3,6 +3,7 @@ import {
   CURATED_PHRASES,
   parseCachedPhrase,
   phraseForDate,
+  selectPhraseOfTheDay,
   serializeCachedPhrase,
 } from './phraseOfTheDay';
 
@@ -49,5 +50,37 @@ describe('phrase of the day', () => {
 
   it('empty list yields no phrase instead of a placeholder', () => {
     expect(phraseForDate(new Date(2026, 11, 18), [])).toBeNull();
+  });
+
+  it('selector prefers today online and the cached phrase offline', () => {
+    const date = new Date(2027, 0, 1);
+    const today = phraseForDate(date)!;
+    const cached = CURATED_PHRASES.find((phrase) => phrase.id !== today.id)!;
+    const cachedRaw = serializeCachedPhrase(cached);
+
+    expect(selectPhraseOfTheDay({ date, cachedRaw, offline: false }))
+      .toEqual({ phrase: today, fromCache: false });
+    expect(selectPhraseOfTheDay({ date, cachedRaw, offline: true }))
+      .toEqual({ phrase: cached, fromCache: true });
+  });
+
+  it('selector ignores corrupt or stale cache data', () => {
+    const date = new Date(2027, 0, 1);
+    const today = phraseForDate(date)!;
+
+    for (const cachedRaw of ['not json', '{"id":"missing"}', null]) {
+      expect(selectPhraseOfTheDay({ date, cachedRaw, offline: true }))
+        .toEqual({ phrase: today, fromCache: false });
+    }
+  });
+
+  it('selector yields null for an empty list, cache included', () => {
+    const cachedRaw = serializeCachedPhrase(CURATED_PHRASES[0]!);
+    expect(selectPhraseOfTheDay({
+      date: new Date(2027, 0, 1),
+      cachedRaw,
+      offline: true,
+      phrases: [],
+    })).toBeNull();
   });
 });

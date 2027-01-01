@@ -20,6 +20,7 @@ import { DictionaryVisualCue } from './DictionaryVisualCue';
 import { LivingHebrewAtlas, type AtlasRegionId } from './LivingHebrewAtlas';
 import { MetricRing } from './MetricRing';
 import { PersonalCoachCard } from './PersonalCoachCard';
+import { PhraseOfTheDayCard } from './PhraseOfTheDayCard';
 import { isPaintedLeadScene } from '../visuals/sceneSetting';
 import { DailyMetrics } from './DailyMetrics';
 
@@ -325,6 +326,8 @@ export function TodayDashboard({
         onSpeak={() => onOpenAudio()}
         onOpenWord={onWordClick}
       />
+
+      <PhraseOfTheDayCard />
 
       <section className="visual-vocabulary card" aria-labelledby="visual-vocabulary-title">
         <header className="section-heading">

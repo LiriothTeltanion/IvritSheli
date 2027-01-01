@@ -1,0 +1,19 @@
+/* Phrase of the day: one Hebrew sentence and its five words, readable at phone width. */
+.phrase-of-the-day { padding: clamp(18px, 2.4vw, 28px); display: grid; gap: 14px; }
+.phrase-of-the-day__source { padding: 7px 13px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid color-mix(in srgb, var(--teal) 42%, var(--border)); border-radius: 99px; background: color-mix(in srgb, var(--teal) 10%, transparent); color: var(--text-soft); font-size: .85rem; font-weight: 700; text-align: center; }
+.phrase-of-the-day__sentence { margin: 0; padding: clamp(16px, 2.4vw, 24px); border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 58%, transparent); font-size: clamp(1.5rem, 5vw, 2.1rem); font-weight: 750; line-height: 1.55; text-align: start; overflow-wrap: break-word; }
+.phrase-of-the-day__glossary-title { margin: 0; color: var(--text-soft); font-size: .9rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.phrase-of-the-day__glossary { margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 128px), 1fr)); gap: 10px; list-style: none; }
+.phrase-of-the-day__glossary li { min-inline-size: 0; padding: 10px 12px; display: grid; gap: 3px; border: 1px solid var(--border); border-radius: var(--radius-md); background: color-mix(in srgb, var(--surface-solid) 58%, transparent); }
+.phrase-of-the-day__glossary strong { font-size: 1.15rem; line-height: 1.4; text-align: start; overflow-wrap: break-word; }
+.phrase-of-the-day__glossary span { color: var(--text-soft); font-size: .9rem; line-height: 1.45; overflow-wrap: break-word; }
+.phrase-of-the-day__cached { margin: 0; display: inline-flex; align-items: center; gap: 7px; color: var(--text-soft); font-size: .85rem; font-weight: 650; }
+
+@media (max-width: 480px) {
+  .phrase-of-the-day .section-heading { flex-wrap: wrap; }
+  .phrase-of-the-day__glossary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* No animation is required to read the phrase; reduced motion keeps it static. */
+@media (prefers-reduced-motion: reduce) {
+  .phrase-of-the-day, .phrase-of-the-day * { animation: none; transition: none; }
+}
