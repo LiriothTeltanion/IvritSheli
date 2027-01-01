@@ -1,4 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { vi } from 'vitest';
 import { afterEach, describe, expect, it } from 'vitest';
 import { I18nProvider } from '../i18n';
 import {
@@ -27,6 +29,7 @@ function show(locale: 'en' | 'es' | 'he', props: {
 
 afterEach(() => {
   window.localStorage.clear();
+  vi.unstubAllGlobals();
 });
 
 describe('PhraseOfTheDayCard', () => {
@@ -59,6 +62,44 @@ describe('PhraseOfTheDayCard', () => {
         expect(within(entry).getByText(expected[locale])).toHaveAttribute('lang', locale);
       }
     });
+  });
+
+  it('speaks the Hebrew phrase with the device voice', async () => {
+    class UtteranceStub {
+      readonly text: string;
+      lang = '';
+      rate = 1;
+      pitch = 1;
+      voice: SpeechSynthesisVoice | null = null;
+      constructor(text: string) { this.text = text; }
+    }
+    const speak = vi.fn();
+    const cancel = vi.fn();
+    vi.stubGlobal('speechSynthesis', { speak, cancel, getVoices: () => [] });
+    vi.stubGlobal('SpeechSynthesisUtterance', UtteranceStub);
+    show('es');
+
+    await userEvent.setup().click(
+      screen.getByRole('button', { name: `Escuchar la frase: ${today.hebrew}` }),
+    );
+
+    expect(cancel).toHaveBeenCalledTimes(1);
+    const spoken = speak.mock.calls[0]?.[0] as UtteranceStub;
+    expect(spoken.text).toBe(today.hebrew);
+    expect(spoken.lang).toBe('he-IL');
+  });
+
+  it('says plainly when Hebrew playback is unavailable', async () => {
+    vi.stubGlobal('speechSynthesis', undefined);
+    show('en');
+
+    await userEvent.setup().click(
+      screen.getByRole('button', { name: `Hear the phrase: ${today.hebrew}` }),
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent(
+      'Hebrew playback is not available in this browser.',
+    );
   });
 
   it('caches the shown phrase on this device for offline use', () => {

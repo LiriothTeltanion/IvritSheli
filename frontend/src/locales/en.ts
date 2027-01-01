@@ -27,6 +27,8 @@ export const enMessages = {
     phraseOfTheDayGlossary: 'Five words to keep',
     phraseOfTheDaySource: 'Curated by hand, no live headlines',
     phraseOfTheDayCached: 'Saved on this device, works offline',
+    phraseOfTheDayListen: 'Hear the phrase',
+    phraseOfTheDayVoiceUnavailable: 'Hebrew playback is not available in this browser.',
     focus: 'Personal focus',
     recommendations: 'Recommended next',
     whyThis: 'Why this?',

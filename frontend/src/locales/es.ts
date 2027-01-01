@@ -27,6 +27,8 @@ export const esMessages = {
     phraseOfTheDayGlossary: 'Cinco palabras para guardar',
     phraseOfTheDaySource: 'Seleccionada a mano, sin titulares en vivo',
     phraseOfTheDayCached: 'Guardada en este dispositivo, funciona sin conexión',
+    phraseOfTheDayListen: 'Escuchar la frase',
+    phraseOfTheDayVoiceUnavailable: 'La reproducción en hebreo no está disponible en este navegador.',
     focus: 'Enfoque personal',
     recommendations: 'Siguiente recomendación',
     whyThis: '¿Por qué?',

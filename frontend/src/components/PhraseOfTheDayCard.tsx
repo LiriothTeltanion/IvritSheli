@@ -12,6 +12,7 @@ import {
   serializeCachedPhrase,
   type PhraseOfTheDaySelection,
 } from '../phraseOfTheDay';
+import { createHebrewUtterance } from '../voicePreference';
 import { Icon } from './Icon';
 import './phrase-of-the-day.css';
 
@@ -46,6 +47,36 @@ export function PhraseOfTheDayCard({
     offline: offline ?? (typeof navigator !== 'undefined' && !navigator.onLine),
   }));
 
+  const [voiceUnavailable, setVoiceUnavailable] = useState(false);
+
+  useEffect(() => () => {
+    try {
+      window.speechSynthesis?.cancel();
+    } catch {
+      // Some embedded browsers expose a partial speech-synthesis object.
+    }
+  }, []);
+
+  const listen = (): void => {
+    if (!selection) return;
+    const synthesis = window.speechSynthesis as SpeechSynthesis | undefined;
+    if (
+      !synthesis
+      || typeof synthesis.speak !== 'function'
+      || typeof globalThis.SpeechSynthesisUtterance !== 'function'
+    ) {
+      setVoiceUnavailable(true);
+      return;
+    }
+    try {
+      synthesis.cancel();
+      synthesis.speak(createHebrewUtterance(selection.phrase.hebrew, synthesis.getVoices()));
+      setVoiceUnavailable(false);
+    } catch {
+      setVoiceUnavailable(true);
+    }
+  };
+
   useEffect(() => {
     if (!selection || selection.fromCache) return;
     try {
@@ -75,6 +106,22 @@ export function PhraseOfTheDayCard({
       </header>
 
       <p className="phrase-of-the-day__sentence" lang="he" dir="rtl">{phrase.hebrew}</p>
+
+      <div className="phrase-of-the-day__listen">
+        <button
+          type="button"
+          className="phrase-of-the-day__listen-button"
+          onClick={listen}
+          aria-label={`${t('phraseOfTheDayListen')}: ${phrase.hebrew}`}
+        >
+          <Icon name="volume" size={18} /> {t('phraseOfTheDayListen')}
+        </button>
+        {voiceUnavailable && (
+          <p className="phrase-of-the-day__voice-unavailable" role="status">
+            {t('phraseOfTheDayVoiceUnavailable')}
+          </p>
+        )}
+      </div>
 
       <h3 className="phrase-of-the-day__glossary-title">{t('phraseOfTheDayGlossary')}</h3>
       <ul className="phrase-of-the-day__glossary">
