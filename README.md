@@ -303,7 +303,36 @@ An earlier set is kept with its hashes and sizes in the [visual-proof manifest](
 [Today, phone](assets/readme/proof/2.14.0/today-phone-light-en.webp) ·
 [Alphabet](assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp) ·
 [Dictionary](assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp) ·
-[eleven-second tour](assets/readme/proof/2.14.0/ivrit-sheli-tour.gif)
+[eleven-second tour](assets/readme/proof/2.14.0/ivrit-sheli-tour.gif).
+
+### The set from December 27, 2026
+
+These pictures show the sample learner of the read-only demo, captured from the local 2.14.0 build.
+
+<p align="center">
+  <img src="assets/readme/proof/2.14.0/today-desktop-dark-en.webp" width="100%" alt="English dark-theme Today dashboard: a greeting beside a painting of poppies on green hills for the word teva, nature, and cards for a 14-day streak, level 22 and accuracy." />
+</p>
+
+<table>
+  <tr>
+    <td width="64%"><img src="assets/readme/proof/2.14.0/today-desktop-dark-he.webp" width="100%" alt="Hebrew right-to-left Today dashboard with mirrored navigation and the same painted word." /></td>
+    <td width="36%" rowspan="2"><img src="assets/readme/proof/2.14.0/today-phone-light-en.webp" width="100%" alt="English light-theme phone view of Today with the lesson button, the painted word and five named tabs." /></td>
+  </tr>
+  <tr>
+    <td><img src="assets/readme/proof/2.14.0/alphabet-desktop-light-en.webp" width="100%" alt="English light-theme Alphabet room under a painting of a hand writing, with the seven learning tabs and the Hebrew alphabet studio." /></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/readme/proof/2.14.0/dictionary-desktop-dark-en.webp" width="100%" alt="English dark-theme dictionary: painted topic cards such as Greetings, Family, Transport and Health, each with the learner's progress." />
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/readme/proof/2.14.0/today-desktop-dark-en.webp">
+    <img src="assets/readme/proof/2.14.0/ivrit-sheli-tour.gif" width="100%" alt="Eleven-second tour that plays once: Today, the painted dictionary, the learner profile, the goals for the day and the Hebrew layout." />
+  </picture>
+</p>
 
 [Architecture](docs/ARCHITECTURE.md) · [Visual guide](docs/VISUAL_BIBLE.md) · [Deployment](docs/DEPLOYMENT.md) ·
 [Privacy](PRIVACY.md) · [Changelog](CHANGELOG.md) · [Test report](TEST_REPORT.md)
